@@ -22,3 +22,14 @@ body:
         - [ ] 640 pixels wide, WebP, location data stripped, under 220 KB
         - [ ] On the page with real alt text
         - [ ] `npm test` passes
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: How we will know it works. Every issue names its tests before any work starts.
+      value: |
+        - [ ] `npm test` passes: alt text, width and height, under 220 KB, and the picture is on the page
+        - [ ] Page checks and Automatic review pass on the pull request
+        - [ ] The picture was looked at on a phone
+    validations:
+      required: true

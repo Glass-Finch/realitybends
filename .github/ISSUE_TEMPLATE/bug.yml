@@ -24,3 +24,14 @@ body:
       value: |
         - [ ] It no longer happens
         - [ ] There is a check in `scripts/check.mjs` or a line in `docs/QA.md` so it cannot come back quietly
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: How we will know it works. Every issue names its tests before any work starts.
+      value: |
+        - [ ] `npm test` passes, with a new check that fails when this bug is put back
+        - [ ] Page checks and Automatic review pass on the pull request
+        - [ ] The fix was read back on the live site, or tapped on a phone if it is something only a person can see or hear
+    validations:
+      required: true
