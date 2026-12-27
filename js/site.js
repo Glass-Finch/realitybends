@@ -17,7 +17,7 @@
   /* ---------- Now playing ---------- */
   const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start');
   const key = (s) => (s || '').trim().toLowerCase();
-  let now = null, twins = {}, bSides = new Set(), worldByTitle = {}, firstPair = null, pendingSeek = null;
+  let now = null, twins = {}, bSides = new Set(), worldByTitle = {}, playableByTitle = {}, activeWorld = null, firstPair = null, pendingSeek = null;
   const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
   const isFrac = (t) => bSides.has(key(t.title));
 
@@ -84,6 +84,7 @@
   const asTrack = (r) => ({ title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify });
 
   const showQuest = (w, scroll) => {
+    activeWorld = w;
     const q = $('quest');
     q.textContent = '';
     q.hidden = false;
@@ -105,7 +106,15 @@
       const ol = el('ol');
       w.tracks.forEach((t) => {
         const li = el('li');
-        li.append(el('span', 'n', String(t.n).padStart(2, '0')), el('span', 't', t.title));
+        const hit = playableByTitle[key(t.title)];
+        let titleNode = el('span', 't', t.title);
+        if (hit) {
+          titleNode = el('button', 't t-play', t.title);
+          titleNode.type = 'button';
+          titleNode.setAttribute('aria-label', 'Play ' + t.title);
+          titleNode.addEventListener('click', () => load(hit, { autoplay: true }));
+        }
+        li.append(el('span', 'n', String(t.n).padStart(2, '0')), titleNode);
         if (t.twin) li.append(el('span', 'twin', 'twin: ' + t.twin));
         ol.append(li);
       });
@@ -118,6 +127,7 @@
   const render = (c) => {
     c.pairs.forEach((p) => { twins[key(p.a.title)] = p.b; twins[key(p.b.title)] = p.a; bSides.add(key(p.b.title)); });
     c.worlds.forEach((w) => { worldByTitle[key(w.title)] = w; });
+    c.singles.forEach((s) => { playableByTitle[key(s.title)] = asTrack(s); });
     firstPair = c.pairs[0];
 
     const grid = $('world-grid');
@@ -133,6 +143,14 @@
       b.addEventListener('pointerenter', () => root.style.setProperty('--era', w.era));
       b.addEventListener('focus', () => root.style.setProperty('--era', w.era));
       grid.append(b);
+    });
+
+    grid.addEventListener('pointerleave', () => { if (activeWorld) root.style.setProperty('--era', activeWorld.era); });
+    document.querySelectorAll('a[href^="#world-"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const w = c.worlds.find((x) => x.id === a.getAttribute('href').replace('#world-', ''));
+        if (w) { e.preventDefault(); history.replaceState(null, '', '#world-' + w.id); showQuest(w, true); }
+      });
     });
 
     const locked = $('locked');
@@ -195,6 +213,7 @@
   let ticks = 12 * 3600 + 21 * 60, loops = 1;
   const two = (n) => String(n).padStart(2, '0');
   setInterval(() => {
+    if (document.hidden) return;
     ticks = (ticks + (root.classList.contains('fractured') ? -1 : 1) + 86400) % 86400;
     $('clock').textContent = two(Math.floor(ticks / 3600)) + ':' + two(Math.floor(ticks / 60) % 60) + ':' + two(ticks % 60);
   }, 1000);

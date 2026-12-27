@@ -56,6 +56,9 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Play preview on **Fractured Destinies** stays cyan and does **not** turn the page red.
 - [ ] Enter the Carnival on the title screen lands on the Carnival's quest log.
 - [ ] Two locked doors say Not released yet.
+- [ ] Hover across the covers, then move the pointer away: the page tint returns to the open world.
+- [ ] Enter the Carnival, open another world, Enter the Carnival again: the Carnival reopens.
+- [ ] In Resonance Saga, track titles that are also singles are tappable and play.
 
 ### Side quests
 - [ ] Fifteen covers. The strip scrolls sideways; the page does not.
@@ -73,7 +76,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] The same email again gets "You are already in the party."
 
 ### Footer
-- [ ] The heartbeat line draws itself.
+- [ ] The heartbeat is one spike crossing the screen, with no second piece, on a wide monitor too.
 - [ ] Run the loop again goes to the top; the system line says Loop 2.
 - [ ] The ticket turns to #117 and the hidden room opens. Tapping again closes it.
 
