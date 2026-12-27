@@ -243,7 +243,7 @@ A song with no file keeps Spotify's 30-second preview, if it has one. `data/audi
 
 ### Adding a video
 
-Videos live in `data/videos.json`. Under `songs`, add the song's short link and the eleven letters from its YouTube address; the song page shows it. Under `more`, add a title and the same eleven letters for a video whose song is not on the site; it is listed in the Transmission Room. Check that the video is public, on Kairo's channel, and the same version as the song. Then run `npm run pages`.
+Videos live in `data/videos.json`. Under `songs`, add the song's short link and the eleven letters from its YouTube address; the song page shows it. Under `more`, add a title and the same eleven letters for a video whose song is not on the site; it is listed in the Transmission Room. Only real music videos go up, never a lyric video: that is Kairo's ruling, Saturday, December 26th, 2026. If you cannot tell which one it is, ask him. Check that the video is public and on Kairo's channel. Then run `npm run pages`.
 
 A track with no full song can carry its own `preview`, the Spotify preview address, beside its title in the catalog.
 

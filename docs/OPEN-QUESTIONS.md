@@ -10,7 +10,7 @@ What we still need, who can answer it and which issue it blocks. When a question
 4. **Taglines.** One line each for The Fractured Carnival, Resonance Saga and Fractured Destinies. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
 5. **Store.** The address of the store, and which artifact goes with which album. Blocks [#9](https://github.com/Glass-Finch/realitybends/issues/9).
 6. **Other apps.** Your Apple Music artist address, and YouTube links for the albums if you want them. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
-7. **Videos.** Which video goes with each Fractured Timeline? The two on YouTube look swapped. None was found for Quantum Whispers, Infinite Dawn, Unknown (Fractured Version) or the three Fractured versions of Destiny Player One. Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
+7. **Videos.** The site lists the music videos named in your website brief, and no lyric videos. If any other video on your channel is a real music video, which one? Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
 8. **Reaching you.** Do you want a booking or contact address shown?
 9. **About you.** Anything about your life you want on the site, or kept off it? By default it says nothing beyond your name, your music and the bio.
 

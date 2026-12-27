@@ -62,7 +62,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 
 - Videos
 - The Transmission Room
-- Most songs on this site have their video on their own page. These ones live on YouTube.
+- The music videos. Some play right here on their song page. The rest open on YouTube.
 - The titles come from `data/videos.json`.
 
 ## Co-op mode

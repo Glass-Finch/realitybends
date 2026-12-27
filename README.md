@@ -50,7 +50,7 @@ All nineteen stories, with where the page serves each and how we know it worked,
 | `audio/` | The full songs, 87 MP3s, named after each song's short link. Free to download. |
 | `s/` | One page per song: art, the full song, a download, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
-| `data/videos.json` | The YouTube video for each song, and the videos listed in the Transmission Room. |
+| `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
 | `scripts/check.mjs` (the tests) | 80 checks that run before every merge. No dependencies. Each one can fail. |
