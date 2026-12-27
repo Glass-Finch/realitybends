@@ -1,0 +1,24 @@
+name: New photo
+description: Add or swap a photo
+title: "Photo: "
+labels: ["photos"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Which photo, and where on the page it goes
+      description: Attach the photo here.
+    validations:
+      required: true
+  - type: input
+    id: caption
+    attributes:
+      label: Caption, five words or fewer, in game language
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] 640 pixels wide, WebP, location data stripped, under 220 KB
+        - [ ] On the page with real alt text
+        - [ ] `npm test` passes

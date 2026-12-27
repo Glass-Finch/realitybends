@@ -16,6 +16,9 @@ Instructions for Claude working in this repository. Pulled together from the hou
 - Every pull request references an issue ("Closes #N"). Open or find the issue before the pull request. Search open and closed issues first; update an existing one instead of opening a duplicate.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the pull request.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
+- Open issues from the forms (New song or album, Change the words, New photo, Something is broken) so each one carries its "done when" list. Use the labels `needs-kairo`, `needs-maki` and `needs-phone` when something is waiting on a person.
+- Fill in the pull request template honestly, including the "Not checked" part.
+- Wait for **Page checks** and **Automatic review** to finish before merging. If the review comment lists something for a person to look at, tell that person in plain words. If it says Maki should look, stop and have her look.
 - Run `npm test` before every merge. It has no dependencies and takes a second. If it fails, fix the cause; never edit a check to get green.
 
 ## Deploying

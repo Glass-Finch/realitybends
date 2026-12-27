@@ -1,0 +1,27 @@
+name: Tag the release
+
+# Every merge to main gets a dated version tag and release notes written from the merged pull requests.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    name: Tag and write notes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag this merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(date -u +%Y.%m.%d)
+          n=$(git tag --list "v$day.*" | wc -l)
+          tag="v$day.$((n + 1))"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes

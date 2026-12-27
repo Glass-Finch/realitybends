@@ -1,0 +1,46 @@
+name: Weekly health check
+
+# Once a week, and on demand: is the live site up, and does every Spotify link, cover and preview still answer?
+# If anything fails, an issue is opened so nobody has to remember to look.
+on:
+  schedule:
+    - cron: '17 16 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    name: Live site and catalog links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Live site
+        id: smoke
+        continue-on-error: true
+        run: npm run test:smoke 2>&1 | tee smoke.log
+      - name: Catalog links
+        id: links
+        continue-on-error: true
+        run: npm run test:links 2>&1 | tee links.log
+      - name: Open an issue if anything failed
+        if: steps.smoke.outcome == 'failure' || steps.links.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label health --state open --json number --jq 'length')
+          { echo "The weekly health check found a problem. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo; echo '```'; grep -h FAIL smoke.log links.log | head -40; echo '```'; } > body.md
+          if [ "$open" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Health check: something on the live site needs a look" --label health --label bug --body-file body.md
+          else
+            num=$(gh issue list --repo "$GITHUB_REPOSITORY" --label health --state open --json number --jq '.[0].number')
+            gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body-file body.md
+          fi
+          exit 1

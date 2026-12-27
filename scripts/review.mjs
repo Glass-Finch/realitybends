@@ -1,0 +1,51 @@
+// The automatic reviewer. Runs on every pull request, reads the diff, and leaves one comment
+// that says what it looked at and what a person still has to look at. It fails the pull request
+// only for the house rules that are never negotiable.
+import { execSync } from 'node:child_process';
+
+const sh = (cmd) => execSync(cmd, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const { PR_NUMBER, PR_BODY = '', PR_AUTHOR = '', BASE_SHA, HEAD_SHA, GITHUB_REPOSITORY } = process.env;
+const isBot = /\[bot\]$/.test(PR_AUTHOR);
+
+const files = sh(`git diff --name-only ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter(Boolean);
+const added = sh(`git diff --unified=0 ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1));
+const stat = sh(`git diff --shortstat ${BASE_SHA}...${HEAD_SHA}`).trim();
+const touched = (re) => files.some((f) => re.test(f));
+const addedHas = (re) => added.some((l) => re.test(l));
+
+const blockers = [];
+const notes = [];
+
+if (!isBot && !/\b(closes|fixes|resolves)\s+#\d+/i.test(PR_BODY)) blockers.push('The description has no "Closes #N" line. Every change is tied to an issue.');
+if (touched(/^vercel\.json$/)) notes.push('**Security header changed.** `vercel.json` controls what the page is allowed to load. Maki should look at this one before it merges.');
+if (addedHas(/unsafe-inline|unsafe-eval/)) blockers.push('Something adds `unsafe-inline` or `unsafe-eval`. The security header stays strict.');
+if (addedHas(/service_role|sb_secret_|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}/)) blockers.push('Something that looks like a secret key was added. Remove it and tell Maki, because a key that reached GitHub has to be replaced.');
+if (addedHas(/<script(?![^>]*(src=|application\/ld\+json))/i)) blockers.push('An inline `<script>` was added. Scripts live in `js/site.js`.');
+if (addedHas(/google-analytics|googletagmanager|gtag\(|fbq\(|hotjar|segment\.com|plausible\.io|fonts\.googleapis/i)) blockers.push('A tracker or a remote font was added. The page loads nothing from another host except Spotify covers.');
+if (touched(/^scripts\/check\.mjs$/)) notes.push('**The checks themselves changed.** Make sure no check was loosened to get a pass.');
+if (touched(/^\.github\//)) notes.push('**Automation changed.** Workflows run with write access to this repository; read the diff.');
+if (touched(/^index\.html$/) && !touched(/^docs\/COPY\.md$/)) notes.push('`index.html` changed and `docs/COPY.md` did not. If any words changed, the copy deck needs the same change.');
+if (touched(/^data\/catalog\.json$/) && !touched(/^docs\/CATALOG\.md$/)) notes.push('The catalog changed and `docs/CATALOG.md` did not. Add the release there too.');
+if (touched(/^(css|js)\//) || touched(/^index\.html$/)) notes.push('The page, the look or the player changed. Open the preview link on a phone and run the matching part of `docs/QA.md`. No script can hear the player.');
+if (touched(/^img\//)) notes.push('Photos changed. Check that each one is his own photo, has real alt text and had its location data stripped.');
+const big = Number((stat.match(/(\d+) insertion/) || [0, 0])[1]) + Number((stat.match(/(\d+) deletion/) || [0, 0])[1]);
+if (big > 600 && !touched(/^docs\//)) notes.push('This is a large change (' + big + ' lines). Smaller pull requests are easier to undo.');
+
+const body = [
+  '<!-- realitybends-auto-review -->',
+  '### Automatic review',
+  '',
+  blockers.length ? '**Has to be fixed before merging:**\n\n' + blockers.map((b) => '- ' + b).join('\n') : 'No house rule is broken by this change.',
+  '',
+  notes.length ? '**For a person to look at:**\n\n' + notes.map((n) => '- ' + n).join('\n') : 'Nothing here needs a second pair of eyes beyond the checks.',
+  '',
+  '<sub>' + files.length + ' files, ' + (stat || 'no line changes') + '. The page checks run separately as "Page checks". This review reads the diff; it does not open the page.</sub>'
+].join('\n');
+
+const existing = JSON.parse(sh(`gh api repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments --paginate`)).find((c) => c.body.includes('realitybends-auto-review'));
+const payload = JSON.stringify({ body });
+if (existing) execSync(`gh api -X PATCH repos/${GITHUB_REPOSITORY}/issues/comments/${existing.id} --input -`, { input: payload });
+else execSync(`gh api -X POST repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments --input -`, { input: payload });
+
+console.log(body);
+if (blockers.length) process.exit(1);

@@ -1,0 +1,26 @@
+name: Something is broken
+description: The site is doing something wrong
+title: "Broken: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+  - type: input
+    id: where
+    attributes:
+      label: Phone or computer, and which browser
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] It no longer happens
+        - [ ] There is a check in `scripts/check.mjs` or a line in `docs/QA.md` so it cannot come back quietly
