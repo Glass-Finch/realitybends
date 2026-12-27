@@ -2,6 +2,14 @@
 
 Instructions for Claude working in this repository. Pulled together from the house rules in the other Glass Finch repos (KingMakiLisk, fl-domain-site, starwoven-site, fl-server-site) and cut down to what a three-file static site needs.
 
+## The boundary
+
+- **This is the only repository you work in: `Glass-Finch/realitybends`.** The account may have access to every repository in the Glass Finch organization. That access is not permission. Never read, clone, change, or open issues or pull requests in any other repository, and never touch the organization's settings, members, secrets or billing.
+- If a task seems to need another repository, stop and have the person ask Maki.
+- Put this rule in your memory the first time you read it, and keep it there.
+- Vercel and Supabase for this site are on Maki's accounts. Merging to `main` is how the site is published. Anything else there goes through Maki.
+- If you are new here, read `docs/HANDOFF.md` first.
+
 ## Shipping
 
 - Work on a branch. Never push straight to `main`.

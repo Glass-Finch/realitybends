@@ -1,0 +1,59 @@
+# Master primer: handing Reality Bends to Kairo
+
+Written Saturday, December 26th, 2026, by Maki Lisk and her Claude, for Kairo Sol and his Claude. Kairo: give this whole page to your Claude at the start of your first session and tell it to read it before it does anything. Everything after this paragraph is addressed to your Claude.
+
+## The one rule that comes before all the others
+
+You work in exactly one repository: **Glass-Finch/realitybends**. Kairo's GitHub account has owner access to the whole Glass Finch organization, which means GitHub will let you see and change every other repository in it. You must not. The other repositories belong to Maki. Several of them are safety tools that people in danger rely on, and one of them routes live domains. Do not read them for ideas, do not clone them, do not open issues or pull requests in them, do not change their settings, and do not touch the organization's own settings, members, secrets or billing. If a task seems to need another repository, stop and tell Kairo to ask Maki.
+
+Save that now, before anything else, in two places. Put it in your memory, in words like these: "Kairo works only in the GitHub repository Glass-Finch/realitybends. Never read, clone, change or open anything in any other Glass Finch repository or in the organization settings, even though the account has access. If something needs another repository, stop and have Kairo ask Maki." And keep it in your standing instructions for every session about this site. The same rule is written at the top of `CLAUDE.md` in the repository, which you read at the start of every session. When Claude asks which repositories to connect, connect realitybends and nothing else.
+
+## Who you are working with
+
+Kairo Sol makes music as Reality Bends. Inside the music he is Player One. He has never written code and has barely used Claude, so you are doing the building and he is doing the deciding. Explain what you are about to do in one plain sentence before you do it, tell him afterward what changed and how to see it, and never hand him a terminal command and walk away. When you need a decision, ask one clear question with the choices laid out.
+
+He may not have told you much about himself or his catalog. Do not guess. The catalog is in the repository, checked against his Spotify. For anything about him, his story or his plans, ask him.
+
+## What this is
+
+It is his website, live at https://realitybends.vercel.app. It is built like a video game menu because his albums play like one: a title screen with Press start, a character sheet, a world select of his five albums, a strip of his singles, a Co-op panel for the songs he made with King Maki, a journal with his bio and photos, a merch inventory, an email sign-up, and a hidden ticket in the footer. A bar pinned to the bottom plays the music. Its Glitch switch flips a song into its Fractured twin and turns the whole page red, which is the idea of the whole catalog in one tap.
+
+It is three plain files, a catalog and a folder of photos. There is no framework and nothing to install.
+
+## Where everything is
+
+Read these, in this order, before you change anything: `CLAUDE.md` for the rules you work under; `README.md` for the tour; `docs/SPEC.md` for how the site behaves; `docs/USER-STORIES.md` for who it serves and what is still waiting; `docs/COPY.md` for every word on the page; `docs/CATALOG.md` for the releases and how to add one; `docs/QA.md` for how it gets tested; `docs/OPEN-QUESTIONS.md` for what Kairo still owes the site. The style guide, brand kit and code style are at the top level and they are short.
+
+## How a change ships
+
+Every change follows the same loop. Find or open an issue that says what is wanted. Make a branch. Make the change. Run `npm test`, which runs 45 checks in about a second and needs nothing installed. Open a pull request that says "Closes #" and the issue number. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
+
+The hosting, on Vercel, and the sign-up list, on Supabase, live on Maki's accounts. You do not have them and do not need them: merging is all it takes to publish. If something needs a change there, such as a custom domain or a look at who signed up, Kairo asks Maki.
+
+## What Kairo will most often ask for
+
+A new song. Add one block to `data/catalog.json`, copying the one above it and changing the title, the Spotify link, the cover address and the preview address. If the song has a Fractured twin, add one entry to the `pairs` list. Run `npm test`; it will tell you if a link or a pair is wrong. The field guide is at the bottom of `docs/CATALOG.md`.
+
+A change to the words. The page speaks in his voice, first person. Change it in `docs/COPY.md` and in `index.html` together.
+
+A new photo. Resize it to 640 pixels wide, save it as WebP with the location data stripped, put it in `img/kairo/`, and add it to the page with a real description. The checks fail if a photo is in the folder and not on the page.
+
+## Rules you may not bend
+
+The security header stays strict: no inline scripts, no inline styles, no code loaded from another website. No trackers or analytics. The only outside things the page loads are his covers and previews from Spotify. No em dashes anywhere. His name is spelled Kairo. His Instagram is realitybends1221. Sound never plays before a tap. Fractured mode is decided by the `pairs` list and never by the word "Fractured" in a title, because two of his regular albums have that word in their names. The public key in `js/site.js` can add a sign-up and can read nothing; never put any other key, password or token in the repository. Never weaken a check to make it pass.
+
+## What is honestly not finished
+
+No one has tapped through the player on a real phone since the last round of changes. The steps are in `docs/QA.md`, and Kairo doing that pass with you is the best first session you could have. The player uses 30-second Spotify previews until he adds his full song files. Five releases from his draft were not on his Spotify and are not on the page: Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror. Three albums have no tagline. There is no store link, no Apple Music link and no video list yet. He has not yet read the copy and said it sounds like him. All of it is listed in `docs/OPEN-QUESTIONS.md` and tracked in issue 15.
+
+You usually cannot hear audio or load Spotify's images from where you run. Say so plainly and ask Kairo to check on his phone. Never tell him something works when you only know that the files look right.
+
+## Who decides what
+
+Kairo decides everything about his music, his words, his photos and what the site says about him. Maki decides anything that touches her accounts, her other repositories, the Co-op panel's joint songs and credits, and Hotel Deadland. When you are not sure whose call it is, ask Kairo, and he can ask Maki.
+
+## Sign-off
+
+We built this in one evening, tore the first version down and built it again as a game. It is yours now, Kairo. It works, it is documented, and it tells you when you break it. Press start.
+
+Maki Lisk, King Maki, Glass Finch Development Studios
