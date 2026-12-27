@@ -9,7 +9,7 @@ Copy `_template.md`, rename it, fill in what you have and delete what you do not
 ```
 ---
 video: https://youtu.be/XXXXXXXXXXX
-credit: Reality Bends and King Maki
+credit: Reality Bends & Maki
 ---
 
 ## Behind the music
@@ -24,5 +24,5 @@ A blank line starts a new verse.
 
 - Videos are normally typed in `data/videos.json`. A `video` line here wins over it.
 - `video` must be a full YouTube address (youtu.be or youtube.com). Anything else is ignored. It loads only after the visitor taps Play the video.
-- `credit` replaces the line under the title. Leave it out and it says Reality Bends. Joint songs are credited to King Maki.
+- `credit` replaces the line under the title. Leave it out and it says Reality Bends. Joint songs say `Reality Bends & Maki`, exactly.
 - Only post lyrics Kairo has approved for the site.

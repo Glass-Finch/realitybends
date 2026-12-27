@@ -30,8 +30,10 @@
   --notch:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px));
   --ticket:polygon(0 0,100% 0,100% 34%,calc(100% - 9px) 50%,100% 66%,100% 100%,0 100%,0 66%,9px 50%,0 34%);
   --frame:inset 0 0 0 2px var(--gold),inset 0 0 0 6px var(--wine),inset 0 0 0 7px var(--gold-lo);
-  --hud-h:76px;
+  --hud-h:88px;
 }
+/* The bar grows a line when the song has another side to name. */
+:root.has-twin{--hud-h:114px}
 /* The fracture: the gold goes out and the neon comes on. */
 :root.fractured{--accent:var(--signal);--display:var(--pixel);--label:var(--pixel);--gilt:linear-gradient(90deg,var(--signal),var(--ink) 50%,var(--fracture))}
 
@@ -194,17 +196,52 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 .quest .tag{font:italic 400 1.2rem/1.3 var(--voice);color:var(--ink);margin:.5rem 0 0}
 .quest-actions{display:flex;flex-wrap:wrap;gap:.7rem}
 .quest ol{margin:0;padding:0;list-style:none;columns:19rem;column-gap:2.5rem}
-.quest li{display:flex;flex-wrap:wrap;gap:0 .75rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.quest li::before{content:"\25C6";color:var(--c);font-size:.6rem}
-.quest .n{font:600 .9rem/1 var(--label);color:var(--muted);min-width:1.6em;font-variant-numeric:tabular-nums}
+.rows li,.quest li{display:flex;flex-wrap:wrap;gap:0 .75rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.rows li::before,.quest li::before{content:"\25C6";color:var(--c);font-size:.6rem}
+.rows .n,.quest .n{font:600 .9rem/1 var(--label);color:var(--muted);min-width:1.6em;font-variant-numeric:tabular-nums}
 .quest .twin{margin-left:auto;font-size:.75rem;color:var(--magenta);padding-left:.75rem;min-width:0;overflow-wrap:anywhere}
-.quest .t-play,.joint .link-play{font:inherit;font-weight:inherit;background:none;border:0;padding:.2rem 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.2em}
-.quest .t-play{color:var(--ink)}
-.quest .t-play:hover{color:var(--c)}
+:is(.quest,.rows) .t-play,.joint .link-play{font:inherit;font-weight:inherit;background:none;border:0;padding:.2rem 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.2em}
+:is(.quest,.rows) .t-play{color:var(--ink)}
+:is(.quest,.rows) .t-play:hover{color:var(--c)}
 .joint .link-play{color:var(--lime)}
 .locked-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 .lock{border:2px dashed var(--gold-lo);padding:.7rem 1rem;color:var(--muted);font-size:var(--s-1)}
 .lock b{display:block;font:700 1rem/1.2 var(--label);color:var(--ink)}
+
+/* Find a song */
+.find{display:grid;gap:.8rem;margin:1.2rem 0 .8rem}
+@media (min-width:48rem){.find{grid-template-columns:2fr 1fr 1fr}}
+.find>*{min-width:0}
+.find label{display:block;font-weight:600;font-size:var(--s-1);margin-bottom:.35rem}
+.rows{margin:.4rem 0 1.4rem;padding:0;list-style:none}
+.rows .t{overflow-wrap:anywhere}
+.rows a.t{color:var(--ink);padding:.2rem 0}
+.rows .t-page,.rows .t{min-height:44px;display:inline-flex;align-items:center}
+.where{font-size:var(--s-1);color:var(--muted)}
+.rows .where{margin-left:auto}
+.links .where{margin-left:.6rem;font-family:var(--body);font-weight:400;letter-spacing:0}
+.to-list{display:inline-flex;align-items:center;min-height:48px}
+
+/* The entrance: a boot, a transmission, a few questions, a door */
+.gate{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border:0;overflow-y:auto;color:var(--ink);background:linear-gradient(rgba(7,4,13,.8),rgba(7,4,13,.93)),url("../img/art/player-one-signal.webp") 50% 20%/cover var(--void)}
+html:has(.gate[open]){overflow:hidden}
+.gate-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.gate-bar .btn{margin-left:auto}
+.gate-sound{min-height:48px;padding:.4rem .9rem;font:400 1.2rem/1 var(--pixel);color:var(--ink);background:var(--void);border:1px solid var(--line);cursor:pointer}
+.gate-sound[aria-pressed=true]{border-color:var(--signal);color:var(--signal)}
+.gate-body{max-width:44rem;margin:clamp(1rem,8vh,6rem) auto 0}
+.gate h2{outline-offset:6px;line-height:1.1}
+.gate h2:focus{outline:none}
+.gate .pulse{margin-bottom:1rem}
+.gate-cover{width:min(12rem,45vw);height:auto;aspect-ratio:1;object-fit:cover;background:linear-gradient(135deg,var(--era),var(--deep));box-shadow:var(--frame);margin-bottom:1.2rem}
+.gate-boot{list-style:none;padding:0;font:400 1.5rem/1.6 var(--pixel);color:var(--signal)}
+.gate-boot li::before{content:"> "}
+/* The words are in the page from the start. They only fade up in turn. */
+.gate-boot li,.gate-step .vn-text,.gate-step .vn-choices{animation:arrive .4s both}
+.gate-boot li:nth-child(2){animation-delay:.6s}.gate-boot li:nth-child(3){animation-delay:1.2s}.gate-boot li:nth-child(4){animation-delay:1.8s}
+.gate-step .vn-text+.vn-text{animation-delay:.5s}
+.gate-step h2{animation:glitch .45s steps(2,end) 1}
+@keyframes arrive{from{opacity:0;transform:translateX(-8px)}}
 
 /* Full-width bands and framed art */
 .band{position:relative;z-index:2;padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem);background:linear-gradient(180deg,transparent,rgba(33,18,58,.55) 18%,rgba(33,18,58,.55) 82%,transparent)}
@@ -288,8 +325,8 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 .join{display:grid;gap:.45rem}
 .join label{font-weight:600;font-size:var(--s-1);margin-top:.4rem}
 .opt{color:var(--muted);font-weight:400}
-input[type=email],input[type=text]{font:inherit;color:var(--ink);background:var(--void);border:2px solid var(--gold-lo);padding:.75rem .85rem;min-height:52px;width:100%}
-input[type=email]:focus,input[type=text]:focus{border-color:var(--gold)}
+input[type=email],input[type=text],select{font:inherit;color:var(--ink);background:var(--void);border:2px solid var(--gold-lo);padding:.75rem .85rem;min-height:52px;width:100%}
+input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--gold)}
 .join .btn{justify-self:start;margin-top:.9rem;animation:none}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding:0;margin:2rem 0 0;list-style:none}
 .links a{display:inline-flex;align-items:center;min-height:48px;font:700 1.15rem/1 var(--label);letter-spacing:.08em}
@@ -315,12 +352,20 @@ input[type=email]:focus,input[type=text]:focus{border-color:var(--gold)}
 .made a{display:inline-block;padding-block:.75rem}
 
 /* Now playing bar */
-.hud{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:.7rem;min-height:var(--hud-h);padding:.55rem max(12px,env(safe-area-inset-right,0px)) calc(.55rem + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--deep) 95%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:2px solid var(--accent);box-shadow:0 -10px 40px -18px var(--accent);transition:border-color .4s,box-shadow .4s}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem;min-height:var(--hud-h);padding:.55rem max(12px,env(safe-area-inset-right,0px)) calc(.55rem + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--deep) 95%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:2px solid var(--accent);box-shadow:0 -10px 40px -18px var(--accent);transition:border-color .4s,box-shadow .4s}
 .hud-cover{width:56px;height:56px;object-fit:cover;border:1px solid var(--gold-lo);flex:none}
 .hud-play{flex:none;width:52px;height:52px;border:0;border-radius:50%;background:var(--gilt);color:var(--wine);font-size:1.2rem;cursor:pointer;box-shadow:0 0 0 2px var(--wine),0 0 0 3px var(--gold-lo)}
 .hud-play:disabled{opacity:.45}
 .hud-mid{flex:1;min-width:0}
-.hud-title{margin:0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--s-1)}
+.hud-title,.hud-meta,.hud-twin{margin:0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--s-1);line-height:1.25}
+.hud-meta{color:var(--muted)}
+.hud-twin{flex:0 0 100%;color:var(--signal);text-align:right}
+.hud.trouble .hud-title{white-space:normal}
+.hud.trouble .hud-title strong{font:600 .95rem/1.2 var(--body);letter-spacing:0}
+.hud.trouble .hud-meta,.hud.trouble .hud-mid input{display:none}
+.versions{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:100%;display:grid;width:min(22rem,calc(100vw - 24px));background:var(--deep);border:2px solid var(--signal);box-shadow:0 -10px 40px -10px var(--signal)}
+.versions button{min-height:48px;padding:.6rem .9rem;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 1rem/1.25 var(--body);text-align:left;cursor:pointer}
+.versions button:hover,.versions button:focus-visible{background:var(--raise)}
 .hud-title strong{font:700 1rem/1 var(--label);letter-spacing:.03em}
 .hud-side{font:600 .78rem/1 var(--label);letter-spacing:.1em;color:var(--accent);margin-right:.3rem;transition:color .4s}
 .fractured .hud-title strong{font-size:1.35rem}
@@ -334,7 +379,8 @@ input[type=email]:focus,input[type=text]:focus{border-color:var(--gold)}
 .glitch-switch:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line);box-shadow:none}
 .hud-out{flex:none;font:600 .85rem/1 var(--label);letter-spacing:.08em;min-height:44px;display:none;align-items:center}
 @media (min-width:44rem){.hud-out{display:inline-flex}}
-@media (max-width:30rem){.hud-time{display:none}.hud{gap:.45rem}.glitch-switch{padding:0 .5rem 0 .3rem}}
+.hud.trouble #full{display:inline-flex}
+@media (max-width:30rem){.hud-time{display:none}.hud{column-gap:.45rem}/* No room for both: the artist's name stays, and the line above says which side this is. */.hud:not(.preview) .hud-side{display:none}.hud.trouble :is(.hud-twin,.glitch-switch){display:none}.gate-bar .btn{padding-inline:1rem;font-size:.9rem}.glitch-switch{padding:0 .5rem 0 .3rem}}
 @media (max-width:25rem){.hud-cover{display:none}}
 @media (max-width:22rem){.glitch-label{display:none}.glitch-switch{padding:0 .35rem}}
 

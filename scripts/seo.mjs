@@ -34,7 +34,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   const li = (title) => '        <li><a href="' + page(title) + '">' + esc(title) + '</a></li>';
   const group = (name, titles) => ['      <h3>' + esc(name) + '</h3>', '      <ul>', ...titles.filter(page).map(li), '      </ul>'];
   const onAlbums = new Set(c.worlds.flatMap((w) => w.tracks.map((t) => key(t.title))));
-  const list = ['<!-- releases:start (written by scripts/seo.mjs) -->', '<section class="wrap" aria-labelledby="index-h">',
+  const list = ['<!-- releases:start (written by scripts/seo.mjs) -->', '<section id="every-song" class="wrap" aria-labelledby="index-h">',
     '  <details class="index">', '    <summary id="index-h">Every song, with its own page</summary>', '    <div>',
     ...c.worlds.flatMap((w) => group(w.title, w.tracks.map((t) => t.title))),
     ...group('Singles', c.singles.map((r) => r.title).filter((t) => !onAlbums.has(key(t)))),
@@ -43,8 +43,8 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   if (!/<!-- releases:start[\s\S]*?<!-- releases:end -->/.test(html)) throw new Error('releases markers not found');
   const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->', '  <ul class="links">',
     // A video whose song is here opens the song page. The rest open on YouTube.
-    ...Object.entries(videos.songs || {}).filter(([, id], i, a) => a.findIndex((x) => x[1] === id) === i).map(([slug]) => '    <li><a href="/' + slug + '">' + esc(links[slug]) + '</a></li>'),
-    ...videos.more.map((v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener">' + esc(v.title + (v.with ? ' with ' + v.with : '')) + '</a></li>'), '  </ul>', '  <!-- videos:end -->'].join('\n');
+    ...Object.entries(videos.songs || {}).filter(([, id], i, a) => a.findIndex((x) => x[1] === id) === i).map(([slug]) => '    <li><a href="/' + slug + '#video-h">' + esc(links[slug]) + '</a></li>'),
+    ...videos.more.map((v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener">' + esc(v.title) + '<span class="where">' + (v.credit ? esc(v.credit) + ', ' : '') + 'opens on YouTube</span></a></li>'), '  </ul>', '  <!-- videos:end -->'].join('\n');
   if (!/<!-- videos:start[\s\S]*?<!-- videos:end -->/.test(html)) throw new Error('videos markers not found');
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
     .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list)

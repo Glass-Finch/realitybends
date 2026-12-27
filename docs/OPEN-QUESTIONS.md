@@ -17,6 +17,7 @@ These are in the order the site needs them. The first five are what stands betwe
 9. **Reaching you.** Do you want a booking or contact address shown?
 10. **About you.** Anything about your life you want on the site, or kept off it? By default it says nothing beyond your name, your music and the bio.
 
+
 ## For Maki
 
 1. **Domain.** Does this get its own domain, or stay on the Vercel address? Blocks [#13](https://github.com/Glass-Finch/realitybends/issues/13).
@@ -28,6 +29,11 @@ These are in the order the site needs them. The first five are what stands betwe
 The manual pass in [QA.md](QA.md): the player, Glitch, the sign-up, a screen reader and a paste test. Tracked in [#12](https://github.com/Glass-Finch/realitybends/issues/12).
 
 ## Answered
+
+Saturday, December 26th, 2026, from Kairo:
+
+- **The entrance.** The questions, the answers and the world each one opens are approved.
+- **The joint credit.** Reality Bends & Maki, exactly, on every joint song and video.
 
 Saturday, December 26th, 2026, from Maki:
 

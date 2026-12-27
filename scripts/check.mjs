@@ -174,6 +174,29 @@ check('scrolled and focused rows clear the player bar', /scroll-padding-bottom:c
 check('long track rows wrap instead of widening the page', /\.quest li\{[^}]*flex-wrap:wrap/.test(css) && !/\.quest \.twin\{[^}]*nowrap/.test(css));
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
 check('no sign-in: the site script never calls the login service', !/auth\/v1|signInWith|signUp\(|\/rest\/v1\/(?!realitybends_email_list)/.test(js + (existsSync('js/song.js') ? read('js/song.js') : '')));
+// The entrance: every answer leads somewhere real, every path ends at a door, and the way out is always there.
+const ent = JSON.parse(read('data/entrance.json'));
+const ends = new Set(), lost = [];
+const walkEntrance = (name, seen) => {
+  const q = ent.questions[name];
+  if (!q || seen.includes(name) || !q.answers.length) { lost.push(name); return; }
+  q.answers.forEach((a) => { if (a.next) walkEntrance(a.next, [...seen, name]); else if (c.worlds.some((w) => w.id === a.world)) ends.add(a.world); else lost.push(a.say); });
+};
+walkEntrance(ent.first, []);
+check('every entrance answer ends at a real world, with no loops', lost.length === 0, lost.join(', '));
+check('the entrance has at least two different doors', ends.size >= 2);
+check('Skip to music is on the first screen and in the entrance', /<button[^>]*id="music"[^>]*>Skip to music</.test(html) && /<dialog[\s\S]*id="gate-skip"[^>]*>Skip to music<[\s\S]*<\/dialog>/.test(html));
+// Search and versions
+const known = new Set(made.list.map((s) => pageKey(s.title)));
+check('every alias belongs to a song and is not itself a song', Object.entries(c.aliases || {}).every(([t, list]) => known.has(pageKey(t)) && list.every((a) => !known.has(pageKey(a)))));
+const other = c.worlds.flatMap((w) => w.tracks).filter((t) => t.versionOf);
+check('every extra version names a real song and is marked fractured', other.every((t) => known.has(pageKey(t.versionOf)) && t.fractured), other.map((t) => t.title).join(', '));
+check('a song with several versions lists all the others', plist.filter((s) => s.versions).every((s) => s.versions.length > 1 && s.versions.every((t) => { const o = plist.find((x) => x.title === t); return o && o.versions.includes(s.title); })));
+check('The Observer and The Observed open each other', plist.some((s) => s.title === 'The Observer' && s.twin === 'The Observed') && plist.some((s) => s.title === 'The Observed' && s.twin === 'The Observer'));
+check('a song page has a video box only when it has a video', pagesHtml.every(([, t]) => t.includes('id="video-h"') === /data-yt="[\w-]{11}"/.test(t)));
+for (const f of ['find', 'entrance']) check('js/' + f + '.js loads and has a setup', await import('../js/' + f + '.js').then((m) => typeof m.setup === 'function', () => false));
+const joint = [...made.list.map((s) => s.credit), ...vids.more.map((x) => x.credit)].filter(Boolean);
+check('joint work is credited Reality Bends & Maki, exactly', joint.length >= 5 && joint.every((x) => x === 'Reality Bends & Maki') && ![html, ...pagesHtml.map(([, t]) => t)].some((t) => /Reality Bends and (King )?Maki/.test(t)));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
 

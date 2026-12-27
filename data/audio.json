@@ -153,7 +153,16 @@
   "title": "The Loop",
   "src": "/audio/loop.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
-  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"
+  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
+  "twin": "The Second Heartbeat"
+ },
+ {
+  "title": "The Second Heartbeat",
+  "src": "/audio/second-heartbeat.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
+  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
+  "fractured": true,
+  "twin": "The Loop"
  },
  {
   "title": "Fracture Theory",
@@ -186,13 +195,6 @@
  {
   "title": "The First Signal",
   "src": "/audio/first-signal.mp3",
-  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
-  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
-  "fractured": true
- },
- {
-  "title": "The Second Heartbeat",
-  "src": "/audio/second-heartbeat.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true
@@ -493,7 +495,12 @@
   "src": "/audio/destiny-player.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
-  "twin": "Destiny Player One (Fractured)"
+  "twin": "Destiny Player One (Fractured)",
+  "versions": [
+   "Destiny Player One (Fractured)",
+   "Destiny Player One (Fractured 2)",
+   "Destiny Player One (Fractured 3)"
+  ]
  },
  {
   "title": "Destiny Player One (Fractured)",
@@ -501,21 +508,36 @@
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
   "fractured": true,
-  "twin": "Destiny Player One"
+  "twin": "Destiny Player One",
+  "versions": [
+   "Destiny Player One",
+   "Destiny Player One (Fractured 2)",
+   "Destiny Player One (Fractured 3)"
+  ]
  },
  {
   "title": "Destiny Player One (Fractured 2)",
   "src": "/audio/destiny-player-fractured-2.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
-  "fractured": true
+  "fractured": true,
+  "versions": [
+   "Destiny Player One",
+   "Destiny Player One (Fractured)",
+   "Destiny Player One (Fractured 3)"
+  ]
  },
  {
   "title": "Destiny Player One (Fractured 3)",
   "src": "/audio/destiny-player-fractured-3.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
-  "fractured": true
+  "fractured": true,
+  "versions": [
+   "Destiny Player One",
+   "Destiny Player One (Fractured)",
+   "Destiny Player One (Fractured 2)"
+  ]
  },
  {
   "title": "Player One: Beyond the Grid",
@@ -527,7 +549,8 @@
   "title": "I Found You in the Static",
   "src": "/audio/static.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f0fdba8efc6935d815289a32",
-  "spotify": "https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp"
+  "spotify": "https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp",
+  "credit": "Reality Bends & Maki"
  },
  {
   "title": "The Carnival Awakens",

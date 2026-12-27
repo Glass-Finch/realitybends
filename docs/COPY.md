@@ -2,7 +2,7 @@
 
 Every word on the page, section by section, as it stands on the live site. Copy changes here first, then in `index.html`. The voice is Kairo's, first person; the small labels are game language. The rules are in [STYLE-GUIDE.md](../STYLE-GUIDE.md).
 
-**For Kairo to read and change:** the lines Player One says in the dialogue boxes were written for him on Saturday, December 26th, 2026, and he has not approved them yet. They are marked below with a dagger (†). The bio and the opening line are his own.
+**For Kairo to read and change:** the lines Player One says in the dialogue boxes were written for him on Saturday, December 26th, 2026, and he has not approved them yet. The entrance is the exception: he approved it the same day. They are marked below with a dagger (†). The bio and the opening line are his own.
 
 Page title: **Reality Bends: the music of Kairo Sol, Player One**
 
@@ -14,6 +14,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Reality Bends
 - What if the life you are standing in is only the A-side?
 - Press start
+- Skip to music (Pause the music and Play the music once a song is on)
 - Pick a world
 - Enter the Carnival
 - Signal acquired
@@ -21,6 +22,35 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Clock 12:21:00
 - Loop 1
 - The Observer is online
+
+## The entrance (behind Press start)
+
+All of it is in `data/entrance.json`. Kairo approved the questions, the answers and the world each one opens on Saturday, December 26th, 2026.
+
+- Unidentified signal found / Heartbeat locked / Timeline 1221-A / Incoming transmission
+- Hey. You're awake. Good. Most people sleep right through this part.
+- I have two questions, and then I open a door. There is no wrong answer. There are only different rooms.
+- I'm listening
+- Your door
+- Open the door and play / Show me all the worlds
+- Heartbeat: off / Heartbeat: on
+- Skip to music (Back to the music if a song is already on)
+- The door is stuck. That world did not load. The music and the other doors still work. / Try the door again
+
+| Question | Answer | Goes to |
+| --- | --- | --- |
+| You looked in the mirror this morning. Who blinked first? | I did | the watcher |
+| | The other one | the warm door |
+| | Nobody blinked | the heartbeat |
+| | It was laughing | the ticket |
+| Something is watching you read this. What do you do about it? | Look back at it | Parallax |
+| | Ask who put it there | Unknown |
+| There is a door in your hallway that was not there yesterday. The handle is warm. | Open it | Parallax : Fractured |
+| | Count how many other doors changed | Fractured Destinies |
+| There is a heartbeat under the static. Whose is it? | Somebody I have met before | Resonance Saga |
+| | The machine's | Luminous Paradox |
+| The Ringmaster is holding out a ticket. Your name is already on it. | Take it | The Fractured Carnival |
+| | Ask what it costs | The Fractured Carnival |
 
 ## Player One speaks
 
@@ -39,8 +69,21 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Player One
 - The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
 - Loading worlds.
-- The catalog needs JavaScript. Everything is on Spotify
-- .
+- The doors need JavaScript. Every song still has its own page, and everything is on Spotify.
+
+## Find a song
+
+- Lost and found †
+- Find a song
+- Half a title is enough. Songs, worlds, versions and videos are all in here. †
+- Title, world or version / World / Version
+- Every world, Singles / Every version, A-side, Fractured, Has a video
+- 3 matches.
+- Nothing spelled quite like that. Closest signals: 3.
+- Nothing by that name in this timeline. Clear the search, or try one word of it.
+- Clear the search
+- Or read the whole list
+- Search did not load. Every song is in the list below.
 
 ## The map
 
@@ -69,7 +112,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 
 - Elephant in the Mainframe, track 01
 - Co-op mode
-- Reality Bends and King Maki
+- Reality Bends & Maki
 - Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with King Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.
 - Elephant in the Mainframe [Maki Ate the Penguins]
 - 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]
@@ -169,7 +212,9 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 
 - ▶
 - Idle
-- Press start
+- Nothing yet
+- Reality Bends (or the joint credit)
+- Glitch opens The Observed / Glitch goes back to The Observer / Glitch: 3 other versions
 - 0:00
 - Glitch
 - Spotify
@@ -191,7 +236,10 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 
 - Loading worlds.
 - The catalog did not load. Refresh the page, or hear everything on Spotify.
-- That song did not load. Hear it on Spotify.
+- That song did not load. Tap play to try again, or hear it on Spotify.
+- That did not start. Tap play to try again, or hear it on Spotify.
+- The songs did not load. Refresh the page, or hear them on Spotify.
+- Finding the first song
 - Play the album (the button on an album; it says Play preview if we have no full songs for it)
 - Download the song (on every song page that has a full file)
 - That email does not look right. Check it and send again.

@@ -28,12 +28,12 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Beyond Infinity // ∞ | realitybends.vercel.app/infinity | Fractured |
 | The Last Parallax | realitybends.vercel.app/last-parallax | A-side |
 | The Loop | realitybends.vercel.app/loop | A-side |
+| The Second Heartbeat | realitybends.vercel.app/second-heartbeat | Fractured |
 | Fracture Theory | realitybends.vercel.app/fracture-theory | Fractured |
 | Echo Chamber | realitybends.vercel.app/echo-chamber | Fractured |
 | Parallel Self | realitybends.vercel.app/parallel-self | Fractured |
 | Hostages | realitybends.vercel.app/hostages | Fractured |
 | The First Signal | realitybends.vercel.app/first-signal | Fractured |
-| The Second Heartbeat | realitybends.vercel.app/second-heartbeat | Fractured |
 | The Gates Are Open | realitybends.vercel.app/gates-open | A-side |
 | Carnival of Fractures | realitybends.vercel.app/carnival-fractures | A-side |
 | The Ringmaster's Debt | realitybends.vercel.app/ringmaster | A-side |

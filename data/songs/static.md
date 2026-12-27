@@ -1,3 +1,3 @@
 ---
-credit: Reality Bends and King Maki
+credit: Reality Bends & Maki
 ---

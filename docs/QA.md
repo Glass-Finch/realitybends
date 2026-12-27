@@ -5,7 +5,7 @@ How this site gets checked before and after it ships. Pulled from the habits of 
 
 ## Where the tests are
 
-The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (81 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
+The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (92 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
 
 ## The three layers
 
@@ -23,7 +23,7 @@ Nobody has to remember any of this. GitHub does it.
 
 | When | What happens | Where to see it |
 | --- | --- | --- |
-| A pull request is opened or changed | **Page checks**: the 81 checks | The checks list on the pull request |
+| A pull request is opened or changed | **Page checks**: the 92 checks | The checks list on the pull request |
 | A pull request is opened or changed | **Automatic review**: reads the diff, fails for a missing "Closes #N", a secret key, an inline script, a tracker or a loosened security header, and leaves one comment listing what a person should look at | A comment on the pull request |
 | A pull request is opened or changed | **Labels**: tagged by what it touches (catalog, copy, photos, design, player, page, docs, automation, security) | The labels on the pull request |
 | A pull request is opened | **Preview**: Vercel builds a private copy of the site with that change | Vercel's comment on the pull request |
@@ -59,7 +59,10 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 
 ### Title screen
 - [ ] Wordmark, question and Press start are on screen without scrolling.
-- [ ] Press start blinks, then plays Parallax. The button now says Pause.
+- [ ] Skip to music plays Parallax in one tap. The button now says Pause the music.
+- [ ] Press start opens the entrance. Two different answer paths open two different worlds, and Open the door and play makes sound.
+- [ ] Skip to music on the boot, the transmission and a question: the story stops and never comes back over the music.
+- [ ] Heartbeat: on makes a heartbeat. It stops when you skip or leave.
 - [ ] The system line shows a clock counting up from 12:21.
 - [ ] Curtains on both sides, a valance on top, and Player One in the spotlight. No text is under a curtain.
 
@@ -68,11 +71,17 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Glitch flips to Parallax : Fractured at the same moment in the song, and keeps playing.
 - [ ] Gold turns to neon, headings turn to pixel type, the curtains go cold and the grid appears. Player One mirrors. The class reads Parallel Self. The Observer line changes. The clock runs backward. The heartbeat speeds up.
 - [ ] Glitch again returns everything to gold.
-- [ ] Press start plays the whole song, not 30 seconds.
+- [ ] Skip to music plays the whole song, not 30 seconds.
+- [ ] The bar names the other side before you tap Glitch. Pause, then Glitch: it stays paused.
+- [ ] Destiny Player One, then Glitch: a list of three versions.
 - [ ] Let a single play to the end, then tap Glitch: the twin starts from 0:00 with sound.
 - [ ] Tap Glitch six times fast: it ends on the right song, playing, with no stuck silence.
 - [ ] Drag the seek bar: the time follows.
 - [ ] The Spotify link on the bar opens the song that is playing.
+
+### Find a song
+- [ ] "player 1" finds every Player One song. A nonsense word offers Clear the search.
+- [ ] Pick Parallax under World: the album in order.
 
 ### World select
 - [ ] Seven covers load. Each opens its own quest log in its own color.

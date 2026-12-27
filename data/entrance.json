@@ -1,0 +1,50 @@
+{
+ "note": "The story entrance behind Press start. Words and doors approved by Kairo, December 26th, 2026. Every answer goes to another question (next) or opens a world (world, an id from data/catalog.json).",
+ "boot": ["Unidentified signal found", "Heartbeat locked", "Timeline 1221-A", "Incoming transmission"],
+ "from": "Player One",
+ "transmission": [
+  "Hey. You're awake. Good. Most people sleep right through this part.",
+  "I have two questions, and then I open a door. There is no wrong answer. There are only different rooms."
+ ],
+ "ready": "I'm listening",
+ "first": "mirror",
+ "questions": {
+  "mirror": {
+   "ask": "You looked in the mirror this morning. Who blinked first?",
+   "answers": [
+    { "say": "I did", "next": "watched" },
+    { "say": "The other one", "next": "door" },
+    { "say": "Nobody blinked", "next": "heartbeat" },
+    { "say": "It was laughing", "next": "ticket" }
+   ]
+  },
+  "watched": {
+   "ask": "Something is watching you read this. What do you do about it?",
+   "answers": [
+    { "say": "Look back at it", "world": "parallax" },
+    { "say": "Ask who put it there", "world": "unknown" }
+   ]
+  },
+  "door": {
+   "ask": "There is a door in your hallway that was not there yesterday. The handle is warm.",
+   "answers": [
+    { "say": "Open it", "world": "parallax-fractured" },
+    { "say": "Count how many other doors changed", "world": "fractured-destinies" }
+   ]
+  },
+  "heartbeat": {
+   "ask": "There is a heartbeat under the static. Whose is it?",
+   "answers": [
+    { "say": "Somebody I have met before", "world": "resonance" },
+    { "say": "The machine's", "world": "luminous-paradox" }
+   ]
+  },
+  "ticket": {
+   "ask": "The Ringmaster is holding out a ticket. Your name is already on it.",
+   "answers": [
+    { "say": "Take it", "world": "fractured-carnival" },
+    { "say": "Ask what it costs", "world": "fractured-carnival" }
+   ]
+  }
+ }
+}

@@ -49,14 +49,14 @@ Status is as of Saturday, December 26th, 2026. **Built** means it is on the live
 
 ### 1. Hear him first
 As the Scroller, I want sound right away, so I can decide whether to stay.
-- Served by: Press start on the title screen; the bottom bar.
+- Served by: Skip to music and Press start on the title screen; the bottom bar.
 - Done when: a play control is on screen without scrolling at 375px wide; nothing plays before I tap; the title is on screen while it plays.
 - Status: Built. Needs a phone.
 
 ### 2. Flip the song
 As the Scroller or the Listener, I want to flip a song into its Fractured twin, so I can feel what "Reality Bends" means without reading about it.
 - Served by: the Glitch switch on the bottom bar; the hint under Press start.
-- Done when: the word Glitch is visible on a phone; tapping it plays the twin from the same moment; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
+- Done when: the word Glitch is visible on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
 - Status: Built. Needs a phone.
 
 ### 3. Know which songs have a twin
@@ -160,6 +160,18 @@ As Kairo, I want somewhere to put every wild idea so it is not lost while the re
 - Served by: [WISHLIST.md](WISHLIST.md).
 - Done when: every idea raised has a row saying what it would need; nothing on it is built ahead of the five things above.
 - Status: Built. Six ideas on it.
+
+### 23. Choose the story or the music
+As a first-time visitor, I want to enter the story or go straight to a song, so I can explore at my own pace.
+- Served by: Press start, the entrance, and Skip to music on every step of it.
+- Done when: two answer paths open two worlds; skipping stops the story for good; a shared song link never meets it; it works with motion off.
+- Status: Built. Kairo approved the questions. Needs a phone.
+
+### 24. Find it from half a name
+As a returning fan, I want to find one song, version or video from the bit I remember.
+- Served by: Find a song.
+- Done when: "player 1" finds every Player One version; a world shows in album order; no results offers a way to clear; the whole list is there without scripts.
+- Status: Built. Needs a phone.
 
 ### 14. Use it without a mouse, without sight, or without motion
 As someone on a keyboard, a screen reader or with motion turned off, I want everything the page does.
