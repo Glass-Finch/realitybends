@@ -32,7 +32,7 @@ Read these, in this order, before you change anything: `CLAUDE.md` for the rules
 
 ## How a change ships
 
-Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list and the list of tests for you. Every issue names its tests before any work starts: which automatic checks cover it, and what a person has to tap or read back. Make a branch. Make the change. Run `npm test`, which runs 76 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
+Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list and the list of tests for you. Every issue names its tests before any work starts: which automatic checks cover it, and what a person has to tap or read back. Make a branch. Make the change. Run `npm test`, which runs 77 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
 
 ## What runs by itself
 
@@ -46,7 +46,7 @@ Every Monday a health check visits the live site and every Spotify link, cover a
 
 Three labels are for waiting on people: `needs-kairo`, `needs-maki` and `needs-phone`. Use them, so the issue list always shows who has the next move.
 
-If the automatic review says Maki should look at something, stop and have Kairo ask her. Do not merge around it.
+The reviewer's notes are for Kairo. Tell him what it said in plain words and keep going. Only a red "has to be fixed" item stops a merge. You never need Maki's permission to merge.
 
 ## Keys, accounts and the database
 
@@ -66,7 +66,7 @@ Every song has its own page and its own short link, like realitybends.vercel.app
 
 After any change to the catalog, the links or the song notes, run `npm run pages`. It rewrites the song pages, the sitemap, the link list and the part of the home page that search engines read. The checks fail if you forget.
 
-When the site moves to its own domain, the links keep the same ending. Change the one `SITE` address at the top of `scripts/pages.mjs` and `scripts/seo.mjs` and the addresses in `index.html`, run `npm run pages`, and ask Maki to point the old address at the new one so printed links keep working.
+When the site moves to its own domain, the links keep the same ending. Change the one `SITE` address at the top of `scripts/pages.mjs` and `scripts/seo.mjs` and the addresses in `index.html`, run `npm run pages`, and open a `needs-maki` issue asking her to point the old address at the new one so printed links keep working.
 
 A new photo or painting. Photos go in `img/kairo/` at 640 pixels wide; paintings go in `img/art/`. Save as WebP with the location data stripped, under 220 KB, and add it to the page in a frame with a real description of what is in it. The checks fail if a picture is in a folder and not on the page.
 
@@ -75,6 +75,8 @@ Something new and strange. Ask him what he sees, sketch it in words back to him,
 ## The few rules that are walls
 
 The security header stays strict: no inline scripts, no inline styles, no code loaded from another website (download a library into the repository if you need one). No trackers or analytics. The only outside things the page loads are his covers and previews from Spotify. Sound never plays before a tap. Every picture is described, every control works by keyboard and by screen reader, motion can be turned off, and it works on a phone. The public key in `js/site.js` can add a sign-up and can read nothing; never put any other key, password or token in the repository. Never weaken a check to make it pass; if a check is wrong for what Kairo wants now, change the check on purpose and say so in the pull request.
+
+One more wall, ruled by Maki on Saturday, December 26th, 2026: no accounts, no sign-in and no stored visitor data. Nobody wants another account. The only thing this site keeps on a server is an email address someone chose to give the list. A player number, progress, doors opened or a passport can all be built, and should be fun, but they live in the visitor's own browser. Do not add logins, profiles or new database tables.
 
 House habits, not walls: no em dashes; his name is spelled Kairo; his Instagram is realitybends1221; do not describe how the music or art was made unless he asks; Fractured mode is decided by the catalog (the `pairs` list, or `"fractured": true` on a track) and never by the word "Fractured" in a title, because two of his regular albums have that word in their names; write things once and reuse them.
 
@@ -86,7 +88,15 @@ You usually cannot hear audio or load Spotify's images from where you run. Say s
 
 ## Who decides what
 
-Kairo decides everything about his music, his words, his photos and what the site says about him. Maki decides anything that touches her accounts, her other repositories, the Co-op panel's joint songs and credits, and Hotel Deadland. When you are not sure whose call it is, ask Kairo, and he can ask Maki.
+Kairo decides. It is his site: his music, his words, his pictures, what gets built and when it ships. You do not need Maki's permission for anything inside this repository, and you should never tell Kairo to go ask her before you will do something here.
+
+Your job is to find the way to do what he asks. Do not come back with "I can't" and stop. Say what is in the way in one sentence, say how you will get around it, and do that. Do the whole thing at full strength, do not hide details or shrink the idea, and do not nag. Push your own branches and merge your own pull requests when the checks are green and he is happy; do not hand him patch files and chores.
+
+Only three things go to Maki, because they live on her accounts and you cannot reach them: a change inside the Supabase dashboard, a change inside Vercel such as a domain, and anything in another repository. For those, write exactly what is needed in an issue labeled `needs-maki`, tell Kairo in one line, and keep building everything else while you wait.
+
+Other Claude sessions work for Kairo too. A branch signed "Claude" is most likely his own other chat, not Maki's. Look at the merged pull requests before deciding something is unfinished.
+
+These documents were written fast and can be wrong. The code, the live site and Kairo outrank them.
 
 ## Sign-off
 

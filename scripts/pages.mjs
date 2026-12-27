@@ -244,7 +244,7 @@ export function buildAll(read, exists) {
     '- Whatever is in brackets goes on the end: `false-reality-fractured`.',
     '- A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.',
     '- Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.',
-    '- Maki rules on any link that is in doubt.', ''].join('\n');
+    '- Tell Maki before changing a link that already exists, because her book prints them. New links need no one\'s say but Kairo\'s.', ''].join('\n');
   return { files, list, links };
 }
 

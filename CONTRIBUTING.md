@@ -42,12 +42,9 @@ The walls and the defaults are spelled out in [CLAUDE.md](CLAUDE.md). The short 
 - Do not describe the music or the art as AI-made in public copy unless Kairo asks for that.
 - Nothing about Kairo's private life goes on the site unless he supplied it for the site.
 
-## What needs Maki or Kairo first
+## Who decides
 
-- A new site, hosting project or domain.
-- Any photo of Kairo, and any line of his bio.
-- Which accounts are linked, how a title is spelled, and anything a reviewer suggests that loosens a protection.
-- Store links, prices and anything that takes money.
+Kairo decides what goes on his site. Nothing in this repository needs Maki's sign-off. Three things live on her accounts and go to her in a `needs-maki` issue: the Supabase dashboard, Vercel settings and domains, and any other repository.
 
 ## Be a person about it
 
