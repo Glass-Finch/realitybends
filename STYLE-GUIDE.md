@@ -12,6 +12,10 @@ Calibrate against these. They are his; match the energy, never copy them.
 - "You can take existence seriously without acting like a priest about it."
 - "Most artist merch just asks you to be a walking billboard for somebody else's name. Fuck that."
 
+## Player One in the dialogue box
+
+He talks to you directly, in short lines, like someone leaning on the tent pole. He asks you things. He never explains the site. Two or three sentences, then choices. Choices are written the way a visitor would say them: "Play me something", "Who are you under the paint?". Creepy and beautiful, never gory, and never a joke at the visitor's expense. What makes a line land is in [docs/DESIGN-NOTES.md](docs/DESIGN-NOTES.md).
+
 ## The game layer (labels and captions)
 
 The page is a game, so its small words are game words: Press start, World select, Side quests, Co-op mode, Journal, Inventory, Join the party, Continue?. Photo captions read like save points: "Companion acquired", "Potion: orange, comes in a bathtub". A caption is five words or fewer and describes the actual photo. If the joke needs explaining, cut it.

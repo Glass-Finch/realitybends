@@ -18,7 +18,7 @@ Nobody has to remember any of this. GitHub does it.
 
 | When | What happens | Where to see it |
 | --- | --- | --- |
-| A pull request is opened or changed | **Page checks**: the 45 checks | The checks list on the pull request |
+| A pull request is opened or changed | **Page checks**: the 48 checks | The checks list on the pull request |
 | A pull request is opened or changed | **Automatic review**: reads the diff, fails for a missing "Closes #N", a secret key, an inline script, a tracker or a loosened security header, and leaves one comment listing what a person should look at | A comment on the pull request |
 | A pull request is opened or changed | **Labels**: tagged by what it touches (catalog, copy, photos, design, player, page, docs, automation, security) | The labels on the pull request |
 | A pull request is opened | **Preview**: Vercel builds a private copy of the site with that change | Vercel's comment on the pull request |
@@ -34,11 +34,11 @@ New issues start from a form: New song or album, Change the words, New photo, So
 
 **Words.** No em dashes in any text file. The name is spelled Kairo.
 
-**Page.** Indexable; one title, one `<h1>`, a description, a canonical address, a share image; structured data parses; no inline styles or scripts; nothing loaded from another host; every image has alt text, a size and a file; every photo in `img/kairo` is on the page; no image over 220 KB; no duplicate ids; every in-page link has a target; every field has a label; Instagram is `realitybends1221`.
+**Page.** Indexable; one title, one `<h1>`, a description, a canonical address, a share image; structured data parses; no inline styles or scripts; nothing loaded from another host; every image has alt text, a size and a file; every photo in `img/kairo` and every painting in `img/art` is on the page; no image over 220 KB; no duplicate ids; every in-page link has a target; every field has a label; Instagram is `realitybends1221`.
 
-**Stylesheet.** Fonts exist and are local; reduced motion is respected; focus is visible; the Glitch label is not hidden on phones.
+**Stylesheet.** Fonts exist and are local; gilded text has a forced-colors fallback; reduced motion is respected; focus is visible; the Glitch label is not hidden on phones.
 
-**Catalog.** Parses; 5 worlds and at least 15 singles; every release has a Spotify link, cover and preview from the right host; world ids are unique; every world has a color; every Glitch pair points at a real release; no title is on both sides; every song button on the page is in the catalog.
+**Catalog.** Parses; has worlds and singles; every release has a Spotify link, cover and preview from the right host; world ids are unique; every world has a color; every Glitch pair points at a real release; no title is on both sides; every song button on the page is in the catalog.
 
 **Script.** Fractured mode comes from the pairs list; no secret key; the sign-up only inserts; no `alert`, `confirm` or `console.log`.
 
@@ -56,13 +56,13 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Wordmark, question and Press start are on screen without scrolling.
 - [ ] Press start blinks, then plays Parallax. The button now says Pause.
 - [ ] The system line shows a clock counting up from 12:21.
-- [ ] The grid floor moves. The striped sun does not cover any text.
+- [ ] Curtains on both sides, a valance on top, and Player One in the spotlight. No text is under a curtain.
 
 ### Player and Glitch
 - [ ] The bottom bar shows the cover, the title and the word Glitch.
 - [ ] Glitch flips to Parallax : Fractured at the same moment in the song, and keeps playing.
-- [ ] The page goes crimson. The portrait mirrors. The class reads Parallel Self. The Observer line changes. The clock runs backward. The heartbeat speeds up.
-- [ ] Glitch again returns everything to cyan.
+- [ ] Gold turns to neon, headings turn to pixel type, the curtains go cold and the grid appears. Player One mirrors. The class reads Parallel Self. The Observer line changes. The clock runs backward. The heartbeat speeds up.
+- [ ] Glitch again returns everything to gold.
 - [ ] Let a preview play to the end, then tap Glitch: the twin starts from 0:00 with sound.
 - [ ] Tap Glitch six times fast: it ends on the right song, playing, with no stuck silence.
 - [ ] Drag the seek bar: the time follows.
@@ -70,8 +70,8 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 
 ### World select
 - [ ] Five covers load. Each opens its own quest log in its own color.
-- [ ] Play preview on **The Fractured Carnival** stays violet and does **not** turn the page red.
-- [ ] Play preview on **Fractured Destinies** stays cyan and does **not** turn the page red.
+- [ ] Play preview on **The Fractured Carnival** stays gold and does **not** fracture the page.
+- [ ] Play preview on **Fractured Destinies** stays gold and does **not** fracture the page.
 - [ ] Enter the Carnival on the title screen lands on the Carnival's quest log.
 - [ ] Two locked doors say Not released yet.
 - [ ] Hover across the covers, then move the pointer away: the page tint returns to the open world.
@@ -84,7 +84,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] A tile without a badge leaves the switch disabled.
 
 ### Co-op, Journal, Inventory
-- [ ] Three photos in Co-op, five in the Journal, one on the character sheet: nine in all, none stretched.
+- [ ] Nine photos (three in Co-op, five in the Journal, one on the character sheet) and thirteen paintings, none stretched.
 - [ ] "I Found You in the Static" in the Co-op list plays.
 - [ ] The Hotel Deadland button opens the hotel.
 
@@ -106,6 +106,20 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 
 ### Reduced motion
 - [ ] With Reduce Motion on: nothing blinks, shakes or scrolls; Glitch still changes the colors.
+
+### Cross-platform
+- [ ] iPhone Safari, Android Chrome, and one desktop each of Chrome, Safari and Firefox.
+- [ ] 320px wide: nothing scrolls sideways, the Glitch label is readable.
+- [ ] Phone turned sideways: the bottom bar and the curtains clear the notch.
+- [ ] Text zoomed to 200%: nothing overlaps or is cut off.
+- [ ] Windows high contrast (forced colors): every heading is readable.
+- [ ] A browser without scroll-driven animation: curtains and posters simply stay put.
+
+### Dialogue and doors
+- [ ] Player One's lines type out once when they scroll into view, and the choices work by tap and by keyboard.
+- [ ] A screen reader reads each line once, whole.
+- [ ] Opening a world raises the doors counter; reloading keeps the count.
+- [ ] Every painting opens full size when tapped.
 
 ### Sharing and search
 - [ ] Paste the link into Messages and Discord: photo, name and one line.

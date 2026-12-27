@@ -16,17 +16,23 @@ He may not have told you much about himself or his catalog. Do not guess. The ca
 
 ## What this is
 
-It is his website, live at https://realitybends.vercel.app. It is built like a video game menu because his albums play like one: a title screen with Press start, a character sheet, a world select of his five albums, a strip of his singles, a Co-op panel for the songs he made with King Maki, a journal with his bio and photos, a merch inventory, an email sign-up, and a hidden ticket in the footer. A bar pinned to the bottom plays the music. Its Glitch switch flips a song into its Fractured twin and turns the whole page red, which is the idea of the whole catalog in one tap.
+It is his website, live at https://realitybends.vercel.app. It is a carnival tent pitched at the edge of the multiverse, built from his own paintings: violet cosmos, gold lettering, red velvet curtains. Player One stands on the stage and talks to the visitor in a dialogue box, the way a character does in a visual novel, and offers doors. The doors are his albums. His posters hang in gilded frames. A bar pinned to the bottom plays the music, and its Glitch switch flips a song into its Fractured twin; when it does, the gold goes out, the headings turn to pixel type, the curtains go cold and a neon grid appears under the stage. That switch is the idea of the whole catalog in one tap.
 
-It is three plain files, a catalog and a folder of photos. There is no framework and nothing to install.
+It is three plain files, a catalog and two folders of pictures. There is no framework and nothing to install.
+
+## You are allowed to make it better
+
+This matters as much as the boundary. The site is a starting point. Kairo's worlds are bigger than one page, and the rules here were written so they would not box you in. If he wants a page for each album with its own look, a visualizer that moves with the song, a map you can walk into, a route through the dialogue that remembers what the visitor chose, or a hidden ending, build it. You may add pages, scripts and self-hosted libraries. `BRAND-KIT.md` has a list called "Room to grow", and `docs/DESIGN-NOTES.md` explains what makes this kind of site land, including what was learned from Maki's own sites and from the game The Freak Circus.
+
+Only a few things are walls: the one-repository rule, no secret keys, the strict security header, no trackers, sound only after a tap, and that everything stays usable by keyboard, by screen reader, with motion turned off, and on a phone. Everything else is a default you can change. When you change one, write it down in the brand kit and the spec so the next session knows.
 
 ## Where everything is
 
-Read these, in this order, before you change anything: `CLAUDE.md` for the rules you work under; `README.md` for the tour; `docs/SPEC.md` for how the site behaves; `docs/USER-STORIES.md` for who it serves and what is still waiting; `docs/COPY.md` for every word on the page; `docs/CATALOG.md` for the releases and how to add one; `docs/QA.md` for how it gets tested and what runs by itself; `docs/BACKEND.md` for keys, the database and who holds which account; `docs/OPEN-QUESTIONS.md` for what Kairo still owes the site. The style guide, brand kit and code style are at the top level and they are short.
+Read these, in this order, before you change anything: `CLAUDE.md` for the rules you work under; `README.md` for the tour; `BRAND-KIT.md` and `docs/DESIGN-NOTES.md` for the look and why it works; `docs/SPEC.md` for how the site behaves; `docs/USER-STORIES.md` for who it serves and what is still waiting; `docs/COPY.md` for every word on the page; `docs/CATALOG.md` for the releases and how to add one; `docs/QA.md` for how it gets tested and what runs by itself; `docs/BACKEND.md` for keys, the database and who holds which account; `docs/OPEN-QUESTIONS.md` for what Kairo still owes the site. The style guide, brand kit and code style are at the top level and they are short.
 
 ## How a change ships
 
-Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list for you. Make a branch. Make the change. Run `npm test`, which runs 45 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
+Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list for you. Make a branch. Make the change. Run `npm test`, which runs 48 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
 
 ## What runs by itself
 
@@ -56,15 +62,19 @@ A new song. Add one block to `data/catalog.json`, copying the one above it and c
 
 A change to the words. The page speaks in his voice, first person. Change it in `docs/COPY.md` and in `index.html` together.
 
-A new photo. Resize it to 640 pixels wide, save it as WebP with the location data stripped, put it in `img/kairo/`, and add it to the page with a real description. The checks fail if a photo is in the folder and not on the page.
+A new photo or painting. Photos go in `img/kairo/` at 640 pixels wide; paintings go in `img/art/`. Save as WebP with the location data stripped, under 220 KB, and add it to the page in a frame with a real description of what is in it. The checks fail if a picture is in a folder and not on the page.
 
-## Rules you may not bend
+Something new and strange. Ask him what he sees, sketch it in words back to him, then build it.
 
-The security header stays strict: no inline scripts, no inline styles, no code loaded from another website. No trackers or analytics. The only outside things the page loads are his covers and previews from Spotify. No em dashes anywhere. His name is spelled Kairo. His Instagram is realitybends1221. Sound never plays before a tap. Fractured mode is decided by the `pairs` list and never by the word "Fractured" in a title, because two of his regular albums have that word in their names. The public key in `js/site.js` can add a sign-up and can read nothing; never put any other key, password or token in the repository. Never weaken a check to make it pass.
+## The few rules that are walls
+
+The security header stays strict: no inline scripts, no inline styles, no code loaded from another website (download a library into the repository if you need one). No trackers or analytics. The only outside things the page loads are his covers and previews from Spotify. Sound never plays before a tap. Every picture is described, every control works by keyboard and by screen reader, motion can be turned off, and it works on a phone. The public key in `js/site.js` can add a sign-up and can read nothing; never put any other key, password or token in the repository. Never weaken a check to make it pass; if a check is wrong for what Kairo wants now, change the check on purpose and say so in the pull request.
+
+House habits, not walls: no em dashes; his name is spelled Kairo; his Instagram is realitybends1221; do not describe how the music or art was made unless he asks; Fractured mode is decided by the `pairs` list and never by the word "Fractured" in a title, because two of his regular albums have that word in their names; write things once and reuse them.
 
 ## What is honestly not finished
 
-No one has tapped through the player on a real phone since the last round of changes. The steps are in `docs/QA.md`, and Kairo doing that pass with you is the best first session you could have. The player uses 30-second Spotify previews until he adds his full song files. Five releases from his draft were not on his Spotify and are not on the page: Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror. Three albums have no tagline. There is no store link, no Apple Music link and no video list yet. He has not yet read the copy and said it sounds like him. The sign-up table was checked from the database side and accepts a new row, but nobody has yet typed a real email into the live form. All of it is listed in `docs/OPEN-QUESTIONS.md` and tracked in issue 15.
+No one has tapped through the player on a real phone since the last round of changes. The steps are in `docs/QA.md`, and Kairo doing that pass with you is the best first session you could have. The player uses 30-second Spotify previews until he adds his full song files. Five releases from his draft were not on his Spotify and are not on the page: Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror. Three albums have no tagline. There is no store link, no Apple Music link and no video list yet. He has not yet read the copy and said it sounds like him; the lines Player One speaks in the dialogue boxes were written for him and are marked with a dagger in `docs/COPY.md`. The sign-up table was checked from the database side and accepts a new row, but nobody has yet typed a real email into the live form. All of it is listed in `docs/OPEN-QUESTIONS.md` and tracked in issue 15.
 
 You usually cannot hear audio or load Spotify's images from where you run. Say so plainly and ask Kairo to check on his phone. Never tell him something works when you only know that the files look right.
 
@@ -74,6 +84,6 @@ Kairo decides everything about his music, his words, his photos and what the sit
 
 ## Sign-off
 
-We built this in one evening, tore the first version down and built it again as a game. It is yours now, Kairo. It works, it is documented, and it tells you when you break it. Press start.
+We built this in one evening, tore it down twice, and built it the third time out of your own paintings. It is yours now, Kairo. It works, it is documented, and it tells you when you break it. Press start.
 
 Maki Lisk, King Maki, Glass Finch Development Studios

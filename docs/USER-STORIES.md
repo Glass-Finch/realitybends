@@ -21,8 +21,9 @@ Status is as of Saturday, December 26th, 2026. **Built** means it is on the live
 
 ## The order of the page, and why
 
-1. **Title screen.** The name, the question, and Press start. Sound before explanation.
-2. **World select.** The albums, because a Listener came for one of them.
+1. **The stage.** The name, the question, and Press start. Sound before explanation.
+2. **Player One speaks.** He says who he is and offers four doors, so nobody has to hunt for a menu.
+3. **World select.** The albums, because a Listener came for one of them.
 3. **Side quests.** The singles, where most of the Glitch pairs live.
 4. **Co-op mode.** The hallway to King Maki's house.
 5. **Journal.** The man, after you have heard him.
@@ -100,14 +101,26 @@ As a new fan, I want to hear about the next release without following five accou
 
 ### 12. Poke at the weird stuff
 As the Explorer, I want the page to reward curiosity.
-- Served by: the system line and its clock; the Observer; the mirrored portrait; the heartbeat; Run the loop again; the ADMIT ONE ticket.
-- Done when: flipping Glitch changes at least five things I can see; the clock runs backward; the loop counts up; the ticket turns to #117 and opens the room.
+- Served by: the dialogue choices; the doors counter; the system line and its clock; the Observer; the mirrored Player One; the paintings; the heartbeat; Run the loop again; the ADMIT ONE ticket.
+- Done when: flipping Glitch changes at least five things I can see; the clock runs backward; the doors counter climbs; the loop counts up; the ticket turns to #117 and opens the room.
 - Status: Built.
 
 ### 13. Add a release without a developer
 As Kairo, I want to add a song by filling in one block.
 - Served by: `data/catalog.json` and the field guide in [CATALOG.md](CATALOG.md).
 - Done when: a new single is one copied block; a new Glitch pair is one more; `npm test` says whether I got it right.
+- Status: Built.
+
+### 17. Be talked to, not talked at
+As anyone landing cold, I want the artist to speak to me and offer me somewhere to go.
+- Served by: the dialogue boxes at the top of the page and of each act.
+- Done when: the first box answers "who is this" in his words and every choice lands where it says; lines type out once and a screen reader hears each one whole.
+- Status: Built. Waiting on Kairo's read of the new lines.
+
+### 18. See the world he paints
+As a fan, I want the art, big.
+- Served by: the hero painting, the map, the poster wall, and "In other timelines".
+- Done when: all thirteen paintings are on the page in frames, each opens full size, each has a description.
 - Status: Built.
 
 ### 14. Use it without a mouse, without sight, or without motion
