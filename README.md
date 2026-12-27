@@ -48,7 +48,7 @@ All fourteen stories, with where the page serves each and how we know it worked,
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
 | `scripts/check.mjs` | 45 checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
-| `docs/` | The spec, the user stories, the copy deck, the catalog, the QA plan and the open questions. |
+| `docs/` | The handoff primer, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits and the open questions. |
 | `robots.txt` / `sitemap.xml` | The welcome mat. This site wants to be found. |
 
 ## The family
