@@ -165,6 +165,7 @@ const keyLine = (src) => (src.match(/const key = \(s\) => (.*);/) || [])[1];
 check('the page script and the site script match titles the same way', !!keyLine(js) && keyLine(js) === keyLine(read('scripts/pages.mjs')));
 check('fractured song pages preload the pixel face', pagesHtml.filter(([, t]) => t.includes('class="fractured"')).every(([, t]) => t.includes('rel="preload" href="/fonts/jersey-25')));
 check('scrolled and focused rows clear the player bar', /scroll-padding-bottom:calc\(var\(--hud-h\)/.test(css));
+check('long track rows wrap instead of widening the page', /\.quest li\{[^}]*flex-wrap:wrap/.test(css) && !/\.quest \.twin\{[^}]*nowrap/.test(css));
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
