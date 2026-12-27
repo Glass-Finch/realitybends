@@ -42,6 +42,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `index.html` | The whole page. The stage, Player One's dialogue, world select, the map, side quests, Co-op, journal, inventory, sign-up, and a ticket in the footer that is hiding something. |
 | `css/site.css` | One stylesheet. Every color, face and frame is a token at the top. The page fractures by flipping one class. |
 | `js/site.js` | One script: the player and its Glitch switch, the dialogue box, the doors counter, the world select, the ticket, the sign-up. |
+| `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify: 5 worlds, 15 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
 | `img/art/` | Thirteen of his paintings and posters, in gilded frames on the page. |
 | `img/kairo/` | Nine photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
@@ -53,7 +54,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
-| `scripts/check.mjs` (the tests) | 81 checks that run before every merge. No dependencies. Each one can fail. |
+| `scripts/check.mjs` (the tests) | 91 checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
@@ -93,7 +94,7 @@ Every change rides a pull request that closes an issue, and the issue carries th
 
 ```bash
 npm start        # serves the folder at localhost:8080, that is the whole dev server
-npm test         # 81 checks: words, page, catalog, player, headers
+npm test         # 91 checks: words, page, catalog, player, headers
 npm run test:smoke   # the live site, after a deploy
 ```
 

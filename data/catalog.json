@@ -1,5 +1,9 @@
 {
  "note": "Releases, links, covers, previews and tracklists were checked against Kairo's Spotify profile on December 26th, 2026.",
+ "aliases": {
+  "The Observed": ["The Observer (Fractured)"],
+  "Beyond Infinity // ∞": ["Beyond Infinity (Fractured)"]
+ },
  "worlds": [
   {
    "title": "Parallax",
@@ -74,7 +78,8 @@
     },
     {
      "n": 14,
-     "title": "The Loop"
+     "title": "The Loop",
+     "twin": "The Second Heartbeat"
     }
    ]
   },
@@ -151,7 +156,8 @@
     },
     {
      "n": 14,
-     "title": "The Second Heartbeat"
+     "title": "The Second Heartbeat",
+     "twin": "The Loop"
     }
    ]
   },
@@ -438,11 +444,13 @@
     {
      "n": 4,
      "title": "Destiny Player One (Fractured 2)",
+     "versionOf": "Destiny Player One",
      "fractured": true
     },
     {
      "n": 5,
      "title": "Destiny Player One (Fractured 3)",
+     "versionOf": "Destiny Player One",
      "fractured": true
     },
     {

@@ -35,7 +35,7 @@ Album, 14 tracks. Era color `#008CFF`. *The story you live. The choices you make
 11. Ascension Protocol (twin: Descent Protocol)
 12. Beyond Infinity (twin: Beyond Infinity // ∞)
 13. The Last Parallax
-14. The Loop
+14. The Loop (twin: The Second Heartbeat)
 
 ### Parallax : Fractured
 
@@ -56,7 +56,7 @@ Album, 14 tracks. Era color `#DC163F`. Parallax. *The story you watch. The patte
 11. Descent Protocol (twin: Ascension Protocol)
 12. Beyond Infinity // ∞ (twin: Beyond Infinity)
 13. The First Signal
-14. The Second Heartbeat
+14. The Second Heartbeat (twin: The Loop)
 
 ### The Fractured Carnival
 
@@ -142,8 +142,8 @@ EP, 6 tracks. Era color `#36F5FF`.
 1. Destiny
 2. Destiny Player One (twin: Destiny Player One (Fractured))
 3. Destiny Player One (Fractured) (twin: Destiny Player One)
-4. Destiny Player One (Fractured 2)
-5. Destiny Player One (Fractured 3)
+4. Destiny Player One (Fractured 2) (version of: Destiny Player One)
+5. Destiny Player One (Fractured 3) (version of: Destiny Player One)
 6. Player One: Beyond the Grid
 
 ## Side quests
@@ -224,6 +224,8 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 - **To add a single:** copy a block in `singles`, change the five values. `cover` is the Spotify image address, `preview` the Spotify preview address.
 - **To add a world:** copy a block in `worlds`, give it a new `id` (lower case, hyphens) and an `era` color, and list the tracks.
 - **To give a song a Fractured twin:** add one entry to `pairs` with the A-side as `a` and the Fractured side as `b`. Both titles must match a release exactly. The B-side of one pair can never be the A-side of another.
+- **To add a third or fourth version of a song:** give the extra track `"versionOf"` with the original title, and `"fractured": true`. Glitch then offers a list.
+- **To help search find a song by another name:** add it under `aliases`.
 - **To unlock a door:** move it out of `locked` and into `worlds` or `singles`.
 - Then run `npm test`. It checks every address, every pair and the counts.
 

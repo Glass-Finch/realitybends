@@ -34,6 +34,7 @@ export function songs(c, links) {
     if (t.twin) { s.twin = t.twin; add(t.twin).twin ??= t.title; }
     if (t.fractured) s.fractured = true;
     if (t.preview) s.preview ??= t.preview;
+    if (t.versionOf) s.versionOf = t.versionOf;
   }));
   c.singles.forEach((r) => { add(r.title).single = r; });
   c.pairs.forEach((p) => {
@@ -43,6 +44,13 @@ export function songs(c, links) {
     if (!a || !b) return;
     a.twin ??= b.title; b.twin ??= a.title; b.fractured = true;
     a.preview ??= p.a.src; b.preview ??= p.b.src;
+  });
+  // A song with more than one Fractured version: each member of the family lists all the others, original first.
+  const all = [...by.values()];
+  new Set(all.filter((s) => s.versionOf).map((s) => key(s.versionOf))).forEach((k) => {
+    const first = by.get(k);
+    const family = [first, ...all.filter((s) => s !== first && ((s.fractured && s.twin && key(s.twin) === k) || (s.versionOf && key(s.versionOf) === k)))];
+    family.forEach((s) => { s.versions = family.filter((x) => x !== s).map((x) => x.title); });
   });
   const slugOf = Object.fromEntries(Object.entries(links).map(([slug, title]) => [key(title), slug]));
   return [...by.values()].map((s) => {
@@ -103,7 +111,9 @@ export function playlist(list) {
     const twin = s.twin && by.get(key(s.twin));
     return { title: s.title, src: s.file, cover: s.cover, spotify: s.spotify,
       ...(s.fractured ? { fractured: true } : {}),
-      ...(twin && !!twin.fractured !== !!s.fractured ? { twin: twin.title } : {}) };
+      ...(twin && !!twin.fractured !== !!s.fractured ? { twin: twin.title } : {}),
+      ...(s.versions ? { versions: s.versions.filter((t) => by.has(key(t))) } : {}),
+      ...(s.credit ? { credit: s.credit } : {}) };
   });
 }
 
@@ -178,7 +188,8 @@ export function page(s, notes) {
   L.push('      <p class="start-row">');
   if (s.spotify) L.push('        <a class="btn start" href="' + esc(s.spotify) + '" rel="noopener">Hear it on Spotify</a>');
   if (s.file) L.push('        <a class="btn" href="' + s.file + '" download="' + esc(saveAs(s.title)) + '">Download the song</a>');
-  if (s.twin && s.slugOf[key(s.twin)]) L.push('        <a class="btn glitch-link" href="' + link(s.twin) + '">' + (s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(s.twin) + '</a>');
+  if (s.versions) s.versions.forEach((t) => L.push('        <a class="btn glitch-link" href="' + link(t) + '">' + (key(t) === key(s.versionOf || s.twin) && s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'));
+  else if (s.twin && s.slugOf[key(s.twin)]) L.push('        <a class="btn glitch-link" href="' + link(s.twin) + '">' + (s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(s.twin) + '</a>');
   L.push('      </p>', '    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
     '    <div class="video" data-yt="' + vid + '" data-title="' + esc(s.title) + '">',
@@ -237,11 +248,10 @@ export function buildAll(read, exists) {
   const videos = JSON.parse(read('data/videos.json'));
   // A full song is a file in audio/ named after the song's short link. Nothing else has to be typed.
   list.forEach((s) => { if (exists('audio/' + s.slug + '.mp3')) s.file = '/audio/' + s.slug + '.mp3'; });
+  const notesOf = (s) => { const f = 'data/songs/' + s.slug + '.md'; return withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]); };
+  list.forEach((s) => { const { credit } = notesOf(s).meta; if (credit) s.credit = credit; });
   const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };
-  list.forEach((s) => {
-    const f = 'data/songs/' + s.slug + '.md';
-    files['s/' + s.slug + '.html'] = page(s, withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]));
-  });
+  list.forEach((s) => { files['s/' + s.slug + '.html'] = page(s, notesOf(s)); });
   files['docs/LINKS.md'] = ['# Short links', '',
     'Every song has a page, and every page has a short link off the main address. The book prints these, so a link is given once and never changed. This file is written by `npm run pages` from `data/links.json`; change that file, not this one.', '',
     'When the site moves to its own domain, the part after the slash stays the same.', '',

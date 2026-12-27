@@ -17,6 +17,8 @@ These are in the order the site needs them. The first five are what stands betwe
 9. **Reaching you.** Do you want a booking or contact address shown?
 10. **About you.** Anything about your life you want on the site, or kept off it? By default it says nothing beyond your name, your music and the bio.
 
+11. **The entrance.** The two questions behind Press start, their answers and the world each one opens are drafts. Read the table in [COPY.md](COPY.md) and change any of it.
+
 ## For Maki
 
 1. **Domain.** Does this get its own domain, or stay on the Vercel address? Blocks [#13](https://github.com/Glass-Finch/realitybends/issues/13).

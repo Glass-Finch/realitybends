@@ -49,13 +49,16 @@ Every song has a page at a short link off the main address, for example `/false-
 
 ## 5. The player
 
-- **Press start** plays the first Glitch pair (Parallax). Until then nothing has loaded any audio.
+- **Press start** opens the entrance: a short boot, a transmission from Player One and two questions that lead to one of the worlds. It asks for nothing and saves nothing. If any part of it does not load, Press start plays music instead.
+- **Skip to music** is beside Press start and on every step of the entrance. It stops the story and plays Parallax. Until a tap, nothing has loaded any audio.
+- **Find a song** (`js/find.js`) searches songs, worlds, versions, aliases and videos from the same catalog the worlds are drawn from.
+- A video stops the song. On a song page, playing the song puts the video away.
 - Any single's tile, Play the album button or track title loads that song into the bar and plays it. Playing from an album carries on through the rest of the album in order.
-- **Glitch** is enabled only when the loaded song has a twin: a track marked `twin` in the catalog where both halves have a full file, or a pair in `pairs`. Tapping it loads the twin, keeps your place in the song, and plays. If the song had ended or was within a second and a half of ending, or the twin is shorter than your place in the song, the twin starts from 0:00.
+- **Glitch** is enabled only when the loaded song has a twin: a track marked `twin` in the catalog where both halves have a full file, or a pair in `pairs`. The bar names the other side before you tap. Tapping it loads the twin and keeps your place; a playing song keeps playing and a paused one stays paused. A song with several versions opens a list to pick from. If the song had ended or was within a second and a half of ending, or the twin is shorter than your place in the song, the twin starts from 0:00.
 - **Fractured mode** is on when the loaded song is the B-side of a pair, is on an album that is one, or is marked `"fractured": true`. It is decided by the catalog and never by the words in a title, because The Fractured Carnival and Fractured Destinies are A-sides.
 - Songs play in full from the MP3s in `audio/`, and anyone may download them from the song's page. That is Kairo's call, made on Sunday, December 27th, 2026, so the music is archived and shared. A song with no file plays Spotify's 30-second preview.
 - The song files carry a title, artist, album and track number, and nothing else.
-- If a song fails to load, the bar says so and points at Spotify.
+- If a song fails to load or start, the bar says so, play tries again, and the Spotify link shows on every screen size.
 
 ### What Fractured mode changes
 
@@ -102,7 +105,7 @@ Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short 
 
 ## 9. Performance budget
 
-- Today: no build, no framework, no library. One HTML file, one stylesheet, one script, one JSON file, six font files. That is a description, not a limit.
+- Today: no build, no framework, no library. One HTML file, one stylesheet, one script with two optional modules, a few JSON files, six font files. That is a description, not a limit.
 - No image over 220 KB. The check suite enforces it.
 - Nothing from another host on first load except Spotify cover images, which are lazy below the title screen. Audio loads only after a tap.
 - The first screen works with JavaScript off: title, bio line, portrait and a Spotify link.

@@ -34,6 +34,7 @@
 <header class="top">
   <nav aria-label="Menu">
     <a href="#worlds">Worlds</a>
+    <a href="#find">Find</a>
     <a href="#side-quests">Singles</a>
     <a class="mark" href="#main">Reality Bends</a>
     <a href="#co-op">Co-op</a>
@@ -53,6 +54,7 @@
       <p class="lede">What if the life you are standing in is only the A&#8209;side?</p>
       <p class="start-row">
         <button type="button" class="btn start" id="start">Press start</button>
+        <button type="button" class="btn" id="music">Skip to music</button>
         <a class="btn ghost" href="#worlds">Pick a world</a>
         <a class="btn ghost" href="#world-fractured-carnival">Enter the Carnival</a>
       </p>
@@ -74,7 +76,7 @@
       <p class="vn-text" data-type>I'm Kairo Sol. Inside the music, I'm Player One. I build songs and worlds out of the shit that keeps me staring at the ceiling at 3 AM: consciousness, physics, love across broken timelines, who watches back from the mirror, and the occasional joke so stupid the only honest move was scoring it like the end of the universe.</p>
       <p class="vn-text" data-type>You found the tent. Most people walk right past it. So. Which way do you want to go?</p>
       <ul class="vn-choices">
-        <li><button type="button" data-act="start">Play me something</button></li>
+        <li><button type="button" data-act="music">Play me something</button></li>
         <li><a href="#worlds">Show me the doors</a></li>
         <li><a href="#world-fractured-carnival">Take me somewhere I should not go</a></li>
         <li><a href="#journal">Who are you under the paint?</a></li>
@@ -85,7 +87,7 @@
 
 <section id="worlds" class="wrap" aria-labelledby="worlds-h">
   <p class="hud-label">World select</p>
-  <h2 id="worlds-h">Choose your reality</h2>
+  <h2 id="worlds-h" tabindex="-1">Choose your reality</h2>
   <div class="vn small">
     <div class="vn-box">
       <p class="vn-name">Player One</p>
@@ -95,7 +97,25 @@
   <div class="world-grid" id="world-grid"><p class="note">Loading worlds.</p></div>
   <div class="panel quest" id="quest" aria-live="polite" hidden></div>
   <div class="locked-row" id="locked"></div>
-  <noscript><p class="note">The catalog needs JavaScript. Everything is on <a href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ">Spotify</a>.</p></noscript>
+  <noscript><p class="note">The doors need JavaScript. <a href="#every-song">Every song still has its own page</a>, and everything is on <a href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ">Spotify</a>.</p></noscript>
+</section>
+
+<section id="find" class="wrap" aria-labelledby="find-h">
+  <p class="hud-label">Lost and found</p>
+  <h2 id="find-h">Find a song</h2>
+  <p class="sub">Half a title is enough. Songs, worlds, versions and videos are all in here.</p>
+  <form id="find-form" class="find" role="search" hidden>
+    <div class="find-q"><label for="find-q">Title, world or version</label>
+      <input id="find-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="player 1"></div>
+    <div><label for="find-world">World</label>
+      <select id="find-world" name="world"><option value="">Every world</option></select></div>
+    <div><label for="find-side">Version</label>
+      <select id="find-side" name="side"><option value="">Every version</option><option value="a">A-side</option><option value="b">Fractured</option><option value="video">Has a video</option></select></div>
+  </form>
+  <p class="note" id="find-note" role="status"></p>
+  <button type="button" id="find-clear" class="btn" hidden>Clear the search</button>
+  <ol id="find-list" class="rows" hidden></ol>
+  <p><a class="to-list" href="#every-song">Or read the whole list</a></p>
 </section>
 
 <section id="map" class="band" aria-labelledby="map-h">
@@ -129,30 +149,30 @@
   <p>The music videos. Some play right here on their song page. The rest open on YouTube.</p>
   <!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->
   <ul class="links">
-    <li><a href="/hologram-heart">Hologram Heart</a></li>
-    <li><a href="/first-signal">The First Signal</a></li>
-    <li><a href="/descent-protocol">Descent Protocol</a></li>
-    <li><a href="/destiny-player-1">Destiny Player 1</a></li>
-    <li><a href="/feels-home">The Fracture That Feels Like Home</a></li>
-    <li><a href="/destiny">Destiny</a></li>
-    <li><a href="/static">I Found You in the Static</a></li>
-    <li><a href="https://youtu.be/QnJ9rq3w4DU" rel="noopener">Let There Be Light</a></li>
-    <li><a href="https://youtu.be/jGi6IzMv53I" rel="noopener">The Big Bang</a></li>
-    <li><a href="https://youtu.be/0TMBKKfbCog" rel="noopener">Building Blocks</a></li>
-    <li><a href="https://youtu.be/07NJs_adjcA" rel="noopener">String Theory</a></li>
-    <li><a href="https://youtu.be/IB4NdN2O6dg" rel="noopener">Quantum Mechanics</a></li>
-    <li><a href="https://youtu.be/2_VdLSJHpts" rel="noopener">General Relativity</a></li>
-    <li><a href="https://youtu.be/hZShILvcQ2g" rel="noopener">Evolution</a></li>
-    <li><a href="https://youtu.be/8Q03Ni6kxbM" rel="noopener">The First Reality</a></li>
-    <li><a href="https://youtu.be/g8HcDJvFTTI" rel="noopener">Identity Theft</a></li>
-    <li><a href="https://youtu.be/471PTSYR9Ng" rel="noopener">Reality Bleed</a></li>
-    <li><a href="https://youtu.be/WngLk8mVGm4" rel="noopener">The Skin of a False God</a></li>
-    <li><a href="https://youtu.be/FbdYQv5md1Y" rel="noopener">The Bard Who Bent Christmas</a></li>
-    <li><a href="https://youtu.be/hTm5UejZrk8" rel="noopener">THUMP THUMP</a></li>
-    <li><a href="https://youtu.be/FeQnS_sixuc" rel="noopener">I Found You in the Static (Fractured) with King Maki</a></li>
-    <li><a href="https://youtu.be/SOs337ehYOA" rel="noopener">Elephant in the Mainframe with King Maki</a></li>
-    <li><a href="https://youtu.be/y9S5LD3uvmM" rel="noopener">9 Tits 2 Gods 12 Tentacles with King Maki</a></li>
-    <li><a href="https://youtu.be/iHGs8Xsl73k" rel="noopener">The Goddess Got Bored with King Maki</a></li>
+    <li><a href="/hologram-heart#video-h">Hologram Heart</a></li>
+    <li><a href="/first-signal#video-h">The First Signal</a></li>
+    <li><a href="/descent-protocol#video-h">Descent Protocol</a></li>
+    <li><a href="/destiny-player-1#video-h">Destiny Player 1</a></li>
+    <li><a href="/feels-home#video-h">The Fracture That Feels Like Home</a></li>
+    <li><a href="/destiny#video-h">Destiny</a></li>
+    <li><a href="/static#video-h">I Found You in the Static</a></li>
+    <li><a href="https://youtu.be/QnJ9rq3w4DU" rel="noopener">Let There Be Light<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/jGi6IzMv53I" rel="noopener">The Big Bang<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/0TMBKKfbCog" rel="noopener">Building Blocks<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/07NJs_adjcA" rel="noopener">String Theory<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/IB4NdN2O6dg" rel="noopener">Quantum Mechanics<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/2_VdLSJHpts" rel="noopener">General Relativity<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/hZShILvcQ2g" rel="noopener">Evolution<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/8Q03Ni6kxbM" rel="noopener">The First Reality<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/g8HcDJvFTTI" rel="noopener">Identity Theft<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/471PTSYR9Ng" rel="noopener">Reality Bleed<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/WngLk8mVGm4" rel="noopener">The Skin of a False God<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/FbdYQv5md1Y" rel="noopener">The Bard Who Bent Christmas<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/hTm5UejZrk8" rel="noopener">THUMP THUMP<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/FeQnS_sixuc" rel="noopener">I Found You in the Static (Fractured) with King Maki<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/SOs337ehYOA" rel="noopener">Elephant in the Mainframe with King Maki<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/y9S5LD3uvmM" rel="noopener">9 Tits 2 Gods 12 Tentacles with King Maki<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/iHGs8Xsl73k" rel="noopener">The Goddess Got Bored with King Maki<span class="where">opens on YouTube</span></a></li>
   </ul>
   <!-- videos:end -->
 </section>
@@ -281,7 +301,7 @@
 </section>
 
 <!-- releases:start (written by scripts/seo.mjs) -->
-<section class="wrap" aria-labelledby="index-h">
+<section id="every-song" class="wrap" aria-labelledby="index-h">
   <details class="index">
     <summary id="index-h">Every song, with its own page</summary>
     <div>
@@ -425,11 +445,25 @@
   </div>
 </footer>
 
-<div class="hud" id="hud" role="region" aria-label="Now playing">
+<dialog class="gate" id="gate" aria-labelledby="gate-h">
+  <div class="gate-bar">
+    <button type="button" class="gate-sound" id="gate-sound" aria-pressed="false">Heartbeat: off</button>
+    <button type="button" class="btn" id="gate-skip">Skip to music</button>
+  </div>
+  <div class="gate-body">
+    <svg class="pulse" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 H220 l12 -22 l14 44 l12 -36 l10 14 H330 l10 -8 l10 8 H600"/></svg>
+    <div class="gate-step" id="gate-step"><h2 id="gate-h" tabindex="-1">Signal</h2></div>
+  </div>
+</dialog>
+
+<div class="hud" id="hud" tabindex="-1" role="region" aria-label="Now playing">
+  <p class="hud-twin" id="hud-twin" hidden></p>
+  <div class="versions" id="versions" role="group" aria-label="Pick a version" hidden></div>
   <img class="hud-cover" id="hud-cover" alt="" width="56" height="56" hidden>
   <button type="button" id="play" class="hud-play" aria-label="Play" disabled><span id="play-ico" aria-hidden="true">&#9654;</span></button>
   <div class="hud-mid">
-    <p class="hud-title"><span class="hud-side" id="hud-side">Idle</span> <strong id="hud-title">Press start</strong></p>
+    <p class="hud-title"><strong id="hud-title">Nothing yet</strong></p>
+    <p class="hud-meta"><span class="hud-side" id="hud-side">Idle</span> <span id="hud-by">Reality Bends</span></p>
     <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Position in the song" disabled>
   </div>
   <span class="hud-time" id="time">0:00</span>

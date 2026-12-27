@@ -15,10 +15,10 @@
   };
 
   /* ---------- Now playing ---------- */
-  const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start');
+  const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start'), music = $('music');
   // Same matching as key() in scripts/pages.mjs. The checks fail if the two ever disagree.
   const key = (s) => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u221e/g, 'infinity').replace(/[^a-z0-9]+/g, ' ').trim();
-  let now = null, twins = {}, bSides = new Set(), worldByTitle = {}, playableByTitle = {}, activeWorld = null, firstPair = null, pendingSeek = null, queue = [];
+  let now = null, twins = {}, versions = {}, bSides = new Set(), worldByTitle = {}, playableByTitle = {}, activeWorld = null, firstPair = null, pendingSeek = null, queue = [], wantsMusic = false, catalogFailed = false;
   const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
   const isFrac = (t) => bSides.has(key(t.title));
 
@@ -44,10 +44,37 @@
     document.querySelectorAll('.vn-name').forEach((n) => { n.textContent = SPEAKER[frac ? 1 : 0]; });
   };
 
+  // The other versions of a song: usually one twin, sometimes several.
+  const others = (t) => versions[key(t.title)] || (twins[key(t.title)] ? [twins[key(t.title)]] : []);
+
+  /* What the bar says. Trouble replaces the title until something plays, and keeps the Spotify link on screen. */
+  const hud = $('hud');
+  const paintHud = () => {
+    hud.classList.remove('trouble');
+    $('hud-side').textContent = /^https:/.test(now.src) ? 'Preview' : isFrac(now) ? 'Fractured' : 'Now playing';
+    hud.classList.toggle('preview', /^https:/.test(now.src));
+    $('hud-title').textContent = now.title;
+    $('hud-by').textContent = now.credit || 'Reality Bends';
+  };
+  const trouble = (text) => {
+    audio.pause();
+    hud.classList.add('trouble');
+    $('hud-side').textContent = 'No signal';
+    $('hud-title').textContent = text;
+  };
+  const playNow = () => {
+    // A song that failed has to be fetched again before it can play.
+    if (audio.error) audio.load();
+    // Changing songs cancels the last request to play. That is not a failure.
+    audio.play().catch((e) => { if (e.name !== 'AbortError') trouble('That did not start. Tap play to try again, or hear it on Spotify.'); });
+  };
+  const toggle = () => (audio.paused ? playNow() : audio.pause());
+
   const load = (track, opts = {}) => {
     const k = key(track.title);
     const nearEnd = audio.ended || (audio.duration && audio.currentTime >= audio.duration - 1.5);
-    const was = nearEnd ? 0 : audio.currentTime, wasPlaying = !audio.paused;
+    // Between two quick flips the new song has not found its place yet, so carry the place it was heading for.
+    const was = nearEnd ? 0 : pendingSeek ?? audio.currentTime, wasPlaying = !audio.paused;
     now = track;
     // Playing from an album lines up the rest of it. Glitch keeps the line; anything else clears it.
     queue = opts.queue || (opts.keepTime ? queue : []);
@@ -55,40 +82,84 @@
     setSide(frac);
     const era = opts.era || (worldByTitle[k] && worldByTitle[k].era);
     if (era) root.style.setProperty('--era', era);
-    $('hud-side').textContent = frac ? 'Fractured' : 'Now playing';
-    $('hud-title').textContent = track.title;
+    paintHud();
     const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
     $('full').href = track.spotify;
     const slug = links[key(track.title)];
     $('words').hidden = !slug;
     if (slug) $('words').href = '/' + slug;
-    const twin = twins[k];
-    flip.disabled = !twin;
-    flip.setAttribute('aria-checked', String(frac && !!twin));
-    flip.setAttribute('aria-label', twin ? 'Glitch: switch to ' + twin.title : 'Glitch: this song has no Fractured twin');
+    paintFlip(track, frac);
     pendingSeek = (opts.keepTime && was > 0) ? was : null;
+    // A paused song that is keeping its place needs its length now, so the bar can show where it is.
+    audio.preload = pendingSeek != null ? 'metadata' : 'none';
     audio.src = track.src;
     play.disabled = false; seek.disabled = false;
-    if (opts.autoplay || (opts.keepTime && wasPlaying)) audio.play().catch(() => {});
+    if (opts.autoplay || (opts.keepTime && wasPlaying)) playNow();
     document.querySelectorAll('.tile,.world').forEach((b) => { if (b.dataset.track) b.setAttribute('aria-pressed', String(key(b.dataset.track) === k)); });
   };
 
-  flip.addEventListener('click', () => { const t = now && twins[key(now.title)]; if (t) load(t, { keepTime: true, autoplay: true }); });
-  play.addEventListener('click', () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
-  start.addEventListener('click', () => {
-    if (now) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
-    if (firstPair) load(playableByTitle[key(firstPair.a.title)] || firstPair.a, { autoplay: true });
+  /* Glitch. One other version: a switch, and the bar names where it goes before you tap. Several: a list to pick from. */
+  const picker = $('versions');
+  const closePicker = () => { picker.hidden = true; if (flip.hasAttribute('aria-expanded')) flip.setAttribute('aria-expanded', 'false'); };
+  // A paused song stays paused on the other side. One that had just finished starts its twin from the top.
+  const swap = (t) => load(t, { keepTime: true, autoplay: audio.ended });
+  function paintFlip(track, frac) {
+    const alt = others(track), many = alt.length > 1, line = $('hud-twin');
+    closePicker();
+    flip.disabled = !alt.length;
+    root.classList.toggle('has-twin', !!alt.length);
+    line.hidden = !alt.length;
+    line.textContent = many ? 'Glitch: ' + alt.length + ' other versions' : alt.length ? (frac ? 'Glitch goes back to ' : 'Glitch opens ') + alt[0].title : '';
+    if (many) {
+      flip.removeAttribute('role'); flip.removeAttribute('aria-checked');
+      flip.setAttribute('aria-expanded', 'false'); flip.setAttribute('aria-controls', 'versions');
+      flip.setAttribute('aria-label', 'Glitch: pick from ' + alt.length + ' other versions');
+    } else {
+      flip.setAttribute('role', 'switch'); flip.setAttribute('aria-checked', String(frac && !!alt.length));
+      flip.removeAttribute('aria-expanded'); flip.removeAttribute('aria-controls');
+      flip.setAttribute('aria-label', alt.length ? 'Glitch: switch to ' + alt[0].title : 'Glitch: this song has no Fractured twin');
+    }
+  }
+  flip.addEventListener('click', () => {
+    const alt = now ? others(now) : [];
+    if (alt.length === 1) swap(alt[0]);
+    if (alt.length < 2) return;
+    if (!picker.hidden) { closePicker(); return; }
+    picker.textContent = '';
+    alt.forEach((t) => {
+      const b = el('button', '', t.title); b.type = 'button';
+      b.addEventListener('click', () => { swap(t); flip.focus(); });
+      picker.append(b);
+    });
+    picker.hidden = false;
+    flip.setAttribute('aria-expanded', 'true');
+    picker.firstChild.focus();
   });
-  audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); start.textContent = 'Pause'; root.classList.add('playing'); });
-  audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); start.textContent = 'Press start'; root.classList.remove('playing'); });
+  hud.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !picker.hidden) { closePicker(); flip.focus(); } });
+  document.addEventListener('click', (e) => { if (!picker.hidden && !hud.contains(e.target)) closePicker(); });
+
+  play.addEventListener('click', toggle);
+  // Straight to a song, no story. If the catalog is still on its way, the tap is remembered.
+  const playFirst = () => {
+    if (now) { if (audio.paused) playNow(); return; }
+    if (firstPair) load(playableByTitle[key(firstPair.a.title)] || firstPair.a, { autoplay: true });
+    else if (catalogFailed) trouble('The songs did not load. Refresh the page, or hear them on Spotify.');
+    else { wantsMusic = true; $('hud-title').textContent = 'Finding the first song'; }
+  };
+  music.addEventListener('click', () => (now ? toggle() : playFirst()));
+  audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
+  audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
+  audio.addEventListener('playing', () => { if (hud.classList.contains('trouble')) paintHud(); });
   audio.addEventListener('ended', () => { if (queue.length) load(queue[0], { autoplay: true, queue: queue.slice(1) }); });
   audio.addEventListener('timeupdate', () => {
     $('time').textContent = fmt(audio.currentTime);
     if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
   });
   audio.addEventListener('error', () => {
-    if (audio.getAttribute('src')) { $('hud-side').textContent = 'No signal'; $('hud-title').textContent = 'That song did not load. Hear it on Spotify.'; }
+    if (audio.getAttribute('src')) trouble('That song did not load. Tap play to try again, or hear it on Spotify.');
   });
+  // A video has its own sound, so the song stops when one opens.
+  ['click', 'auxclick'].forEach((type) => document.addEventListener(type, (e) => { if (e.target.closest('a[href^="https://youtu.be/"]')) audio.pause(); }));
   seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration; });
 
   /* ---------- Worlds ---------- */
@@ -97,6 +168,18 @@
   const playAlbum = (w, from) => {
     const line = w.tracks.slice(from).map((t) => full[key(t.title)]).filter(Boolean);
     load(line[0], { autoplay: true, era: w.era, queue: line.slice(1) });
+  };
+
+  // One song in a list: its number, a button that plays it, and a link to its page.
+  const songRow = ({ title, n }, onPlay) => {
+    const li = el('li');
+    const name = el(onPlay ? 'button' : 'span', onPlay ? 't t-play' : 't', title);
+    if (onPlay) { name.type = 'button'; name.setAttribute('aria-label', 'Play ' + title); name.addEventListener('click', onPlay); }
+    if (n) li.append(el('span', 'n', String(n).padStart(2, '0')));
+    li.append(name);
+    const slug = links[key(title)];
+    if (slug) { const more = el('a', 't-page', 'words and more'); more.href = '/' + slug; more.setAttribute('aria-label', title + ': words, art and more'); li.append(more); }
+    return li;
   };
 
   const showQuest = (w, scroll) => {
@@ -117,24 +200,15 @@
     const pb = el('button', 'btn', hasFull ? 'Play the album' : 'Play preview'); pb.type = 'button';
     pb.addEventListener('click', () => (hasFull ? playAlbum(w, 0) : load(asTrack(w), { autoplay: true })));
     const sp = el('a', 'btn ghost', 'Open in Spotify'); sp.href = w.spotify; sp.rel = 'noopener';
-    acts.append(pb, sp);
+    const all = el('a', 'btn ghost', 'All worlds'); all.href = '#worlds';
+    acts.append(pb, sp, all);
     head.append(left, acts);
     q.append(head);
     if (w.tracks.length) {
       const ol = el('ol');
       w.tracks.forEach((t, i) => {
-        const li = el('li');
         const hit = playableByTitle[key(t.title)];
-        let titleNode = el('span', 't', t.title);
-        if (hit) {
-          titleNode = el('button', 't t-play', t.title);
-          titleNode.type = 'button';
-          titleNode.setAttribute('aria-label', 'Play ' + t.title);
-          titleNode.addEventListener('click', () => (full[key(t.title)] ? playAlbum(w, i) : load(hit, { autoplay: true })));
-        }
-        li.append(el('span', 'n', String(t.n).padStart(2, '0')), titleNode);
-        const slug = links[key(t.title)];
-        if (slug) { const more = el('a', 't-page', 'words and more'); more.href = '/' + slug; more.setAttribute('aria-label', t.title + ': words, art and more'); li.append(more); }
+        const li = songRow(t, hit && (() => (full[key(t.title)] ? playAlbum(w, i) : load(hit, { autoplay: true }))));
         if (t.twin) li.append(el('span', 'twin', 'twin: ' + t.twin));
         ol.append(li);
       });
@@ -144,7 +218,9 @@
     if (scroll) q.scrollIntoView({ block: 'nearest' });
   };
 
+  let catalog = null;
   const render = (c) => {
+    catalog = c;
     c.pairs.forEach((p) => { twins[key(p.a.title)] = p.b; twins[key(p.b.title)] = p.a; bSides.add(key(p.b.title)); });
     // A track can also be marked as a B-side in the catalog itself.
     c.worlds.forEach((w) => w.tracks.forEach((t) => { if (t.fractured) bSides.add(key(t.title)); }));
@@ -156,6 +232,7 @@
       playableByTitle[k] = s;
       if (s.fractured) bSides.add(k);
       if (s.twin) twins[k] = full[key(s.twin)];
+      if (s.versions) versions[k] = s.versions.map((t) => full[key(t)]);
     });
     firstPair = c.pairs[0];
     // Stale door ids from an older catalog do not count.
@@ -194,7 +271,7 @@
       const b = el('button', 'tile' + (isFrac(s) ? ' frac' : '')); b.type = 'button';
       b.dataset.track = s.title;
       b.setAttribute('aria-pressed', 'false');
-      const hasTwin = !!twins[key(s.title)];
+      const hasTwin = others(s).length > 0;
       b.setAttribute('aria-label', 'Play ' + s.title + (hasTwin ? ' (has Fractured twin)' : ''));
       b.append(cover(s.cover, s.title, 300), el('span', '', s.title));
       if (hasTwin) b.append(el('i', '', 'Glitch'));
@@ -216,6 +293,15 @@
     addEventListener('hashchange', fromHash);
     showQuest(c.worlds[0], false);
     fromHash();
+    if (wantsMusic) playFirst();
+
+    // Search is extra. Without it, the whole list is still on the page.
+    fetch('data/videos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((videos) => import('./find.js').then((m) => m.setup({
+        c, links, videos: videos || { songs: {}, more: [] }, key, el, songRow, isFrac,
+        play: (title) => { const t = playableByTitle[key(title)]; return t && (() => load(t, { autoplay: true })); },
+        openWorld: (w) => showQuest(w, true)
+      }))).catch(() => { $('find-note').textContent = 'Search did not load. Every song is in the list below.'; });
   };
 
   // Every song with a full file, from data/audio.json. Without it the page falls back to previews.
@@ -232,6 +318,9 @@
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((c) => Promise.all([getLinks, getFull]).then(() => render(c)))
     .catch(() => {
+      catalogFailed = true;
+      if (wantsMusic) playFirst();
+      $('find-note').textContent = 'Search did not load. Every song is in the list below.';
       $('world-grid').textContent = '';
       $('world-grid').append(el('p', 'note', 'The catalog did not load. Refresh the page, or hear everything on Spotify.'));
     });
@@ -307,7 +396,21 @@
       seen.observe(box);
     });
   }
-  document.querySelectorAll('[data-act="start"]').forEach((b) => b.addEventListener('click', () => start.click()));
+  document.querySelectorAll('[data-act="music"]').forEach((b) => b.addEventListener('click', playFirst));
+
+  /* ---------- The entrance ---------- */
+  // Press start opens the story. If any part of it is missing, or the browser is too old for it, the button plays music instead.
+  let enter = null;
+  fetch('data/entrance.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((data) => import('./entrance.js').then((m) => {
+      enter = m.setup({
+        data, el, still, music: playFirst, isPlaying: () => !audio.paused,
+        world: (id) => catalog && catalog.worlds.find((w) => w.id === id),
+        openWorld: (w) => { showQuest(w, true); if (w.tracks.some((t) => full[key(t.title)])) playAlbum(w, 0); else load(asTrack(w), { autoplay: true }); },
+        focusPlayer: () => (play.disabled ? hud : play).focus({ preventScroll: true })
+      });
+    })).catch(() => { enter = null; });
+  start.addEventListener('click', () => { if (enter) enter(); else playFirst(); });
 
   /* ---------- The clock and the loop ---------- */
   // 12:21 is his number. The clock runs forward on the A-side and backward once the timeline fractures.

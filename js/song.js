@@ -27,9 +27,16 @@
     });
   }
 
+  // One sound at a time: opening the video stops the song, and playing the song puts the video away.
+  const song = document.querySelector('.song-audio');
   document.querySelectorAll('.video[data-yt]').forEach((box) => {
     const a = box.querySelector('a');
+    if (song) song.addEventListener('play', () => { if (!box.contains(a)) { box.textContent = ''; box.append(a); } });
+    a.addEventListener('auxclick', () => { if (song) song.pause(); });
     a.addEventListener('click', (e) => {
+      if (song) song.pause();
+      // Opening it in a new tab is the visitor's choice, so leave that alone.
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       const f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?autoplay=1';
