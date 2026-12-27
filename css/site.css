@@ -36,7 +36,7 @@
 :root.fractured{--accent:var(--signal);--display:var(--pixel);--label:var(--pixel);--gilt:linear-gradient(90deg,var(--signal),var(--ink) 50%,var(--fracture))}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem;scroll-padding-bottom:calc(var(--hud-h) + 1rem)}
 body{margin:0;background:var(--void);color:var(--ink);font:400 var(--s0)/1.6 var(--body);padding-bottom:calc(var(--hud-h) + env(safe-area-inset-bottom,0px))}
 /* Stars on the A-side; scanlines roll in when fractured. */
 body::before{content:"";position:fixed;inset:-90px 0 0 0;pointer-events:none;z-index:1;opacity:0;will-change:transform;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;transition:opacity .5s}
@@ -162,7 +162,8 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 .fractured .vn-name{color:var(--void);font-size:1.1rem}
 .fractured .vn-box{border-color:var(--signal);box-shadow:0 0 0 5px var(--void),0 0 0 6px var(--fracture),0 0 40px -10px var(--signal)}
 .vn-text{font:400 clamp(1.15rem,1.05rem + .5vw,1.4rem)/1.5 var(--voice);max-width:none;margin:0 0 .7em;min-height:1.5em}
-.vn-text.typing::after{content:"\25AE";margin-left:.1em;color:var(--accent);animation:caret .7s steps(2,jump-none) infinite}
+/* The caret rides the typed part, and takes no width, so it never pushes a word onto the next line. */
+.vn-text .typing::after{content:"\25AE";display:inline-block;width:0;overflow:visible;color:var(--accent);animation:caret .7s steps(2,jump-none) infinite}
 @keyframes caret{50%{opacity:0}}
 .vn-choices{list-style:none;padding:0;margin:.9rem 0 0;display:grid;gap:.45rem}
 @media (min-width:40rem){.vn-choices{grid-template-columns:1fr 1fr}}

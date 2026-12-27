@@ -24,7 +24,8 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Reality Breaks | realitybends.vercel.app/reality-breaks | Fractured |
 | Ascension Protocol | realitybends.vercel.app/ascension-protocol | A-side |
 | Descent Protocol | realitybends.vercel.app/descent-protocol | Fractured |
-| Beyond Infinity | realitybends.vercel.app/infinity | Fractured |
+| Beyond Infinity | realitybends.vercel.app/beyond-infinity | A-side |
+| Beyond Infinity // ∞ | realitybends.vercel.app/infinity | Fractured |
 | The Last Parallax | realitybends.vercel.app/last-parallax | A-side |
 | The Loop | realitybends.vercel.app/loop | A-side |
 | Fracture Theory | realitybends.vercel.app/fracture-theory | Fractured |

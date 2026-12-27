@@ -16,7 +16,8 @@
 
   /* ---------- Now playing ---------- */
   const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start');
-  const key = (s) => (s || '').trim().toLowerCase();
+  // Same matching as key() in scripts/pages.mjs. The checks fail if the two ever disagree.
+  const key = (s) => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u221e/g, 'infinity').replace(/[^a-z0-9]+/g, ' ').trim();
   let now = null, twins = {}, bSides = new Set(), worldByTitle = {}, playableByTitle = {}, activeWorld = null, firstPair = null, pendingSeek = null;
   const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
   const isFrac = (t) => bSides.has(key(t.title));
@@ -252,12 +253,12 @@
       st.done = true;
       st.shown.textContent = st.full;
       st.rest.textContent = '';
-      p.classList.remove('typing');
+      st.shown.classList.remove('typing');
     };
     const typeOut = (p, next) => {
       const st = state.get(p);
       if (st.done) { next(); return; }
-      p.classList.add('typing');
+      st.shown.classList.add('typing');
       let i = 0;
       const step = () => {
         if (st.done) { next(); return; }

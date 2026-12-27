@@ -10,7 +10,9 @@ export const SITE = 'https://realitybends.vercel.app/';
 export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'index', 'robots', 'sitemap', 'api'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
-export const key = (s) => String(s).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9]+/g, ' ').trim();
+// How two spellings of one title are matched. The infinity sign is spelled out, so "Beyond Infinity // \u221e" is not "Beyond Infinity".
+// js/site.js has the same function; the checks fail if the two ever disagree.
+export const key = (s) => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u221e/g, 'infinity').replace(/[^a-z0-9]+/g, ' ').trim();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const words = (s) => s.toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
 
@@ -127,7 +129,7 @@ export function page(s, notes) {
     '<meta property="og:image" content="' + esc(image) + '">',
     '<meta property="og:image:alt" content="Cover art for ' + esc(s.title) + ' by Reality Bends.">',
     '<meta name="twitter:card" content="summary_large_image">',
-    '<link rel="preload" href="/fonts/cinzel-decorative-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>',
+    '<link rel="preload" href="/fonts/' + (s.fractured ? 'jersey-25-latin-400-normal.woff2' : 'cinzel-decorative-latin-700-normal.woff2') + '" as="font" type="font/woff2" crossorigin>',
     '<link rel="stylesheet" href="/css/site.css">',
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>',
     '</head>',
