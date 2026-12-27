@@ -200,8 +200,9 @@ check('joint work is credited Reality Bends & Maki, exactly', joint.length >= 5 
 const shop = [...html.matchAll(/href="(https:\/\/[^"]*myshopify\.com[^"]*)"/g)].map((m) => m[1]);
 const door = 'https://n8iw-i8fccq-75.myshopify.com/';
 check('the store opens from the title screen, the inventory, the links row and the footer, at one address', shop.filter((u) => u === door).length === 4 && shop.every((u) => u.startsWith(door)));
+check('every world has its own CD', c.worlds.every((w) => (w.cd || '').startsWith(door + 'products/') && w.cd.endsWith('-cd')) && new Set(c.worlds.map((w) => w.cd)).size === c.worlds.length);
 const artifacts = html.match(/<li class="slot[\s\S]*?<\/li>/g) || [];
-check('every artifact opens its own product', artifacts.length > 0 && artifacts.every((t) => t.includes('href="' + door + 'products/')) && new Set(shop.filter((u) => u.includes('/products/'))).size === artifacts.length);
+check('every artifact opens its own product', artifacts.length > 0 && artifacts.every((t) => t.includes('href="' + door + 'products/')) && shop.includes(door + 'collections/cds') && new Set(shop.filter((u) => u.includes('/products/'))).size === artifacts.length);
 check('every world has a shelf in the store', c.worlds.every((w) => (w.shop || '').startsWith(door + 'collections/')));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));

@@ -181,8 +181,9 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Admit One: Eternity Pin
 - The Fractured Carnival
 - See it in the store (on each)
-- Shop this world (on each world)
+- Shop this world / Get the CD (on each world)
 - Open the store
+- Get the CDs
 - What is on the shelf changes, so look inside for what you can get today. †
 
 ## Join the party
