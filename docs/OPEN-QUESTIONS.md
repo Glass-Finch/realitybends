@@ -33,4 +33,12 @@ And three that decide what goes on the page:
 
 ## Answered
 
-Nothing yet.
+Saturday, December 26th, 2026, from Maki:
+
+- **Hosting.** Vercel, created now, on her team. Supabase on her account for the sign-up list.
+- **Player audio.** Full songs stored in the repository.
+- **Start building.** Yes, the shell goes up now with what is in hand.
+- **Crossover.** All four: a door back from Hotel Deadland, ticket #017 leading to the hotel, full bracketed titles, and her own colors in his wing.
+- **Sign-up.** The site gets an email sign-up form.
+- **Photos.** Maki sent nine favorites. Six are on the page. Three are held: a shirtless selfie, waiting on Kairo's yes; and two that are photo-booth or close duplicates.
+

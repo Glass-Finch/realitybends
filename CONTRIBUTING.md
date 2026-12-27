@@ -12,7 +12,7 @@ One piece of work is one issue. Search open and closed issues before opening a n
 
 ## Rules for the page
 
-- No build step. A page must work when the file is opened directly.
+- No build step. The page is plain files and runs from any static server.
 - No third-party request on page load. No analytics, no tracking pixels, no fonts or scripts from another host. Embeds load only after a tap.
 - Three font families in the page, no more. See `docs/SPEC.md`.
 - Colors come from the tokens in `docs/SPEC.md`. No one-off hex values in components.
