@@ -201,7 +201,9 @@
     pb.addEventListener('click', () => (hasFull ? playAlbum(w, 0) : load(asTrack(w), { autoplay: true })));
     const sp = el('a', 'btn ghost', 'Open in Spotify'); sp.href = w.spotify; sp.rel = 'noopener';
     const all = el('a', 'btn ghost', 'All worlds'); all.href = '#worlds';
-    acts.append(pb, sp, all);
+    acts.append(pb, sp);
+    if (w.shop) { const shop = el('a', 'btn ghost', 'Shop this world'); shop.href = w.shop; shop.rel = 'noopener'; shop.setAttribute('aria-label', 'Shop ' + w.title + ' merch'); acts.append(shop); }
+    acts.append(all);
     head.append(left, acts);
     q.append(head);
     if (w.tracks.length) {

@@ -10,8 +10,8 @@ const targets = rel.flatMap((r) => [
   { what: 'spotify', title: r.title, url: r.spotify }
 ]);
 
-const store = (readFileSync('index.html', 'utf8').match(/https:\/\/[^"]*myshopify\.com\//) || [])[0];
-targets.push({ what: 'store', title: 'the merch store', url: store });
+const shelves = [...(readFileSync('index.html', 'utf8').match(/https:\/\/[^"]*myshopify\.com\/[^"]*/g) || []), ...c.worlds.map((w) => w.shop)];
+new Set(shelves).forEach((url) => targets.push({ what: 'store', title: 'the merch store', url }));
 
 const probe = async ({ url, what }) => {
   try {

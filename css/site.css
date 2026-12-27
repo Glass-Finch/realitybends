@@ -316,6 +316,13 @@ html:has(.gate[open]){overflow:hidden}
 .slot.epic{--r:var(--violet)}.slot.legend{--r:var(--gold)}
 .glyph{font-size:2.6rem;line-height:1;color:var(--r)}
 .slot b{font:700 1.05rem/1.15 var(--label)}
+/* The whole card opens the product. */
+.slot{position:relative}
+.slot a{color:inherit;text-decoration:none}
+.slot a::after{content:"";position:absolute;inset:0}
+.slot a:focus-visible{outline:none}
+.slot a:focus-visible::after{outline:3px solid var(--signal);outline-offset:4px}
+.slot:hover{background-color:var(--raise)}
 .slot i{font-style:normal;font-size:var(--s-1);color:var(--r)}
 
 /* The booth */

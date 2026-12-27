@@ -105,7 +105,7 @@ As the Booker, I want the artist name, the links and the catalog without asking 
 As the Buyer, I want to own the artifact from my favorite album.
 - Served by: Inventory.
 - Done when: each artifact links to its store page.
-- Status: The store opens from four places on the page. The three artifacts still need their own product links.
+- Status: The store opens from four places on the page. Each artifact opens its product and each world opens its collection. Photos are still to come.
 
 ### 11. Stay in the party
 As a new fan, I want to hear about the next release without following five accounts.
