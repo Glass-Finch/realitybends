@@ -40,7 +40,7 @@ Kairo should never have to remember to test, review, tag or watch anything. GitH
 
 When you open a pull request, four things happen without being asked. The page checks run. An automatic reviewer reads your change and leaves one comment: it refuses the pull request outright if there is no issue attached, if something that looks like a secret key was added, if an inline script or a tracker appeared, or if the security header was loosened, and it lists anything a person should look at, such as "this changed the player, tap it on a phone" or "this changed the security header, Maki should look". The pull request is tagged by what it touches. And Vercel builds a private preview copy of the site with your change and posts the link, which is what Kairo opens on his phone before you merge.
 
-When you merge, the live site updates, a dated version tag is created with notes written from the pull request, and a smoke test checks the live site.
+When you merge, the live site updates, a dated version tag is created with notes written from the pull request, and two and a half minutes later the health check reads the live site, opens every short link, and opens an issue labeled `health` if anything is wrong.
 
 Every Monday a health check visits the live site and every Spotify link, cover and preview in the catalog. If something has died, it opens an issue labeled `health` by itself. When you start a session, look at the open issues first; that is where a problem will be waiting.
 

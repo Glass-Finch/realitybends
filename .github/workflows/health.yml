@@ -1,8 +1,10 @@
 name: Weekly health check
 
-# Once a week, and on demand: is the live site up, and does every Spotify link, cover and preview still answer?
+# After every merge to main (once the deploy has had time to land), once a week, and on demand: is the live site up, and does every Spotify link, cover and preview still answer?
 # If anything fails, an issue is opened so nobody has to remember to look.
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '17 16 * * 1'
   workflow_dispatch:
@@ -22,6 +24,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Give the deploy time to land
+        if: github.event_name == 'push'
+        run: sleep 150
       - name: Live site
         id: smoke
         continue-on-error: true
@@ -36,7 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label health --state open --json number --jq 'length')
-          { echo "The weekly health check found a problem. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo; echo '```'; grep -h FAIL smoke.log links.log | head -40; echo '```'; } > body.md
+          { echo "The health check found a problem on the live site. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo; echo '```'; grep -h FAIL smoke.log links.log | head -40; echo '```'; } > body.md
           if [ "$open" = "0" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --title "Health check: something on the live site needs a look" --label health --label bug --body-file body.md
           else
