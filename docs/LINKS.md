@@ -29,7 +29,7 @@ When the site moves to its own domain, the part after the slash stays the same.
 | The Last Parallax | realitybends.vercel.app/last-parallax | A-side |
 | The Loop | realitybends.vercel.app/loop | A-side |
 | Fracture Theory | realitybends.vercel.app/fracture-theory | Fractured |
-| The Observer (Fractured) | realitybends.vercel.app/observer-fractured | Fractured |
+| Echo Chamber | realitybends.vercel.app/echo-chamber | Fractured |
 | Parallel Self | realitybends.vercel.app/parallel-self | Fractured |
 | Hostages | realitybends.vercel.app/hostages | Fractured |
 | The First Signal | realitybends.vercel.app/first-signal | Fractured |
@@ -55,6 +55,32 @@ When the site moves to its own domain, the part after the slash stays the same.
 | False Reality (Fractured) | realitybends.vercel.app/false-reality-fractured | Fractured |
 | The Timeline Remembers | realitybends.vercel.app/timeline-remembers | A-side |
 | The Timeline Remembers (Fractured) | realitybends.vercel.app/timeline-remembers-fractured | Fractured |
+| Unknown | realitybends.vercel.app/unknown | A-side |
+| Unknown (Fractured Version) | realitybends.vercel.app/unknown-fractured | Fractured |
+| Reality Isn't Fixed | realitybends.vercel.app/reality-isnt-fixed | A-side |
+| Tunnel Vision | realitybends.vercel.app/tunnel-vision | A-side |
+| Red Pill | realitybends.vercel.app/red-pill | A-side |
+| Wake Up | realitybends.vercel.app/wake-up | A-side |
+| Keep Moving | realitybends.vercel.app/keep-moving | A-side |
+| Unbreakable | realitybends.vercel.app/unbreakable | A-side |
+| Group 7 | realitybends.vercel.app/group-7 | A-side |
+| Gravity | realitybends.vercel.app/gravity | A-side |
+| Fractured Timeline | realitybends.vercel.app/fractured-timeline | A-side |
+| Fractured Timeline (Fractured Version) | realitybends.vercel.app/fractured-timeline-fractured | Fractured |
+| Neon Souls | realitybends.vercel.app/neon-souls | A-side |
+| Beyond the Veil | realitybends.vercel.app/beyond-veil | A-side |
+| Singularity | realitybends.vercel.app/singularity | A-side |
+| Infinite | realitybends.vercel.app/infinite | A-side |
+| Electric Reverie | realitybends.vercel.app/electric-reverie | A-side |
+| Neon Alchemy | realitybends.vercel.app/neon-alchemy | A-side |
+| Quantum Whispers | realitybends.vercel.app/quantum-whispers | A-side |
+| Fractal Mirage | realitybends.vercel.app/fractal-mirage | A-side |
+| Celestial Echo | realitybends.vercel.app/celestial-echo | A-side |
+| Astral Crucible | realitybends.vercel.app/astral-crucible | A-side |
+| Veil of Echoes | realitybends.vercel.app/veil-echoes | A-side |
+| Chrome Serpent | realitybends.vercel.app/chrome-serpent | A-side |
+| Hologram Heart | realitybends.vercel.app/hologram-heart | A-side |
+| Infinite Dawn | realitybends.vercel.app/infinite-dawn | A-side |
 | Destiny | realitybends.vercel.app/destiny | A-side |
 | Destiny Player One | realitybends.vercel.app/destiny-player | A-side |
 | Destiny Player One (Fractured) | realitybends.vercel.app/destiny-player-fractured | Fractured |
@@ -77,4 +103,5 @@ When the site moves to its own domain, the part after the slash stays the same.
 - Whatever is in brackets goes on the end: `false-reality-fractured`.
 - A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.
 - Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.
+- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`.
 - Maki rules on any link that is in doubt.

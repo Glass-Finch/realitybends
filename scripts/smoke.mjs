@@ -24,6 +24,9 @@ for (const [slug, title] of Object.entries(linkMap)) {
   check('short link /' + slug, r.status === 200 && body.includes('<h1 class="song-title">'), String(r.status) + ' ' + title);
 }
 
+const moved = await fetch(SITE + '/observer-fractured');
+check('a link that moved still opens a song', moved.status === 200 && (await moved.text()).includes('<h1 class="song-title">The Observed</h1>'), String(moved.status));
+
 // Every full song must answer as audio, and let the player jump around inside it.
 const songs = await (await fetch(SITE + '/data/audio.json')).json();
 check('the player has a list of full songs', songs.length > 0);

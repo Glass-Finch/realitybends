@@ -5,7 +5,7 @@ How this site gets checked before and after it ships. Pulled from the habits of 
 
 ## Where the tests are
 
-The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (76 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
+The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (80 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
 
 ## The three layers
 
@@ -23,7 +23,7 @@ Nobody has to remember any of this. GitHub does it.
 
 | When | What happens | Where to see it |
 | --- | --- | --- |
-| A pull request is opened or changed | **Page checks**: the 76 checks | The checks list on the pull request |
+| A pull request is opened or changed | **Page checks**: the 80 checks | The checks list on the pull request |
 | A pull request is opened or changed | **Automatic review**: reads the diff, fails for a missing "Closes #N", a secret key, an inline script, a tracker or a loosened security header, and leaves one comment listing what a person should look at | A comment on the pull request |
 | A pull request is opened or changed | **Labels**: tagged by what it touches (catalog, copy, photos, design, player, page, docs, automation, security) | The labels on the pull request |
 | A pull request is opened | **Preview**: Vercel builds a private copy of the site with that change | Vercel's comment on the pull request |
@@ -75,7 +75,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] The Spotify link on the bar opens the song that is playing.
 
 ### World select
-- [ ] Five covers load. Each opens its own quest log in its own color.
+- [ ] Seven covers load. Each opens its own quest log in its own color.
 - [ ] Play the album rolls into track 2 when track 1 ends. Drag the seek bar near the end to test it.
 - [ ] Open Parallax, tap The Observer, then Glitch: it flips to The Observed.
 - [ ] Play the album on **The Fractured Carnival** stays gold and does **not** fracture the page.

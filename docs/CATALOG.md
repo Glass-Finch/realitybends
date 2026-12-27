@@ -2,18 +2,19 @@
 
 What is on the site, where it came from, and how to add to it. The site renders all of this from `data/catalog.json`; this page is the human-readable copy and the log of rulings.
 
-**Source.** Releases, links, covers and previews were read from Kairo's Spotify artist page on Saturday, December 26th, 2026. Tracklists are from his own archive of Monday, November 30th, 2026.
+**Source.** Releases, links, covers, previews and track order were read from Kairo's Spotify on Saturday, December 26th, 2026, and every song file was compared with Spotify's preview by sound and length. A weekly check looks for new releases.
 
 ## Rulings
 
 - **I Found You in the Static** is spelled with a capital You on the site. Spotify lists it with a lower-case you. Maki's ruling, Saturday, December 26th, 2026.
 - **Instagram** is `realitybends1221`. `realitybendsover` is Maki's parody account and does not go on this site.
-- **Only what Spotify shows is shown as released.** Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror were in Kairo's draft and were not on his Spotify when checked, so they are not on the page. Kairo to confirm.
+- **Only what Spotify shows is shown as released.** Unknown and Luminous Paradox are on Kairo's Spotify and were added on his word on Saturday, December 26th, 2026. First Reality, Glitch in the Mainframe and Blood in the Mirror are not on Spotify, so they are not worlds here; their public videos are in the Transmission Room.
+- **Parallax : Fractured** follows Spotify's order: Echo Chamber is track 5 and The Observed is track 6. The Observer (Fractured) was in an older list and is not on Spotify. Its link, `/observer-fractured`, opens The Observed.
 - **Joint songs** are credited to King Maki and carry their full bracketed titles.
 
 ## Worlds
 
-The five albums and EPs in World select, in page order.
+The seven albums and EPs in World select, in page order.
 
 ### Parallax
 
@@ -46,8 +47,8 @@ Album, 14 tracks. Era color `#DC163F`. Parallax. *The story you watch. The patte
 2. Echoes of Tomorrow (Fractured) (twin: Echoes of Tomorrow)
 3. Dead Gods (twin: Static Gods)
 4. Fracture Theory
-5. The Observed (twin: The Observer)
-6. The Observer (Fractured) (twin: The Observer)
+5. Echo Chamber
+6. The Observed (twin: The Observer)
 7. Parallel Self
 8. Hostages
 9. Ghost Heart (twin: Quantum Heart)
@@ -91,6 +92,46 @@ Album, 7 tracks. Era color `#F5BE61`.
 5. False Reality (Fractured) (twin: False Reality)
 6. The Timeline Remembers (twin: The Timeline Remembers (Fractured))
 7. The Timeline Remembers (Fractured) (twin: The Timeline Remembers)
+
+### Unknown
+
+Album, 16 tracks. Era color `#FF65B8`. *Question the rules. Break the pattern. Discover who you are beyond the identity you inherited.*
+
+[Open in Spotify](https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2)
+
+1. Unknown (twin: Unknown (Fractured Version))
+2. Unknown (Fractured Version) (twin: Unknown)
+3. Reality Isn't Fixed
+4. Tunnel Vision
+5. Red Pill
+6. Wake Up
+7. Keep Moving
+8. Unbreakable
+9. Group 7
+10. Gravity
+11. Fractured Timeline (twin: Fractured Timeline (Fractured Version))
+12. Fractured Timeline (Fractured Version) (twin: Fractured Timeline)
+13. Neon Souls
+14. Beyond the Veil
+15. Singularity
+16. Infinite
+
+### Luminous Paradox
+
+Album, 10 tracks. Era color `#32EBD0`. *Somewhere between a neon dream and a digital heartbeat, something begins to feel human.*
+
+[Open in Spotify](https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV)
+
+1. Electric Reverie
+2. Neon Alchemy
+3. Quantum Whispers
+4. Fractal Mirage
+5. Celestial Echo
+6. Astral Crucible
+7. Veil of Echoes
+8. Chrome Serpent
+9. Hologram Heart
+10. Infinite Dawn
 
 ### Fractured Destinies
 
@@ -199,6 +240,12 @@ ffmpeg -i original.mp3 -map 0:a -c copy -map_metadata -1 -fflags +bitexact -id3v
 ```
 
 A song with no file keeps Spotify's 30-second preview, if it has one. `data/audio.json` is the player's list of full songs. It is written by `npm run pages`; do not edit it by hand.
+
+### Adding a video
+
+Videos live in `data/videos.json`. Under `songs`, add the song's short link and the eleven letters from its YouTube address; the song page shows it. Under `more`, add a title and the same eleven letters for a video whose song is not on the site; it is listed in the Transmission Room. Check that the video is public, on Kairo's channel, and the same version as the song. Then run `npm run pages`.
+
+A track with no full song can carry its own `preview`, the Spotify preview address, beside its title in the catalog.
 
 ### Marking a track as a B-side
 

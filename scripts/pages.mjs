@@ -33,6 +33,7 @@ export function songs(c, links) {
     s.on.push({ world: w, n: t.n, prev: w.tracks[i - 1], next: w.tracks[i + 1] });
     if (t.twin) { s.twin = t.twin; add(t.twin).twin ??= t.title; }
     if (t.fractured) s.fractured = true;
+    if (t.preview) s.preview ??= t.preview;
   }));
   c.singles.forEach((r) => { add(r.title).single = r; });
   c.pairs.forEach((p) => {
@@ -215,6 +216,11 @@ export function page(s, notes) {
   return L.join('\n');
 }
 
+function withVideo(notes, id) {
+  if (id && !videoId(notes.meta.video)) notes.meta.video = 'https://youtu.be/' + id;
+  return notes;
+}
+
 export function sitemap(list, today, art = []) {
   const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
   const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
@@ -227,12 +233,14 @@ export function buildAll(read, exists) {
   const c = JSON.parse(read('data/catalog.json'));
   const links = assign(c, exists('data/links.json') ? JSON.parse(read('data/links.json')) : {});
   const list = songs(c, links);
+  // Videos are typed once, in data/videos.json. A video line in a song's own notes wins.
+  const videos = JSON.parse(read('data/videos.json'));
   // A full song is a file in audio/ named after the song's short link. Nothing else has to be typed.
   list.forEach((s) => { if (exists('audio/' + s.slug + '.mp3')) s.file = '/audio/' + s.slug + '.mp3'; });
   const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };
   list.forEach((s) => {
     const f = 'data/songs/' + s.slug + '.md';
-    files['s/' + s.slug + '.html'] = page(s, readNotes(exists(f) ? read(f) : ''));
+    files['s/' + s.slug + '.html'] = page(s, withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]));
   });
   files['docs/LINKS.md'] = ['# Short links', '',
     'Every song has a page, and every page has a short link off the main address. The book prints these, so a link is given once and never changed. This file is written by `npm run pages` from `data/links.json`; change that file, not this one.', '',
@@ -244,6 +252,7 @@ export function buildAll(read, exists) {
     '- Whatever is in brackets goes on the end: `false-reality-fractured`.',
     '- A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.',
     '- Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.',
+    '- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`.',
     '- Maki rules on any link that is in doubt.', ''].join('\n');
   return { files, list, links };
 }

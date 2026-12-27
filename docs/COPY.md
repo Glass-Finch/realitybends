@@ -37,7 +37,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - World select
 - Choose your reality
 - Player One
-- Five doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
+- The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
 - Loading worlds.
 - The catalog needs JavaScript. Everything is on Spotify
 - .
@@ -57,6 +57,13 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Singles and standalone signals
 - Player One
 - Loose pages. Some of them have a twin that went wrong. Look for the mark, then hit Glitch. †
+
+## Videos
+
+- Videos
+- The Transmission Room
+- Most songs on this site have their video on their own page. These ones live on YouTube.
+- The titles come from `data/videos.json`.
 
 ## Co-op mode
 

@@ -6,7 +6,7 @@ import { songs, assign, key } from './pages.mjs';
 const SITE = 'https://realitybends.vercel.app/';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-export function build(html, c, links = {}) {
+export function build(html, c, links = {}, videos = { more: [] }) {
   const all = songs(c, assign(c, links));
   const page = (title) => { const s = all.find((x) => key(x.title) === key(title)); return s ? '/' + s.slug : null; };
   const artist = { '@id': SITE + '#artist' };
@@ -41,13 +41,17 @@ export function build(html, c, links = {}) {
     '    </div>', '  </details>', '</section>', '<!-- releases:end -->'].join('\n');
   if (!/<script type="application\/ld\+json">[\s\S]*?<\/script>/.test(html)) throw new Error('structured data block not found');
   if (!/<!-- releases:start[\s\S]*?<!-- releases:end -->/.test(html)) throw new Error('releases markers not found');
+  const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->', '  <ul class="links">',
+    ...videos.more.map((v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener">' + esc(v.title) + '</a></li>'), '  </ul>', '  <!-- videos:end -->'].join('\n');
+  if (!/<!-- videos:start[\s\S]*?<!-- videos:end -->/.test(html)) throw new Error('videos markers not found');
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
-    .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list);
+    .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list)
+    .replace(/<!-- videos:start[\s\S]*?<!-- videos:end -->/, () => vids);
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const html = readFileSync('index.html', 'utf8');
   const links = existsSync('data/links.json') ? JSON.parse(readFileSync('data/links.json', 'utf8')) : {};
-  writeFileSync('index.html', build(html, JSON.parse(readFileSync('data/catalog.json', 'utf8')), links));
+  writeFileSync('index.html', build(html, JSON.parse(readFileSync('data/catalog.json', 'utf8')), links, JSON.parse(readFileSync('data/videos.json', 'utf8'))));
   console.log('index.html: structured data and release list written from the catalog');
 }
