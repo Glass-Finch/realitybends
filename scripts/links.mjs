@@ -1,4 +1,4 @@
-// Checks that every Spotify link, cover and preview in the catalog still answers.
+// Checks that every Spotify link, cover and preview in the catalog still answers, and that the store is open.
 // Runs in the weekly health check, where the network is open. `npm run test:links`.
 import { readFileSync } from 'node:fs';
 
@@ -10,9 +10,15 @@ const targets = rel.flatMap((r) => [
   { what: 'spotify', title: r.title, url: r.spotify }
 ]);
 
+const store = (readFileSync('index.html', 'utf8').match(/https:\/\/[^"]*myshopify\.com\//) || [])[0];
+targets.push({ what: 'store', title: 'the merch store', url: store });
+
 const probe = async ({ url, what }) => {
   try {
-    const r = await fetch(url, { method: what === 'spotify' ? 'GET' : 'HEAD', redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 realitybends-health' } });
+    const r = await fetch(url, { method: ['spotify', 'store'].includes(what) ? 'GET' : 'HEAD', redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 realitybends-health' } });
+    // A store that is not open yet sends everyone to its password page.
+    if (what === 'store') console.log('store: ' + r.status + ' ' + r.url);
+    if (what === 'store' && new URL(r.url).pathname.startsWith('/password')) return 'locked behind a password';
     return r.status;
   } catch (e) {
     return 'no answer (' + e.message + ')';

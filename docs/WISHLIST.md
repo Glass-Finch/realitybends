@@ -10,6 +10,5 @@ Nothing on this list gets built until the site itself is finished (see "What com
 | A page per album with its own look | Art and a tagline per album | No |
 | A visualizer that moves with the song | Full song files (already in the repository) | No |
 | The map as something you can click into | Which place on the map is which album | No |
-| A store link | A store | No |
 
 Add a row whenever an idea comes up. Move it to an issue when its turn comes.

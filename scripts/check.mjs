@@ -197,6 +197,8 @@ check('a song page has a video box only when it has a video', pagesHtml.every(([
 for (const f of ['find', 'entrance']) check('js/' + f + '.js loads and has a setup', await import('../js/' + f + '.js').then((m) => typeof m.setup === 'function', () => false));
 const joint = [...made.list.map((s) => s.credit), ...vids.more.map((x) => x.credit)].filter(Boolean);
 check('joint work is credited Reality Bends & Maki, exactly', joint.length >= 5 && joint.every((x) => x === 'Reality Bends & Maki') && ![html, ...pagesHtml.map(([, t]) => t)].some((t) => /Reality Bends and (King )?Maki/.test(t)));
+const shop = [...html.matchAll(/href="(https:\/\/[^"]*myshopify\.com[^"]*)"/g)].map((m) => m[1]);
+check('the store opens from the title screen, the inventory, the links row and the footer, at one address', shop.length === 4 && shop.every((u) => u === 'https://n8iw-i8fccq-75.myshopify.com/') && !html.includes('The vendor is setting up'));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
 
