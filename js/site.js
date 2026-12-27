@@ -18,13 +18,14 @@
   const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start');
   // Same matching as key() in scripts/pages.mjs. The checks fail if the two ever disagree.
   const key = (s) => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u221e/g, 'infinity').replace(/[^a-z0-9]+/g, ' ').trim();
-  let now = null, twins = {}, bSides = new Set(), worldByTitle = {}, playableByTitle = {}, activeWorld = null, firstPair = null, pendingSeek = null;
+  let now = null, twins = {}, bSides = new Set(), worldByTitle = {}, playableByTitle = {}, activeWorld = null, firstPair = null, pendingSeek = null, queue = [];
   const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
   const isFrac = (t) => bSides.has(key(t.title));
 
   audio.addEventListener('loadedmetadata', () => {
     if (pendingSeek != null) {
-      audio.currentTime = Math.max(0, Math.min(pendingSeek, (audio.duration || pendingSeek) - 0.25));
+      // Twins are not the same length. Past the end of the shorter one, start it from the top.
+      audio.currentTime = pendingSeek < audio.duration - 1.5 ? pendingSeek : 0;
       pendingSeek = null;
     }
   });
@@ -48,9 +49,12 @@
     const nearEnd = audio.ended || (audio.duration && audio.currentTime >= audio.duration - 1.5);
     const was = nearEnd ? 0 : audio.currentTime, wasPlaying = !audio.paused;
     now = track;
+    // Playing from an album lines up the rest of it. Glitch keeps the line; anything else clears it.
+    queue = opts.queue || (opts.keepTime ? queue : []);
     const frac = isFrac(track);
     setSide(frac);
-    if (worldByTitle[k]) root.style.setProperty('--era', worldByTitle[k].era);
+    const era = opts.era || (worldByTitle[k] && worldByTitle[k].era);
+    if (era) root.style.setProperty('--era', era);
     $('hud-side').textContent = frac ? 'Fractured' : 'Now playing';
     $('hud-title').textContent = track.title;
     const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
@@ -73,21 +77,27 @@
   play.addEventListener('click', () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
   start.addEventListener('click', () => {
     if (now) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
-    if (firstPair) load(firstPair.a, { autoplay: true });
+    if (firstPair) load(playableByTitle[key(firstPair.a.title)] || firstPair.a, { autoplay: true });
   });
   audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); start.textContent = 'Pause'; root.classList.add('playing'); });
   audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); start.textContent = 'Press start'; root.classList.remove('playing'); });
+  audio.addEventListener('ended', () => { if (queue.length) load(queue[0], { autoplay: true, queue: queue.slice(1) }); });
   audio.addEventListener('timeupdate', () => {
     $('time').textContent = fmt(audio.currentTime);
     if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
   });
   audio.addEventListener('error', () => {
-    if (audio.getAttribute('src')) { $('hud-side').textContent = 'No signal'; $('hud-title').textContent = 'That preview did not load. Hear it on Spotify.'; }
+    if (audio.getAttribute('src')) { $('hud-side').textContent = 'No signal'; $('hud-title').textContent = 'That song did not load. Hear it on Spotify.'; }
   });
   seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration; });
 
   /* ---------- Worlds ---------- */
-  const asTrack = (r) => ({ title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify });
+  // The full song when we have it, Spotify's 30-second preview when we do not.
+  const asTrack = (r) => full[key(r.title)] || { title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify };
+  const playAlbum = (w, from) => {
+    const line = w.tracks.slice(from).map((t) => full[key(t.title)]).filter(Boolean);
+    load(line[0], { autoplay: true, era: w.era, queue: line.slice(1) });
+  };
 
   const showQuest = (w, scroll) => {
     activeWorld = w;
@@ -103,15 +113,16 @@
     left.append(el('h3', '', w.title));
     if (w.tagline) left.append(el('p', 'tag', w.tagline));
     const acts = el('div', 'quest-actions');
-    const pb = el('button', 'btn', 'Play preview'); pb.type = 'button';
-    pb.addEventListener('click', () => load(asTrack(w), { autoplay: true }));
+    const hasFull = w.tracks.some((t) => full[key(t.title)]);
+    const pb = el('button', 'btn', hasFull ? 'Play the album' : 'Play preview'); pb.type = 'button';
+    pb.addEventListener('click', () => (hasFull ? playAlbum(w, 0) : load(asTrack(w), { autoplay: true })));
     const sp = el('a', 'btn ghost', 'Open in Spotify'); sp.href = w.spotify; sp.rel = 'noopener';
     acts.append(pb, sp);
     head.append(left, acts);
     q.append(head);
     if (w.tracks.length) {
       const ol = el('ol');
-      w.tracks.forEach((t) => {
+      w.tracks.forEach((t, i) => {
         const li = el('li');
         const hit = playableByTitle[key(t.title)];
         let titleNode = el('span', 't', t.title);
@@ -119,7 +130,7 @@
           titleNode = el('button', 't t-play', t.title);
           titleNode.type = 'button';
           titleNode.setAttribute('aria-label', 'Play ' + t.title);
-          titleNode.addEventListener('click', () => load(hit, { autoplay: true }));
+          titleNode.addEventListener('click', () => (full[key(t.title)] ? playAlbum(w, i) : load(hit, { autoplay: true })));
         }
         li.append(el('span', 'n', String(t.n).padStart(2, '0')), titleNode);
         const slug = links[key(t.title)];
@@ -139,6 +150,11 @@
     c.worlds.forEach((w) => w.tracks.forEach((t) => { if (t.fractured) bSides.add(key(t.title)); }));
     c.worlds.forEach((w) => { worldByTitle[key(w.title)] = w; });
     c.singles.forEach((s) => { playableByTitle[key(s.title)] = asTrack(s); });
+    Object.entries(full).forEach(([k, s]) => {
+      playableByTitle[k] = s;
+      if (s.fractured) bSides.add(k);
+      if (s.twin) twins[k] = full[key(s.twin)];
+    });
     firstPair = c.pairs[0];
     // Stale door ids from an older catalog do not count.
     doorCount = c.worlds.length;
@@ -200,6 +216,11 @@
     fromHash();
   };
 
+  // Every song with a full file, from data/audio.json. Without it the page falls back to previews.
+  const full = {};
+  const getFull = fetch('data/audio.json').then((r) => (r.ok ? r.json() : [])).catch(() => [])
+    .then((list) => list.forEach((s) => { full[key(s.title)] = s; }));
+
   // Song title -> short link, from data/links.json. The page still works if it does not load.
   const links = {};
   const getLinks = fetch('data/links.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
@@ -207,7 +228,7 @@
 
   fetch('data/catalog.json')
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((c) => getLinks.then(() => render(c)))
+    .then((c) => Promise.all([getLinks, getFull]).then(() => render(c)))
     .catch(() => {
       $('world-grid').textContent = '';
       $('world-grid').append(el('p', 'note', 'The catalog did not load. Refresh the page, or hear everything on Spotify.'));

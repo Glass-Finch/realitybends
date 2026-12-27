@@ -5,7 +5,7 @@ How this site gets checked before and after it ships. Pulled from the habits of 
 
 ## Where the tests are
 
-The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (71 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
+The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (75 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
 
 ## The three layers
 
@@ -23,7 +23,7 @@ Nobody has to remember any of this. GitHub does it.
 
 | When | What happens | Where to see it |
 | --- | --- | --- |
-| A pull request is opened or changed | **Page checks**: the 71 checks | The checks list on the pull request |
+| A pull request is opened or changed | **Page checks**: the 75 checks | The checks list on the pull request |
 | A pull request is opened or changed | **Automatic review**: reads the diff, fails for a missing "Closes #N", a secret key, an inline script, a tracker or a loosened security header, and leaves one comment listing what a person should look at | A comment on the pull request |
 | A pull request is opened or changed | **Labels**: tagged by what it touches (catalog, copy, photos, design, player, page, docs, automation, security) | The labels on the pull request |
 | A pull request is opened | **Preview**: Vercel builds a private copy of the site with that change | Vercel's comment on the pull request |
@@ -68,15 +68,18 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Glitch flips to Parallax : Fractured at the same moment in the song, and keeps playing.
 - [ ] Gold turns to neon, headings turn to pixel type, the curtains go cold and the grid appears. Player One mirrors. The class reads Parallel Self. The Observer line changes. The clock runs backward. The heartbeat speeds up.
 - [ ] Glitch again returns everything to gold.
-- [ ] Let a preview play to the end, then tap Glitch: the twin starts from 0:00 with sound.
+- [ ] Press start plays the whole song, not 30 seconds.
+- [ ] Let a single play to the end, then tap Glitch: the twin starts from 0:00 with sound.
 - [ ] Tap Glitch six times fast: it ends on the right song, playing, with no stuck silence.
 - [ ] Drag the seek bar: the time follows.
 - [ ] The Spotify link on the bar opens the song that is playing.
 
 ### World select
 - [ ] Five covers load. Each opens its own quest log in its own color.
-- [ ] Play preview on **The Fractured Carnival** stays gold and does **not** fracture the page.
-- [ ] Play preview on **Fractured Destinies** stays gold and does **not** fracture the page.
+- [ ] Play the album rolls into track 2 when track 1 ends. Drag the seek bar near the end to test it.
+- [ ] Open Parallax, tap The Observer, then Glitch: it flips to The Observed.
+- [ ] Play the album on **The Fractured Carnival** stays gold and does **not** fracture the page.
+- [ ] Play the album on **Fractured Destinies** starts gold, and fractures only when it reaches a Fractured track.
 - [ ] Enter the Carnival on the title screen lands on the Carnival's quest log.
 - [ ] Two locked doors say Not released yet.
 - [ ] Hover across the covers, then move the pointer away: the page tint returns to the open world.
@@ -132,7 +135,8 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 
 ### Song pages and short links
 - [ ] A short link from `docs/LINKS.md` opens the right song.
-- [ ] The preview plays after a tap and not before.
+- [ ] The song plays after a tap and not before.
+- [ ] Download the song saves an MP3 named Reality Bends and the title.
 - [ ] Glitch jumps to the twin and back. Fractured pages are neon; A-side pages are gold.
 - [ ] Copy the link works, and on a phone the Share button opens the share sheet.
 - [ ] Play the video loads the video only after the tap.

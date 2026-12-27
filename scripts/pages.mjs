@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync
 
 export const SITE = 'https://realitybends.vercel.app/';
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'index', 'robots', 'sitemap', 'api'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 // How two spellings of one title are matched. The infinity sign is spelled out, so "Beyond Infinity // \u221e" is not "Beyond Infinity".
@@ -90,6 +90,22 @@ const paras = (t, cls) => t.split(/\n{2,}/).map((p) => '      <p' + (cls ? ' cla
 // Only a real YouTube address counts. A bare word that happens to be eleven letters long does not.
 export const videoId = (v) => (v ? (String(v).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] : undefined);
 
+// The name a downloaded song gets: "Reality Bends - Parallax.mp3", without characters a computer refuses in a file name.
+const saveAs = (title) => 'Reality Bends - ' + title.replace(/\u221e/g, 'Infinity').replace(/\s*[\/\\:*?"<>|]+\s*/g, ' ').trim() + '.mp3';
+
+// What the player on the home page needs to know about every song that has a full file in audio/.
+// A twin is listed only when both halves have a file, so Glitch never jumps between a full song and a clip.
+export function playlist(list) {
+  const full = list.filter((s) => s.file);
+  const by = new Map(full.map((s) => [key(s.title), s]));
+  return full.map((s) => {
+    const twin = s.twin && by.get(key(s.twin));
+    return { title: s.title, src: s.file, cover: s.cover, spotify: s.spotify,
+      ...(s.fractured ? { fractured: true } : {}),
+      ...(twin && !!twin.fractured !== !!s.fractured ? { twin: twin.title } : {}) };
+  });
+}
+
 export function page(s, notes) {
   const url = SITE + s.slug;
   const link = (title) => '/' + s.slugOf[key(title)];
@@ -106,6 +122,7 @@ export function page(s, notes) {
     byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE }, creditText: credit,
     ...(s.on[0] ? { inAlbum: { '@type': 'MusicAlbum', name: s.on[0].world.title, url: s.on[0].world.spotify } } : {}),
     ...(notes.lyrics ? { recordingOf: { '@type': 'MusicComposition', name: s.title, lyrics: { '@type': 'CreativeWork', text: notes.lyrics } } } : {}),
+    ...(s.file ? { audio: { '@type': 'AudioObject', contentUrl: SITE + s.file.slice(1), encodingFormat: 'audio/mpeg' } } : {}),
     sameAs: [s.spotify].filter(Boolean) };
   const share = encodeURIComponent(url), say = encodeURIComponent(s.title + ' by Reality Bends');
   const vid = videoId(notes.meta.video);
@@ -156,9 +173,10 @@ export function page(s, notes) {
     '      <p class="hud-label">' + (s.fractured ? 'Fractured / ' : '') + from + '</p>',
     '      <h1 class="song-title">' + esc(s.title) + '</h1>',
     '      <p class="song-by">' + esc(credit) + '</p>');
-  if (s.preview) L.push('      <audio class="song-audio" controls preload="none" src="' + esc(s.preview) + '" aria-label="Preview of ' + esc(s.title) + '"></audio>');
+  if (s.file || s.preview) L.push('      <audio class="song-audio" controls preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
   L.push('      <p class="start-row">');
   if (s.spotify) L.push('        <a class="btn start" href="' + esc(s.spotify) + '" rel="noopener">Hear it on Spotify</a>');
+  if (s.file) L.push('        <a class="btn" href="' + s.file + '" download="' + esc(saveAs(s.title)) + '">Download the song</a>');
   if (s.twin && s.slugOf[key(s.twin)]) L.push('        <a class="btn glitch-link" href="' + link(s.twin) + '">' + (s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(s.twin) + '</a>');
   L.push('      </p>', '    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
@@ -209,7 +227,9 @@ export function buildAll(read, exists) {
   const c = JSON.parse(read('data/catalog.json'));
   const links = assign(c, exists('data/links.json') ? JSON.parse(read('data/links.json')) : {});
   const list = songs(c, links);
-  const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n' };
+  // A full song is a file in audio/ named after the song's short link. Nothing else has to be typed.
+  list.forEach((s) => { if (exists('audio/' + s.slug + '.mp3')) s.file = '/audio/' + s.slug + '.mp3'; });
+  const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };
   list.forEach((s) => {
     const f = 'data/songs/' + s.slug + '.md';
     files['s/' + s.slug + '.html'] = page(s, readNotes(exists(f) ? read(f) : ''));

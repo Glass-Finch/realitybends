@@ -2,7 +2,7 @@
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
-import { buildAll, RESERVED, videoId, key as pageKey } from './pages.mjs';
+import { buildAll, playlist, RESERVED, videoId, key as pageKey } from './pages.mjs';
 import { join, extname } from 'node:path';
 
 const fails = [];
@@ -124,6 +124,26 @@ const made = buildAll(read, existsSync);
 const stale = Object.entries(made.files).filter(([f, text]) => !existsSync(f) || read(f) !== text).map(([f]) => f);
 check('song pages and links match the catalog (run npm run pages)', stale.length === 0, stale.slice(0, 5).join(', '));
 const extra = existsSync('s') ? readdirSync('s').filter((f) => !made.files['s/' + f]) : ['s is missing'];
+// Full songs
+const mp3s = existsSync('audio') ? readdirSync('audio') : [];
+const orphans = mp3s.filter((f) => !made.list.some((s) => s.file === '/audio/' + f));
+check('every file in audio/ is an mp3 named after a song link', mp3s.length > 0 && orphans.length === 0, orphans.join(', '));
+// A song file carries its title, artist, album and track number, and nothing else: no lyrics, comments, account names or pictures.
+const tagsOf = (f) => {
+  const b = readFileSync('audio/' + f);
+  if (b.toString('latin1', 0, 3) !== 'ID3') return ['no ID3 tag'];
+  if (b[3] !== 3) return ['ID3 version is not 2.3'];
+  const end = 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9]);
+  const found = [];
+  for (let i = 10; i + 10 <= end && b[i]; i += 10 + b.readUInt32BE(i + 4)) found.push(b.toString('latin1', i, i + 4));
+  if (b.toString('latin1', b.length - 128, b.length - 125) === 'TAG') found.push('ID3v1');
+  return found;
+};
+const badTags = mp3s.map((f) => [f, tagsOf(f)]).filter(([, t]) => !t.includes('TIT2') || !t.includes('TPE1') || t.some((x) => !['TIT2', 'TPE1', 'TALB', 'TRCK'].includes(x))).map(([f, t]) => f + ' (' + t.join(' ') + ')');
+check('song files carry only title, artist, album and track number', badTags.length === 0, badTags.join(', '));
+const plist = playlist(made.list);
+check('full-song twins point at each other, one on each side', plist.filter((s) => s.twin).length >= 2 && plist.filter((s) => s.twin).every((s) => { const t = plist.find((x) => x.title === s.twin); return t && t.twin === s.title && !!t.fractured !== !!s.fractured; }), plist.filter((s) => s.twin && (plist.find((x) => x.title === s.twin) || {}).twin !== s.title).map((s) => s.title).join(', '));
+check('every song page with a full file has a download button', made.list.every((s) => !s.file || made.files['s/' + s.slug + '.html'].includes('href="' + s.file + '" download="Reality Bends - ')));
 check('no song page without a song', extra.length === 0, extra.join(', '));
 const slugs = Object.keys(made.links);
 check('every song has a link', made.list.length > 0 && made.list.every((s) => s.slug));

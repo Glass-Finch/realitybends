@@ -184,7 +184,9 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 
 - Loading worlds.
 - The catalog did not load. Refresh the page, or hear everything on Spotify.
-- That preview did not load. Hear it on Spotify.
+- That song did not load. Hear it on Spotify.
+- Play the album (the button on an album; it says Play preview if we have no full songs for it)
+- Download the song (on every song page that has a full file)
 - That email does not look right. Check it and send again.
 - Sending.
 - Signal received. You are in the party.
