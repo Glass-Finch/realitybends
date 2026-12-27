@@ -7,22 +7,21 @@ What we still need, who can answer it and which issue it blocks. When a question
 These are in the order the site needs them. The first five are what stands between today and a finished site.
 
 1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
-2. **Releases not on Spotify.** Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror were in your draft and not on your Spotify on December 26th, 2026. Are they out somewhere else, or still coming? Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
-3. **The last full songs.** Nearly every song on the site plays in full now. No finished file was found for The Observer (Fractured) or The Fracture That Feels Like Home 0. Destiny Player 1 and Destiny Player One use the same file; is that right? And under what terms may people share the music?
+2. **Releases not on Spotify.** First Reality, Glitch in the Mainframe and Blood in the Mirror are not on your Spotify. Are they still coming? Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
+3. **The last full songs.** The files we have for The Milenko Mirror and Infinite Dawn are not the versions on Spotify, so those two play as previews. Can you send the released ones? The Fracture That Feels Like Home (OG) and The Fracture That Feels Like Home 0 are the same recording, and so are Destiny Player 1 and Destiny Player One; should each be one song? And under what terms may people share the music?
 4. **Taglines.** One line each for The Fractured Carnival, Resonance Saga and Fractured Destinies. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
 5. **Store.** The address of the store, and which artifact goes with which album. Blocks [#9](https://github.com/Glass-Finch/realitybends/issues/9).
 6. **Other apps.** Your Apple Music artist address, and YouTube links for the albums if you want them. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
-7. **Videos.** The list of videos for the page. Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
-8. **Reaching you.** Do you want a booking or contact address shown?
-9. **About you.** Anything about your life you want on the site, or kept off it? By default it says nothing beyond your name, your music and the bio.
+7. **Videos.** The site lists the music videos named in your website brief, and no lyric videos. If any other video on your channel is a real music video, which one? Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
+8. **The joint songs.** Merry Fucking Makimas and The Immaculate Navel: Prom Night Apocalypse are named in the Co-op list with no release found for either. Do they stay?
+9. **Reaching you.** Do you want a booking or contact address shown?
+10. **About you.** Anything about your life you want on the site, or kept off it? By default it says nothing beyond your name, your music and the bio.
 
 ## For Maki
 
 1. **Domain.** Does this get its own domain, or stay on the Vercel address? Blocks [#13](https://github.com/Glass-Finch/realitybends/issues/13).
-2. **I Found You in the Static.** Kairo has the full song. It is a joint song, so may the whole thing play and be downloaded here?
-3. **The joint songs.** Links for the five that are not on Kairo's Spotify, so they can play from the Co-op list. Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
-4. **Your footer links.** [#14](https://github.com/Glass-Finch/realitybends/issues/14) says your site and social links go at the bottom of this page. Which ones, on his site?
-5. **The repo's website field.** It can only be set in GitHub's settings by you: paste https://realitybends.vercel.app into the About box.
+2. **Your footer links.** [#14](https://github.com/Glass-Finch/realitybends/issues/14) says your site and social links go at the bottom of this page. Which ones, on his site?
+3. **The repo's website field.** It can only be set in GitHub's settings by you: paste https://realitybends.vercel.app into the About box.
 
 ## Needs a person with a phone
 

@@ -173,7 +173,7 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 
 /* Worlds: covers hung like posters */
 .world-grid{display:grid;gap:var(--gap);grid-template-columns:repeat(2,1fr);margin:1.5rem 0}
-@media (min-width:48rem){.world-grid{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:48rem){.world-grid{grid-template-columns:repeat(4,1fr)}}
 .world{--c:var(--accent);position:relative;display:block;width:100%;padding:8px 8px 0;border:0;background:linear-gradient(180deg,var(--raise),var(--surface));color:var(--ink);cursor:pointer;text-align:left;font:inherit;outline-offset:4px;box-shadow:inset 0 0 0 2px var(--gold-lo),0 14px 30px -18px #000;transition:transform .2s}
 .world:nth-child(odd){transform:rotate(-1.2deg)}
 .world:nth-child(even){transform:rotate(1deg)}

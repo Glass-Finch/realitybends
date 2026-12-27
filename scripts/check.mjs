@@ -36,7 +36,7 @@ check('title is 30 to 65 characters', (() => { const t = (html.match(/<title>([^
 check('description is 120 to 200 characters', (() => { const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''; return d.length >= 120 && d.length <= 200; })());
 check('exactly one h1', (html.match(/<h1[ >]/g) || []).length === 1);
 check('share image has size, alt text and a large-card tag', /og:image:width/.test(html) && /og:image:alt/.test(html) && /twitter:image/.test(html));
-check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, JSON.parse(read('data/catalog.json')), JSON.parse(read('data/links.json'))) === html; } catch (e) { return false; } })());
+check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, JSON.parse(read('data/catalog.json')), JSON.parse(read('data/links.json')), JSON.parse(read('data/videos.json'))) === html; } catch (e) { return false; } })());
 check('has a canonical link', /<link rel="canonical" href="https:\/\/[^"]+"/.test(html));
 check('has a share image', /property="og:image" content="https:\/\/[^"]+"/.test(html));
 check('has one <h1>', (html.match(/<h1[\s>]/g) || []).length === 1);
@@ -95,6 +95,7 @@ if (c) {
   check('every release has a Spotify link', rel.every((r) => /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify)));
   check('every cover comes from Spotify', rel.every((r) => /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover)));
   check('every preview comes from Spotify', rel.every((r) => /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview)));
+  check('every track preview comes from Spotify', c.worlds.every((w) => w.tracks.every((t, i) => t.n === i + 1 && (!t.preview || /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(t.preview)))));
   const wid = c.worlds.map((w) => w.id);
   check('world ids are unique and the Carnival door resolves', new Set(wid).size === wid.length && wid.includes('fractured-carnival') && html.includes('#world-fractured-carnival'));
   check('every world has an era color', c.worlds.every((w) => /^#[0-9A-F]{6}$/i.test(w.era)));
@@ -141,6 +142,11 @@ const tagsOf = (f) => {
 };
 const badTags = mp3s.map((f) => [f, tagsOf(f)]).filter(([, t]) => !t.includes('TIT2') || !t.includes('TPE1') || t.some((x) => !['TIT2', 'TPE1', 'TALB', 'TRCK'].includes(x))).map(([f, t]) => f + ' (' + t.join(' ') + ')');
 check('song files carry only title, artist, album and track number', badTags.length === 0, badTags.join(', '));
+const vids = JSON.parse(read('data/videos.json'));
+const vidList = [...Object.values(vids.songs), ...vids.more.map((x) => x.id)];
+check('every video is a YouTube id and every video link is a song', vidList.every((id) => /^[\w-]{11}$/.test(id)) && Object.keys(vids.songs).every((k) => made.links[k]), Object.keys(vids.songs).filter((k) => !made.links[k]).join(', '));
+check('no video is listed twice on the home page or shown there and on a song', new Set(vids.more.map((x) => x.id)).size === vids.more.length && vids.more.every((x) => !Object.values(vids.songs).includes(x.id)));
+check('a link that moved still opens a song', (v.redirects || []).every((r) => made.links[r.destination.slice(1)] && !made.links[r.source.slice(1)]) && (v.redirects || []).some((r) => r.source === '/observer-fractured'));
 const plist = playlist(made.list);
 check('full-song twins point at each other, one on each side', plist.filter((s) => s.twin).length >= 2 && plist.filter((s) => s.twin).every((s) => { const t = plist.find((x) => x.title === s.twin); return t && t.twin === s.title && !!t.fractured !== !!s.fractured; }), plist.filter((s) => s.twin && (plist.find((x) => x.title === s.twin) || {}).twin !== s.title).map((s) => s.title).join(', '));
 check('every song page with a full file has a download button', made.list.every((s) => !s.file || made.files['s/' + s.slug + '.html'].includes('href="' + s.file + '" download="Reality Bends - ')));

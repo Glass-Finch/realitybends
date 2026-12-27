@@ -74,7 +74,7 @@ As the Listener, I want the full song or album in the app I already use.
 ### 5. Find the saga a song belongs to
 As the Listener, I want the albums laid out as worlds, so I can see what else is in the story.
 - Served by: World select and the quest log.
-- Done when: all five albums and EPs on his Spotify are tiles; a tile opens its full tracklist in order; the page tint follows the world.
+- Done when: all seven albums and EPs on his Spotify are tiles; a tile opens its full tracklist in order; the page tint follows the world.
 - Status: Built.
 
 ### 6. Walk into the Carnival

@@ -150,6 +150,8 @@
     c.worlds.forEach((w) => w.tracks.forEach((t) => { if (t.fractured) bSides.add(key(t.title)); }));
     c.worlds.forEach((w) => { worldByTitle[key(w.title)] = w; });
     c.singles.forEach((s) => { playableByTitle[key(s.title)] = asTrack(s); });
+    // A track with no full song can carry its own Spotify preview.
+    c.worlds.forEach((w) => w.tracks.forEach((t) => { if (t.preview) playableByTitle[key(t.title)] = asTrack({ ...t, cover: w.cover, spotify: w.spotify }); }));
     Object.entries(full).forEach(([k, s]) => {
       playableByTitle[k] = s;
       if (s.fractured) bSides.add(k);

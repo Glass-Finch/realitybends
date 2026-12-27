@@ -1,5 +1,12 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/observer-fractured",
+      "destination": "/observed",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/:link([a-z0-9-]+)",

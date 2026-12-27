@@ -1,5 +1,5 @@
 {
- "note": "Releases, links, covers and previews are from Kairo's Spotify profile, checked December 26th, 2026. Tracklists are from his archive of November 30th, 2026.",
+ "note": "Releases, links, covers, previews and tracklists were checked against Kairo's Spotify profile on December 26th, 2026.",
  "worlds": [
   {
    "title": "Parallax",
@@ -110,12 +110,11 @@
     },
     {
      "n": 5,
-     "title": "The Observed",
-     "twin": "The Observer"
+     "title": "Echo Chamber"
     },
     {
      "n": 6,
-     "title": "The Observer (Fractured)",
+     "title": "The Observed",
      "twin": "The Observer"
     },
     {
@@ -201,7 +200,8 @@
     },
     {
      "n": 9,
-     "title": "The Milenko Mirror"
+     "title": "The Milenko Mirror",
+     "preview": "https://p.scdn.co/mp3-preview/bd057b1e560bd4c6434fd0d813c1d528f3bbcb14"
     },
     {
      "n": 10,
@@ -273,6 +273,143 @@
    ]
   },
   {
+   "title": "Unknown",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
+   "preview": "https://p.scdn.co/mp3-preview/d90b03ecdcbb3a90178af3b4465fd192653a84c9",
+   "id": "unknown",
+   "era": "#FF65B8",
+   "saga": "",
+   "tagline": "Question the rules. Break the pattern. Discover who you are beyond the identity you inherited.",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Unknown",
+     "twin": "Unknown (Fractured Version)"
+    },
+    {
+     "n": 2,
+     "title": "Unknown (Fractured Version)",
+     "twin": "Unknown",
+     "fractured": true
+    },
+    {
+     "n": 3,
+     "title": "Reality Isn't Fixed"
+    },
+    {
+     "n": 4,
+     "title": "Tunnel Vision"
+    },
+    {
+     "n": 5,
+     "title": "Red Pill"
+    },
+    {
+     "n": 6,
+     "title": "Wake Up"
+    },
+    {
+     "n": 7,
+     "title": "Keep Moving"
+    },
+    {
+     "n": 8,
+     "title": "Unbreakable"
+    },
+    {
+     "n": 9,
+     "title": "Group 7"
+    },
+    {
+     "n": 10,
+     "title": "Gravity"
+    },
+    {
+     "n": 11,
+     "title": "Fractured Timeline",
+     "twin": "Fractured Timeline (Fractured Version)"
+    },
+    {
+     "n": 12,
+     "title": "Fractured Timeline (Fractured Version)",
+     "twin": "Fractured Timeline",
+     "fractured": true
+    },
+    {
+     "n": 13,
+     "title": "Neon Souls"
+    },
+    {
+     "n": 14,
+     "title": "Beyond the Veil"
+    },
+    {
+     "n": 15,
+     "title": "Singularity"
+    },
+    {
+     "n": 16,
+     "title": "Infinite"
+    }
+   ]
+  },
+  {
+   "title": "Luminous Paradox",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV",
+   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
+   "preview": "https://p.scdn.co/mp3-preview/aabe5baaad2d5be4b834d2d44aa61ff51372b929",
+   "id": "luminous-paradox",
+   "era": "#32EBD0",
+   "saga": "",
+   "tagline": "Somewhere between a neon dream and a digital heartbeat, something begins to feel human.",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Electric Reverie"
+    },
+    {
+     "n": 2,
+     "title": "Neon Alchemy"
+    },
+    {
+     "n": 3,
+     "title": "Quantum Whispers"
+    },
+    {
+     "n": 4,
+     "title": "Fractal Mirage"
+    },
+    {
+     "n": 5,
+     "title": "Celestial Echo"
+    },
+    {
+     "n": 6,
+     "title": "Astral Crucible"
+    },
+    {
+     "n": 7,
+     "title": "Veil of Echoes"
+    },
+    {
+     "n": 8,
+     "title": "Chrome Serpent"
+    },
+    {
+     "n": 9,
+     "title": "Hologram Heart"
+    },
+    {
+     "n": 10,
+     "title": "Infinite Dawn",
+     "preview": "https://p.scdn.co/mp3-preview/30c89865b15e26363a40af01eca038adf0576c5f"
+    }
+   ]
+  },
+  {
    "title": "Fractured Destinies",
    "type": "EP",
    "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
@@ -294,16 +431,19 @@
     },
     {
      "n": 3,
-     "title": "Destiny Player One (Fractured)", "fractured": true,
+     "title": "Destiny Player One (Fractured)",
+     "fractured": true,
      "twin": "Destiny Player One"
     },
     {
      "n": 4,
-     "title": "Destiny Player One (Fractured 2)", "fractured": true
+     "title": "Destiny Player One (Fractured 2)",
+     "fractured": true
     },
     {
      "n": 5,
-     "title": "Destiny Player One (Fractured 3)", "fractured": true
+     "title": "Destiny Player One (Fractured 3)",
+     "fractured": true
     },
     {
      "n": 6,
