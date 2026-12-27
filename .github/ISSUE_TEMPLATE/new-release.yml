@@ -39,3 +39,15 @@ body:
         - [ ] Its cover loads and its preview plays
         - [ ] If it has a twin, the Glitch switch flips between them
         - [ ] `docs/CATALOG.md` is updated
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: How we will know it works. Every issue names its tests before any work starts.
+      value: |
+        - [ ] `npm run pages` was run, and `npm test` passes: catalog, pairs, song page and short link checks
+        - [ ] Page checks and Automatic review pass on the pull request
+        - [ ] After merge the smoke test opens the new short link on the live site
+        - [ ] The preview and the Glitch twin were tapped on a phone
+    validations:
+      required: true
