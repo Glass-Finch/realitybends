@@ -1,0 +1,13 @@
+{
+  "name": "realitybends",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Reality Bends site: Kairo Sol, Player One. Plain files, no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

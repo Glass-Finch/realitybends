@@ -28,13 +28,25 @@
     }
   });
 
+  /* The mirror: what the page calls things on each side of the fracture. */
+  const SIDES = {
+    'tl': ['1221-A', '1221-B'],
+    'obs': ['The Observer is online', 'You are The Observed'],
+    'sheet-tag': ['Player 1', 'Player 1, mirrored'],
+    'sheet-class': ['Player One', 'Parallel Self']
+  };
+  const setSide = (frac) => {
+    root.classList.toggle('fractured', frac);
+    Object.entries(SIDES).forEach(([id, words]) => { $(id).textContent = words[frac ? 1 : 0]; });
+  };
+
   const load = (track, opts = {}) => {
     const k = key(track.title);
     const nearEnd = audio.ended || (audio.duration && audio.currentTime >= audio.duration - 1.5);
     const was = nearEnd ? 0 : audio.currentTime, wasPlaying = !audio.paused;
     now = track;
     const frac = isFrac(track);
-    root.classList.toggle('fractured', frac);
+    setSide(frac);
     if (worldByTitle[k]) root.style.setProperty('--era', worldByTitle[k].era);
     $('hud-side').textContent = frac ? 'Fractured' : 'Now playing';
     $('hud-title').textContent = track.title;
@@ -177,6 +189,21 @@
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+
+  /* ---------- The clock and the loop ---------- */
+  // 12:21 is his number. The clock runs forward on the A-side and backward once the timeline fractures.
+  let ticks = 12 * 3600 + 21 * 60, loops = 1;
+  const two = (n) => String(n).padStart(2, '0');
+  setInterval(() => {
+    ticks = (ticks + (root.classList.contains('fractured') ? -1 : 1) + 86400) % 86400;
+    $('clock').textContent = two(Math.floor(ticks / 3600)) + ':' + two(Math.floor(ticks / 60) % 60) + ':' + two(ticks % 60);
+  }, 1000);
+  $('loop').addEventListener('click', () => {
+    loops += 1;
+    $('loopn').textContent = 'Loop ' + loops;
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    start.focus({ preventScroll: true });
+  });
 
   /* ---------- The ticket ---------- */
   const ticket = $('ticket'), room = $('room');

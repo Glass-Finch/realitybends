@@ -39,7 +39,7 @@
   <div class="wrap title-grid">
     <div class="title-copy">
       <p class="hud-label">A Kairo Sol campaign</p>
-      <h1 id="hero-h" class="logo">Reality Bends</h1>
+      <h1 id="hero-h" class="logo" data-text="Reality Bends">Reality Bends</h1>
       <p class="lede">What if the life you are standing in is only the A&#8209;side?</p>
       <p>I'm Kairo Sol. Inside the music, I'm Player One. I build songs and worlds out of the shit that keeps me staring at the ceiling at 3 AM: consciousness, physics, love across broken timelines, who watches back from the mirror, and the occasional joke so stupid the only honest move was scoring it like the end of the universe.</p>
       <p class="start-row">
@@ -48,15 +48,16 @@
         <a class="btn ghost" href="#world-fractured-carnival">Enter the Carnival</a>
       </p>
       <p class="hint">Press start, then hit Glitch on the bar at the bottom to hear the timeline fracture.</p>
+      <p class="sys" aria-hidden="true"><span>Signal acquired</span><span>Timeline <b id="tl">1221-A</b></span><span>Clock <b id="clock">12:21:00</b></span><span id="loopn">Loop 1</span><span id="obs">The Observer is online</span></p>
     </div>
 
     <aside class="panel sheet" aria-label="Character sheet">
       <img class="portrait" src="img/kairo/paint-selfie.webp" width="640" height="852" alt="Kairo Sol smiling at the camera in a backwards cap and a paint-spattered hoodie." fetchpriority="high">
       <div class="sheet-body">
-        <p class="hud-label">Player 1</p>
+        <p class="hud-label" id="sheet-tag">Player 1</p>
         <p class="name">Kairo Sol</p>
         <dl class="stats">
-          <div><dt>Class</dt><dd>Player One</dd></div>
+          <div><dt>Class</dt><dd id="sheet-class">Player One</dd></div>
           <div><dt>Questions asked</dt><dd><span class="bar v100"></span><span class="num">MAX</span></dd></div>
           <div><dt>Polite answers accepted</dt><dd><span class="bar v3"></span><span class="num">0</span></dd></div>
           <div><dt>Timelines fractured</dt><dd><span class="bar v78"></span><span class="num">and counting</span></dd></div>
@@ -167,12 +168,15 @@
 
 </main>
 
+<svg class="pulse" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 H220 l12 -22 l14 44 l12 -36 l10 14 H330 l10 -8 l10 8 H600"/></svg>
+
 <footer class="foot">
   <div class="wrap">
     <p class="continue">Continue?</p>
     <p>You reached the bottom of the page, or at least the bottom of this branch. Somewhere on a parallel tab, another version of you clicked a different track first and ended up in the Carnival. Glad we crossed paths in this one.</p>
     <p class="big">Reality isn't fixed. Keep moving.</p>
     <p class="thump">THUMP... THUMP...</p>
+    <p><button type="button" id="loop" class="btn ghost">Run the loop again</button></p>
     <p><button type="button" id="ticket" class="ticket" aria-expanded="false" aria-controls="room">ADMIT ONE: #017</button></p>
     <div id="room" class="room" hidden>
       <p class="hud-label">Secret level found</p>

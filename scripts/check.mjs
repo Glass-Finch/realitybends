@@ -1,0 +1,118 @@
+// Pre-merge checks. No dependencies: run with `npm test` or `node scripts/check.mjs`.
+// Every check here can fail, and each one guards a rule written down in docs/QA.md.
+import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { join, extname } from 'node:path';
+
+const fails = [];
+const ok = [];
+const check = (name, pass, detail = '') => (pass ? ok : fails).push(name + (pass || !detail ? '' : ': ' + detail));
+const read = (p) => readFileSync(p, 'utf8');
+
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+  if (['.git', 'node_modules'].includes(d.name)) return [];
+  const p = join(dir, d.name);
+  return d.isDirectory() ? walk(p) : [p];
+});
+const files = walk('.');
+const TEXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.md', '.txt', '.xml', '.yml']);
+const textFiles = files.filter((f) => TEXT.has(extname(f)));
+
+// 1. House rules for words
+const EM = String.fromCharCode(0x2014);
+const emDash = textFiles.filter((f) => read(f).includes(EM));
+check('no em dashes in any text file', emDash.length === 0, emDash.join(', '));
+const WRONG = ['C', 'a', 'i', 'r', 'o'].join('');
+const cairo = textFiles.filter((f) => new RegExp('\\b' + WRONG + '\\b').test(read(f)));
+check('the name is spelled Kairo', cairo.length === 0, cairo.join(', '));
+
+// 2. The page
+const html = read('index.html');
+check('page is indexable (no noindex)', !/noindex/i.test(html));
+check('has one <title>', (html.match(/<title>/g) || []).length === 1);
+check('has a meta description', /<meta name="description" content="[^"]{50,}"/.test(html));
+check('has a canonical link', /<link rel="canonical" href="https:\/\/[^"]+"/.test(html));
+check('has a share image', /property="og:image" content="https:\/\/[^"]+"/.test(html));
+check('has one <h1>', (html.match(/<h1[\s>]/g) || []).length === 1);
+check('no inline style attributes (CSP)', !/\sstyle="/.test(html));
+const scripts = [...html.matchAll(/<script([^>]*)>/g)].map((m) => m[1]);
+check('no inline scripts except structured data (CSP)', scripts.every((a) => /src=/.test(a) || /application\/ld\+json/.test(a)));
+check('no script, style or font from another host', !/<(script|link)[^>]+(src|href)="https?:\/\/(?!realitybends\.vercel\.app)/.test(html.replace(/<link rel="canonical"[^>]*>/, '')));
+
+let ld = null;
+try { ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); } catch { /* reported below */ }
+check('structured data parses and names the artist', !!ld && ld['@type'] === 'MusicGroup' && ld.name === 'Reality Bends' && Array.isArray(ld.sameAs) && ld.sameAs.length >= 4);
+
+const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+const staticImgs = imgs.filter((t) => /\ssrc="/.test(t));
+check('every image has alt text', staticImgs.every((t) => /\salt="[^"]{8,}"/.test(t)), staticImgs.filter((t) => !/\salt="[^"]{8,}"/.test(t)).join(' '));
+check('every image has width and height', staticImgs.every((t) => /\swidth="\d+"/.test(t) && /\sheight="\d+"/.test(t)));
+const srcs = staticImgs.map((t) => t.match(/\ssrc="([^"]+)"/)[1]);
+const missing = srcs.filter((s) => !existsSync(s));
+check('every image file exists', missing.length === 0, missing.join(', '));
+const photos = readdirSync('img/kairo').filter((f) => f.endsWith('.webp'));
+const unused = photos.filter((f) => !html.includes('img/kairo/' + f));
+check('every photo in img/kairo is on the page', unused.length === 0, unused.join(', '));
+const heavy = files.filter((f) => f.startsWith('img') && statSync(f).size > 220 * 1024);
+check('no image over 220 KB', heavy.length === 0, heavy.join(', '));
+
+const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+check('no duplicate ids', new Set(ids).size === ids.length);
+const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]).filter((a) => !a.startsWith('world-'));
+check('every in-page link has a target', anchors.every((a) => ids.includes(a)), anchors.filter((a) => !ids.includes(a)).join(', '));
+const labelled = [...html.matchAll(/<input[^>]*\sid="([^"]+)"[^>]*>/g)].map((m) => m[1]).filter((id) => id !== 'seek');
+check('every form field has a label', labelled.every((id) => html.includes('for="' + id + '"')));
+check('the seek bar has an accessible name', /id="seek"[^>]*aria-label=/.test(html));
+check('Instagram is realitybends1221', html.includes('instagram.com/realitybends1221'));
+
+// 3. The stylesheet
+const css = read('css/site.css');
+const fonts = [...css.matchAll(/url\("\.\.\/(fonts\/[^"]+)"\)/g)].map((m) => m[1]);
+check('every font file exists and is self-hosted', fonts.length >= 2 && fonts.every((f) => existsSync(f)), fonts.join(', '));
+check('reduced motion is respected', /prefers-reduced-motion:\s*reduce/.test(css));
+check('focus is visible', /:focus-visible\{[^}]*outline/.test(css));
+check('the Glitch label stays on phones', !/max-width:\s*(2[3-9]|[3-9]\d)rem\)\{[^@]*\.glitch-label\{display:none/.test(css));
+
+// 4. The catalog
+let c = null;
+try { c = JSON.parse(read('data/catalog.json')); } catch { /* reported below */ }
+check('catalog parses', !!c);
+if (c) {
+  const rel = [...c.worlds, ...c.singles];
+  check('catalog has 5 worlds and at least 15 singles', c.worlds.length === 5 && c.singles.length >= 15);
+  check('every release has a Spotify link', rel.every((r) => /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify)));
+  check('every cover comes from Spotify', rel.every((r) => /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover)));
+  check('every preview comes from Spotify', rel.every((r) => /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview)));
+  const wid = c.worlds.map((w) => w.id);
+  check('world ids are unique and the Carnival door resolves', new Set(wid).size === wid.length && wid.includes('fractured-carnival') && html.includes('#world-fractured-carnival'));
+  check('every world has an era color', c.worlds.every((w) => /^#[0-9A-F]{6}$/i.test(w.era)));
+  const titles = new Set(rel.map((r) => r.title.toLowerCase()));
+  const sides = c.pairs.flatMap((p) => [p.a, p.b]);
+  check('every Glitch pair points at a real release', sides.every((s) => titles.has(s.title.toLowerCase())), sides.filter((s) => !titles.has(s.title.toLowerCase())).map((s) => s.title).join(', '));
+  check('no title is both an A-side and a B-side', c.pairs.every((p) => !c.pairs.some((q) => q.a.title === p.b.title)));
+  const plays = [...html.matchAll(/data-play="([^"]+)"/g)].map((m) => m[1].toLowerCase());
+  check('every song button on the page is in the catalog', plays.every((t) => c.singles.some((s) => s.title.toLowerCase() === t)));
+}
+
+// 5. The player script
+const js = read('js/site.js');
+check('fractured mode comes from the pairs list, not the title', /bSides\.has\(/.test(js) && !/\/fractured\/i\.test\(t\.title\)/.test(js));
+check('no secret key in the page script', !/service_role|sb_secret_|-----BEGIN/.test(js));
+check('sign-up only inserts', (js.match(/method:\s*'(\w+)'/g) || []).every((m) => /POST/.test(m)));
+check('no alert, confirm or console.log', !/\b(alert|confirm|console\.log)\(/.test(js));
+
+// 6. Headers and crawlers
+const v = JSON.parse(read('vercel.json'));
+const csp = v.headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
+check('CSP keeps scripts and styles to this site', /script-src 'self';/.test(csp) && /style-src 'self';/.test(csp) && !/unsafe-inline|unsafe-eval/.test(csp));
+check('CSP allows Spotify covers and previews', csp.includes('img-src') && csp.includes('https://i.scdn.co') && csp.includes('https://p.scdn.co'));
+check('CSP allows the sign-up host only', /connect-src 'self' https:\/\/\w+\.supabase\.co;/.test(csp));
+check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
+check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
+
+console.log(ok.map((n) => '  pass  ' + n).join('\n'));
+if (fails.length) {
+  console.error('\n' + fails.map((n) => '  FAIL  ' + n).join('\n'));
+  console.error('\n' + fails.length + ' failed, ' + ok.length + ' passed');
+  process.exit(1);
+}
+console.log('\n' + ok.length + ' passed');

@@ -1,0 +1,25 @@
+name: Post-Deployment Smoke Tests
+
+# Vercel sends deployment_status events to GitHub when a deployment finishes.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+jobs:
+  smoke-tests:
+    name: Smoke Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'Production')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Smoke test the live site
+        run: npm run test:smoke
