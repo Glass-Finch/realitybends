@@ -4,6 +4,20 @@ Who shows up at realitybends.vercel.app, what they came for, and where the page 
 
 The rule for all of them: sound is one tap away from anywhere, because the bottom bar never leaves.
 
+## Where the work is right now
+
+The site is not finished until Kairo's actual music is on it, properly. These five come before any new feature, in this order. The rule is in `CLAUDE.md` under "What comes first".
+
+| # | What | Where it stands on Saturday, December 26th, 2026 |
+| --- | --- | --- |
+| 1 | **His music, in full** | 61 songs play in full and can be downloaded. Three are still open: see [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). |
+| 2 | **His lyrics** | No song has lyrics yet. Each one is a file in `data/songs/`. Waiting on Kairo. |
+| 3 | **The right links** | Spotify, YouTube, TikTok and Instagram are in. Apple Music and a store are waiting on Kairo. |
+| 4 | **His graphics** | Thirteen paintings and nine photos are on the page. Anything custom he wants made is his to ask for. |
+| 5 | **A pass on a real phone** | Not done. Steps are in [QA.md](QA.md). |
+
+New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no for now.
+
 Status is as of Saturday, December 26th, 2026. **Built** means it is on the live page. **Needs a phone** means it is built and has not been tapped through on a real device yet. **Waiting** names what it is waiting on.
 
 ## The people
@@ -128,6 +142,24 @@ As a reader of Maki's book, or anyone sent a link, I want to land on that one so
 - Served by: the song pages in `s/` and the short links in `data/links.json`.
 - Done when: every song has a link of one or two words; the page shows art, a preview, where to hear it, its twin and share links; lyrics, story and video appear when Kairo adds them; a link never changes.
 - Status: Built. Lyrics, stories and videos are waiting on Kairo.
+
+### 20. Hear the whole song, and keep it
+As a fan, I want the full song, not a clip, and I want to take it with me.
+- Served by: the MP3s in `audio/`, the player bar, and the download on each song page.
+- Done when: every song Kairo has a finished file for plays in full from the page and can be downloaded from its own page.
+- Status: Built for 61 songs. Three are open in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). Needs a phone.
+
+### 21. Never be asked to make an account
+As anyone, I want to listen, read and wander without signing up for anything.
+- Served by: the whole site. Nothing sits behind a login. The only thing kept on a server is an email address someone chose to give the list.
+- Done when: there is no sign-in, no password and no profile anywhere; a player number, progress and doors opened live in the visitor's own browser; `npm test` fails if a login is wired in.
+- Status: Built, and held by a check. Ruled by Maki on Saturday, December 26th, 2026.
+
+### 22. Keep the ideas without building them yet
+As Kairo, I want somewhere to put every wild idea so it is not lost while the real site gets finished.
+- Served by: [WISHLIST.md](WISHLIST.md).
+- Done when: every idea raised has a row saying what it would need; nothing on it is built ahead of the five things above.
+- Status: Built. Six ideas on it.
 
 ### 14. Use it without a mouse, without sight, or without motion
 As someone on a keyboard, a screen reader or with motion turned off, I want everything the page does.
