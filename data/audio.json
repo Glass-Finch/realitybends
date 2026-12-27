@@ -524,6 +524,12 @@
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U"
  },
  {
+  "title": "I Found You in the Static",
+  "src": "/audio/static.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e02f0fdba8efc6935d815289a32",
+  "spotify": "https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp"
+ },
+ {
   "title": "The Carnival Awakens",
   "src": "/audio/carnival-awakens.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02cf428dcfb95fed9954c7e73f",

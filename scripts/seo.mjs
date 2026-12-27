@@ -44,7 +44,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->', '  <ul class="links">',
     // A video whose song is here opens the song page. The rest open on YouTube.
     ...Object.entries(videos.songs || {}).filter(([, id], i, a) => a.findIndex((x) => x[1] === id) === i).map(([slug]) => '    <li><a href="/' + slug + '">' + esc(links[slug]) + '</a></li>'),
-    ...videos.more.map((v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener">' + esc(v.title) + '</a></li>'), '  </ul>', '  <!-- videos:end -->'].join('\n');
+    ...videos.more.map((v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener">' + esc(v.title + (v.with ? ' with ' + v.with : '')) + '</a></li>'), '  </ul>', '  <!-- videos:end -->'].join('\n');
   if (!/<!-- videos:start[\s\S]*?<!-- videos:end -->/.test(html)) throw new Error('videos markers not found');
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
     .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list)
