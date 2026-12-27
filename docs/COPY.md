@@ -172,14 +172,16 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Wear your reality
 - Most artist merch just asks you to be a walking billboard for somebody else's name. Fuck that. Pick the artifact from the timeline you actually lived through.
 - ◆
-- The Destiny hoodie
+- Destiny Player One Hoodie
 - Fractured Destinies
 - ∞
-- The infinity-and-heartbeat coin
+- Parallax Tee (the infinity-and-heartbeat coin was here; the store does not have one yet)
 - Parallax
 - ★
-- The red-and-gold Admit One pin
+- Admit One: Eternity Pin
 - The Fractured Carnival
+- See it in the store (on each)
+- Shop this world (on each world)
 - Open the store
 - What is on the shelf changes, so look inside for what you can get today. †
 
