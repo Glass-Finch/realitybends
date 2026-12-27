@@ -56,9 +56,9 @@ When the site moves to its own domain, the part after the slash stays the same.
 | The Timeline Remembers (Fractured) | realitybends.vercel.app/timeline-remembers-fractured | Fractured |
 | Destiny | realitybends.vercel.app/destiny | A-side |
 | Destiny Player One | realitybends.vercel.app/destiny-player | A-side |
-| Destiny Player One (Fractured) | realitybends.vercel.app/destiny-player-fractured | A-side |
-| Destiny Player One (Fractured 2) | realitybends.vercel.app/destiny-player-fractured-2 | A-side |
-| Destiny Player One (Fractured 3) | realitybends.vercel.app/destiny-player-fractured-3 | A-side |
+| Destiny Player One (Fractured) | realitybends.vercel.app/destiny-player-fractured | Fractured |
+| Destiny Player One (Fractured 2) | realitybends.vercel.app/destiny-player-fractured-2 | Fractured |
+| Destiny Player One (Fractured 3) | realitybends.vercel.app/destiny-player-fractured-3 | Fractured |
 | Player One: Beyond the Grid | realitybends.vercel.app/player-one | A-side |
 | I Found You in the Static | realitybends.vercel.app/static | A-side |
 | The Carnival Awakens | realitybends.vercel.app/carnival-awakens | A-side |

@@ -32,7 +32,7 @@ Read these, in this order, before you change anything: `CLAUDE.md` for the rules
 
 ## How a change ships
 
-Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list and the list of tests for you. Every issue names its tests before any work starts: which automatic checks cover it, and what a person has to tap or read back. Make a branch. Make the change. Run `npm test`, which runs 62 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
+Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list and the list of tests for you. Every issue names its tests before any work starts: which automatic checks cover it, and what a person has to tap or read back. Make a branch. Make the change. Run `npm test`, which runs 66 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
 
 ## What runs by itself
 
@@ -76,7 +76,7 @@ Something new and strange. Ask him what he sees, sketch it in words back to him,
 
 The security header stays strict: no inline scripts, no inline styles, no code loaded from another website (download a library into the repository if you need one). No trackers or analytics. The only outside things the page loads are his covers and previews from Spotify. Sound never plays before a tap. Every picture is described, every control works by keyboard and by screen reader, motion can be turned off, and it works on a phone. The public key in `js/site.js` can add a sign-up and can read nothing; never put any other key, password or token in the repository. Never weaken a check to make it pass; if a check is wrong for what Kairo wants now, change the check on purpose and say so in the pull request.
 
-House habits, not walls: no em dashes; his name is spelled Kairo; his Instagram is realitybends1221; do not describe how the music or art was made unless he asks; Fractured mode is decided by the `pairs` list and never by the word "Fractured" in a title, because two of his regular albums have that word in their names; write things once and reuse them.
+House habits, not walls: no em dashes; his name is spelled Kairo; his Instagram is realitybends1221; do not describe how the music or art was made unless he asks; Fractured mode is decided by the catalog (the `pairs` list, or `"fractured": true` on a track) and never by the word "Fractured" in a title, because two of his regular albums have that word in their names; write things once and reuse them.
 
 ## What is honestly not finished
 

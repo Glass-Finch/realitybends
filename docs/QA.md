@@ -5,7 +5,7 @@ How this site gets checked before and after it ships. Pulled from the habits of 
 
 ## Where the tests are
 
-The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (62 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
+The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (66 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
 
 ## The three layers
 
@@ -23,7 +23,7 @@ Nobody has to remember any of this. GitHub does it.
 
 | When | What happens | Where to see it |
 | --- | --- | --- |
-| A pull request is opened or changed | **Page checks**: the 62 checks | The checks list on the pull request |
+| A pull request is opened or changed | **Page checks**: the 66 checks | The checks list on the pull request |
 | A pull request is opened or changed | **Automatic review**: reads the diff, fails for a missing "Closes #N", a secret key, an inline script, a tracker or a loosened security header, and leaves one comment listing what a person should look at | A comment on the pull request |
 | A pull request is opened or changed | **Labels**: tagged by what it touches (catalog, copy, photos, design, player, page, docs, automation, security) | The labels on the pull request |
 | A pull request is opened | **Preview**: Vercel builds a private copy of the site with that change | Vercel's comment on the pull request |
@@ -121,7 +121,11 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] A browser without scroll-driven animation: curtains and posters simply stay put.
 
 ### Dialogue and doors
-- [ ] Player One's lines type out once when they scroll into view, and the choices work by tap and by keyboard.
+- [ ] Player One's lines type out once when the box scrolls into view. The box does not change height and the choices do not move while it types. A tap on the box finishes the line.
+- [ ] The choices work by tap and by keyboard.
+- [ ] With Glitch on, the name tag reads Parallel Self and the pixel type is crisp, not smeared.
+- [ ] On a wide monitor the hero text lines up with the sections under it.
+- [ ] When a song with a page is playing, the bar shows Words and it opens that page.
 - [ ] A screen reader reads each line once, whole.
 - [ ] Opening a world raises the doors counter; reloading keeps the count.
 - [ ] Every painting opens full size when tapped.

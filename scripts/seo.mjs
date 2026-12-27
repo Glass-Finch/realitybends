@@ -1,11 +1,14 @@
 // Writes the parts of index.html that search engines and link previews read, from data/catalog.json,
 // so a release is typed once. Run `npm run seo` after changing the catalog. `npm test` fails if they drift.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { songs, assign, key } from './pages.mjs';
 
 const SITE = 'https://realitybends.vercel.app/';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-export function build(html, c) {
+export function build(html, c, links = {}) {
+  const all = songs(c, assign(c, links));
+  const page = (title) => { const s = all.find((x) => key(x.title) === key(title)); return s ? '/' + s.slug : null; };
   const artist = { '@id': SITE + '#artist' };
   const release = (r, type) => ({
     '@type': 'MusicAlbum', name: r.title, albumReleaseType: 'https://schema.org/' + type,
@@ -27,11 +30,15 @@ export function build(html, c) {
     ],
   };
   const ld = '<script type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>';
-  const li = (r) => '      <li><a href="' + esc(r.spotify) + '" rel="noopener">' + esc(r.title) + '</a></li>';
-  const list = ['<!-- releases:start (written by scripts/seo.mjs) -->', '<noscript>', '  <div class="wrap">',
-    '    <h2>Albums and EPs by Reality Bends</h2>', '    <ul>', ...c.worlds.map(li), '    </ul>',
-    '    <h2>Singles by Reality Bends</h2>', '    <ul>', ...c.singles.map(li), '    </ul>', '  </div>', '</noscript>',
-    '<!-- releases:end -->'].join('\n');
+  // Every song as a plain link to its own page, so no page is an orphan and a crawler needs no script to find it.
+  const li = (title) => '        <li><a href="' + page(title) + '">' + esc(title) + '</a></li>';
+  const group = (name, titles) => ['      <h3>' + esc(name) + '</h3>', '      <ul>', ...titles.filter(page).map(li), '      </ul>'];
+  const onAlbums = new Set(c.worlds.flatMap((w) => w.tracks.map((t) => key(t.title))));
+  const list = ['<!-- releases:start (written by scripts/seo.mjs) -->', '<section class="wrap" aria-labelledby="index-h">',
+    '  <details class="index">', '    <summary id="index-h">Every song, with its own page</summary>', '    <div>',
+    ...c.worlds.flatMap((w) => group(w.title, w.tracks.map((t) => t.title))),
+    ...group('Singles', c.singles.map((r) => r.title).filter((t) => !onAlbums.has(key(t)))),
+    '    </div>', '  </details>', '</section>', '<!-- releases:end -->'].join('\n');
   if (!/<script type="application\/ld\+json">[\s\S]*?<\/script>/.test(html)) throw new Error('structured data block not found');
   if (!/<!-- releases:start[\s\S]*?<!-- releases:end -->/.test(html)) throw new Error('releases markers not found');
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
@@ -40,6 +47,7 @@ export function build(html, c) {
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const html = readFileSync('index.html', 'utf8');
-  writeFileSync('index.html', build(html, JSON.parse(readFileSync('data/catalog.json', 'utf8'))));
+  const links = existsSync('data/links.json') ? JSON.parse(readFileSync('data/links.json', 'utf8')) : {};
+  writeFileSync('index.html', build(html, JSON.parse(readFileSync('data/catalog.json', 'utf8')), links));
   console.log('index.html: structured data and release list written from the catalog');
 }

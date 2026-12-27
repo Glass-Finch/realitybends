@@ -35,6 +35,7 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 | **Journal** | The bio, the character sheet, Player One in other timelines (three paintings) and in this one (five photos). |
 | **Inventory** | Three merch artifacts. No store link yet. |
 | **Join the party** | Email sign-up and the four official links. |
+| **Every song** | A fold-out list linking each song to its own page, grouped by album, so no page is an orphan. |
 | **Heartbeat and footer** | An ECG line, Continue?, Run the loop again, and the ADMIT ONE ticket. |
 | **Now playing bar** | Fixed to the bottom on every screen: cover, play, title, seek, time, Glitch, Spotify. |
 
@@ -62,6 +63,7 @@ Every song has a page at a short link off the main address, for example `/false-
 | Stage floor | spotlight | a neon grid driving away |
 | Player One, hero and dialogue face | as painted | mirrored and hue-shifted |
 | Character sheet | Player 1, class Player One | Player 1, mirrored; class Parallel Self |
+| Dialogue name tag | Player One | Parallel Self |
 | System line | Timeline 1221-A, The Observer is online | Timeline 1221-B, You are The Observed |
 | Clock | forward from 12:21:00 | backward |
 | Scanlines | off | rolling |

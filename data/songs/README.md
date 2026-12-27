@@ -22,6 +22,6 @@ One line per line.
 A blank line starts a new verse.
 ```
 
-- `video` is a YouTube link. It loads only after the visitor taps Play the video.
+- `video` must be a full YouTube address (youtu.be or youtube.com). Anything else is ignored. It loads only after the visitor taps Play the video.
 - `credit` replaces the line under the title. Leave it out and it says Reality Bends. Joint songs are credited to King Maki.
 - Only post lyrics Kairo has approved for the site.

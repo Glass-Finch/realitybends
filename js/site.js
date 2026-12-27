@@ -35,9 +35,11 @@
     'sheet-tag': ['Player 1', 'Player 1, mirrored'],
     'sheet-class': ['Player One', 'Parallel Self']
   };
+  const SPEAKER = ['Player One', 'Parallel Self'];
   const setSide = (frac) => {
     root.classList.toggle('fractured', frac);
     Object.entries(SIDES).forEach(([id, words]) => { $(id).textContent = words[frac ? 1 : 0]; });
+    document.querySelectorAll('.vn-name').forEach((n) => { n.textContent = SPEAKER[frac ? 1 : 0]; });
   };
 
   const load = (track, opts = {}) => {
@@ -52,6 +54,9 @@
     $('hud-title').textContent = track.title;
     const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
     $('full').href = track.spotify;
+    const slug = links[key(track.title)];
+    $('words').hidden = !slug;
+    if (slug) $('words').href = '/' + slug;
     const twin = twins[k];
     flip.disabled = !twin;
     flip.setAttribute('aria-checked', String(frac && !!twin));
@@ -129,6 +134,8 @@
 
   const render = (c) => {
     c.pairs.forEach((p) => { twins[key(p.a.title)] = p.b; twins[key(p.b.title)] = p.a; bSides.add(key(p.b.title)); });
+    // A track can also be marked as a B-side in the catalog itself.
+    c.worlds.forEach((w) => w.tracks.forEach((t) => { if (t.fractured) bSides.add(key(t.title)); }));
     c.worlds.forEach((w) => { worldByTitle[key(w.title)] = w; });
     c.singles.forEach((s) => { playableByTitle[key(s.title)] = asTrack(s); });
     firstPair = c.pairs[0];
@@ -225,27 +232,56 @@
   /* ---------- The dialogue box ---------- */
   // Player One's lines are in the page already. This only types them out when they scroll into view.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const typeOut = (p) => {
-    // Screen readers get the whole line at once; only the visible copy is typed.
-    const full = p.textContent;
-    const heard = el('span', 'sr', full), shown = el('span');
-    shown.setAttribute('aria-hidden', 'true');
-    p.textContent = '';
-    p.append(heard, shown);
-    p.classList.add('typing');
-    let i = 0;
-    const step = () => {
-      i = Math.min(full.length, i + 2);
-      shown.textContent = full.slice(0, i);
-      if (i < full.length) setTimeout(step, 18); else p.classList.remove('typing');
-    };
-    step();
-  };
+  // Each line is split into what has been typed and what has not. The untyped part is invisible but still
+  // takes up its space, so the box is its final height from the first frame and nothing jumps under a thumb.
+  // Screen readers get the whole line at once. A tap on the box finishes the line, as in a visual novel.
   if (!still && 'IntersectionObserver' in window) {
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); typeOut(e.target); } });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.vn-text[data-type]').forEach((p) => seen.observe(p));
+    const state = new WeakMap();
+    const prep = (p) => {
+      const full = p.textContent;
+      const heard = el('span', 'sr', full), shown = el('span'), rest = el('span', 'untyped', full);
+      shown.setAttribute('aria-hidden', 'true');
+      rest.setAttribute('aria-hidden', 'true');
+      p.textContent = '';
+      p.append(heard, shown, rest);
+      state.set(p, { full, shown, rest, done: false });
+    };
+    const finish = (p) => {
+      const st = state.get(p);
+      if (st.done) return;
+      st.done = true;
+      st.shown.textContent = st.full;
+      st.rest.textContent = '';
+      p.classList.remove('typing');
+    };
+    const typeOut = (p, next) => {
+      const st = state.get(p);
+      if (st.done) { next(); return; }
+      p.classList.add('typing');
+      let i = 0;
+      const step = () => {
+        if (st.done) { next(); return; }
+        i = Math.min(st.full.length, i + 2);
+        st.shown.textContent = st.full.slice(0, i);
+        st.rest.textContent = st.full.slice(i);
+        if (i < st.full.length) setTimeout(step, 18);
+        else { finish(p); next(); }
+      };
+      step();
+    };
+    document.querySelectorAll('.vn-box').forEach((box) => {
+      const lines = [...box.querySelectorAll('.vn-text[data-type]')];
+      if (!lines.length) return;
+      lines.forEach(prep);
+      box.addEventListener('click', (e) => { if (!e.target.closest('a,button')) lines.forEach(finish); });
+      const seen = new IntersectionObserver((entries) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        seen.disconnect();
+        const run = (n) => { if (n < lines.length) typeOut(lines[n], () => run(n + 1)); };
+        run(0);
+      }, { threshold: 0.25 });
+      seen.observe(box);
+    });
   }
   document.querySelectorAll('[data-act="start"]').forEach((b) => b.addEventListener('click', () => start.click()));
 
