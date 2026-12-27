@@ -52,6 +52,7 @@ All fourteen stories, with where the page serves each and how we know it worked,
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
 | `.github/` | The workflows, the issue forms, the pull request template and the labels. What each one does is in [docs/QA.md](docs/QA.md). |
 | `docs/` | The handoff primer, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits and the open questions. |
+| `supabase/schema.sql` | The whole database: one sign-up table that the public can add to and never read. [docs/BACKEND.md](docs/BACKEND.md) explains the keys and who holds what. |
 | `robots.txt` / `sitemap.xml` | The welcome mat. This site wants to be found. |
 
 ## The family

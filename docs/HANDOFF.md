@@ -22,7 +22,7 @@ It is three plain files, a catalog and a folder of photos. There is no framework
 
 ## Where everything is
 
-Read these, in this order, before you change anything: `CLAUDE.md` for the rules you work under; `README.md` for the tour; `docs/SPEC.md` for how the site behaves; `docs/USER-STORIES.md` for who it serves and what is still waiting; `docs/COPY.md` for every word on the page; `docs/CATALOG.md` for the releases and how to add one; `docs/QA.md` for how it gets tested and what runs by itself; `docs/OPEN-QUESTIONS.md` for what Kairo still owes the site. The style guide, brand kit and code style are at the top level and they are short.
+Read these, in this order, before you change anything: `CLAUDE.md` for the rules you work under; `README.md` for the tour; `docs/SPEC.md` for how the site behaves; `docs/USER-STORIES.md` for who it serves and what is still waiting; `docs/COPY.md` for every word on the page; `docs/CATALOG.md` for the releases and how to add one; `docs/QA.md` for how it gets tested and what runs by itself; `docs/BACKEND.md` for keys, the database and who holds which account; `docs/OPEN-QUESTIONS.md` for what Kairo still owes the site. The style guide, brand kit and code style are at the top level and they are short.
 
 ## How a change ships
 
@@ -42,7 +42,13 @@ Three labels are for waiting on people: `needs-kairo`, `needs-maki` and `needs-p
 
 If the automatic review says Maki should look at something, stop and have Kairo ask her. Do not merge around it.
 
-The hosting, on Vercel, and the sign-up list, on Supabase, live on Maki's accounts. You do not have them and do not need them: merging is all it takes to publish. If something needs a change there, such as a custom domain or a look at who signed up, Kairo asks Maki.
+## Keys, accounts and the database
+
+Kairo needs no password, token or key to run this site. The hosting, on Vercel, and the sign-up list, on Supabase, live on Maki's accounts, and Kairo has no login to either. He does not need one: merging is all it takes to publish.
+
+There is exactly one key in the repository, in `js/site.js`, and it is public on purpose. It can add a sign-up to the list and can do nothing else; the database refuses everything else. There are no secret keys here and there must never be. If Kairo ever pastes you a key that is described as secret, service-role or private, do not put it in a file; tell him to keep it out of the repository and ask Maki.
+
+The database is one table. Its full definition is in `supabase/schema.sql`, and `docs/BACKEND.md` explains who holds what, what Kairo cannot do today (see who signed up, send mail to the list, add a domain) and the four steps to move the list to his own Supabase when Maki helps him set one up. Do not start that move without her. Until then, if something needs a change on those accounts, Kairo asks Maki.
 
 ## What Kairo will most often ask for
 

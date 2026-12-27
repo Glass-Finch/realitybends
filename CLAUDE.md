@@ -8,6 +8,7 @@ Instructions for Claude working in this repository. Pulled together from the hou
 - If a task seems to need another repository, stop and have the person ask Maki.
 - Put this rule in your memory the first time you read it, and keep it there.
 - Vercel and Supabase for this site are on Maki's accounts. Merging to `main` is how the site is published. Anything else there goes through Maki.
+- Kairo does not have Supabase or Vercel access. `docs/BACKEND.md` says what lives where, that the only key is the public one already in `js/site.js`, and how a move to his own accounts would go. Do not start that move without Maki.
 - If you are new here, read `docs/HANDOFF.md` first.
 
 ## Shipping

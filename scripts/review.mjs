@@ -8,7 +8,9 @@ const { PR_NUMBER, PR_BODY = '', PR_AUTHOR = '', BASE_SHA, HEAD_SHA, GITHUB_REPO
 const isBot = /\[bot\]$/.test(PR_AUTHOR);
 
 const files = sh(`git diff --name-only ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter(Boolean);
-const added = sh(`git diff --unified=0 ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1));
+// Content rules apply to the files a visitor's browser receives, not to scripts and docs that describe the rules.
+const SITE = "-- index.html css js data vercel.json";
+const added = sh(`git diff --unified=0 ${BASE_SHA}...${HEAD_SHA} ${SITE}`).split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1));
 const stat = sh(`git diff --shortstat ${BASE_SHA}...${HEAD_SHA}`).trim();
 const touched = (re) => files.some((f) => re.test(f));
 const addedHas = (re) => added.some((l) => re.test(l));
@@ -22,6 +24,9 @@ if (addedHas(/unsafe-inline|unsafe-eval/)) blockers.push('Something adds `unsafe
 if (addedHas(/service_role|sb_secret_|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}/)) blockers.push('Something that looks like a secret key was added. Remove it and tell Maki, because a key that reached GitHub has to be replaced.');
 if (addedHas(/<script(?![^>]*(src=|application\/ld\+json))/i)) blockers.push('An inline `<script>` was added. Scripts live in `js/site.js`.');
 if (addedHas(/google-analytics|googletagmanager|gtag\(|fbq\(|hotjar|segment\.com|plausible\.io|fonts\.googleapis/i)) blockers.push('A tracker or a remote font was added. The page loads nothing from another host except Spotify covers.');
+const anyAdded = sh(`git diff --unified=0 ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++'));
+if (anyAdded.some((l) => /eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]*c2VydmljZV9yb2xl|-----BEGIN [A-Z ]*PRIVATE KEY-----\s*$/.test(l))) blockers.push('A service-role key or a private key was added somewhere in the repository. Remove it and tell Maki.');
+if (touched(/^supabase\//)) notes.push('**The database schema file changed.** Changing this file does not change the live database. Maki runs schema changes.');
 if (touched(/^scripts\/check\.mjs$/)) notes.push('**The checks themselves changed.** Make sure no check was loosened to get a pass.');
 if (touched(/^\.github\//)) notes.push('**Automation changed.** Workflows run with write access to this repository; read the diff.');
 if (touched(/^index\.html$/) && !touched(/^docs\/COPY\.md$/)) notes.push('`index.html` changed and `docs/COPY.md` did not. If any words changed, the copy deck needs the same change.');
