@@ -38,6 +38,10 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 | **Heartbeat and footer** | An ECG line, Continue?, Run the loop again, and the ADMIT ONE ticket. |
 | **Now playing bar** | Fixed to the bottom on every screen: cover, play, title, seek, time, Glitch, Spotify. |
 
+### Song pages and short links
+
+Every song has a page at a short link off the main address, for example `/false-reality`, so the book and anyone else can point at one song. A page carries the cover in a frame, the title and credit, a preview, a button to its Fractured twin, the video (loaded on tap), behind the music, the lyrics, where to hear it, share links, and the songs before and after it on the album. Pages for B-sides are drawn in the Fractured look. The pages are plain HTML written by `scripts/pages.mjs` from the catalog, `data/links.json` and `data/songs/`, so each has its own title, description and share card for search engines and link previews. `vercel.json` sends `/anything` to `/s/anything`; real files win first. The links and their rules are in [LINKS.md](LINKS.md).
+
 ## 5. The player
 
 - **Press start** plays the first Glitch pair (Parallax). Until then nothing has loaded any audio.

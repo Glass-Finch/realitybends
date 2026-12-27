@@ -1,0 +1,27 @@
+# Song notes
+
+One file per song, named after the song's short link: the notes for realitybends.vercel.app/false-reality go in `false-reality.md`. The links are listed in `docs/LINKS.md`.
+
+A song page works with no file here. It shows the art, the preview, where to hear it, its twin and the share links. A file adds the words, the story and the video.
+
+Copy `_template.md`, rename it, fill in what you have and delete what you do not. Then run `npm run pages` and commit.
+
+```
+---
+video: https://youtu.be/XXXXXXXXXXX
+credit: Reality Bends and King Maki
+---
+
+## Behind the music
+
+Why the song exists. A blank line starts a new paragraph.
+
+## Lyrics
+
+One line per line.
+A blank line starts a new verse.
+```
+
+- `video` is a YouTube link. It loads only after the visitor taps Play the video.
+- `credit` replaces the line under the title. Leave it out and it says Reality Bends. Joint songs are credited to King Maki.
+- Only post lyrics Kairo has approved for the site.

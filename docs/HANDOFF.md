@@ -32,7 +32,7 @@ Read these, in this order, before you change anything: `CLAUDE.md` for the rules
 
 ## How a change ships
 
-Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list for you. Make a branch. Make the change. Run `npm test`, which runs 53 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
+Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list for you. Make a branch. Make the change. Run `npm test`, which runs 62 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
 
 ## What runs by itself
 
@@ -62,7 +62,11 @@ A new song. Add one block to `data/catalog.json`, copying the one above it and c
 
 A change to the words. The page speaks in his voice, first person. Change it in `docs/COPY.md` and in `index.html` together.
 
-After any catalog change, run `npm run seo`. It rewrites the part of the page that search engines and link previews read, so they list the same releases the visitor sees. The checks fail if you forget.
+Every song has its own page and its own short link, like realitybends.vercel.app/false-reality. Maki's book prints those links, so a link is given once and never renamed, reused or removed. The list is in `docs/LINKS.md` and the source is `data/links.json`. A song page shows the art, a preview, where to hear it, its Fractured twin and share links with no extra work. To add lyrics, the story behind a song, a video or a credit, make a file in `data/songs/` named after the link; `data/songs/README.md` shows the format.
+
+After any change to the catalog, the links or the song notes, run `npm run pages`. It rewrites the song pages, the sitemap, the link list and the part of the home page that search engines read. The checks fail if you forget.
+
+When the site moves to its own domain, the links keep the same ending. Change the one `SITE` address at the top of `scripts/pages.mjs` and `scripts/seo.mjs` and the addresses in `index.html`, run `npm run pages`, and ask Maki to point the old address at the new one so printed links keep working.
 
 A new photo or painting. Photos go in `img/kairo/` at 640 pixels wide; paintings go in `img/art/`. Save as WebP with the location data stripped, under 220 KB, and add it to the page in a frame with a real description of what is in it. The checks fail if a picture is in a folder and not on the page.
 

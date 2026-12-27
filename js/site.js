@@ -116,6 +116,8 @@
           titleNode.addEventListener('click', () => load(hit, { autoplay: true }));
         }
         li.append(el('span', 'n', String(t.n).padStart(2, '0')), titleNode);
+        const slug = links[key(t.title)];
+        if (slug) { const more = el('a', 't-page', 'words and more'); more.href = '/' + slug; more.setAttribute('aria-label', t.title + ': words, art and more'); li.append(more); }
         if (t.twin) li.append(el('span', 'twin', 'twin: ' + t.twin));
         ol.append(li);
       });
@@ -190,9 +192,14 @@
     fromHash();
   };
 
+  // Song title -> short link, from data/links.json. The page still works if it does not load.
+  const links = {};
+  const getLinks = fetch('data/links.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    .then((map) => Object.entries(map).forEach(([slug, title]) => { links[key(title)] = slug; }));
+
   fetch('data/catalog.json')
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
+    .then((c) => getLinks.then(() => render(c)))
     .catch(() => {
       $('world-grid').textContent = '';
       $('world-grid').append(el('p', 'note', 'The catalog did not load. Refresh the page, or hear everything on Spotify.'));

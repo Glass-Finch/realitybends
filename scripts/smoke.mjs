@@ -11,10 +11,17 @@ const get = async (path) => {
 };
 
 const paths = ['/', '/css/site.css', '/js/site.js', '/data/catalog.json', '/robots.txt', '/sitemap.xml', '/img/og.jpg',
-  '/fonts/cinzel-decorative-latin-700-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp'];
+  '/fonts/cinzel-decorative-latin-700-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp', '/data/links.json', '/js/song.js'];
 for (const p of paths) {
   const r = await fetch(SITE + p);
   check('200 ' + p, r.status === 200, String(r.status));
+}
+
+// Every short link in data/links.json must open its own song page.
+const linkMap = await (await fetch(SITE + '/data/links.json')).json();
+for (const [slug, title] of Object.entries(linkMap)) {
+  const { r, body } = await get('/' + slug);
+  check('short link /' + slug, r.status === 200 && body.includes('<h1 class="song-title">'), String(r.status) + ' ' + title);
 }
 
 const { r: home, body: html } = await get('/');

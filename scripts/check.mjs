@@ -2,6 +2,7 @@
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
+import { buildAll, RESERVED, sitemap } from './pages.mjs';
 import { join, extname } from 'node:path';
 
 const fails = [];
@@ -118,6 +119,21 @@ const csp = v.headers[0].headers.find((h) => h.key === 'Content-Security-Policy'
 check('CSP keeps scripts and styles to this site', /script-src 'self';/.test(csp) && /style-src 'self';/.test(csp) && !/unsafe-inline|unsafe-eval/.test(csp));
 check('CSP allows Spotify covers and previews', csp.includes('img-src') && csp.includes('https://i.scdn.co') && csp.includes('https://p.scdn.co'));
 check('CSP allows the sign-up host only', /connect-src 'self' https:\/\/\w+\.supabase\.co;/.test(csp));
+// Song pages and their short links
+const made = buildAll(read, existsSync);
+const stale = Object.entries(made.files).filter(([f, text]) => !existsSync(f) || read(f) !== text).map(([f]) => f);
+check('song pages and links match the catalog (run npm run pages)', stale.length === 0, stale.slice(0, 5).join(', '));
+const extra = existsSync('s') ? readdirSync('s').filter((f) => !made.files['s/' + f]) : ['s is missing'];
+check('no song page without a song', extra.length === 0, extra.join(', '));
+const slugs = Object.keys(made.links);
+check('every song has a link', made.list.length > 0 && made.list.every((s) => s.slug));
+check('links are lowercase words and hyphens, and none takes a reserved name', slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s) && !RESERVED.includes(s) && !existsSync(s)), slugs.filter((s) => RESERVED.includes(s) || existsSync(s)).join(', '));
+check('no two songs share a link', new Set(Object.values(made.links).map((t) => t.toLowerCase())).size === slugs.length);
+const pagesHtml = Object.entries(made.files).filter(([f]) => f.startsWith('s/'));
+check('every song page has one h1, a canonical short link and described images', pagesHtml.every(([f, t]) => (t.match(/<h1[ >]/g) || []).length === 1 && t.includes('rel="canonical" href="https://realitybends.vercel.app/' + f.slice(2, -5) + '"') && [...t.matchAll(/<img[^>]*>/g)].every((m) => /alt="[^"]+"/.test(m[0]) && /width=/.test(m[0]))));
+check('song pages carry no inline style and no script from another host', pagesHtml.every(([, t]) => !/ style="/.test(t) && !/<script[^>]+src="https?:/.test(t)));
+check('short links are rewritten to the song pages', (v.rewrites || []).some((r) => r.destination === '/s/:link'));
+check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
 
