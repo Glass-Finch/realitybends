@@ -2,7 +2,7 @@
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
-import { buildAll, RESERVED, videoId } from './pages.mjs';
+import { buildAll, RESERVED, videoId, key as pageKey } from './pages.mjs';
 import { join, extname } from 'node:path';
 
 const fails = [];
@@ -137,6 +137,14 @@ check('every song page is linked from the home page', made.list.every((s) => htm
 check('a video note must be a real YouTube address', videoId('https://youtu.be/abcdefghijk') === 'abcdefghijk' && videoId('https://www.youtube.com/watch?v=abcdefghijk') === 'abcdefghijk' && !videoId('coming_soon') && !videoId(''));
 check('the pixel face is never asked for bold', /\.fractured :is\([^)]*\)\{font-weight:400\}/.test(css));
 check('typed dialogue reserves its space', /\.untyped\{visibility:hidden\}/.test(css) && js.includes("'untyped'"));
+const titles = [...new Set([...c.worlds.flatMap((w) => w.tracks.map((t) => t.title)), ...c.singles.map((r) => r.title)])];
+const clash = titles.filter((t, i) => titles.some((u, j) => j < i && u !== t && pageKey(u) === pageKey(t) && u.replace(/\s+/g, ' ').toLowerCase() !== t.replace(/\s+/g, ' ').toLowerCase()));
+check('no two different titles are matched as one song', clash.length === 0, clash.join(', '));
+check('one page per distinct title', made.list.length === new Set(titles.map(pageKey)).size && made.list.every((s) => !s.twin || pageKey(s.twin) !== pageKey(s.title)));
+const keyLine = (src) => (src.match(/const key = \(s\) => (.*);/) || [])[1];
+check('the page script and the site script match titles the same way', !!keyLine(js) && keyLine(js) === keyLine(read('scripts/pages.mjs')));
+check('fractured song pages preload the pixel face', pagesHtml.filter(([, t]) => t.includes('class="fractured"')).every(([, t]) => t.includes('rel="preload" href="/fonts/jersey-25')));
+check('scrolled and focused rows clear the player bar', /scroll-padding-bottom:calc\(var\(--hud-h\)/.test(css));
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
