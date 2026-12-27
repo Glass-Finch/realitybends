@@ -138,7 +138,7 @@ The switch on the bottom bar works on these and only these. The B-side is what t
 | The Timeline Remembers | The Timeline Remembers (Fractured) |
 | The Fracture That Feels Like Home | The Fracture That Feels Like Home (Fractured) |
 
-The tracklists above name more twins than this (The Observer and The Observed, Quantum Heart and Ghost Heart, and others). Those become playable pairs when Kairo's full song files land in the repo, because Spotify gives one preview per release, not one per track.
+The tracklists above name more twins than this (The Observer and The Observed, Quantum Heart and Ghost Heart, and others). Those became playable pairs on Sunday, December 27th, 2026, when Kairo's full songs went in. Twelve pairs play in full now: a track with a `twin` flips as soon as both halves have a file in `audio/`.
 
 ## Locked doors
 
@@ -185,6 +185,20 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 - **To give a song a Fractured twin:** add one entry to `pairs` with the A-side as `a` and the Fractured side as `b`. Both titles must match a release exactly. The B-side of one pair can never be the A-side of another.
 - **To unlock a door:** move it out of `locked` and into `worlds` or `singles`.
 - Then run `npm test`. It checks every address, every pair and the counts.
+
+### Adding a full song
+
+A full song is an MP3 in `audio/` named after the song's short link: `audio/false-reality.mp3` is the song at `/false-reality`. The links are in [LINKS.md](LINKS.md). Then run `npm run pages`. The player, the song page and its download button pick it up; there is nothing to type in the catalog.
+
+Before a file goes in, take out every hidden tag except title, artist, album and track number. Song files often carry an account name, notes and the full lyrics. `npm test` fails if any are left. This keeps the sound exactly as it was:
+
+```bash
+ffmpeg -i original.mp3 -map 0:a -c copy -map_metadata -1 -fflags +bitexact -id3v2_version 3 \
+  -metadata title="False Reality" -metadata artist="Reality Bends" \
+  -metadata album="Resonance Saga" -metadata track="4/7" audio/false-reality.mp3
+```
+
+A song with no file keeps Spotify's 30-second preview, if it has one. `data/audio.json` is the player's list of full songs. It is written by `npm run pages`; do not edit it by hand.
 
 ### Marking a track as a B-side
 

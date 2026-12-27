@@ -24,6 +24,15 @@ for (const [slug, title] of Object.entries(linkMap)) {
   check('short link /' + slug, r.status === 200 && body.includes('<h1 class="song-title">'), String(r.status) + ' ' + title);
 }
 
+// Every full song must answer as audio, and let the player jump around inside it.
+const songs = await (await fetch(SITE + '/data/audio.json')).json();
+check('the player has a list of full songs', songs.length > 0);
+for (const s of songs) {
+  const r = await fetch(SITE + s.src, { headers: { range: 'bytes=0-99' } });
+  await r.arrayBuffer();
+  check('song file ' + s.src, r.status === 206 && /audio\/mpeg/.test(r.headers.get('content-type') || ''), r.status + ' ' + r.headers.get('content-type'));
+}
+
 const { r: home, body: html } = await get('/');
 const csp = home.headers.get('content-security-policy') || '';
 check('CSP header is served', /default-src 'self'/.test(csp));

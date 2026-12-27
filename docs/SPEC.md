@@ -41,16 +41,17 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 
 ### Song pages and short links
 
-Every song has a page at a short link off the main address, for example `/false-reality`, so the book and anyone else can point at one song. A page carries the cover in a frame, the title and credit, a preview, a button to its Fractured twin, the video (loaded on tap), behind the music, the lyrics, where to hear it, share links, and the songs before and after it on the album. Pages for B-sides are drawn in the Fractured look. The pages are plain HTML written by `scripts/pages.mjs` from the catalog, `data/links.json` and `data/songs/`, so each has its own title, description and share card for search engines and link previews. `vercel.json` sends `/anything` to `/s/anything`; real files win first. The links and their rules are in [LINKS.md](LINKS.md).
+Every song has a page at a short link off the main address, for example `/false-reality`, so the book and anyone else can point at one song. A page carries the cover in a frame, the title and credit, the full song and a button to download it (or a preview if we have no file), a button to its Fractured twin, the video (loaded on tap), behind the music, the lyrics, where to hear it, share links, and the songs before and after it on the album. Pages for B-sides are drawn in the Fractured look. The pages are plain HTML written by `scripts/pages.mjs` from the catalog, `data/links.json` and `data/songs/`, so each has its own title, description and share card for search engines and link previews. `vercel.json` sends `/anything` to `/s/anything`; real files win first. The links and their rules are in [LINKS.md](LINKS.md).
 
 ## 5. The player
 
 - **Press start** plays the first Glitch pair (Parallax). Until then nothing has loaded any audio.
-- Any cover tile, Play preview button, or song button loads that release into the bar and plays it.
-- **Glitch** is enabled only when the loaded song has a twin in `pairs`. Tapping it loads the twin, keeps your place in the song, and plays. If the preview had ended or was within a second and a half of ending, the twin starts from 0:00.
-- **Fractured mode** is on when the loaded song is the B-side of a pair. It is decided by the `pairs` list and never by the words in a title, because The Fractured Carnival and Fractured Destinies are A-sides.
-- Audio is Spotify's 30-second preview for each release until Kairo's full files are in the repo. The button says "Play preview" for that reason.
-- If a preview fails to load, the bar says so and points at Spotify.
+- Any single's tile, Play the album button or track title loads that song into the bar and plays it. Playing from an album carries on through the rest of the album in order.
+- **Glitch** is enabled only when the loaded song has a twin: a track marked `twin` in the catalog where both halves have a full file, or a pair in `pairs`. Tapping it loads the twin, keeps your place in the song, and plays. If the song had ended or was within a second and a half of ending, or the twin is shorter than your place in the song, the twin starts from 0:00.
+- **Fractured mode** is on when the loaded song is the B-side of a pair, is on an album that is one, or is marked `"fractured": true`. It is decided by the catalog and never by the words in a title, because The Fractured Carnival and Fractured Destinies are A-sides.
+- Songs play in full from the MP3s in `audio/`, and anyone may download them from the song's page. That is Kairo's call, made on Sunday, December 27th, 2026, so the music is archived and shared. A song with no file plays Spotify's 30-second preview.
+- The song files carry a title, artist, album and track number, and nothing else.
+- If a song fails to load, the bar says so and points at Spotify.
 
 ### What Fractured mode changes
 

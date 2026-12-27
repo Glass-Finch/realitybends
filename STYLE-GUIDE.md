@@ -20,7 +20,7 @@ He talks to you directly, in short lines, like someone leaning on the tent pole.
 
 The page is a game, so its small words are game words: Press start, World select, Side quests, Co-op mode, Journal, Inventory, Join the party, Continue?. Photo captions read like save points: "Companion acquired", "Potion: orange, comes in a bathtub". A caption is five words or fewer and describes the actual photo. If the joke needs explaining, cut it.
 
-Buttons say exactly what happens: "Play preview", "Open in Spotify", "Send me the signal". After the action, the page answers in the same words: "Signal received. You are in the party."
+Buttons say exactly what happens: "Play the album", "Download the song", "Open in Spotify", "Send me the signal". After the action, the page answers in the same words: "Signal received. You are in the party."
 
 ## The studio's voice (the docs)
 
@@ -32,7 +32,7 @@ Chaos goblin with a software engineering degree. Funny before kind, technical be
 2. **The name is Kairo, with a K.** `npm test` fails on the other spelling.
 3. **No AI tells.** Ban on sight: "dive in," "it's worth noting," "furthermore," "unlock," "leverage," "robust," "seamless," "game-changer," "journey," "elevate your."
 4. **No staccato fragments for drama.** The one exception on the page is "THUMP... THUMP...", which is a heartbeat and has earned it.
-5. **Technically honest.** The previews are thirty seconds, so the button says "Play preview", not "Listen". Locked worlds say "Not released yet." Nothing on the page claims a thing the catalog does not back.
+5. **Technically honest.** If all we have is a thirty second preview, the button says "Play preview". If we have the full songs, it says "Play the album". Locked worlds say "Not released yet." Nothing on the page claims a thing the catalog does not back.
 6. **Titles as ruled.** A song or album title is spelled the way Maki ruled it. The rulings are in [docs/CATALOG.md](docs/CATALOG.md).
 7. **Say nothing about how it was made.** No copy describes the music or art as AI-made unless Kairo asks.
 8. **His life is his.** Nothing about Kairo beyond his name, his music and the bio he approved.

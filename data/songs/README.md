@@ -2,7 +2,7 @@
 
 One file per song, named after the song's short link: the notes for realitybends.vercel.app/false-reality go in `false-reality.md`. The links are listed in `docs/LINKS.md`.
 
-A song page works with no file here. It shows the art, the preview, where to hear it, its twin and the share links. A file adds the words, the story and the video.
+A song page works with no file here. It shows the art, the song (or its preview), where to hear it, its twin and the share links. A file adds the words, the story and the video.
 
 Copy `_template.md`, rename it, fill in what you have and delete what you do not. Then run `npm run pages` and commit.
 
