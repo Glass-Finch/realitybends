@@ -53,6 +53,9 @@ a{color:var(--accent);text-underline-offset:.2em}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;margin:0 0 .4em;text-wrap:balance}
 h2{font-size:var(--s2);background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
 .fractured h2{letter-spacing:.02em}
+/* The pixel face has one weight. Asking for bold makes the browser smear it. */
+.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.quest .n,.lock b,.stats dd,.ticket,.xp-lv){font-weight:400}
+.fractured .top nav a{font-size:1.2rem;letter-spacing:.04em}
 p{margin:0 0 1em;max-width:62ch}
 .wrap{max-width:74rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
@@ -62,6 +65,7 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 .hud-label{font:600 .95rem/1.1 var(--label);color:var(--accent);letter-spacing:.14em;margin:0 0 .6rem;transition:color .4s}
 .fractured .hud-label{font-size:1.25rem;letter-spacing:.08em}
 .hud-label.gap{margin-top:2.5rem}
+.untyped{visibility:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--void);padding:.6rem 1rem;z-index:50}
 .skip:focus{left:8px;top:8px}
@@ -108,7 +112,8 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 .stage::after{right:0;border-left:2px solid var(--gold-lo);border-bottom-left-radius:60% 8%}
 .valance{position:absolute;inset:0 0 auto 0;height:34px;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 0,var(--blood) 0 21px,var(--gold-lo) 21px 23px,transparent 24px) 0 0/46px 34px repeat-x,linear-gradient(var(--velvet),var(--velvet)) 0 0/100% 8px no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transition:filter .6s}
 .fractured .stage::before,.fractured .stage::after,.fractured .valance{filter:hue-rotate(190deg) saturate(1.6) brightness(1.1)}
-.stage>.wrap{position:relative;z-index:2;padding-inline:max(calc(clamp(26px,7vw,120px) + 14px),env(safe-area-inset-left,0px))}
+/* Clear the curtains on small screens; on wide ones the centered column already clears them, so stay on its rail. */
+.stage>.wrap{position:relative;z-index:2;padding-inline:max(16px,env(safe-area-inset-left,0px),calc(clamp(26px,7vw,120px) + 14px - max(0px,(100vw - 74rem) / 2)))}
 /* Spotlight on the A-side. The neon grid floor only shows once the timeline fractures. */
 .stage-grid::before{content:"";position:absolute;left:50%;top:-10%;width:140%;height:120%;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(42% 58% at 68% 42%,color-mix(in srgb,var(--era) 55%,transparent),transparent 70%),radial-gradient(30% 40% at 30% 30%,rgba(232,185,90,.18),transparent 70%)}
 .stage-grid::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:46%;z-index:-1;pointer-events:none;opacity:0;background:repeating-linear-gradient(90deg,var(--signal) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,var(--signal) 0 1px,transparent 1px 64px);transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%);transition:opacity .5s}
@@ -346,6 +351,15 @@ input[type=email]:focus,input[type=text]:focus{border-color:var(--gold)}
 @keyframes part-right{to{transform:translateX(100%)}}
 @keyframes drift{to{translate:0 -36px}}
 @keyframes hang{from{rotate:-3deg;scale:.96}to{rotate:0deg;scale:1}}
+
+/* Every song, as plain links, for visitors and for search engines */
+.index{margin-top:2rem}
+.index summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:700 1.15rem/1 var(--label);letter-spacing:.08em;color:var(--accent)}
+.index h3{font-size:1.1rem;margin:1.4rem 0 .3rem;color:var(--gold-hi)}
+.index ul{list-style:none;padding:0;margin:0;columns:16rem;column-gap:2rem}
+.index li{break-inside:avoid}
+.index a{display:inline-block;padding:.55rem 0;color:var(--ink)}
+.index a:hover{color:var(--accent)}
 
 /* Song pages: one song, its art, its words and where to hear it */
 .song-page{padding-bottom:0}

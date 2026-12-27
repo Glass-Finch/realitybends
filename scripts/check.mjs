@@ -2,7 +2,7 @@
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
-import { buildAll, RESERVED, sitemap } from './pages.mjs';
+import { buildAll, RESERVED, videoId } from './pages.mjs';
 import { join, extname } from 'node:path';
 
 const fails = [];
@@ -36,7 +36,7 @@ check('title is 30 to 65 characters', (() => { const t = (html.match(/<title>([^
 check('description is 120 to 200 characters', (() => { const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''; return d.length >= 120 && d.length <= 200; })());
 check('exactly one h1', (html.match(/<h1[ >]/g) || []).length === 1);
 check('share image has size, alt text and a large-card tag', /og:image:width/.test(html) && /og:image:alt/.test(html) && /twitter:image/.test(html));
-check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, JSON.parse(read('data/catalog.json'))) === html; } catch (e) { return false; } })());
+check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, JSON.parse(read('data/catalog.json')), JSON.parse(read('data/links.json'))) === html; } catch (e) { return false; } })());
 check('has a canonical link', /<link rel="canonical" href="https:\/\/[^"]+"/.test(html));
 check('has a share image', /property="og:image" content="https:\/\/[^"]+"/.test(html));
 check('has one <h1>', (html.match(/<h1[\s>]/g) || []).length === 1);
@@ -133,6 +133,10 @@ const pagesHtml = Object.entries(made.files).filter(([f]) => f.startsWith('s/'))
 check('every song page has one h1, a canonical short link and described images', pagesHtml.every(([f, t]) => (t.match(/<h1[ >]/g) || []).length === 1 && t.includes('rel="canonical" href="https://realitybends.vercel.app/' + f.slice(2, -5) + '"') && [...t.matchAll(/<img[^>]*>/g)].every((m) => /alt="[^"]+"/.test(m[0]) && /width=/.test(m[0]))));
 check('song pages carry no inline style and no script from another host', pagesHtml.every(([, t]) => !/ style="/.test(t) && !/<script[^>]+src="https?:/.test(t)));
 check('short links are rewritten to the song pages', (v.rewrites || []).some((r) => r.destination === '/s/:link'));
+check('every song page is linked from the home page', made.list.every((s) => html.includes('<a href="/' + s.slug + '">')), made.list.filter((s) => !html.includes('<a href="/' + s.slug + '">')).map((s) => s.slug).join(', '));
+check('a video note must be a real YouTube address', videoId('https://youtu.be/abcdefghijk') === 'abcdefghijk' && videoId('https://www.youtube.com/watch?v=abcdefghijk') === 'abcdefghijk' && !videoId('coming_soon') && !videoId(''));
+check('the pixel face is never asked for bold', /\.fractured :is\([^)]*\)\{font-weight:400\}/.test(css));
+check('typed dialogue reserves its space', /\.untyped\{visibility:hidden\}/.test(css) && js.includes("'untyped'"));
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));

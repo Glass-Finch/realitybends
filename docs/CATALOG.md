@@ -185,3 +185,7 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 - **To give a song a Fractured twin:** add one entry to `pairs` with the A-side as `a` and the Fractured side as `b`. Both titles must match a release exactly. The B-side of one pair can never be the A-side of another.
 - **To unlock a door:** move it out of `locked` and into `worlds` or `singles`.
 - Then run `npm test`. It checks every address, every pair and the counts.
+
+### Marking a track as a B-side
+
+A song with a preview on Spotify is paired in the `pairs` list, and the second half of a pair is its Fractured side. A track with no pair of its own can still be marked: add `"fractured": true` beside its title. Its song page is then drawn in the Fractured look and its button reads Back to the A-side. Maki ruled this on Saturday, December 26th, 2026, for the three Fractured versions of Destiny Player One.

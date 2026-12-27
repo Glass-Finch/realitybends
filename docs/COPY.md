@@ -176,6 +176,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 | System line | The Observer is online | You are The Observed |
 | Character sheet tag | Player 1 | Player 1, mirrored |
 | Character sheet class | Player One | Parallel Self |
+| Name on every dialogue box | Player One | Parallel Self |
 | Bottom bar | Now playing | Fractured |
 | The clock | runs forward from 12:21:00 | runs backward |
 

@@ -56,7 +56,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 - **Do not repeat yourself.** Releases, covers, previews and Glitch pairs live in `data/catalog.json`; render from it instead of typing a title into the HTML. Colors, type and frames are tokens at the top of `css/site.css`; use the token instead of a raw value. If you write the same thing twice, make it one thing.
 - **The catalog writes more than the home page.** After changing `data/catalog.json`, `data/links.json` or anything in `data/songs/`, run `npm run pages`. It writes the structured data and release list in `index.html`, one page per song in `s/`, the sitemap and `docs/LINKS.md`. Never edit those by hand.
 - **A short link is forever.** Each song has a link like `/false-reality`, kept in `data/links.json` and printed in Maki's book. Never rename, reuse or remove one. New songs get one by themselves; Maki rules on any in doubt.
-- **Fractured mode is decided by the `pairs` list**, never by whether a title contains the word "Fractured". Two A-side releases have that word in their names.
+- **Fractured mode is decided by the catalog**: the `pairs` list, or `"fractured": true` on a track. Never by whether a title contains the word "Fractured". Two A-side releases have that word in their names.
 - The look is described in `BRAND-KIT.md` and the thinking behind it in `docs/DESIGN-NOTES.md`. They describe today. Making the site stranger, deeper and more immersive is the point; extend the kit when you do.
 
 ## Rules for the words

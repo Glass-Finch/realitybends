@@ -30,6 +30,7 @@ export function songs(c, links) {
     const s = add(t.title);
     s.on.push({ world: w, n: t.n, prev: w.tracks[i - 1], next: w.tracks[i + 1] });
     if (t.twin) { s.twin = t.twin; add(t.twin).twin ??= t.title; }
+    if (t.fractured) s.fractured = true;
   }));
   c.singles.forEach((r) => { add(r.title).single = r; });
   c.pairs.forEach((p) => {
@@ -84,7 +85,8 @@ export function readNotes(text) {
   return notes;
 }
 const paras = (t, cls) => t.split(/\n{2,}/).map((p) => '      <p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('\n');
-const videoId = (v) => (String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || String(v).match(/^([\w-]{11})$/) || [])[1];
+// Only a real YouTube address counts. A bare word that happens to be eleven letters long does not.
+export const videoId = (v) => (v ? (String(v).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] : undefined);
 
 export function page(s, notes) {
   const url = SITE + s.slug;
@@ -136,6 +138,7 @@ export function page(s, notes) {
     '    <a href="/#worlds">Worlds</a>',
     '    <a href="/#side-quests">Singles</a>',
     '    <a class="mark" href="/">Reality Bends</a>',
+    '    <a href="/#co-op">Co-op</a>',
     '    <a href="/#journal">Journal</a>',
     '    <a href="/#party">Join</a>',
     '  </nav>',
