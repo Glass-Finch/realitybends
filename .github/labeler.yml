@@ -1,0 +1,27 @@
+catalog:
+  - changed-files:
+      - any-glob-to-any-file: ['data/**', 'docs/CATALOG.md']
+copy:
+  - changed-files:
+      - any-glob-to-any-file: ['docs/COPY.md']
+photos:
+  - changed-files:
+      - any-glob-to-any-file: ['img/**']
+design:
+  - changed-files:
+      - any-glob-to-any-file: ['css/**', 'fonts/**', 'BRAND-KIT.md']
+player:
+  - changed-files:
+      - any-glob-to-any-file: ['js/**']
+page:
+  - changed-files:
+      - any-glob-to-any-file: ['index.html']
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ['**/*.md']
+automation:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'scripts/**', 'package.json']
+security:
+  - changed-files:
+      - any-glob-to-any-file: ['vercel.json']

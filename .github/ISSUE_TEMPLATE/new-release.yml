@@ -1,0 +1,41 @@
+name: New song or album
+description: Put a new release on the site
+title: "New release: "
+labels: ["catalog"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title, exactly as it should appear
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: ["Single", "Album", "EP"]
+    validations:
+      required: true
+  - type: input
+    id: spotify
+    attributes:
+      label: Spotify link
+    validations:
+      required: true
+  - type: input
+    id: twin
+    attributes:
+      label: Does it have a Fractured twin? Name it and paste its Spotify link
+  - type: textarea
+    id: tracks
+    attributes:
+      label: Tracklist, in order (albums and EPs)
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] It is in `data/catalog.json` and shows on the page
+        - [ ] Its cover loads and its preview plays
+        - [ ] If it has a twin, the Glitch switch flips between them
+        - [ ] `docs/CATALOG.md` is updated

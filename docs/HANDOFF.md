@@ -22,13 +22,33 @@ It is three plain files, a catalog and a folder of photos. There is no framework
 
 ## Where everything is
 
-Read these, in this order, before you change anything: `CLAUDE.md` for the rules you work under; `README.md` for the tour; `docs/SPEC.md` for how the site behaves; `docs/USER-STORIES.md` for who it serves and what is still waiting; `docs/COPY.md` for every word on the page; `docs/CATALOG.md` for the releases and how to add one; `docs/QA.md` for how it gets tested; `docs/OPEN-QUESTIONS.md` for what Kairo still owes the site. The style guide, brand kit and code style are at the top level and they are short.
+Read these, in this order, before you change anything: `CLAUDE.md` for the rules you work under; `README.md` for the tour; `docs/SPEC.md` for how the site behaves; `docs/USER-STORIES.md` for who it serves and what is still waiting; `docs/COPY.md` for every word on the page; `docs/CATALOG.md` for the releases and how to add one; `docs/QA.md` for how it gets tested and what runs by itself; `docs/BACKEND.md` for keys, the database and who holds which account; `docs/OPEN-QUESTIONS.md` for what Kairo still owes the site. The style guide, brand kit and code style are at the top level and they are short.
 
 ## How a change ships
 
-Every change follows the same loop. Find or open an issue that says what is wanted. Make a branch. Make the change. Run `npm test`, which runs 45 checks in about a second and needs nothing installed. Open a pull request that says "Closes #" and the issue number. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
+Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list for you. Make a branch. Make the change. Run `npm test`, which runs 45 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
 
-The hosting, on Vercel, and the sign-up list, on Supabase, live on Maki's accounts. You do not have them and do not need them: merging is all it takes to publish. If something needs a change there, such as a custom domain or a look at who signed up, Kairo asks Maki.
+## What runs by itself
+
+Kairo should never have to remember to test, review, tag or watch anything. GitHub does all of it, and your job is to read what it says and tell him in plain words.
+
+When you open a pull request, four things happen without being asked. The page checks run. An automatic reviewer reads your change and leaves one comment: it refuses the pull request outright if there is no issue attached, if something that looks like a secret key was added, if an inline script or a tracker appeared, or if the security header was loosened, and it lists anything a person should look at, such as "this changed the player, tap it on a phone" or "this changed the security header, Maki should look". The pull request is tagged by what it touches. And Vercel builds a private preview copy of the site with your change and posts the link, which is what Kairo opens on his phone before you merge.
+
+When you merge, the live site updates, a dated version tag is created with notes written from the pull request, and a smoke test checks the live site.
+
+Every Monday a health check visits the live site and every Spotify link, cover and preview in the catalog. If something has died, it opens an issue labeled `health` by itself. When you start a session, look at the open issues first; that is where a problem will be waiting.
+
+Three labels are for waiting on people: `needs-kairo`, `needs-maki` and `needs-phone`. Use them, so the issue list always shows who has the next move.
+
+If the automatic review says Maki should look at something, stop and have Kairo ask her. Do not merge around it.
+
+## Keys, accounts and the database
+
+Kairo needs no password, token or key to run this site. The hosting, on Vercel, and the sign-up list, on Supabase, live on Maki's accounts, and Kairo has no login to either. He does not need one: merging is all it takes to publish.
+
+There is exactly one key in the repository, in `js/site.js`, and it is public on purpose. It can add a sign-up to the list and can do nothing else; the database refuses everything else. There are no secret keys here and there must never be. If Kairo ever pastes you a key that is described as secret, service-role or private, do not put it in a file; tell him to keep it out of the repository and ask Maki.
+
+The database is one table. Its full definition is in `supabase/schema.sql`, and `docs/BACKEND.md` explains who holds what, what Kairo cannot do today (see who signed up, send mail to the list, add a domain) and the four steps to move the list to his own Supabase when Maki helps him set one up. Do not start that move without her. Until then, if something needs a change on those accounts, Kairo asks Maki.
 
 ## What Kairo will most often ask for
 
@@ -44,7 +64,7 @@ The security header stays strict: no inline scripts, no inline styles, no code l
 
 ## What is honestly not finished
 
-No one has tapped through the player on a real phone since the last round of changes. The steps are in `docs/QA.md`, and Kairo doing that pass with you is the best first session you could have. The player uses 30-second Spotify previews until he adds his full song files. Five releases from his draft were not on his Spotify and are not on the page: Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror. Three albums have no tagline. There is no store link, no Apple Music link and no video list yet. He has not yet read the copy and said it sounds like him. All of it is listed in `docs/OPEN-QUESTIONS.md` and tracked in issue 15.
+No one has tapped through the player on a real phone since the last round of changes. The steps are in `docs/QA.md`, and Kairo doing that pass with you is the best first session you could have. The player uses 30-second Spotify previews until he adds his full song files. Five releases from his draft were not on his Spotify and are not on the page: Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror. Three albums have no tagline. There is no store link, no Apple Music link and no video list yet. He has not yet read the copy and said it sounds like him. The sign-up table was checked from the database side and accepts a new row, but nobody has yet typed a real email into the live form. All of it is listed in `docs/OPEN-QUESTIONS.md` and tracked in issue 15.
 
 You usually cannot hear audio or load Spotify's images from where you run. Say so plainly and ask Kairo to check on his phone. Never tell him something works when you only know that the files look right.
 

@@ -1,0 +1,51 @@
+# The backend: keys, schema and where things live
+
+Everything this site depends on outside the repository, who holds it today, and what Kairo would need to run it on his own accounts later. The short version: today Kairo needs **nothing** beyond this repository. There is no password, token or key for him to keep.
+
+## What exists
+
+| Thing | What it does | Who holds it today |
+| --- | --- | --- |
+| **GitHub repository** `Glass-Finch/realitybends` | The site's files, issues, checks and history | Glass Finch. Kairo has access |
+| **Vercel project** `realitybends` | Publishes the site. Watches this repository and deploys every merge to `main` | Maki's Vercel team |
+| **Supabase table** `realitybends_email_list` | Stores email sign-ups from the Join the party form | Maki's Supabase project |
+| **Spotify** | Serves the covers and 30-second previews. No account or key is involved; they are public addresses in `data/catalog.json` | Spotify |
+
+## Keys
+
+There is exactly one key, and it is not a secret.
+
+- **The public sign-up key** is in `js/site.js` as `KEY`, next to `API`, the address of the table. Supabase calls it the anon or publishable key. It is meant to be seen by every visitor's browser. The only thing it can do is add one row to the sign-up table. It cannot read the list, change it or delete from it, because the database refuses.
+- **There are no secret keys in this repository and there must never be.** No service-role key, no access token, no password. The automatic review fails any pull request that adds something shaped like one.
+- **GitHub Actions needs no secrets.** The workflows use the token GitHub hands them for each run.
+- **Vercel needs no environment variables.** The site is plain files.
+
+## The schema
+
+The whole database is one table. Its exact definition is in [`supabase/schema.sql`](../supabase/schema.sql): the columns (`email`, optional `name`, `source`, `created_at`), a format check on the email, one sign-up per address, row level security on, and a single rule that lets the public insert and nothing else.
+
+## What Kairo cannot do today, and who to ask
+
+- **See who signed up.** The list is in Maki's Supabase. Ask Maki for an export.
+- **Send email to the list.** Nothing sends mail yet. That is a future piece of work and needs a mail service.
+- **Add a custom domain, or change hosting settings.** Those are in Maki's Vercel. Ask Maki.
+
+None of these block ordinary work on the site: songs, words, photos and design all ship by merging.
+
+## Moving the sign-up list to Kairo's own Supabase, later
+
+When Kairo has his own Supabase account, the move is four steps, and Maki has said she will help set it up.
+
+1. In the new Supabase project, open the SQL editor, paste `supabase/schema.sql` and run it.
+2. In the project's API settings, copy two things: the **project URL** and the **anon (publishable) key**. Never the service-role key.
+3. In this repository, change three places and nothing else:
+   - `js/site.js`: `API` becomes `<project URL>/rest/v1/realitybends_email_list`, and `KEY` becomes the new anon key.
+   - `vercel.json`: in the security header, the address after `connect-src 'self'` becomes the new project URL.
+   - `docs/SPEC.md` and this file: say where the list now lives.
+4. Ask Maki to export the existing sign-ups so they can be imported into the new table, then run `npm test` and send a test sign-up from the live page.
+
+Do not start this move without Maki. Until it is done, sign-ups keep landing safely where they are.
+
+## Moving the hosting, later
+
+Kairo would create his own Vercel project, connect it to this repository with production branch `main`, no build command and no output directory, and Maki would disconnect hers. `vercel.json` already carries every setting the site needs. The address in `index.html` (canonical link, share image, structured data), `robots.txt`, `sitemap.xml` and `scripts/smoke.mjs` changes if the domain changes.

@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node scripts/check.mjs",
     "test:smoke": "node scripts/smoke.mjs",
+    "test:links": "node scripts/links.mjs",
     "start": "python3 -m http.server 8080"
   },
   "license": "MIT"
