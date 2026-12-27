@@ -42,3 +42,12 @@ Saturday, December 26th, 2026, from Maki:
 - **Sign-up.** The site gets an email sign-up form.
 - **Photos.** Maki sent nine favorites. Six are on the page. Three are held: a shirtless selfie, waiting on Kairo's yes; and two that are photo-booth or close duplicates.
 
+
+## Sat 26 Dec 2026, redesign ("Player One: the game")
+
+- Maki rejected the first shell. Direction chosen: Player One as a game, dark neon. Fonts are now Jersey 25 (display) and Figtree (body), self-hosted, SIL OFL.
+- Catalog was rebuilt from Kairo's Spotify artist page: 5 albums/EPs, 15 singles, real covers and 30-second previews. Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror were not on Spotify when checked, so they are not shown as released. Kairo to confirm.
+- Site is indexable: canonical, sitemap.xml, robots.txt, MusicGroup structured data, share image.
+- Instagram link uses the handle realitybends1221, per Maki.
+- All nine kickoff photos are on the page.
+- Still needed: full song files (previews stand in until then), store link, Apple Music link.
