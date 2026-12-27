@@ -167,6 +167,7 @@ check('fractured song pages preload the pixel face', pagesHtml.filter(([, t]) =>
 check('scrolled and focused rows clear the player bar', /scroll-padding-bottom:calc\(var\(--hud-h\)/.test(css));
 check('long track rows wrap instead of widening the page', /\.quest li\{[^}]*flex-wrap:wrap/.test(css) && !/\.quest \.twin\{[^}]*nowrap/.test(css));
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
+check('no sign-in: the site script never calls the login service', !/auth\/v1|signInWith|signUp\(|\/rest\/v1\/(?!realitybends_email_list)/.test(js + (existsSync('js/song.js') ? read('js/song.js') : '')));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
 

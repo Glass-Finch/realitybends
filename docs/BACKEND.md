@@ -49,3 +49,7 @@ Do not start this move without Maki. Until it is done, sign-ups keep landing saf
 ## Moving the hosting, later
 
 Kairo would create his own Vercel project, connect it to this repository with production branch `main`, no build command and no output directory, and Maki would disconnect hers. `vercel.json` already carries every setting the site needs. The address in `index.html` (canonical link, share image, structured data), `robots.txt`, `sitemap.xml` and `scripts/smoke.mjs` changes if the domain changes.
+
+## No accounts, no new tables
+
+Maki ruled on Saturday, December 26th, 2026 that this site has no sign-in and stores nothing about visitors beyond the email list. Features like a player number, a passport or saved progress are built in the browser (local storage), with a way to carry them to another device that needs no server, such as a code the visitor copies. No new tables and no login settings are added to the database.
