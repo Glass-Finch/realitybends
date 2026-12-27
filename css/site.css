@@ -44,7 +44,7 @@ section.wrap{padding-block:clamp(2.75rem,1.5rem + 6vw,6rem)}
 /* XP bar */
 .xp{position:sticky;top:0;z-index:30;height:10px;background:var(--deep);border-bottom:1px solid var(--line)}
 .xp-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--gold));box-shadow:0 0 12px var(--lime)}
-.xp-lv{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:12px;font:400 1.1rem/1 var(--pixel);color:var(--lime)}
+.xp-lv{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:12px;font:400 1.05rem/1 var(--pixel);color:var(--lime);background:rgba(5,5,9,.88);border:1px solid var(--line);padding:.2rem .45rem}
 
 .top{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center;justify-content:space-between;padding:1rem max(16px,env(safe-area-inset-right,0px)) .5rem max(16px,env(safe-area-inset-left,0px))}
 .mark{font:400 1.6rem/1 var(--pixel);color:var(--ink);text-decoration:none}
@@ -125,6 +125,9 @@ section.wrap{padding-block:clamp(2.75rem,1.5rem + 6vw,6rem)}
 .tile:hover,.tile[aria-pressed=true]{border-color:var(--accent);transform:translateY(-3px)}
 .tile.frac{--c:var(--fracture)}
 .tile.frac:hover,.tile.frac[aria-pressed=true]{border-color:var(--fracture)}
+.tile{position:relative}
+.tile i{position:absolute;top:6px;right:6px;font:400 .95rem/1 var(--pixel);font-style:normal;background:rgba(5,5,9,.88);color:var(--fracture);border:1px solid var(--fracture);padding:.15rem .35rem}
+.joint .link-play{font:inherit;font-weight:600;color:var(--lime);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.2em}
 .tile span{display:block;padding:.5rem .6rem .65rem;font:400 1.15rem/1 var(--pixel)}
 
 /* Co-op */
@@ -202,7 +205,9 @@ input[type=email]:focus,input[type=text]:focus{border-color:var(--accent)}
 .glitch-switch:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line)}
 .hud-out{flex:none;font:400 1.2rem/1 var(--pixel);min-height:44px;display:none;align-items:center}
 @media (min-width:44rem){.hud-out{display:inline-flex}}
-@media (max-width:30rem){.hud-time{display:none}.glitch-label{display:none}.glitch-switch{padding:0 .35rem}}
+@media (max-width:30rem){.hud-time{display:none}.hud{gap:.45rem}.glitch-switch{padding:0 .5rem 0 .3rem}}
+@media (max-width:25rem){.hud-cover{display:none}}
+@media (max-width:22rem){.glitch-label{display:none}.glitch-switch{padding:0 .35rem}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

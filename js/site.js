@@ -16,31 +16,42 @@
 
   /* ---------- Now playing ---------- */
   const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start');
-  let now = null, twins = {}, firstPair = null;
+  const key = (s) => (s || '').trim().toLowerCase();
+  let now = null, twins = {}, bSides = new Set(), worldByTitle = {}, firstPair = null, pendingSeek = null;
   const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
-  const isFrac = (t) => /fractured/i.test(t.title);
+  const isFrac = (t) => bSides.has(key(t.title));
+
+  audio.addEventListener('loadedmetadata', () => {
+    if (pendingSeek != null) {
+      audio.currentTime = Math.max(0, Math.min(pendingSeek, (audio.duration || pendingSeek) - 0.25));
+      pendingSeek = null;
+    }
+  });
 
   const load = (track, opts = {}) => {
-    const was = audio.currentTime, wasPlaying = !audio.paused;
+    const k = key(track.title);
+    const nearEnd = audio.ended || (audio.duration && audio.currentTime >= audio.duration - 1.5);
+    const was = nearEnd ? 0 : audio.currentTime, wasPlaying = !audio.paused;
     now = track;
     const frac = isFrac(track);
     root.classList.toggle('fractured', frac);
+    if (worldByTitle[k]) root.style.setProperty('--era', worldByTitle[k].era);
     $('hud-side').textContent = frac ? 'Fractured' : 'Now playing';
     $('hud-title').textContent = track.title;
     const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
     $('full').href = track.spotify;
-    const twin = twins[track.title];
+    const twin = twins[k];
     flip.disabled = !twin;
-    flip.setAttribute('aria-checked', String(frac));
+    flip.setAttribute('aria-checked', String(frac && !!twin));
     flip.setAttribute('aria-label', twin ? 'Glitch: switch to ' + twin.title : 'Glitch: this song has no Fractured twin');
+    pendingSeek = (opts.keepTime && was > 0) ? was : null;
     audio.src = track.src;
     play.disabled = false; seek.disabled = false;
-    if (opts.keepTime) audio.addEventListener('loadedmetadata', () => { audio.currentTime = Math.min(was, (audio.duration || was) - 0.5); }, { once: true });
     if (opts.autoplay || (opts.keepTime && wasPlaying)) audio.play().catch(() => {});
-    document.querySelectorAll('.tile,.world').forEach((b) => { if (b.dataset.track) b.setAttribute('aria-pressed', String(b.dataset.track === track.title)); });
+    document.querySelectorAll('.tile,.world').forEach((b) => { if (b.dataset.track) b.setAttribute('aria-pressed', String(key(b.dataset.track) === k)); });
   };
 
-  flip.addEventListener('click', () => { const t = now && twins[now.title]; if (t) load(t, { keepTime: true }); });
+  flip.addEventListener('click', () => { const t = now && twins[key(now.title)]; if (t) load(t, { keepTime: true, autoplay: true }); });
   play.addEventListener('click', () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
   start.addEventListener('click', () => {
     if (now) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
@@ -93,7 +104,8 @@
   };
 
   const render = (c) => {
-    c.pairs.forEach((p) => { twins[p.a.title] = p.b; twins[p.b.title] = p.a; });
+    c.pairs.forEach((p) => { twins[key(p.a.title)] = p.b; twins[key(p.b.title)] = p.a; bSides.add(key(p.b.title)); });
+    c.worlds.forEach((w) => { worldByTitle[key(w.title)] = w; });
     firstPair = c.pairs[0];
 
     const grid = $('world-grid');
@@ -119,10 +131,18 @@
       const b = el('button', 'tile' + (isFrac(s) ? ' frac' : '')); b.type = 'button';
       b.dataset.track = s.title;
       b.setAttribute('aria-pressed', 'false');
-      b.setAttribute('aria-label', 'Play ' + s.title);
+      const hasTwin = !!twins[key(s.title)];
+      b.setAttribute('aria-label', 'Play ' + s.title + (hasTwin ? ' (has Fractured twin)' : ''));
       b.append(cover(s.cover, s.title, 300), el('span', '', s.title));
+      if (hasTwin) b.append(el('i', '', 'Glitch'));
       b.addEventListener('click', () => load(asTrack(s), { autoplay: true }));
       strip.append(b);
+    });
+
+    document.querySelectorAll('[data-play]').forEach((btn) => {
+      const s = c.singles.find((x) => key(x.title) === key(btn.dataset.play));
+      if (s) btn.addEventListener('click', () => load(asTrack(s), { autoplay: true }));
+      else btn.disabled = true;
     });
 
     const fromHash = () => {
