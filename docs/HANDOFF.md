@@ -32,7 +32,7 @@ Read these, in this order, before you change anything: `CLAUDE.md` for the rules
 
 ## How a change ships
 
-Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list for you. Make a branch. Make the change. Run `npm test`, which runs 48 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
+Every change follows the same loop. Open an issue from one of the forms (New song or album, Change the words, New photo, Something is broken); the form writes the "done when" list for you. Make a branch. Make the change. Run `npm test`, which runs 53 checks in about a second and needs nothing installed. Open a pull request; the template asks what changed, what you checked and what you could not check, and it must say "Closes #" and the issue number. Wait for the two automatic results, Page checks and Automatic review. Merge it with a squash. The site redeploys by itself within a minute. Then read the changed page back from the live address and tell Kairo what you checked. Never push straight to `main`. If something breaks, revert first and fix second.
 
 ## What runs by itself
 
@@ -61,6 +61,8 @@ The database is one table. Its full definition is in `supabase/schema.sql`, and 
 A new song. Add one block to `data/catalog.json`, copying the one above it and changing the title, the Spotify link, the cover address and the preview address. If the song has a Fractured twin, add one entry to the `pairs` list. Run `npm test`; it will tell you if a link or a pair is wrong. The field guide is at the bottom of `docs/CATALOG.md`.
 
 A change to the words. The page speaks in his voice, first person. Change it in `docs/COPY.md` and in `index.html` together.
+
+After any catalog change, run `npm run seo`. It rewrites the part of the page that search engines and link previews read, so they list the same releases the visitor sees. The checks fail if you forget.
 
 A new photo or painting. Photos go in `img/kairo/` at 640 pixels wide; paintings go in `img/art/`. Save as WebP with the location data stripped, under 220 KB, and add it to the page in a frame with a real description of what is in it. The checks fail if a picture is in a folder and not on the page.
 

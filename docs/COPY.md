@@ -4,9 +4,9 @@ Every word on the page, section by section, as it stands on the live site. Copy 
 
 **For Kairo to read and change:** the lines Player One says in the dialogue boxes were written for him on Saturday, December 26th, 2026, and he has not approved them yet. They are marked below with a dagger (†). The bio and the opening line are his own.
 
-Page title: **Reality Bends | Kairo Sol, Player One**
+Page title: **Reality Bends: the music of Kairo Sol, Player One**
 
-Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock, dark electronic and a haunted carnival. Press start, pick a world, and flip any song into its Fractured twin.
+Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock, dark electronic and a haunted carnival. Hear Parallax, The Fractured Carnival and every single, and flip any song into its Fractured twin.
 
 ## The stage
 

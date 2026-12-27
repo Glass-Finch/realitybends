@@ -14,7 +14,7 @@
   <a href="https://realitybends.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-realitybends.vercel.app-36f5ff?style=flat-square"></a>
   <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-b6f24a?style=flat-square">
   <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff304f?style=flat-square">
-  <img alt="Checks" src="https://img.shields.io/badge/checks-48_and_they_can_fail-f5be61?style=flat-square">
+  <img alt="Checks" src="https://img.shields.io/badge/checks-53_and_they_can_fail-f5be61?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ad50ff?style=flat-square">
 </p>
 
@@ -47,7 +47,8 @@ All eighteen stories, with where the page serves each and how we know it worked,
 | `img/kairo/` | Nine photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
-| `scripts/check.mjs` | 48 checks that run before every merge. No dependencies. Each one can fail. |
+| `scripts/seo.mjs` | Writes the structured data and the plain release list in `index.html` from the catalog. Run `npm run seo` after a catalog change. |
+| `scripts/check.mjs` | 53 checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
@@ -86,7 +87,7 @@ Every change rides a pull request that closes an issue, and the issue carries th
 
 ```bash
 npm start        # serves the folder at localhost:8080, that is the whole dev server
-npm test         # 48 checks: words, page, catalog, player, headers
+npm test         # 53 checks: words, page, catalog, player, headers
 npm run test:smoke   # the live site, after a deploy
 ```
 

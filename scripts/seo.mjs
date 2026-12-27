@@ -1,0 +1,45 @@
+// Writes the parts of index.html that search engines and link previews read, from data/catalog.json,
+// so a release is typed once. Run `npm run seo` after changing the catalog. `npm test` fails if they drift.
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const SITE = 'https://realitybends.vercel.app/';
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+export function build(html, c) {
+  const artist = { '@id': SITE + '#artist' };
+  const release = (r, type) => ({
+    '@type': 'MusicAlbum', name: r.title, albumReleaseType: 'https://schema.org/' + type,
+    byArtist: artist, url: r.spotify, ...(r.cover ? { image: r.cover } : {}),
+    ...(r.tracks ? { numTracks: r.tracks.length } : {}),
+  });
+  const kind = (w) => (/^ep$/i.test(w.type) ? 'EPRelease' : 'AlbumRelease');
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'Reality Bends', inLanguage: 'en',
+        description: 'The official site of Reality Bends, the music of Kairo Sol.', publisher: artist },
+      { '@type': 'MusicGroup', '@id': SITE + '#artist', name: 'Reality Bends', alternateName: ['Kairo Sol', 'Player One'],
+        url: SITE, image: SITE + 'img/og.jpg', genre: ['Rap rock', 'Electronic', 'Horrorcore', 'Cinematic'],
+        member: { '@type': 'Person', name: 'Kairo Sol' },
+        sameAs: ['https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ', 'https://youtube.com/@realitybends1221',
+          'https://www.tiktok.com/@reality.bends', 'https://www.instagram.com/realitybends1221'],
+        album: [...c.worlds.map((w) => release(w, kind(w))), ...c.singles.map((s) => release(s, 'SingleRelease'))] },
+    ],
+  };
+  const ld = '<script type="application/ld+json">' + JSON.stringify(graph).replace(/</g, '\\u003c') + '</script>';
+  const li = (r) => '      <li><a href="' + esc(r.spotify) + '" rel="noopener">' + esc(r.title) + '</a></li>';
+  const list = ['<!-- releases:start (written by scripts/seo.mjs) -->', '<noscript>', '  <div class="wrap">',
+    '    <h2>Albums and EPs by Reality Bends</h2>', '    <ul>', ...c.worlds.map(li), '    </ul>',
+    '    <h2>Singles by Reality Bends</h2>', '    <ul>', ...c.singles.map(li), '    </ul>', '  </div>', '</noscript>',
+    '<!-- releases:end -->'].join('\n');
+  if (!/<script type="application\/ld\+json">[\s\S]*?<\/script>/.test(html)) throw new Error('structured data block not found');
+  if (!/<!-- releases:start[\s\S]*?<!-- releases:end -->/.test(html)) throw new Error('releases markers not found');
+  return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
+    .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list);
+}
+
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
+  const html = readFileSync('index.html', 'utf8');
+  writeFileSync('index.html', build(html, JSON.parse(readFileSync('data/catalog.json', 'utf8'))));
+  console.log('index.html: structured data and release list written from the catalog');
+}

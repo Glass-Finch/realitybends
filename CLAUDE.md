@@ -53,6 +53,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 
 - The site is plain HTML, one stylesheet and one script, with no build step. If Kairo wants something that needs more (a world page per album, a canvas visualizer, a real game), build it. Add pages, add scripts, self-host a library. Keep the checks passing and update the docs.
 - **Do not repeat yourself.** Releases, covers, previews and Glitch pairs live in `data/catalog.json`; render from it instead of typing a title into the HTML. Colors, type and frames are tokens at the top of `css/site.css`; use the token instead of a raw value. If you write the same thing twice, make it one thing.
+- **Search engines read the catalog too.** After changing `data/catalog.json`, run `npm run seo`; it writes the structured data and the plain release list in `index.html`.
 - **Fractured mode is decided by the `pairs` list**, never by whether a title contains the word "Fractured". Two A-side releases have that word in their names.
 - The look is described in `BRAND-KIT.md` and the thinking behind it in `docs/DESIGN-NOTES.md`. They describe today. Making the site stranger, deeper and more immersive is the point; extend the kit when you do.
 

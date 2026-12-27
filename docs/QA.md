@@ -18,7 +18,7 @@ Nobody has to remember any of this. GitHub does it.
 
 | When | What happens | Where to see it |
 | --- | --- | --- |
-| A pull request is opened or changed | **Page checks**: the 48 checks | The checks list on the pull request |
+| A pull request is opened or changed | **Page checks**: the 53 checks | The checks list on the pull request |
 | A pull request is opened or changed | **Automatic review**: reads the diff, fails for a missing "Closes #N", a secret key, an inline script, a tracker or a loosened security header, and leaves one comment listing what a person should look at | A comment on the pull request |
 | A pull request is opened or changed | **Labels**: tagged by what it touches (catalog, copy, photos, design, player, page, docs, automation, security) | The labels on the pull request |
 | A pull request is opened | **Preview**: Vercel builds a private copy of the site with that change | Vercel's comment on the pull request |
@@ -122,6 +122,9 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Every painting opens full size when tapped.
 
 ### Sharing and search
+- [ ] After a catalog change, `npm run seo` was run and committed.
+- [ ] Title is 30 to 65 characters, description 120 to 200, one h1.
+- [ ] With scripts off, the page still lists every release as a link.
 - [ ] Paste the link into Messages and Discord: photo, name and one line.
 - [ ] Open the page with JavaScript off: title, bio line, portrait and a Spotify link are still there.
 

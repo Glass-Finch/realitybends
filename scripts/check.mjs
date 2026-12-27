@@ -1,6 +1,7 @@
 // Pre-merge checks. No dependencies: run with `npm test` or `node scripts/check.mjs`.
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { build } from './seo.mjs';
 import { join, extname } from 'node:path';
 
 const fails = [];
@@ -30,6 +31,11 @@ const html = read('index.html');
 check('page is indexable (no noindex)', !/noindex/i.test(html));
 check('has one <title>', (html.match(/<title>/g) || []).length === 1);
 check('has a meta description', /<meta name="description" content="[^"]{50,}"/.test(html));
+check('title is 30 to 65 characters', (() => { const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || ''; return t.length >= 30 && t.length <= 65; })());
+check('description is 120 to 200 characters', (() => { const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''; return d.length >= 120 && d.length <= 200; })());
+check('exactly one h1', (html.match(/<h1[ >]/g) || []).length === 1);
+check('share image has size, alt text and a large-card tag', /og:image:width/.test(html) && /og:image:alt/.test(html) && /twitter:image/.test(html));
+check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, JSON.parse(read('data/catalog.json'))) === html; } catch (e) { return false; } })());
 check('has a canonical link', /<link rel="canonical" href="https:\/\/[^"]+"/.test(html));
 check('has a share image', /property="og:image" content="https:\/\/[^"]+"/.test(html));
 check('has one <h1>', (html.match(/<h1[\s>]/g) || []).length === 1);
@@ -40,7 +46,8 @@ check('no script, style or font from another host', !/<(script|link)[^>]+(src|hr
 
 let ld = null;
 try { ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); } catch { /* reported below */ }
-check('structured data parses and names the artist', !!ld && ld['@type'] === 'MusicGroup' && ld.name === 'Reality Bends' && Array.isArray(ld.sameAs) && ld.sameAs.length >= 4);
+const group = ld && Array.isArray(ld['@graph']) ? ld['@graph'].find((n) => n['@type'] === 'MusicGroup') : null;
+check('structured data parses, names the artist and lists the releases', !!group && group.name === 'Reality Bends' && Array.isArray(group.sameAs) && group.sameAs.length >= 4 && Array.isArray(group.album) && group.album.length >= 1);
 
 const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
 const staticImgs = imgs.filter((t) => /\ssrc="/.test(t));
