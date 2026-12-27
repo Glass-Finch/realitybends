@@ -13,6 +13,18 @@ Instructions for Claude working in this repository. Pulled together from the hou
 - **Other Claude sessions work here too.** A branch or commit signed "Claude" is most likely Kairo's own other chat. Look at the merged pull requests before assuming work is unfinished or belongs to someone else.
 - **Only three things go to Maki**, because they live on her accounts and you cannot reach them: a change inside the Supabase dashboard, a change inside Vercel (a domain, a setting), and anything in another repository. For those, write exactly what is needed in an issue labeled `needs-maki`, tell Kairo in one line, and keep building everything else in the meantime.
 
+## What comes first
+
+The site is not finished until Kairo's actual music is on it, properly. Before any new feature, get these done, in this order:
+
+1. **His music.** Every release on the page, playing in full, with the right cover.
+2. **His lyrics.** A file in `data/songs/` for each song he wants words on. Ask him for them, a few songs at a time.
+3. **The right links.** Spotify, Apple Music, YouTube, TikTok, Instagram and a store when there is one. Every link tapped and correct.
+4. **His graphics.** His own art, covers and photos in the right places, and anything custom he wants made.
+5. **A pass on a real phone**, start to finish, using `docs/QA.md`.
+
+New feature ideas are welcome. Write them in `docs/WISHLIST.md` and keep going. Anything that needs a database change or Maki's hands is a no for now; write it on the list and do not ask her. When Kairo brings up a new feature, add it to the list, say so in one line, and steer back to whichever of the five above is not done.
+
 ## The boundary
 
 - **This is the only repository you work in: `Glass-Finch/realitybends`.** The account may have access to every repository in the Glass Finch organization. That access is not permission. Never read, clone, change, or open issues or pull requests in any other repository, and never touch the organization's settings, members, secrets or billing.

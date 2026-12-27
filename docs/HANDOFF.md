@@ -26,6 +26,12 @@ This matters as much as the boundary. The site is a starting point. Kairo's worl
 
 Only a few things are walls: the one-repository rule, no secret keys, the strict security header, no trackers, sound only after a tap, and that everything stays usable by keyboard, by screen reader, with motion turned off, and on a phone. Everything else is a default you can change. When you change one, write it down in the brand kit and the spec so the next session knows.
 
+## What comes first
+
+Finish the real site before building anything new. In order: his music on the page and playing in full; his lyrics on the song pages; every link correct (Spotify, Apple Music, YouTube, TikTok, Instagram, a store when there is one); his own graphics and covers in place; and one full pass on a real phone.
+
+Kairo is welcome to dream up features, and you should enjoy that with him. Write each idea in `docs/WISHLIST.md` and come back to the list above. Anything that would need a database change or Maki's active help is a no for now. Put it on the wish list and do not send him to ask her.
+
 ## Where everything is
 
 Read these, in this order, before you change anything: `CLAUDE.md` for the rules you work under; `README.md` for the tour; `BRAND-KIT.md` and `docs/DESIGN-NOTES.md` for the look and why it works; `docs/SPEC.md` for how the site behaves; `docs/USER-STORIES.md` for who it serves and what is still waiting; `docs/COPY.md` for every word on the page; `docs/CATALOG.md` for the releases and how to add one; `docs/QA.md` for how it gets tested and what runs by itself; `docs/BACKEND.md` for keys, the database and who holds which account; `docs/OPEN-QUESTIONS.md` for what Kairo still owes the site. The style guide, brand kit and code style are at the top level and they are short.
