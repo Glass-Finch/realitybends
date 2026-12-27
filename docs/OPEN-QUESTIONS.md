@@ -4,6 +4,8 @@ What we still need, who can answer it and which issue it blocks. When a question
 
 ## For Kairo
 
+These are in the order the site needs them. The first five are what stands between today and a finished site.
+
 1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
 2. **Releases not on Spotify.** Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror were in your draft and not on your Spotify on December 26th, 2026. Are they out somewhere else, or still coming? Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
 3. **The last full songs.** Nearly every song on the site plays in full now. No finished file was found for The Observer (Fractured) or The Fracture That Feels Like Home 0. Destiny Player 1 and Destiny Player One use the same file; is that right? And under what terms may people share the music?
@@ -27,6 +29,12 @@ What we still need, who can answer it and which issue it blocks. When a question
 The manual pass in [QA.md](QA.md): the player, Glitch, the sign-up, a screen reader and a paste test. Tracked in [#12](https://github.com/Glass-Finch/realitybends/issues/12).
 
 ## Answered
+
+Saturday, December 26th, 2026, from Maki:
+
+- **Accounts.** None. No sign-in, no profiles, no new database tables. A player number or progress lives in the visitor's browser.
+- **Who decides.** Kairo decides what happens in this repository. Only the Supabase dashboard, Vercel settings and other repositories go to Maki.
+- **New features.** Welcome on the wish list. Anything needing the database or Maki's help is a no for now. Music, lyrics, links and graphics come first.
 
 Saturday, December 26th, 2026, from Maki:
 

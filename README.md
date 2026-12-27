@@ -33,7 +33,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All nineteen stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All twenty-two stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 ## What is actually in this repo
 
@@ -57,6 +57,7 @@ All nineteen stories, with where the page serves each and how we know it worked,
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
 | `.github/` | The workflows, the issue forms, the pull request template and the labels. What each one does is in [docs/QA.md](docs/QA.md). |
+| `docs/WISHLIST.md` | Feature ideas for later. The real site comes first: music, lyrics, links, graphics, a phone pass. |
 | `docs/` | The handoff primer, the design notes, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits and the open questions. |
 | `supabase/schema.sql` | The whole database: one sign-up table that the public can add to and never read. [docs/BACKEND.md](docs/BACKEND.md) explains the keys and who holds what. |
 | `robots.txt` / `sitemap.xml` | The welcome mat. This site wants to be found. |

@@ -12,6 +12,10 @@ Second job: be the one address Kairo owns, findable by search, that lists the wh
 
 The Scroller, the Listener, the Carnival Kid, the Hotel Guest, the Booker, the Buyer, and Kairo himself. They are described, with what each needs, in [USER-STORIES.md](USER-STORIES.md).
 
+## What comes first
+
+Before any new feature: his music in full, his lyrics, the right links, his graphics, and a pass on a real phone. Ideas for later go in [WISHLIST.md](WISHLIST.md). There are no accounts and no visitor data beyond the email list; anything like a player number lives in the browser.
+
 ## 3. The idea: a carnival at the edge of the multiverse
 
 Kairo is Player One inside his own music, and his horrorcore album is a haunted carnival, so the site is a tent pitched in a violet cosmos, lit in gold, with Player One at the flap talking to you. The look is taken from his own poster art. The form is taken from visual novels: a character speaks in a dialogue box and you choose where to go. When you hit Glitch, the velvet and gold give way to the neon arcade behind the tent wall.

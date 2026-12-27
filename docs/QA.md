@@ -142,6 +142,10 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Play the video loads the video only after the tap.
 - [ ] Before and After walk the album in order.
 
+### No accounts
+- [ ] Nothing on the site asks for a sign-in or a password.
+- [ ] The only form is the email list, and it says what it is for.
+
 ### Sharing and search
 - [ ] After a catalog change, `npm run pages` was run and committed.
 - [ ] Title is 30 to 65 characters, description 120 to 200, one h1.
