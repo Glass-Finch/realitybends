@@ -2,53 +2,65 @@
 
 Every word on the page, section by section, as it stands on the live site. Copy changes here first, then in `index.html`. The voice is Kairo's, first person; the small labels are game language. The rules are in [STYLE-GUIDE.md](../STYLE-GUIDE.md).
 
-Page title: **Reality Bends | Kairo Sol, Player One**
+**For Kairo to read and change:** the lines Player One says in the dialogue boxes were written for him on Saturday, December 26th, 2026, and he has not approved them yet. They are marked below with a dagger (†). The bio and the opening line are his own.
 
-Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock, dark electronic and a haunted carnival. Press start, pick a world, and flip any song into its Fractured twin.
+Page title: **Reality Bends: the music of Kairo Sol, Player One**
 
-## Title screen
+Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock, dark electronic and a haunted carnival. Hear Parallax, The Fractured Carnival and every single, and flip any song into its Fractured twin.
+
+## The stage
 
 - A Kairo Sol campaign
 - Reality Bends
 - What if the life you are standing in is only the A-side?
-- I'm Kairo Sol. Inside the music, I'm Player One. I build songs and worlds out of the shit that keeps me staring at the ceiling at 3 AM: consciousness, physics, love across broken timelines, who watches back from the mirror, and the occasional joke so stupid the only honest move was scoring it like the end of the universe.
 - Press start
 - Pick a world
 - Enter the Carnival
-- Press start, then hit Glitch on the bar at the bottom to hear the timeline fracture.
 - Signal acquired
 - Timeline 1221-A
 - Clock 12:21:00
 - Loop 1
 - The Observer is online
-- Player 1
-- Kairo Sol
-- Class
+
+## Player One speaks
+
 - Player One
-- Questions asked
-- MAX
-- Polite answers accepted
-- 0
-- Timelines fractured
-- and counting
+- I'm Kairo Sol. Inside the music, I'm Player One. I build songs and worlds out of the shit that keeps me staring at the ceiling at 3 AM: consciousness, physics, love across broken timelines, who watches back from the mirror, and the occasional joke so stupid the only honest move was scoring it like the end of the universe.
+- You found the tent. Most people walk right past it. So. Which way do you want to go? †
+- Play me something †
+- Show me the doors †
+- Take me somewhere I should not go †
+- Who are you under the paint? †
 
 ## World select
 
 - World select
 - Choose your reality
-- Five worlds are open. Pick one to load its quest log, hear a preview, and take it to Spotify.
+- Player One
+- Five doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
 - Loading worlds.
 - The catalog needs JavaScript. Everything is on Spotify
 - .
+
+## The map
+
+- The map
+- The RB Multiverse
+- All realities. All versions. All outcomes. No rules.
+- Open the map full size
+- The Four Realities Saga, Chapter I
+- The First Reality
 
 ## Side quests
 
 - Side quests
 - Singles and standalone signals
-- Tap a cover to hear it. Songs with a Fractured twin light up the Glitch switch.
+- Player One
+- Loose pages. Some of them have a twin that went wrong. Look for the mark, then hit Glitch. †
 
 ## Co-op mode
 
+- Elephant in the Mainframe, track 01
 - Co-op mode
 - Reality Bends and King Maki
 - Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with King Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.
@@ -63,17 +75,40 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Party formed
 - Fast travel unlocked
 - Save point
+- The poster wall
+- Elephant in the Mainframe
+- 9 Tits 2 Gods 12 Tentacles
+- The Goddess Got Bored [The Big O]
+- Frank's Structural Regret, track 05
+- Frank's Structural Regret, the poster
 
 ## Journal: Behind Player One
 
 - Journal
 - Behind Player One
+- Player One
+- You want to know who is under the paint. Fine. Pull up a chair. †
 - I have always been the guy still asking one more question twenty minutes after everybody else in the room settled for the polite answer.
 - Why are we wired like this? How much of your identity did you actually choose, and how much did you just inherit and forget to return? What happens if you change one move and let the whole board recalculate?
 - Reality Bends is where I run those experiments out loud. One track might drop you into hard rock at the edge of a collapsing star; the next flips into hip-hop, dark electronic pulse, a haunted carnival midway, or an elephant loose in the mainframe while penguins get eaten in Antarctica. Both halves belong here. You can take existence seriously without acting like a priest about it.
 - Songs don't sit still in this catalog. Characters come back wearing new scars. A Quantum Heart comes back as a Ghost Heart. The Observer becomes The Observed. When one version of a story isn't enough, I fracture it and record the timeline that went sideways.
 - I don't have a neat answer key for you. If I had the answers, I'd probably quit making records. I'm just leaving the door propped open, one riff, one ridiculous idea, and one heartbeat at a time. Walk around. Break something. Tell me which timeline you walked in from.
 - Signed, Kairo Sol
+- Player 1
+- Kairo Sol
+- Class
+- Player One
+- Questions asked
+- MAX
+- Polite answers accepted
+- 0
+- Timelines fractured
+- and counting
+- In other timelines †
+- The one who kept the pelt †
+- The one who kept the evidence †
+- The one with a Player Two †
+- In this one †
 - Zone: the old forest
 - Companion acquired
 - Resting at a save point
@@ -120,8 +155,8 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Secret level found
 - You kept your ticket. Most people drop it on the midway. Page 17 is where the Carnival hides its history. Page 18 is next door, in a hotel where nobody can check out, and Player One is on the guest list.
 - Take the stairs to Hotel Deadland
-- Kairo Sol / Player One / Reality Bends. Site by Glass Finch Studios with King Maki Lisk
-- .
+- Kairo Sol / Player One / Reality Bends.
+- Built by Glass Finch Studios. Visit King Maki Lisk at maki-lisk.vercel.app.
 
 ## Now playing bar
 
@@ -155,6 +190,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - You are already in the party.
 - That did not go through. Try again in a minute.
 - That did not go through. Check your connection and try again.
+- Doors 0 of 5, up to All 5 doors opened (the counter at the top)
 - ADMIT ONE: #117 (the ticket, once it is torn)
 - Loop 2, Loop 3 and so on (each time someone runs the loop again)
 

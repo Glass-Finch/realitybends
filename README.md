@@ -1,28 +1,28 @@
 <!-- Hero -->
 <p align="center">
-  <img src="img/og.jpg" alt="Kairo Sol grinning at the camera in a backwards cap and a paint-spattered hoodie" width="640">
+  <img src="img/og.jpg" alt="Poster art for The First Reality: two hooded figures on either side of a shattering infinity symbol" width="640">
 </p>
 
 <h1 align="center">Reality Bends</h1>
 
 <p align="center">
-  <strong>Kairo Sol's front door, built like a game because the music plays like one.</strong><br>
-  Press start. Pick a world. Hit Glitch and hear the timeline go sideways.
+  <strong>Kairo Sol's front door: a carnival tent at the edge of the multiverse, with Player One at the flap.</strong><br>
+  Press start. Open a door. Hit Glitch and watch the gold go out.
 </p>
 
 <p align="center">
   <a href="https://realitybends.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-realitybends.vercel.app-36f5ff?style=flat-square"></a>
   <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-b6f24a?style=flat-square">
   <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff304f?style=flat-square">
-  <img alt="Checks" src="https://img.shields.io/badge/checks-45_and_they_can_fail-f5be61?style=flat-square">
+  <img alt="Checks" src="https://img.shields.io/badge/checks-53_and_they_can_fail-f5be61?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ad50ff?style=flat-square">
 </p>
 
 ---
 
-Most musician websites are a press kit wearing a trench coat: a giant photo, a paragraph in the third person, and a row of logos begging you to leave. Kairo writes concept albums where every song has an evil twin, so his site got a title screen, a character sheet, a world select and a switch on the bottom bar that flips the song you are hearing into its Fractured version and turns the whole page red. If the site explained that to you in a paragraph, it would have failed. It makes you do it instead.
+Most musician websites are a press kit wearing a trench coat: a giant photo, a paragraph in the third person, and a row of logos begging you to leave. Kairo writes concept albums where every song has an evil twin, so his site got a stage with velvet curtains, a dialogue box where Player One talks to you and offers you doors, his paintings in gilded frames, and a switch on the bottom bar that flips the song you are hearing into its Fractured version and lets the neon through the tent wall. If the site explained that to you in a paragraph, it would have failed. It makes you do it instead.
 
-It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. The repo is wired to Vercel, so every merge to `main` goes out by itself and gets read back, as [CLAUDE.md](CLAUDE.md) says. There is nothing to build. It is three files, a catalog and a folder of photos.
+It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. The repo is wired to Vercel, so every merge to `main` goes out by itself and gets read back, as [CLAUDE.md](CLAUDE.md) says. There is nothing to build. It is three files, a catalog, and two folders of pictures.
 
 ## Who this is for
 
@@ -33,25 +33,27 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All fourteen stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All eighteen stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 ## What is actually in this repo
 
 | Thing | What it is |
 | --- | --- |
-| `index.html` | The whole page. Title screen, world select, side quests, Co-op, journal, inventory, sign-up, and a ticket in the footer that is hiding something. No framework. |
-| `css/site.css` | One stylesheet. Every color and size is a token at the top. The page goes crimson by flipping one class. |
-| `js/site.js` | One script, no libraries: the player and its Glitch switch, the world select, the XP bar, the ticket, the sign-up. |
+| `index.html` | The whole page. The stage, Player One's dialogue, world select, the map, side quests, Co-op, journal, inventory, sign-up, and a ticket in the footer that is hiding something. |
+| `css/site.css` | One stylesheet. Every color, face and frame is a token at the top. The page fractures by flipping one class. |
+| `js/site.js` | One script: the player and its Glitch switch, the dialogue box, the doors counter, the world select, the ticket, the sign-up. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify: 5 worlds, 15 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
+| `img/art/` | Thirteen of his paintings and posters, in gilded frames on the page. |
 | `img/kairo/` | Nine photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
-| `fonts/` | Jersey 25 and Figtree, hosted here. Nobody gets pinged when the page loads. |
+| `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
-| `scripts/check.mjs` | 45 checks that run before every merge. No dependencies. Each one can fail. |
+| `scripts/seo.mjs` | Writes the structured data and the plain release list in `index.html` from the catalog. Run `npm run seo` after a catalog change. |
+| `scripts/check.mjs` | 53 checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
 | `.github/` | The workflows, the issue forms, the pull request template and the labels. What each one does is in [docs/QA.md](docs/QA.md). |
-| `docs/` | The handoff primer, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits and the open questions. |
+| `docs/` | The handoff primer, the design notes, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits and the open questions. |
 | `supabase/schema.sql` | The whole database: one sign-up table that the public can add to and never read. [docs/BACKEND.md](docs/BACKEND.md) explains the keys and who holds what. |
 | `robots.txt` / `sitemap.xml` | The welcome mat. This site wants to be found. |
 
@@ -85,7 +87,7 @@ Every change rides a pull request that closes an issue, and the issue carries th
 
 ```bash
 npm start        # serves the folder at localhost:8080, that is the whole dev server
-npm test         # 45 checks: words, page, catalog, player, headers
+npm test         # 53 checks: words, page, catalog, player, headers
 npm run test:smoke   # the live site, after a deploy
 ```
 
@@ -103,7 +105,7 @@ An artist's own page, at an address they control, that plays the music without a
 
 ## Licence
 
-The code is **MIT**. The music, the cover art, the photos and the writing belong to Kairo Sol and are not licensed for reuse. Covers and previews are served from Spotify. Jersey 25 and Figtree are under the SIL Open Font License.
+The code is **MIT**. The music, the cover art, the photos and the writing belong to Kairo Sol and are not licensed for reuse. Covers and previews are served from Spotify. The fonts are under the SIL Open Font License; credits are in [docs/CREDITS.md](docs/CREDITS.md).
 
 ## Who makes this
 

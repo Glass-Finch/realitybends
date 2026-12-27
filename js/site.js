@@ -1,4 +1,4 @@
-/* Reality Bends: the game. No libraries. */
+/* Reality Bends: the carnival at the edge of the multiverse. No libraries. */
 (() => {
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
@@ -85,6 +85,7 @@
 
   const showQuest = (w, scroll) => {
     activeWorld = w;
+    openDoor(w.id);
     const q = $('quest');
     q.textContent = '';
     q.hidden = false;
@@ -129,6 +130,10 @@
     c.worlds.forEach((w) => { worldByTitle[key(w.title)] = w; });
     c.singles.forEach((s) => { playableByTitle[key(s.title)] = asTrack(s); });
     firstPair = c.pairs[0];
+    // Stale door ids from an older catalog do not count.
+    doorCount = c.worlds.length;
+    doors = new Set([...doors].filter((id) => c.worlds.some((w) => w.id === id)));
+    paintDoors();
 
     const grid = $('world-grid');
     grid.textContent = '';
@@ -193,20 +198,49 @@
       $('world-grid').append(el('p', 'note', 'The catalog did not load. Refresh the page, or hear everything on Spotify.'));
     });
 
-  /* ---------- XP bar ---------- */
+  /* ---------- Doors opened ---------- */
+  // Each world you open is a door. The count is kept in this browser only, and the page works without it.
   const xp = $('xp'), lv = $('xp-lv');
-  const stops = [...document.querySelectorAll('main > section')];
-  let ticking = false;
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    xp.style.width = (max > 0 ? Math.min(100, (scrollY / max) * 100) : 0) + '%';
-    let n = 1;
-    stops.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.5) n = i + 1; });
-    lv.textContent = 'LV ' + n;
-    ticking = false;
+  let doors = new Set(), doorCount = 0;
+  try { doors = new Set(JSON.parse(localStorage.getItem('rb-doors') || '[]')); } catch { /* private window: start at zero */ }
+  const paintDoors = () => {
+    if (!doorCount) return;
+    const n = Math.min(doors.size, doorCount);
+    xp.style.width = (n / doorCount) * 100 + '%';
+    lv.textContent = n >= doorCount ? 'All ' + doorCount + ' doors opened' : 'Doors ' + n + ' of ' + doorCount;
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
+  function openDoor(id) {
+    if (doors.has(id)) return;
+    doors.add(id);
+    try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
+    paintDoors();
+  }
+  /* ---------- The dialogue box ---------- */
+  // Player One's lines are in the page already. This only types them out when they scroll into view.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const typeOut = (p) => {
+    // Screen readers get the whole line at once; only the visible copy is typed.
+    const full = p.textContent;
+    const heard = el('span', 'sr', full), shown = el('span');
+    shown.setAttribute('aria-hidden', 'true');
+    p.textContent = '';
+    p.append(heard, shown);
+    p.classList.add('typing');
+    let i = 0;
+    const step = () => {
+      i = Math.min(full.length, i + 2);
+      shown.textContent = full.slice(0, i);
+      if (i < full.length) setTimeout(step, 18); else p.classList.remove('typing');
+    };
+    step();
+  };
+  if (!still && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); typeOut(e.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.vn-text[data-type]').forEach((p) => seen.observe(p));
+  }
+  document.querySelectorAll('[data-act="start"]').forEach((b) => b.addEventListener('click', () => start.click()));
 
   /* ---------- The clock and the loop ---------- */
   // 12:21 is his number. The clock runs forward on the A-side and backward once the timeline fractures.

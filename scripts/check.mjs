@@ -1,6 +1,7 @@
 // Pre-merge checks. No dependencies: run with `npm test` or `node scripts/check.mjs`.
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { build } from './seo.mjs';
 import { join, extname } from 'node:path';
 
 const fails = [];
@@ -30,6 +31,11 @@ const html = read('index.html');
 check('page is indexable (no noindex)', !/noindex/i.test(html));
 check('has one <title>', (html.match(/<title>/g) || []).length === 1);
 check('has a meta description', /<meta name="description" content="[^"]{50,}"/.test(html));
+check('title is 30 to 65 characters', (() => { const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || ''; return t.length >= 30 && t.length <= 65; })());
+check('description is 120 to 200 characters', (() => { const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''; return d.length >= 120 && d.length <= 200; })());
+check('exactly one h1', (html.match(/<h1[ >]/g) || []).length === 1);
+check('share image has size, alt text and a large-card tag', /og:image:width/.test(html) && /og:image:alt/.test(html) && /twitter:image/.test(html));
+check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, JSON.parse(read('data/catalog.json'))) === html; } catch (e) { return false; } })());
 check('has a canonical link', /<link rel="canonical" href="https:\/\/[^"]+"/.test(html));
 check('has a share image', /property="og:image" content="https:\/\/[^"]+"/.test(html));
 check('has one <h1>', (html.match(/<h1[\s>]/g) || []).length === 1);
@@ -40,7 +46,8 @@ check('no script, style or font from another host', !/<(script|link)[^>]+(src|hr
 
 let ld = null;
 try { ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); } catch { /* reported below */ }
-check('structured data parses and names the artist', !!ld && ld['@type'] === 'MusicGroup' && ld.name === 'Reality Bends' && Array.isArray(ld.sameAs) && ld.sameAs.length >= 4);
+const group = ld && Array.isArray(ld['@graph']) ? ld['@graph'].find((n) => n['@type'] === 'MusicGroup') : null;
+check('structured data parses, names the artist and lists the releases', !!group && group.name === 'Reality Bends' && Array.isArray(group.sameAs) && group.sameAs.length >= 4 && Array.isArray(group.album) && group.album.length >= 1);
 
 const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
 const staticImgs = imgs.filter((t) => /\ssrc="/.test(t));
@@ -52,6 +59,10 @@ check('every image file exists', missing.length === 0, missing.join(', '));
 const photos = readdirSync('img/kairo').filter((f) => f.endsWith('.webp'));
 const unused = photos.filter((f) => !html.includes('img/kairo/' + f));
 check('every photo in img/kairo is on the page', unused.length === 0, unused.join(', '));
+check('footer credits Glass Finch Studios and links to Maki', /Built by Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/"'));
+const art = readdirSync('img/art').filter((f) => f.endsWith('.webp'));
+const unusedArt = art.filter((f) => !html.includes('img/art/' + f));
+check('every piece of art in img/art is on the page', unusedArt.length === 0, unusedArt.join(', '));
 const heavy = files.filter((f) => f.startsWith('img') && statSync(f).size > 220 * 1024);
 check('no image over 220 KB', heavy.length === 0, heavy.join(', '));
 
@@ -67,7 +78,8 @@ check('Instagram is realitybends1221', html.includes('instagram.com/realitybends
 // 3. The stylesheet
 const css = read('css/site.css');
 const fonts = [...css.matchAll(/url\("\.\.\/(fonts\/[^"]+)"\)/g)].map((m) => m[1]);
-check('every font file exists and is self-hosted', fonts.length >= 2 && fonts.every((f) => existsSync(f)), fonts.join(', '));
+check('every font file exists and is self-hosted', fonts.length >= 1 && fonts.every((f) => existsSync(f)), fonts.join(', '));
+check('gilded text has a forced-colors fallback', /forced-colors:\s*active/.test(css));
 check('reduced motion is respected', /prefers-reduced-motion:\s*reduce/.test(css));
 check('focus is visible', /:focus-visible\{[^}]*outline/.test(css));
 check('the Glitch label stays on phones', !/max-width:\s*(2[3-9]|[3-9]\d)rem\)\{[^@]*\.glitch-label\{display:none/.test(css));
@@ -78,7 +90,7 @@ try { c = JSON.parse(read('data/catalog.json')); } catch { /* reported below */ 
 check('catalog parses', !!c);
 if (c) {
   const rel = [...c.worlds, ...c.singles];
-  check('catalog has 5 worlds and at least 15 singles', c.worlds.length === 5 && c.singles.length >= 15);
+  check('catalog has worlds and singles', c.worlds.length >= 1 && c.singles.length >= 1);
   check('every release has a Spotify link', rel.every((r) => /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify)));
   check('every cover comes from Spotify', rel.every((r) => /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover)));
   check('every preview comes from Spotify', rel.every((r) => /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview)));

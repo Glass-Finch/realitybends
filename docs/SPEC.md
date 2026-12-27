@@ -12,27 +12,31 @@ Second job: be the one address Kairo owns, findable by search, that lists the wh
 
 The Scroller, the Listener, the Carnival Kid, the Hotel Guest, the Booker, the Buyer, and Kairo himself. They are described, with what each needs, in [USER-STORIES.md](USER-STORIES.md).
 
-## 3. The idea: Player One, the game
+## 3. The idea: a carnival at the edge of the multiverse
 
-Kairo is Player One inside his own music, so the site is the game's menu. Dark neon arcade, cyberpunk horizon, and a streak of the surreal that comes straight from his track titles: an Observer who is watching you, a mirror that flips, a clock that runs backward, a loop you can run again.
+Kairo is Player One inside his own music, and his horrorcore album is a haunted carnival, so the site is a tent pitched in a violet cosmos, lit in gold, with Player One at the flap talking to you. The look is taken from his own poster art. The form is taken from visual novels: a character speaks in a dialogue box and you choose where to go. When you hit Glitch, the velvet and gold give way to the neon arcade behind the tent wall.
 
-Researched before building: Doja Cat's site was rebuilt as a playable pixel game of her album's planet, and her DojaCode video let visitors change the visuals by editing code; the sites that win awards for musicians let you explore the world of the songs instead of reading about it. The rule taken from that: the page continues the story the music tells, and you learn it by touching it.
+What was studied before building, and what each one taught, is in [DESIGN-NOTES.md](DESIGN-NOTES.md): Doja Cat's playable album site, Andrew Huang's bands of color, the visual novel The Freak Circus, and Maki's own sites.
+
+This section describes the site today. It is meant to be built on. See "Room to grow" in the [brand kit](../BRAND-KIT.md).
 
 ## 4. Page structure
 
-The page is one scroll. A level counter in the top bar counts the sections as you pass them.
+One scroll. A counter in the top bar shows how many doors (worlds) you have opened.
 
-| Level | Section | What it does |
-| --- | --- | --- |
-| 1 | **Title screen** | Wordmark, the A-side question, Press start, the system line, and the character sheet. A neon grid floor runs toward a striped sun. |
-| 2 | **World select** | Five cover tiles. Picking one opens its quest log: tracklist with twins marked, Play preview, Open in Spotify. Two locked doors underneath. |
-| 3 | **Side quests** | The 15 singles in a sideways strip. Tap to play. Singles with a twin carry a Glitch badge. |
-| 4 | **Co-op mode** | Reality Bends and King Maki: the six joint songs, three photos, the door to Hotel Deadland. Her colors. |
-| 5 | **Journal** | Behind Player One: the bio and five photos captioned as save points. |
-| 6 | **Inventory** | Three merch artifacts as rarity slots. No store link yet. |
-| 7 | **Join the party** | Email sign-up and the four official links. |
-| | **Heartbeat and footer** | An ECG line, Continue?, Run the loop again, and the ADMIT ONE ticket. |
-| | **Now playing bar** | Fixed to the bottom on every screen: cover, play, title, seek, time, Glitch, Spotify. |
+| Section | What it does |
+| --- | --- |
+| **The stage** | Curtains, valance, the gilded wordmark, the A-side question, Press start, the system line, and Player One painted in the spotlight. |
+| **Player One speaks** | The first dialogue box: who he is, then four choices that lead to the music, the doors, the Carnival and the Journal. |
+| **World select** | Covers hung like posters. Opening one shows its quest log: tracklist with twins marked, Play preview, Open in Spotify. Locked doors underneath. |
+| **The map** | The painted RB Multiverse map, and the posters for The First Reality. |
+| **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
+| **Co-op mode** | Reality Bends and King Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
+| **Journal** | The bio, the character sheet, Player One in other timelines (three paintings) and in this one (five photos). |
+| **Inventory** | Three merch artifacts. No store link yet. |
+| **Join the party** | Email sign-up and the four official links. |
+| **Heartbeat and footer** | An ECG line, Continue?, Run the loop again, and the ADMIT ONE ticket. |
+| **Now playing bar** | Fixed to the bottom on every screen: cover, play, title, seek, time, Glitch, Spotify. |
 
 ## 5. The player
 
@@ -47,14 +51,17 @@ The page is one scroll. A level counter in the top bar counts the sections as yo
 
 | Thing | A-side | Fractured |
 | --- | --- | --- |
-| Accent color everywhere | cyan `--signal` | crimson `--fracture` |
-| Wordmark | steady | shakes once, offset doubles |
-| Grid floor | drives toward you | drives away, brighter |
-| Portrait | as shot | mirrored, hue shifted |
+| Accent | gold | neon cyan with crimson |
+| Headings and labels | engraved serif | pixel type |
+| Wordmark | gilded | torn into colored slices |
+| Curtains, valance, diamonds | red velvet and gold | hue-shifted to cold neon |
+| Stage floor | spotlight | a neon grid driving away |
+| Player One, hero and dialogue face | as painted | mirrored and hue-shifted |
 | Character sheet | Player 1, class Player One | Player 1, mirrored; class Parallel Self |
 | System line | Timeline 1221-A, The Observer is online | Timeline 1221-B, You are The Observed |
 | Clock | forward from 12:21:00 | backward |
-| Heartbeat | 2.4 seconds a beat | 1.1 seconds a beat |
+| Scanlines | off | rolling |
+| Heartbeat | magenta, 2.6 seconds | cyan, 1.15 seconds |
 | Bottom bar label | Now playing | Fractured |
 
 ## 6. The surreal layer
@@ -65,14 +72,16 @@ Each piece is taken from the music, and each one is small.
 - **The clock.** Starts at 12:21:00, his number. Forward on the A-side, backward when fractured. (The Timeline Remembers.)
 - **The Observer.** Online until you fracture the timeline, and then you are the one being observed. (The Observer, The Observed.)
 - **The mirror.** The portrait flips and the class reads Parallel Self. (Parallel Self, Ghost Heart.)
-- **The grid and the sun.** A perspective floor and a striped sun on the horizon, tinted by the world you are in. (Event Horizon, Beyond the Grid.)
+- **The grid.** A neon floor that only exists once the timeline fractures. (Event Horizon, Beyond the Grid.)
+- **The doors.** Every world you open is counted, and the count is remembered in your browser.
+- **The dialogue box.** Player One types his lines to you and offers you doors.
 - **The heartbeat.** One ECG line before the footer, faster when fractured. (The Second Heartbeat.)
 - **The loop.** "Run the loop again" sends you to the top and counts the loop. (The Loop.)
 - **The ticket.** ADMIT ONE: #017 becomes #117 and opens a hidden room with stairs to Hotel Deadland. (Admit One: Eternity.)
 
 ## 7. Design system
 
-Tokens, type and shapes are in [BRAND-KIT.md](../BRAND-KIT.md). The short version: `--void` background, `--signal` and `--fracture` as the two states of one accent, `--era` for the world you are in, Jersey 25 for anything that should look like a game, Figtree for anything you read, notched panels, hard button shadows, scanlines.
+Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short version: a violet-black night, gold gilding, velvet red, and two neon colors held back for the fracture; Cinzel Decorative for headings, IM Fell English for Player One's voice, Figtree for reading, Jersey 25 for the glitch.
 
 ## 8. Content and data
 
@@ -82,7 +91,7 @@ Tokens, type and shapes are in [BRAND-KIT.md](../BRAND-KIT.md). The short versio
 
 ## 9. Performance budget
 
-- No build, no framework, no library. One HTML file, one stylesheet, one script, one JSON file, two fonts.
+- Today: no build, no framework, no library. One HTML file, one stylesheet, one script, one JSON file, six font files. That is a description, not a limit.
 - No image over 220 KB. The check suite enforces it.
 - Nothing from another host on first load except Spotify cover images, which are lazy below the title screen. Audio loads only after a tap.
 - The first screen works with JavaScript off: title, bio line, portrait and a Spotify link.
@@ -95,6 +104,14 @@ Tokens, type and shapes are in [BRAND-KIT.md](../BRAND-KIT.md). The short versio
 - The quest log and the sign-up message are live regions. The system line and the heartbeat are hidden from assistive tech.
 - `prefers-reduced-motion` stops every animation; colors still change.
 - Tap targets are 44px or larger; body text is 17px.
+- Dialogue lines that type themselves are also present whole for screen readers.
+- In forced-colors mode the gilded text falls back to plain text and the decorative trim is removed.
+
+### Cross-platform
+
+- Built phone first and checked at 390px and 1280px.
+- Scroll-driven touches (curtains parting, posters straightening) sit behind `@supports` and `prefers-reduced-motion`; without them the page is the same, just still.
+- Hover decoration is limited to devices that hover.
 
 ## 11. Privacy and security
 

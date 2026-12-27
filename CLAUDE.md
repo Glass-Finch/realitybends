@@ -29,24 +29,33 @@ Instructions for Claude working in this repository. Pulled together from the hou
 - If a deploy breaks the page, revert first, then fix.
 - No new sites, projects or domains without Maki's explicit word.
 
-## Do exactly what was asked
+## Scope
 
-- X means X, not X plus Y. No drive-by refactors, no "while I'm here".
-- "Fix" means that bug. "Update" means that change.
+- When Kairo asks for a fix, fix that thing and leave the rest alone. When he asks you to build, dream or make it wilder, go as far as the idea deserves. Know which one he asked for.
+- One idea per pull request, so any one of them can be undone.
 - When scope or intent is unclear, ask one sharp question before building. Maki makes the decisions: spelling of a title, which account is linked, what a photo is captioned, anything about Kairo. Prompt her; do not decide for her.
 - When a reviewer (Gemini, a bot, a person) proposes a change, verify it against the real code first. Fix what is real. Bring anything that weakens a protection, or that is a judgment call, to Maki.
 - Never delete untracked files.
 
 ## Rules for this page
 
-- **No build step, no framework, no library.** Plain HTML, one stylesheet, one script.
-- **The security header stays strict.** `script-src 'self'` and `style-src 'self'`, no `unsafe-inline`. That means no inline `<script>` (the structured data block is the one exception), no `style=""` attributes, and no injected `<style>`. Setting a custom property from script with `el.style.setProperty` is allowed and is how the page tints itself.
-- **Single source of truth.** Releases, covers, previews and Glitch pairs live in `data/catalog.json`. Never type an album or track into the HTML when the catalog can render it. Colors and sizes live in the tokens at the top of `css/site.css`.
+A few of these are walls. Most are defaults. The walls protect visitors and Kairo; the defaults are just how the site is built today.
+
+**Walls. These do not move.**
+
+- **The security header stays strict.** `script-src 'self'` and `style-src 'self'`, no `unsafe-inline`. No inline `<script>` (the structured data block is the one exception), no `style=""` attributes, no injected `<style>`. Setting a custom property from script with `el.style.setProperty` is fine. You can still use any library you like: download it into the repository and load it from there.
+- **No trackers, no analytics, no remote fonts.** Nothing loads from another host on page load except Spotify covers. Audio and video load only after a tap.
+- **No secret keys in the repository.** The sign-up form only inserts, with the public key already in `js/site.js`.
+- **Accessible, always.** Every image has real alt text and a width and height. Every control works by keyboard with a visible focus ring and has a name a screen reader can say. Text that animates is also available all at once. Motion respects `prefers-reduced-motion`. Gilded or gradient text has a `forced-colors` fallback. Sound never starts before a tap.
+- **Works everywhere.** Phone first: 48px tap targets, 16px minimum text, no sideways scroll, safe-area insets respected, the Glitch label visible. New CSS features go behind `@supports` so older browsers get a plain version that still works. Hover effects never hide something a touch screen needs.
+
+**Defaults. Change them when the work calls for it, and write down what you changed.**
+
+- The site is plain HTML, one stylesheet and one script, with no build step. If Kairo wants something that needs more (a world page per album, a canvas visualizer, a real game), build it. Add pages, add scripts, self-host a library. Keep the checks passing and update the docs.
+- **Do not repeat yourself.** Releases, covers, previews and Glitch pairs live in `data/catalog.json`; render from it instead of typing a title into the HTML. Colors, type and frames are tokens at the top of `css/site.css`; use the token instead of a raw value. If you write the same thing twice, make it one thing.
+- **Search engines read the catalog too.** After changing `data/catalog.json`, run `npm run seo`; it writes the structured data and the plain release list in `index.html`.
 - **Fractured mode is decided by the `pairs` list**, never by whether a title contains the word "Fractured". Two A-side releases have that word in their names.
-- **Nothing loads from another host on page load** except Spotify cover images. Audio loads only after a tap. No analytics, no tracking, no remote fonts.
-- **The sign-up form only inserts.** The public key in `js/site.js` can add a row to `realitybends_email_list` and cannot read one. Never put any other key in this repo.
-- Mobile first. 48px tap targets, 16px minimum text, the page body never scrolls sideways. The Glitch label must stay visible on a phone.
-- Every image has real alt text and a width and height. Every control works by keyboard with a visible focus ring. Motion respects `prefers-reduced-motion`. Sound never starts before a tap.
+- The look is described in `BRAND-KIT.md` and the thinking behind it in `docs/DESIGN-NOTES.md`. They describe today. Making the site stranger, deeper and more immersive is the point; extend the kit when you do.
 
 ## Rules for the words
 
@@ -69,7 +78,7 @@ Instructions for Claude working in this repository. Pulled together from the hou
 
 ## Before saying "done"
 
-1. Does it do exactly what was asked, with nothing extra?
+1. Does it do what was asked?
 2. Does `npm test` pass?
 3. Was the changed page read back from the live address?
 4. Are the issue, `docs/` and the README still true?

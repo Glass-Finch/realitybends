@@ -1,22 +1,35 @@
 <!-- Brand kit -->
 <p align="center">
-  <img src="img/og.jpg" alt="Kairo Sol in a backwards cap and a paint-spattered hoodie" width="520">
+  <img src="img/art/first-reality.webp" alt="Poster art for The First Reality: two hooded figures on either side of a shattering infinity symbol under a spiral galaxy" width="640">
 </p>
 
 # Brand Kit: Reality Bends
 
-This is the paint. The idea in one line: a dark arcade cabinet where one switch changes what timeline you are in.
+This is the paint. The idea in one line: **a carnival pitched at the edge of the multiverse, lit in gold, where one switch lets the neon through.**
+
+Everything here was taken from Kairo's own art. Look at his posters before you design anything: violet cosmos, engraved gold lettering, a heartbeat line, an infinity sign, an RB seal. The site is built to look like it came out of the same hand.
+
+This kit describes where the site is today. It is a starting point, not a fence. If Kairo wants a new world to look different, give it its own look and write it down here.
 
 ## The name
 
-- **Reality Bends.** The project. Two words, both capitalized.
+- **Reality Bends.** The project.
 - **Kairo Sol.** The artist. Kairo with a K.
-- **Player One.** Who he is inside the music. On the page it is a class on a character sheet.
+- **Player One.** Who he is inside the music, and the name on the dialogue box.
 - **King Maki.** The credit on the joint songs. On this site she is the Architect.
 
-## Wordmark
+## The two states
 
-"REALITY BENDS" set in **Jersey 25**, upper case, very large, with a red shadow pushed one way and a cyan shadow pushed the other so the letters look like they are out of register. In Fractured mode the offset doubles and the word shakes once. There is no icon logo. The word is the mark.
+| | A-side | Fractured |
+| --- | --- | --- |
+| Feeling | A velvet tent under a violet sky | The arcade behind the tent wall |
+| Accent | Gold | Neon cyan, with crimson |
+| Lettering | Engraved serif capitals | Pixel type |
+| Curtains | Blood red velvet | Hue-shifted to cold neon |
+| Floor | A spotlight | A neon grid driving away |
+| Player One | As painted | Mirrored and hue-shifted |
+
+The switch is one class, `fractured`, on the root element. It changes the tokens, and everything that uses a token follows.
 
 ## Colour
 
@@ -24,64 +37,60 @@ These are the real tokens from `css/site.css`. Use the names, never raw hex.
 
 | Token | Hex | Where it goes |
 | --- | --- | --- |
-| `--void` | `#050509` | the page background |
-| `--deep` | `#0A0E1C` | the footer and the bottom bar |
-| `--surface` | `#0E1426` | cards and tiles |
-| `--raise` | `#141C36` | the top of a panel |
-| `--ink` | `#F2F5FF` | text |
-| `--muted` | `#9FB0C7` | secondary text |
-| `--signal` | `#36F5FF` | the A-side accent: links, labels, the play button |
-| `--fracture` | `#FF304F` | the B-side accent: everything `--signal` was, once Glitch is on |
-| `--gold` | `#F5BE61` | focus rings, the ticket, "Continue?" |
-| `--lime` | `#B6F24A` | the XP bar, and King Maki's color in Co-op |
-| `--violet` | `#AD50FF` | the Carnival, and the hidden room |
+| `--void` | `#07040D` | the night behind everything |
+| `--deep` | `#0E0718` | the footer, the bottom bar, picture mats |
+| `--surface` | `#160C26` | cards and tiles |
+| `--raise` | `#21123A` | the top of a panel |
+| `--ink` | `#F6EEDF` | text, the color of bone |
+| `--muted` | `#B9ABCB` | secondary text |
+| `--gold` / `--gold-hi` / `--gold-lo` | `#E8B95A` / `#FFF0BF` / `#8E621C` | the gilding: lettering, frames, tickets |
+| `--wine` / `--velvet` / `--blood` | `#3A0611` / `#5E0A1C` / `#A3122E` | curtains, ticket stock, the dark in a gold frame |
+| `--violet` | `#8B3DFF` | the cosmos, and the default glow |
+| `--magenta` | `#FF3D9A` | the heartbeat, twin marks |
+| `--signal` | `#36F5FF` | neon cyan: the accent once fractured |
+| `--fracture` | `#FF304F` | neon crimson: the other half of the glitch |
+| `--lime` / `--kelp` | `#B6F24A` / `#3FD6A6` | King Maki's colors, used in Co-op, and the focus ring |
 
-Two tokens do the storytelling. `--accent` is `--signal` until the root gets the class `fractured`, then it is `--fracture`. `--era` is the color of whichever world you are in, and it tints the glow behind the page.
+Three tokens do the storytelling. `--accent` is gold until the root is `fractured`, then cyan. `--era` is the color of the world you are in and tints the sky. `--gilt` is the gold gradient that fills lettering and frames.
 
 ### World colors
 
-| World | `era` |
-| --- | --- |
-| Parallax | `#008CFF` |
-| Parallax : Fractured | `#DC163F` |
-| The Fractured Carnival | `#AD50FF` |
-| Resonance Saga | `#F5BE61` |
-| Fractured Destinies | `#36F5FF` |
-
-### The Co-op panel
-
-Inside Co-op mode the accent is lime and the glow is violet, with the bracketed titles in kelp `#3FD6A6`. Those are the colors of [King Maki's house](https://github.com/makijurowski/KingMakiLisk/blob/main/BRAND-KIT.md), brought in on purpose so the panel looks like her room inside his.
+Each world in `data/catalog.json` carries its own `era` color. Add a world, give it a color, and the sky follows.
 
 ## Type
 
 | Role | Face | Notes |
 | --- | --- | --- |
-| Display, labels, buttons, numbers | **Jersey 25** | A pixel face. One weight. Sentence case for labels, upper case only for the wordmark. |
-| Reading text | **Figtree** | Variable, 300 to 900. Body at 17px, line height 1.6, lines under 62 characters. |
+| Wordmark and headings | **Cinzel Decorative** | The engraved capitals from his posters, filled with `--gilt`. |
+| Labels and buttons | **Cinzel** | Spaced capitals, like lettering on a ticket. |
+| Player One's voice | **IM Fell English** | An old book face, roman and italic. Everything he says in a dialogue box, and photo captions. |
+| Reading text | **Figtree** | Body copy at 17px, lines under 62 characters. |
+| The fracture, the clock, the Glitch switch | **Jersey 25** | Pixel type. It only takes over the headings when the timeline fractures. |
 
-Both are self-hosted in `fonts/` under the SIL Open Font License. No third family.
+All five are self-hosted in `fonts/` under the SIL Open Font License.
 
-## Shape
+## Shapes and trim
 
-- **Notched corners.** Panels are cut at 10px on each corner, like a HUD frame, with a broken neon border.
-- **Hard shadows.** Buttons cast a solid 4px offset shadow and press into it when tapped.
-- **Scanlines.** A faint overlay across the whole page.
-- **Square tiles.** Covers are always square. Photos are 3 by 4 with a caption bar underneath.
+- **Curtains and valance.** Velvet stripes at both edges of the stage and a scalloped valance along the top. On browsers that support it, the curtains draw back as you scroll away.
+- **Harlequin band.** A strip of gold and wine diamonds between acts.
+- **Tickets.** Buttons, the name plate and the ADMIT ONE stub are ticket-shaped: a notch bitten out of each side.
+- **Gilded frames.** Art hangs in a gold, wine and gold triple frame (`--frame`). Posters straighten as they scroll into view.
+- **The dialogue box.** A framed box with a row of marquee bulbs, a ticket name plate and Player One's face beside it. His lines type themselves out. Choices are a list of doors.
+- **Hung crooked.** Covers and photos sit a degree off level and straighten when you touch them.
+
+## Art and photos
+
+- **His art is the hero.** Painted posters go in gilded frames, link to the full image, and carry alt text that describes what is in the picture.
+- **Real photos live in the Journal**, under "In this one", captioned in his voice.
+- Everything is WebP with location data stripped, and under 220 KB. The checks enforce the size and that every image in `img/art` and `img/kairo` is on the page.
 
 ## Motion and sound
 
-- Press start blinks until you touch it, then stops.
-- Glitch shakes the wordmark once. That is the one loud animation on the page.
-- With reduced motion on, nothing moves and the color still changes.
+- Press start glows until you touch it. Marquee bulbs chase. The heartbeat crosses the screen.
+- Glitch is the loud one: the wordmark tears, scanlines roll in, the grid appears, the clock runs backward.
+- With reduced motion on, nothing moves and every state still changes.
 - Sound never starts before a tap.
 
-## Photos
+## Room to grow
 
-Kairo's real camera roll, 640px wide, WebP, location metadata stripped. Never a stock image, never a generated portrait. Each one gets a caption in game language and alt text that describes what is in the frame.
-
-## What not to do
-
-- Do not add a second accent to a component. One switch, two states.
-- Do not use red for errors on the A-side or cyan for success on the B-side. Red means Fractured here.
-- Do not round the corners.
-- Do not put a logo from another company in the page. Service names are text links.
+Ideas that fit the world and have not been built: a world page per album with its own palette; a visualizer that reacts to the music; the map as something you can click into; tarot-style cards for the tracks with twins; a route through the dialogue that remembers your choices; a hidden ending when every door is open. Build them. Keep the tokens, the alt text and the keyboard path, and write the new look down here.

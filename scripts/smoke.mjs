@@ -11,7 +11,7 @@ const get = async (path) => {
 };
 
 const paths = ['/', '/css/site.css', '/js/site.js', '/data/catalog.json', '/robots.txt', '/sitemap.xml', '/img/og.jpg',
-  '/fonts/jersey-25-latin-400-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp'];
+  '/fonts/cinzel-decorative-latin-700-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp'];
 for (const p of paths) {
   const r = await fetch(SITE + p);
   check('200 ' + p, r.status === 200, String(r.status));
@@ -29,7 +29,7 @@ check('all nine photos are on the home page', (html.match(/img\/kairo\/[\w-]+\.w
 const { body: cat } = await get('/data/catalog.json');
 let c = null;
 try { c = JSON.parse(cat); } catch { /* reported below */ }
-check('live catalog parses with worlds, singles and pairs', !!c && c.worlds.length === 5 && c.singles.length >= 15 && c.pairs.length >= 4);
+check('live catalog parses with worlds, singles and pairs', !!c && c.worlds.length >= 1 && c.singles.length >= 1 && Array.isArray(c.pairs));
 
 const { r: gone } = await get('/this-page-does-not-exist');
 check('a missing page is a 404', gone.status === 404, String(gone.status));

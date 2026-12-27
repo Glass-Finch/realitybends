@@ -26,13 +26,12 @@ You want to help Kairo's front door work better. Good. Here is how to do it with
 
 ## Rules for the page
 
-- No build step. Plain files that run from any static server.
-- Nothing from another host on page load except Spotify cover images. No analytics, no tracking, no remote fonts or scripts. Audio loads only after a tap.
-- The security header stays strict. No inline scripts, no `style=""` attributes.
-- Two font families. Colors come from tokens.
-- Catalog facts come from `data/catalog.json`.
-- Every image has real alt text. Every control works by keyboard and has a visible focus ring.
-- Motion respects `prefers-reduced-motion`. Sound never plays before a tap.
+The walls and the defaults are spelled out in [CLAUDE.md](CLAUDE.md). The short version:
+
+- Strict security header, no trackers, no secret keys, sound only after a tap.
+- Accessible and cross-platform, every time. The checklist is in [docs/QA.md](docs/QA.md).
+- Render from the catalog and style from the tokens. Do not repeat yourself.
+- Everything else is a default. New pages, new effects, self-hosted libraries and stranger ideas are welcome. Write down what you changed in the brand kit and the spec.
 
 ## Rules for the words
 
