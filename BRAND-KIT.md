@@ -16,7 +16,7 @@ This kit describes where the site is today. It is a starting point, not a fence.
 - **Reality Bends.** The project.
 - **Kairo Sol.** The artist. Kairo with a K.
 - **Player One.** Who he is inside the music, and the name on the dialogue box.
-- **King Maki.** The credit on the joint songs. On this site she is the Architect.
+- **King Maki.** The Architect on this site. The credit on the joint songs is Reality Bends & Maki.
 
 ## The two states
 

@@ -2,7 +2,7 @@
 const $ = (id) => document.getElementById(id);
 const NUMBERS = new Map(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].map((w, n) => [String(n), w]));
 
-export function setup({ c, links, videos, key, el, songRow, isFrac, play, openWorld }) {
+export function setup({ c, links, videos, key, el, songRow, isFrac, creditOf, play, openWorld }) {
   // "player 1", "Player1" and "Player One" are the same search. So are "whos" and "Who's".
   const words = (s) => key(String(s || '').replace(/['\u2018\u2019]/g, '').replace(/([a-z])(\d)/gi, '$1 $2'))
     .split(' ').filter(Boolean).map((w) => NUMBERS.get(w) || w);
@@ -24,10 +24,10 @@ export function setup({ c, links, videos, key, el, songRow, isFrac, play, openWo
     ...[...songs.values()].map((s) => ({
       kind: 'song', s, title: s.title, frac: s.frac, video: !!s.video,
       name: words(s.title), also: (aliases[key(s.title)] || []).flatMap(words),
-      near: [s.twin, ...s.on.flatMap((o) => [o.w.title, o.w.saga]), s.single && 'single'].flatMap(words),
+      near: [s.twin, creditOf(s.title) && creditOf(s.title) + ' king', ...s.on.flatMap((o) => [o.w.title, o.w.saga]), s.single && 'single'].flatMap(words),
       worlds: [...s.on.map((o) => o.w.id), ...(s.on.length ? [] : ['singles'])]
     })),
-    ...videos.more.map((v) => ({ kind: 'video', v, title: v.title, frac: false, video: true, name: words(v.title), also: words(v.with), near: ['video'], worlds: [] }))
+    ...videos.more.map((v) => ({ kind: 'video', v, title: v.title, frac: false, video: true, name: words(v.title), also: words(v.credit), near: ['video', ...(v.credit ? ['king'] : [])], worlds: [] }))
   ];
 
   /* ---------- Matching ---------- */
@@ -71,7 +71,7 @@ export function setup({ c, links, videos, key, el, songRow, isFrac, play, openWo
     }
     if (e.kind === 'video') {
       const li = el('li'), a = el('a', 't', e.title); a.href = 'https://youtu.be/' + e.v.id; a.rel = 'noopener';
-      li.append(a, el('span', 'where', 'Video only' + (e.v.with ? ', with ' + e.v.with : '') + ', opens on YouTube'));
+      li.append(a, el('span', 'where', 'Video only' + (e.v.credit ? ', ' + e.v.credit : '') + ', opens on YouTube'));
       return li;
     }
     const at = e.s.on.find((o) => o.w.id === world.value) || e.s.on[0];

@@ -35,7 +35,7 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 | **World select** | Covers hung like posters. Opening one shows its quest log: tracklist with twins marked, Play preview, Open in Spotify. Locked doors underneath. |
 | **The map** | The painted RB Multiverse map, and the posters for The First Reality. |
 | **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
-| **Co-op mode** | Reality Bends and King Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
+| **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
 | **Journal** | The bio, the character sheet, Player One in other timelines (three paintings) and in this one (five photos). |
 | **Inventory** | Three merch artifacts. No store link yet. |
 | **Join the party** | Email sign-up and the four official links. |

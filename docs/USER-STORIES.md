@@ -165,7 +165,7 @@ As Kairo, I want somewhere to put every wild idea so it is not lost while the re
 As a first-time visitor, I want to enter the story or go straight to a song, so I can explore at my own pace.
 - Served by: Press start, the entrance, and Skip to music on every step of it.
 - Done when: two answer paths open two worlds; skipping stops the story for good; a shared song link never meets it; it works with motion off.
-- Status: Built. The questions are drafts waiting on Kairo. Needs a phone.
+- Status: Built. Kairo approved the questions. Needs a phone.
 
 ### 24. Find it from half a name
 As a returning fan, I want to find one song, version or video from the bit I remember.

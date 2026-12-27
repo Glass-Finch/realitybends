@@ -93,7 +93,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 - Kairo's Instagram is `realitybends1221`. `realitybendsover` is Maki's parody account; it does not go on this site.
 - Do not describe the music or art as AI-made in public copy unless Kairo asks.
 - Kairo's former name, birth details, home town, health and relationships stay out of the site and out of this repository unless he supplies them for the site.
-- Joint songs are credited to King Maki.
+- Joint songs are credited to Reality Bends & Maki, exactly. Kairo's ruling, Saturday, December 26th, 2026.
 
 ## Testing
 

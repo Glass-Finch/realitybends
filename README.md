@@ -54,7 +54,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
-| `scripts/check.mjs` (the tests) | 91 checks that run before every merge. No dependencies. Each one can fail. |
+| `scripts/check.mjs` (the tests) | 92 checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
@@ -84,7 +84,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 - No em dashes, anywhere, including this file. The check suite fails on one.
 - Nothing about how the music or art was made goes in public copy unless Kairo asks for it.
 - Nothing about his private life goes on the site unless he gave it to us for the site.
-- The joint songs are credited to **King Maki**.
+- The joint songs are credited to **Reality Bends & Maki**.
 
 ## Where the decisions are written down
 
@@ -94,7 +94,7 @@ Every change rides a pull request that closes an issue, and the issue carries th
 
 ```bash
 npm start        # serves the folder at localhost:8080, that is the whole dev server
-npm test         # 91 checks: words, page, catalog, player, headers
+npm test         # 92 checks: words, page, catalog, player, headers
 npm run test:smoke   # the live site, after a deploy
 ```
 

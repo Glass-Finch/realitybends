@@ -299,6 +299,7 @@
     fetch('data/videos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
       .then((videos) => import('./find.js').then((m) => m.setup({
         c, links, videos: videos || { songs: {}, more: [] }, key, el, songRow, isFrac,
+        creditOf: (title) => (full[key(title)] || {}).credit,
         play: (title) => { const t = playableByTitle[key(title)]; return t && (() => load(t, { autoplay: true })); },
         openWorld: (w) => showQuest(w, true)
       }))).catch(() => { $('find-note').textContent = 'Search did not load. Every song is in the list below.'; });

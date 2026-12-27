@@ -123,19 +123,19 @@ export function page(s, notes) {
   const from = s.on.length
     ? s.on.map((o) => esc(o.world.title) + ', track ' + o.n).join(' / ')
     : 'Single';
-  const title = s.title + ' by Reality Bends';
+  const credit = notes.meta.credit || 'Reality Bends';
+  const title = s.title + ' by ' + credit;
   const has = [notes.lyrics && 'lyrics', notes.story && 'the story behind it', videoId(notes.meta.video) && 'the video'].filter(Boolean);
-  const desc = s.title + ' by Reality Bends (Kairo Sol)' + (s.on[0] ? ', from ' + s.on[0].world.title : '') + '. '
+  const desc = title + (notes.meta.credit ? '' : ' (Kairo Sol)') + (s.on[0] ? ', from ' + s.on[0].world.title : '') + '. '
     + (has.length ? has.join(', ').replace(/^./, (ch) => ch.toUpperCase()) + ', the artwork' : 'The artwork') + ' and where to hear it.';
   const image = s.cover || SITE + 'img/og.jpg';
-  const credit = notes.meta.credit || 'Reality Bends';
   const ld = { '@context': 'https://schema.org', '@type': 'MusicRecording', name: s.title, url, image,
     byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE }, creditText: credit,
     ...(s.on[0] ? { inAlbum: { '@type': 'MusicAlbum', name: s.on[0].world.title, url: s.on[0].world.spotify } } : {}),
     ...(notes.lyrics ? { recordingOf: { '@type': 'MusicComposition', name: s.title, lyrics: { '@type': 'CreativeWork', text: notes.lyrics } } } : {}),
     ...(s.file ? { audio: { '@type': 'AudioObject', contentUrl: SITE + s.file.slice(1), encodingFormat: 'audio/mpeg' } } : {}),
     sameAs: [s.spotify].filter(Boolean) };
-  const share = encodeURIComponent(url), say = encodeURIComponent(s.title + ' by Reality Bends');
+  const share = encodeURIComponent(url), say = encodeURIComponent(title);
   const vid = videoId(notes.meta.video);
   const nav = s.on[0];
   const L = [];
@@ -155,7 +155,7 @@ export function page(s, notes) {
     '<meta property="og:description" content="' + esc(desc) + '">',
     '<meta property="og:url" content="' + url + '">',
     '<meta property="og:image" content="' + esc(image) + '">',
-    '<meta property="og:image:alt" content="Cover art for ' + esc(s.title) + ' by Reality Bends.">',
+    '<meta property="og:image:alt" content="Cover art for ' + esc(s.title) + ' by ' + esc(credit) + '.">',
     '<meta name="twitter:card" content="summary_large_image">',
     '<link rel="preload" href="/fonts/' + (s.fractured ? 'jersey-25-latin-400-normal.woff2' : 'cinzel-decorative-latin-700-normal.woff2') + '" as="font" type="font/woff2" crossorigin>',
     '<link rel="stylesheet" href="/css/site.css">',

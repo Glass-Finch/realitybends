@@ -1,5 +1,5 @@
 {
- "note": "The story entrance behind Press start. DRAFT words and doors, waiting on Kairo. Every answer goes to another question (next) or opens a world (world, an id from data/catalog.json).",
+ "note": "The story entrance behind Press start. Words and doors approved by Kairo, December 26th, 2026. Every answer goes to another question (next) or opens a world (world, an id from data/catalog.json).",
  "boot": ["Unidentified signal found", "Heartbeat locked", "Timeline 1221-A", "Incoming transmission"],
  "from": "Player One",
  "transmission": [

@@ -10,7 +10,7 @@ What is on the site, where it came from, and how to add to it. The site renders 
 - **Instagram** is `realitybends1221`. `realitybendsover` is Maki's parody account and does not go on this site.
 - **Only what Spotify shows is shown as released.** Unknown and Luminous Paradox are on Kairo's Spotify and were added on his word on Saturday, December 26th, 2026. First Reality, Glitch in the Mainframe and Blood in the Mirror are not on Spotify, so they are not worlds here; their public videos are in the Transmission Room.
 - **Parallax : Fractured** follows Spotify's order: Echo Chamber is track 5 and The Observed is track 6. The Observer (Fractured) was in an older list and is not on Spotify. Its link, `/observer-fractured`, opens The Observed.
-- **Joint songs** are credited to King Maki and carry their full bracketed titles.
+- **Joint songs** are credited to Reality Bends & Maki, written exactly that way (Kairo's ruling, Saturday, December 26th, 2026), and carry their full bracketed titles.
 
 ## Worlds
 
@@ -188,7 +188,7 @@ Named on the page as not released yet.
 - **The Architect's Code**, The Four Realities Saga, Chapter III
 - **The Carnival Before Creation**, The Nightmare Saga, Chapter II
 
-## Reality Bends and King Maki
+## Reality Bends & Maki
 
 The six joint transmissions in Co-op mode.
 

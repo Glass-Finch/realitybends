@@ -195,6 +195,8 @@ check('a song with several versions lists all the others', plist.filter((s) => s
 check('The Observer and The Observed open each other', plist.some((s) => s.title === 'The Observer' && s.twin === 'The Observed') && plist.some((s) => s.title === 'The Observed' && s.twin === 'The Observer'));
 check('a song page has a video box only when it has a video', pagesHtml.every(([, t]) => t.includes('id="video-h"') === /data-yt="[\w-]{11}"/.test(t)));
 for (const f of ['find', 'entrance']) check('js/' + f + '.js loads and has a setup', await import('../js/' + f + '.js').then((m) => typeof m.setup === 'function', () => false));
+const joint = [...made.list.map((s) => s.credit), ...vids.more.map((x) => x.credit)].filter(Boolean);
+check('joint work is credited Reality Bends & Maki, exactly', joint.length >= 5 && joint.every((x) => x === 'Reality Bends & Maki') && ![html, ...pagesHtml.map(([, t]) => t)].some((t) => /Reality Bends and (King )?Maki/.test(t)));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
 

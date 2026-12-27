@@ -2,7 +2,7 @@
 
 Every word on the page, section by section, as it stands on the live site. Copy changes here first, then in `index.html`. The voice is Kairo's, first person; the small labels are game language. The rules are in [STYLE-GUIDE.md](../STYLE-GUIDE.md).
 
-**For Kairo to read and change:** the lines Player One says in the dialogue boxes were written for him on Saturday, December 26th, 2026, and he has not approved them yet. They are marked below with a dagger (†). The bio and the opening line are his own.
+**For Kairo to read and change:** the lines Player One says in the dialogue boxes were written for him on Saturday, December 26th, 2026, and he has not approved them yet. The entrance is the exception: he approved it the same day. They are marked below with a dagger (†). The bio and the opening line are his own.
 
 Page title: **Reality Bends: the music of Kairo Sol, Player One**
 
@@ -25,19 +25,19 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 
 ## The entrance (behind Press start)
 
-All of it is in `data/entrance.json`, and all of it is a draft for Kairo: the questions, the answers and which world each one opens. †
+All of it is in `data/entrance.json`. Kairo approved the questions, the answers and the world each one opens on Saturday, December 26th, 2026.
 
-- Unidentified signal found / Heartbeat locked / Timeline 1221-A / Incoming transmission †
-- Hey. You're awake. Good. Most people sleep right through this part. †
-- I have two questions, and then I open a door. There is no wrong answer. There are only different rooms. †
-- I'm listening †
+- Unidentified signal found / Heartbeat locked / Timeline 1221-A / Incoming transmission
+- Hey. You're awake. Good. Most people sleep right through this part.
+- I have two questions, and then I open a door. There is no wrong answer. There are only different rooms.
+- I'm listening
 - Your door
 - Open the door and play / Show me all the worlds
 - Heartbeat: off / Heartbeat: on
 - Skip to music (Back to the music if a song is already on)
 - The door is stuck. That world did not load. The music and the other doors still work. / Try the door again
 
-| Question † | Answer † | Goes to |
+| Question | Answer | Goes to |
 | --- | --- | --- |
 | You looked in the mirror this morning. Who blinked first? | I did | the watcher |
 | | The other one | the warm door |
@@ -112,7 +112,7 @@ All of it is in `data/entrance.json`, and all of it is a draft for Kairo: the qu
 
 - Elephant in the Mainframe, track 01
 - Co-op mode
-- Reality Bends and King Maki
+- Reality Bends & Maki
 - Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with King Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.
 - Elephant in the Mainframe [Maki Ate the Penguins]
 - 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]
