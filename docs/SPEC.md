@@ -139,7 +139,7 @@ The one instrument on the page.
 1. **Preview clips in the repository.** Kairo supplies 30 to 60 second clips of each pair. The crossfade is exact, it works offline, and no outside request is made. This is the version that matches the spec.
 2. **Streaming embeds.** No files needed, but two embeds cannot be crossfaded or kept in time, and each one calls another company's servers.
 
-The spec assumes option 1. If no clips arrive, the player ships as a single-track preview and the toggle swaps the song from its start.
+**Decided December 26th, 2026:** full songs stored in the repository, under `audio/`. The flip keeps its place in the song. Until a song's file is added, the player shows the pair, the switch still cracks the page, and the play button waits.
 
 **Requirements.**
 
@@ -181,6 +181,7 @@ Album covers and photos are lazy-loaded below the hero.
 ## 9. Privacy and what stays off the site
 
 - No analytics, cookies or tracking in version 1.
+- One sign-up form. It asks for an email and an optional name, sends them to a table in Maki's Supabase project only when the visitor presses the button, and the public key can add a row but cannot read the list.
 - Kairo's former name, his birth details, his home town, his health history and his relationships do not appear anywhere on the site or in this repository's public files unless he supplies them for the site himself.
 - Photos of Kairo are used only when he sends them for this purpose.
 - No contact form in version 1. A contact address is shown as text only if Kairo provides one for bookings.
@@ -194,7 +195,7 @@ Album covers and photos are lazy-loaded below the hero.
 
 ## 11. Hosting
 
-Not decided, and nothing is created until Maki says so. The page is plain static files and will run on any static host. See `OPEN-QUESTIONS.md`.
+Vercel, on Maki's team, connected to this repository so a merge to `main` publishes. The page carries `noindex` until Kairo has approved the copy and the photos; removing it is part of launch.
 
 ## 12. Out of scope for version 1
 

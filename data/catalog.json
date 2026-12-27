@@ -1,0 +1,105 @@
+{
+  "note": "Tracklists are from Kairo's archive of November 30th, 2026 and are not yet checked against Spotify. See docs/CATALOG.md.",
+  "artist": {
+    "spotify": "https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ",
+    "youtube": "https://youtube.com/@realitybends1221",
+    "tiktok": "https://www.tiktok.com/@reality.bends"
+  },
+  "albums": [
+    {
+      "id": "parallax", "title": "Parallax", "saga": "Parallax", "status": "released", "era": "#008CFF",
+      "tagline": "The story you live. The choices you make. The truth you seek.",
+      "tracks": [
+        {"n": 1, "title": "Parallax", "twin": "Parallax (Fractured)"},
+        {"n": 2, "title": "Echoes of Tomorrow", "twin": "Echoes of Tomorrow (Fractured)"},
+        {"n": 3, "title": "Static Gods", "twin": "Dead Gods"},
+        {"n": 4, "title": "Zero Point"},
+        {"n": 5, "title": "Ghost Frequency"},
+        {"n": 6, "title": "The Observer", "twin": "The Observed"},
+        {"n": 7, "title": "Event Horizon"},
+        {"n": 8, "title": "False Dawn"},
+        {"n": 9, "title": "Quantum Heart", "twin": "Ghost Heart"},
+        {"n": 10, "title": "Reality Bends", "twin": "Reality Breaks"},
+        {"n": 11, "title": "Ascension Protocol", "twin": "Descent Protocol"},
+        {"n": 12, "title": "Beyond Infinity", "twin": "Beyond Infinity // ∞"},
+        {"n": 13, "title": "The Last Parallax"},
+        {"n": 14, "title": "The Loop"}
+      ]
+    },
+    {
+      "id": "parallax-fractured", "title": "Parallax: Fractured", "saga": "Parallax", "status": "released", "era": "#DC163F",
+      "tagline": "The story you watch. The patterns you see. The reason you listen.",
+      "tracks": [
+        {"n": 1, "title": "Parallax (Fractured)", "twin": "Parallax"},
+        {"n": 2, "title": "Echoes of Tomorrow (Fractured)", "twin": "Echoes of Tomorrow"},
+        {"n": 3, "title": "Dead Gods", "twin": "Static Gods"},
+        {"n": 4, "title": "Fracture Theory"},
+        {"n": 5, "title": "The Observed", "twin": "The Observer"},
+        {"n": 6, "title": "The Observer (Fractured)", "twin": "The Observer"},
+        {"n": 7, "title": "Parallel Self"},
+        {"n": 8, "title": "Hostages"},
+        {"n": 9, "title": "Ghost Heart", "twin": "Quantum Heart"},
+        {"n": 10, "title": "Reality Breaks", "twin": "Reality Bends"},
+        {"n": 11, "title": "Descent Protocol", "twin": "Ascension Protocol"},
+        {"n": 12, "title": "Beyond Infinity // ∞", "twin": "Beyond Infinity"},
+        {"n": 13, "title": "The First Signal"},
+        {"n": 14, "title": "The Second Heartbeat"}
+      ]
+    },
+    {
+      "id": "fractured-carnival", "title": "The Fractured Carnival", "saga": "The Nightmare Saga, Chapter I", "status": "released", "era": "#AD50FF",
+      "tagline": "",
+      "tracks": [
+        {"n": 1, "title": "The Gates Are Open"},
+        {"n": 2, "title": "Carnival of Fractures"},
+        {"n": 3, "title": "The Ringmaster's Debt"},
+        {"n": 4, "title": "The Riddle of the Dead"},
+        {"n": 5, "title": "Laughing in the Static"},
+        {"n": 6, "title": "Freakshow of Forgotten Souls"},
+        {"n": 7, "title": "The Devil's Carousel"},
+        {"n": 8, "title": "Cotton Candy Cadavers"},
+        {"n": 9, "title": "The Milenko Mirror"},
+        {"n": 10, "title": "Midnight Massacre on the Midway"},
+        {"n": 11, "title": "The Clown Beneath My Skin"},
+        {"n": 12, "title": "The Observer's Last Laugh"},
+        {"n": 13, "title": "The Last Laugh"},
+        {"n": 14, "title": "Admit One: Eternity"}
+      ]
+    },
+    {
+      "id": "resonance", "title": "The Resonance Saga", "saga": "", "status": "released", "era": "#F5BE61",
+      "tagline": "",
+      "tracks": [
+        {"n": 1, "title": "The Fracture That Feels Like Home", "twin": "The Fracture That Feels Like Home (Fractured)"},
+        {"n": 2, "title": "The Fracture That Feels Like Home (OG)"},
+        {"n": 3, "title": "The Fracture That Feels Like Home (Fractured)", "twin": "The Fracture That Feels Like Home"},
+        {"n": 4, "title": "False Reality", "twin": "False Reality (Fractured)"},
+        {"n": 5, "title": "False Reality (Fractured)", "twin": "False Reality"},
+        {"n": 6, "title": "The Timeline Remembers", "twin": "The Timeline Remembers (Fractured)"},
+        {"n": 7, "title": "The Timeline Remembers (Fractured)", "twin": "The Timeline Remembers"}
+      ]
+    },
+    {
+      "id": "fractured-destinies", "title": "Fractured Destinies", "saga": "", "status": "released", "era": "#36F5FF",
+      "tagline": "",
+      "tracks": [
+        {"n": 1, "title": "Destiny"},
+        {"n": 2, "title": "Destiny Player One", "twin": "Destiny Player One (Fractured)"},
+        {"n": 3, "title": "Destiny Player One (Fractured)", "twin": "Destiny Player One"},
+        {"n": 4, "title": "Destiny Player One (Fractured 2)"},
+        {"n": 5, "title": "Destiny Player One (Fractured 3)"},
+        {"n": 6, "title": "Player One: Beyond the Grid"}
+      ]
+    },
+    {"id": "luminous-paradox", "title": "Luminous Paradox", "saga": "", "status": "released", "era": "#32EBD0", "tagline": "", "tracks": []},
+    {"id": "unknown", "title": "Unknown", "saga": "", "status": "released", "era": "#9FB0C7", "tagline": "", "tracks": []},
+    {"id": "architects-code", "title": "The Architect's Code", "saga": "The Four Realities Saga, Chapter III", "status": "developing", "era": "#B6F24A", "tagline": "", "tracks": []},
+    {"id": "carnival-before-creation", "title": "The Carnival Before Creation", "saga": "The Nightmare Saga, Chapter II", "status": "planned", "era": "#AD50FF", "tagline": "", "tracks": []}
+  ],
+  "pairs": [
+    {"a": {"title": "The Observer", "album": "Parallax", "src": ""}, "b": {"title": "The Observed", "album": "Parallax: Fractured", "src": ""}},
+    {"a": {"title": "Quantum Heart", "album": "Parallax", "src": ""}, "b": {"title": "Ghost Heart", "album": "Parallax: Fractured", "src": ""}},
+    {"a": {"title": "Reality Bends", "album": "Parallax", "src": ""}, "b": {"title": "Reality Breaks", "album": "Parallax: Fractured", "src": ""}},
+    {"a": {"title": "I Found You in the Static", "album": "with King Maki", "src": ""}, "b": {"title": "I Found You in the Static (Fractured)", "album": "with King Maki", "src": ""}}
+  ]
+}
