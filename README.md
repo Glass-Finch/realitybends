@@ -14,7 +14,7 @@
   <a href="https://realitybends.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-realitybends.vercel.app-36f5ff?style=flat-square"></a>
   <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-b6f24a?style=flat-square">
   <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff304f?style=flat-square">
-  <img alt="Checks" src="https://img.shields.io/badge/checks-71_and_they_can_fail-f5be61?style=flat-square">
+  <img alt="Checks" src="https://img.shields.io/badge/checks-72_and_they_can_fail-f5be61?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ad50ff?style=flat-square">
 </p>
 
@@ -51,7 +51,7 @@ All nineteen stories, with where the page serves each and how we know it worked,
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
-| `scripts/check.mjs` (the tests) | 71 checks that run before every merge. No dependencies. Each one can fail. |
+| `scripts/check.mjs` (the tests) | 72 checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
@@ -90,7 +90,7 @@ Every change rides a pull request that closes an issue, and the issue carries th
 
 ```bash
 npm start        # serves the folder at localhost:8080, that is the whole dev server
-npm test         # 71 checks: words, page, catalog, player, headers
+npm test         # 72 checks: words, page, catalog, player, headers
 npm run test:smoke   # the live site, after a deploy
 ```
 
