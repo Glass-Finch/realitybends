@@ -1,0 +1,124 @@
+# QA plan
+
+How this site gets checked before and after it ships. Pulled from the habits of the other repos in the family: the pre-commit checklist and post-deploy smoke tests from The Frank Network, the code review checklist and manual test procedures from Starwoven, and the "tests must be able to fail" rule from Audio Queendom.
+
+## The three layers
+
+| Layer | Command | When | What it proves |
+| --- | --- | --- | --- |
+| **Checks** | `npm test` | Before every merge, and in CI on every pull request | The files obey the rules: words, page, catalog, player, headers |
+| **Smoke** | `npm run test:smoke` | After every production deploy, automatically | The live site answers, with the right headers and the right content |
+| **Hands** | This document | After the work is done, before calling it done | A person can actually use it |
+
+Neither script has dependencies. Neither one mocks anything. Each check can fail, and each failure names the rule that broke.
+
+## What the checks cover
+
+**Words.** No em dashes in any text file. The name is spelled Kairo.
+
+**Page.** Indexable; one title, one `<h1>`, a description, a canonical address, a share image; structured data parses; no inline styles or scripts; nothing loaded from another host; every image has alt text, a size and a file; every photo in `img/kairo` is on the page; no image over 220 KB; no duplicate ids; every in-page link has a target; every field has a label; Instagram is `realitybends1221`.
+
+**Stylesheet.** Fonts exist and are local; reduced motion is respected; focus is visible; the Glitch label is not hidden on phones.
+
+**Catalog.** Parses; 5 worlds and at least 15 singles; every release has a Spotify link, cover and preview from the right host; world ids are unique; every world has a color; every Glitch pair points at a real release; no title is on both sides; every song button on the page is in the catalog.
+
+**Script.** Fractured mode comes from the pairs list; no secret key; the sign-up only inserts; no `alert`, `confirm` or `console.log`.
+
+**Headers.** Scripts and styles from this site only, with no `unsafe-inline`; Spotify's two hosts allowed; one sign-up host; `robots.txt` and `sitemap.xml` agree with the canonical address.
+
+## What no script here can check
+
+The agent's shell cannot reach Spotify's image or audio hosts, and no script can hear. These need a person and a phone, every time the player or the layout changes.
+
+## Manual pass
+
+Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
+
+### Title screen
+- [ ] Wordmark, question and Press start are on screen without scrolling.
+- [ ] Press start blinks, then plays Parallax. The button now says Pause.
+- [ ] The system line shows a clock counting up from 12:21.
+- [ ] The grid floor moves. The striped sun does not cover any text.
+
+### Player and Glitch
+- [ ] The bottom bar shows the cover, the title and the word Glitch.
+- [ ] Glitch flips to Parallax : Fractured at the same moment in the song, and keeps playing.
+- [ ] The page goes crimson. The portrait mirrors. The class reads Parallel Self. The Observer line changes. The clock runs backward. The heartbeat speeds up.
+- [ ] Glitch again returns everything to cyan.
+- [ ] Let a preview play to the end, then tap Glitch: the twin starts from 0:00 with sound.
+- [ ] Tap Glitch six times fast: it ends on the right song, playing, with no stuck silence.
+- [ ] Drag the seek bar: the time follows.
+- [ ] The Spotify link on the bar opens the song that is playing.
+
+### World select
+- [ ] Five covers load. Each opens its own quest log in its own color.
+- [ ] Play preview on **The Fractured Carnival** stays violet and does **not** turn the page red.
+- [ ] Play preview on **Fractured Destinies** stays cyan and does **not** turn the page red.
+- [ ] Enter the Carnival on the title screen lands on the Carnival's quest log.
+- [ ] Two locked doors say Not released yet.
+
+### Side quests
+- [ ] Fifteen covers. The strip scrolls sideways; the page does not.
+- [ ] Six tiles carry a Glitch badge (three pairs). Tapping one enables the switch.
+- [ ] A tile without a badge leaves the switch disabled.
+
+### Co-op, Journal, Inventory
+- [ ] Three photos in Co-op, five in the Journal, one on the character sheet: nine in all, none stretched.
+- [ ] "I Found You in the Static" in the Co-op list plays.
+- [ ] The Hotel Deadland button opens the hotel.
+
+### Sign-up
+- [ ] An empty or broken email gets "That email does not look right."
+- [ ] A real email gets "Signal received. You are in the party."
+- [ ] The same email again gets "You are already in the party."
+
+### Footer
+- [ ] The heartbeat line draws itself.
+- [ ] Run the loop again goes to the top; the system line says Loop 2.
+- [ ] The ticket turns to #117 and the hidden room opens. Tapping again closes it.
+
+### Keyboard and screen reader
+- [ ] Tab from the top: skip link first, then every control in order, each with a gold ring.
+- [ ] Space or Enter works on every tile, the switch and the ticket.
+- [ ] VoiceOver or TalkBack names the switch and says whether it is on.
+- [ ] The system line and the heartbeat are not read out.
+
+### Reduced motion
+- [ ] With Reduce Motion on: nothing blinks, shakes or scrolls; Glitch still changes the colors.
+
+### Sharing and search
+- [ ] Paste the link into Messages and Discord: photo, name and one line.
+- [ ] Open the page with JavaScript off: title, bio line, portrait and a Spotify link are still there.
+
+## Code review checklist
+
+Before a pull request merges.
+
+**Source of truth**
+- [ ] No album, track or link typed into the HTML that the catalog could render.
+- [ ] No raw hex color in a component; tokens only.
+
+**Code quality**
+- [ ] No dead code, no unused selectors, no debug output.
+- [ ] No inline styles or scripts.
+- [ ] No scope creep beyond the issue.
+
+**Behavior**
+- [ ] Every new control has a keyboard path, a name and a focus ring.
+- [ ] Every new failure has a message that says what to do.
+- [ ] Nothing new loads from another host.
+
+**Words**
+- [ ] Copy changed in `docs/COPY.md` too.
+- [ ] No em dashes. Kairo with a K. Titles as ruled.
+
+**Docs**
+- [ ] README, SPEC and USER-STORIES are still true.
+- [ ] The issue's acceptance criteria are ticked or explained.
+
+## After the merge
+
+1. Vercel deploys `main`. The smoke test runs by itself on the deployment event.
+2. Read the changed file back from https://realitybends.vercel.app.
+3. If something is broken: revert first, then fix.
+4. Say plainly what was checked by script, what was checked by hand, and what was not checked.

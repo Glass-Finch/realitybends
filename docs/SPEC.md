@@ -1,209 +1,123 @@
 # Reality Bends: site specification
 
-Version 1. Written Saturday, December 26th, 2026.
-
-Sources: the draft from Kairo's AI (sixteen sections), the tightened spec Maki sent the same day, and The Reality Bends Protocol, Kairo's own canon briefing of November 30th, 2026. Where they disagree, this document says which one wins and why, and anything still unsettled is in `OPEN-QUESTIONS.md`.
+What the site is, how it behaves and how we know it is done. This describes the site as built. When the page changes, this changes in the same pull request.
 
 ## 1. The job of the site
 
-One visitor, one job: **hear Kairo, then find the world that song came from.**
+Get a stranger from "who is this" to "I am hearing him" in one tap, and from there to the idea that makes the catalog different: every song has a twin from the timeline that went wrong. The site does not explain that. It hands you a switch.
 
-Success looks like this on a phone, on cell data:
-
-- Sound within three seconds of the first tap.
-- One more tap to reach a full album on the visitor's own streaming service.
-- The visitor leaves knowing three things: the artist is Reality Bends, the person is Kairo Sol, and songs here have Fractured twins.
-
-The site is not a biography, a lore wiki or a store. Those exist as rooms off the main hall.
+Second job: be the one address Kairo owns, findable by search, that lists the whole catalog the way he hears it.
 
 ## 2. Audience
 
-- People arriving from a TikTok, a YouTube video or a Spotify profile, on a phone, with about ten seconds of patience.
-- Listeners who already love one saga and want the rest.
-- Fans of King Maki and Hotel Deadland crossing over.
-- Bookers, press and collaborators who need a bio, a photo and a way to reach him.
-- Kairo himself, who needs to add a release without calling anyone.
+The Scroller, the Listener, the Carnival Kid, the Hotel Guest, the Booker, the Buyer, and Kairo himself. They are described, with what each needs, in [USER-STORIES.md](USER-STORIES.md).
 
-## 3. Page structure: six stops
+## 3. The idea: Player One, the game
 
-The first draft had nine sections and six interactive toys. This version has six stops and one instrument.
+Kairo is Player One inside his own music, so the site is the game's menu. Dark neon arcade, cyberpunk horizon, and a streak of the surreal that comes straight from his track titles: an Observer who is watching you, a mirror that flips, a clock that runs backward, a loop you can run again.
 
-### Stop 1. Hero and the Fracture Player
+Researched before building: Doja Cat's site was rebuilt as a playable pixel game of her album's planet, and her DojaCode video let visitors change the visuals by editing code; the sites that win awards for musicians let you explore the world of the songs instead of reading about it. The rule taken from that: the page continues the story the music tells, and you learn it by touching it.
 
-- A split portrait: a real photo of Kairo on one side, Player One on the other.
-- The headline and three lines of copy from `COPY.md`.
-- The Fracture Player (section 5).
-- Three doors: Play the Signal, Pick a Timeline, Enter the Carnival.
+## 4. Page structure
 
-### Stop 2. Choose Your Reality
+The page is one scroll. A level counter in the top bar counts the sections as you pass them.
 
-- One card per saga or album, drawn from `data/catalog.json`.
-- Hovering, focusing or tapping a card sets the page's `--era` color.
-- Each card opens to its tracklist and carries links to Spotify, Apple Music and YouTube.
-- Planned and developing work is shown as locked doors, never as released albums.
-
-### Stop 3. The Transmission Room
-
-- Videos in three shelves: Canon Sagas, Standalone Transmissions, and Reality Bends and King Maki.
-- Video embeds are tap-to-load. Until the tap, the visitor sees a poster image stored in this repository and no request goes to YouTube.
-- The King Maki wing uses full titles with their bracketed subtitles and links to Hotel Deadland.
-
-### Stop 4. Behind Player One
-
-- One first-person piece. It replaces five overlapping bio sections in the draft.
-- Three to five present-day photos Kairo likes. No childhood timeline.
-- A drag mirror: slide the crack between Kairo and Player One, or Kairo and The Observer.
-- No "AI art" warning labels. The mirror itself shows which image is the man and which is the avatar. This also follows Kairo's own rule that public descriptions leave out references to AI-made music unless he asks for them.
-
-### Stop 5. Wear Your Reality
-
-- Merch shown beside the saga it belongs to, with a link out to the store.
-- The site takes no payments and holds no cart.
-
-### Stop 6. Keep the Signal Alive, and the footer
-
-- Streaming, social and store links.
-- An optional way to support the music, if Kairo wants one.
-- A ticket stub, `ADMIT ONE: #017`. Tapping it opens the hidden room and the door to Hotel Deadland. The number becomes #117 on the way through.
-- Links to Maki's sites and socials, as on every Glass Finch page.
-
-## 4. Design system
-
-### The idea
-
-A signal on a dark screen that cracks. The shell stays nearly colorless so that each saga can pour its own color into it, and so the one loud moment, the fracture, has room to land.
-
-### Color
-
-Shell tokens:
-
-| Token | Value | Use |
+| Level | Section | What it does |
 | --- | --- | --- |
-| `--void` | `#050509` | Page background |
-| `--surface` | `#0B1020` | Cards and drawers |
-| `--ink` | `#F2F5FF` | Text |
-| `--muted` | `#9FB0C7` | Secondary text, metadata |
-| `--signal` | `#36F5FF` | Portal Cyan. Links, focus rings, the player at rest |
-| `--fracture` | `#FF304F` | Heartbeat Red. The player and page accent when fractured |
+| 1 | **Title screen** | Wordmark, the A-side question, Press start, the system line, and the character sheet. A neon grid floor runs toward a striped sun. |
+| 2 | **World select** | Five cover tiles. Picking one opens its quest log: tracklist with twins marked, Play preview, Open in Spotify. Two locked doors underneath. |
+| 3 | **Side quests** | The 15 singles in a sideways strip. Tap to play. Singles with a twin carry a Glitch badge. |
+| 4 | **Co-op mode** | Reality Bends and King Maki: the six joint songs, three photos, the door to Hotel Deadland. Her colors. |
+| 5 | **Journal** | Behind Player One: the bio and five photos captioned as save points. |
+| 6 | **Inventory** | Three merch artifacts as rarity slots. No store link yet. |
+| 7 | **Join the party** | Email sign-up and the four official links. |
+| | **Heartbeat and footer** | An ECG line, Continue?, Run the loop again, and the ADMIT ONE ticket. |
+| | **Now playing bar** | Fixed to the bottom on every screen: cover, play, title, seek, time, Glitch, Spotify. |
 
-Era tokens. One variable, `--era`, set by the saga in view:
+## 5. The player
 
-| Saga | `--era` |
-| --- | --- |
-| Parallax | `#008CFF` |
-| Parallax: Fractured | `#DC163F` |
-| The Fractured Carnival | `#AD50FF` |
-| The Resonance Saga | `#F5BE61` |
-| Luminous Paradox | `#32EBD0` |
-| Reality Bends and King Maki | `#B6F24A` with `#FF6FB5` |
+- **Press start** plays the first Glitch pair (Parallax). Until then nothing has loaded any audio.
+- Any cover tile, Play preview button, or song button loads that release into the bar and plays it.
+- **Glitch** is enabled only when the loaded song has a twin in `pairs`. Tapping it loads the twin, keeps your place in the song, and plays. If the preview had ended or was within a second and a half of ending, the twin starts from 0:00.
+- **Fractured mode** is on when the loaded song is the B-side of a pair. It is decided by the `pairs` list and never by the words in a title, because The Fractured Carnival and Fractured Destinies are A-sides.
+- Audio is Spotify's 30-second preview for each release until Kairo's full files are in the repo. The button says "Play preview" for that reason.
+- If a preview fails to load, the bar says so and points at Spotify.
 
-Rules: body text is always `--ink` on `--void` or `--surface`. Era colors are for glows, borders, large type and icons, and each is checked for contrast before it carries any text. The site is dark only, by choice, and sets `color-scheme: dark`.
+### What Fractured mode changes
 
-In the King Maki wing, Maki is dressed in her own colors: blacklight violet, lime and kelp. Not pink over black.
-
-### Type
-
-Three families in the page, all stored in the repository as `woff2`:
-
-| Role | Family | Notes |
+| Thing | A-side | Fractured |
 | --- | --- | --- |
-| Display and controls | Jersey 25, 700 and 800 | Headlines, buttons, door labels |
-| Prose | Figtree, 400 and 600 | Body copy, 65 characters wide at most |
-| Signal | IBM Plex Mono, 400 and 500 | Track numbers, times, coordinates, the ticket |
+| Accent color everywhere | cyan `--signal` | crimson `--fracture` |
+| Wordmark | steady | shakes once, offset doubles |
+| Grid floor | drives toward you | drives away, brighter |
+| Portrait | as shot | mirrored, hue shifted |
+| Character sheet | Player 1, class Player One | Player 1, mirrored; class Parallel Self |
+| System line | Timeline 1221-A, The Observer is online | Timeline 1221-B, You are The Observed |
+| Clock | forward from 12:21:00 | backward |
+| Heartbeat | 2.4 seconds a beat | 1.1 seconds a beat |
+| Bottom bar label | Now playing | Fractured |
 
-Cinzel, Creepster, Permanent Marker and Orbitron stay inside album artwork. They are never loaded by the page.
+## 6. The surreal layer
 
-### Motion and sound
+Each piece is taken from the music, and each one is small.
 
-- One heartbeat line, an SVG pulse at 60 beats per minute, between major stops.
-- One orchestrated moment: the fracture. Everything else is still.
-- `prefers-reduced-motion` removes the pulse and turns the fracture into a plain color change.
-- Nothing plays until the visitor taps.
+- **The system line.** A terminal readout under the title: signal, timeline, clock, loop count, Observer status. It is hidden from screen readers because it is atmosphere and it ticks.
+- **The clock.** Starts at 12:21:00, his number. Forward on the A-side, backward when fractured. (The Timeline Remembers.)
+- **The Observer.** Online until you fracture the timeline, and then you are the one being observed. (The Observer, The Observed.)
+- **The mirror.** The portrait flips and the class reads Parallel Self. (Parallel Self, Ghost Heart.)
+- **The grid and the sun.** A perspective floor and a striped sun on the horizon, tinted by the world you are in. (Event Horizon, Beyond the Grid.)
+- **The heartbeat.** One ECG line before the footer, faster when fractured. (The Second Heartbeat.)
+- **The loop.** "Run the loop again" sends you to the top and counts the loop. (The Loop.)
+- **The ticket.** ADMIT ONE: #017 becomes #117 and opens a hidden room with stairs to Hotel Deadland. (Admit One: Eternity.)
 
-## 5. The Fracture Player
+## 7. Design system
 
-The one instrument on the page.
+Tokens, type and shapes are in [BRAND-KIT.md](../BRAND-KIT.md). The short version: `--void` background, `--signal` and `--fracture` as the two states of one accent, `--era` for the world you are in, Jersey 25 for anything that should look like a game, Figtree for anything you read, notched panels, hard button shadows, scanlines.
 
-**What it does.** Plays a song. A toggle labeled Normal and Fractured switches to the song's Fractured counterpart at the same position in time, and flips the page accent from `--signal` to `--fracture`.
+## 8. Content and data
 
-**Launch pairs,** subject to what Kairo has ready:
+- `data/catalog.json` is the single source for releases, covers, previews, world colors and Glitch pairs. Its shape and the steps to add a release are in [CATALOG.md](CATALOG.md).
+- Every word on the page is in [COPY.md](COPY.md).
+- Photos are Kairo's own, 640px WebP, location metadata stripped.
 
-- The Observer and The Observed
-- Quantum Heart and Ghost Heart
-- Reality Bends and Reality Breaks
-- I Found You in the Static and its Fractured version
-- Hologram Heart and its Fractured version
+## 9. Performance budget
 
-**Audio source.** This is an open decision. Two ways to build it:
+- No build, no framework, no library. One HTML file, one stylesheet, one script, one JSON file, two fonts.
+- No image over 220 KB. The check suite enforces it.
+- Nothing from another host on first load except Spotify cover images, which are lazy below the title screen. Audio loads only after a tap.
+- The first screen works with JavaScript off: title, bio line, portrait and a Spotify link.
 
-1. **Preview clips in the repository.** Kairo supplies 30 to 60 second clips of each pair. The crossfade is exact, it works offline, and no outside request is made. This is the version that matches the spec.
-2. **Streaming embeds.** No files needed, but two embeds cannot be crossfaded or kept in time, and each one calls another company's servers.
+## 10. Accessibility
 
-**Decided December 26th, 2026:** full songs stored in the repository, under `audio/`. The flip keeps its place in the song. Until a song's file is added, the player shows the pair, the switch still cracks the page, and the play button waits.
+- One `<h1>`, a heading per section, a skip link.
+- Every control is a real button or link, reachable by keyboard, with a gold focus ring.
+- World tiles and single tiles report pressed state. Glitch is a switch that reports checked, and its name says which song it will switch to.
+- The quest log and the sign-up message are live regions. The system line and the heartbeat are hidden from assistive tech.
+- `prefers-reduced-motion` stops every animation; colors still change.
+- Tap targets are 44px or larger; body text is 17px.
 
-**Requirements.**
+## 11. Privacy and security
 
-- A real `<audio>` element with visible play, pause, seek and volume.
-- The toggle is a switch control with a text label, operable by keyboard, and announces its state to a screen reader.
-- Shows title, saga and a link to the full song on Spotify, Apple Music and YouTube.
-- Under 15 KB of script, no libraries.
+- No analytics, no cookies, no tracking, no remote fonts.
+- The security header allows scripts and styles from this site only, images from this site and Spotify's image host, audio from this site and Spotify's preview host, and one connection: the sign-up table.
+- The sign-up writes an email, an optional name and a source to `realitybends_email_list`. The public key can insert a row and cannot read, change or delete one. Emails must be unique.
+- Nothing about Kairo beyond his name, his music and the bio he approved. His former name, birth details, home town, health and relationships are not on the site or in this repository.
 
-## 6. Content and data
+## 12. Search and sharing
 
-- `data/catalog.json` is the single list of sagas, albums, tracks, pairs, links and era colors. Pages render from it.
-- Every track entry may carry a `fracturedOf` or `fracturedBy` reference, which is how the player finds a twin.
-- Every album carries a `status`: `released`, `developing` or `planned`. Only `released` albums get streaming links.
-- Spotify is the reference for what is released and how titles are spelled.
-- `docs/CATALOG.md` is the human-readable version and records what is confirmed.
+Indexable. Canonical address, meta description, share image, `MusicGroup` structured data with his four official profiles, `robots.txt` and `sitemap.xml`.
 
-## 7. Performance budget
+## 13. Hosting
 
-| Measure | Budget |
-| --- | --- |
-| Page weight on first load, without audio | 400 KB |
-| Fonts | 150 KB total |
-| Hero image | 120 KB, WebP or AVIF, with width and height set |
-| JavaScript | 40 KB total, no framework |
-| Largest Contentful Paint on a mid-range phone on 4G | under 2.5 seconds |
-| Third-party requests before a tap | zero |
+Vercel project `realitybends` on Maki's team, connected to this repository. `main` is production at https://realitybends.vercel.app. No custom domain yet ([#13](https://github.com/Glass-Finch/realitybends/issues/13)).
 
-Album covers and photos are lazy-loaded below the hero.
+## 14. Out of scope for version 1
 
-## 8. Accessibility
+Payments, accounts, comments, a blog, an unsubscribe flow (no mail is sent from the site yet), lyrics, and video embeds until Kairo sends the list.
 
-- Works at 320 pixels wide with no sideways scroll.
-- All controls reachable and usable by keyboard, with a visible focus ring in `--signal`.
-- Text contrast of at least 4.5 to 1.
-- The drag mirror also works with arrow keys and has a text alternative.
-- Videos carry captions where Kairo has them. Lyrics are offered as text where he wants them shown.
-- Tap targets are at least 44 pixels.
+## 15. Done means
 
-## 9. Privacy and what stays off the site
-
-- No analytics, cookies or tracking in version 1.
-- One sign-up form. It asks for an email and an optional name, sends them to a table in Maki's Supabase project only when the visitor presses the button, and the public key can add a row but cannot read the list.
-- Kairo's former name, his birth details, his home town, his health history and his relationships do not appear anywhere on the site or in this repository's public files unless he supplies them for the site himself.
-- Photos of Kairo are used only when he sends them for this purpose.
-- No contact form in version 1. A contact address is shown as text only if Kairo provides one for bookings.
-
-## 10. Search and sharing
-
-- One `<title>` and description per page, written by hand.
-- Open Graph and Twitter card images at 1200 by 630.
-- `MusicGroup` structured data with `sameAs` links to his Spotify, YouTube, TikTok and Instagram.
-- `sitemap.xml`, `robots.txt` and a canonical URL once the domain is known.
-
-## 11. Hosting
-
-Vercel, on Maki's team, connected to this repository so a merge to `main` publishes. The page carries `noindex` until Kairo has approved the copy and the photos; removing it is part of launch.
-
-## 12. Out of scope for version 1
-
-- The six-archetype personality quiz, the constellation graph, nested mirror portals and the portrait switcher from the first draft. They can come back one at a time if the site earns them.
-- A store, cart or checkout.
-- A blog, a newsletter or accounts.
-- Any album marked developing or planned, beyond a locked door.
-
-## 13. Done means
-
-Version 1 is done when every issue under the launch tracker is closed, the page passes the budgets in section 7 and the checks in section 8 on a real phone, and Kairo has read every word of copy and looked at every photo.
+- `npm test` passes and `npm run test:smoke` passes against production.
+- Every story in [USER-STORIES.md](USER-STORIES.md) meets its "done when".
+- The manual pass in [QA.md](QA.md) has been walked on a real phone.
+- Kairo has read the copy and said it sounds like him.

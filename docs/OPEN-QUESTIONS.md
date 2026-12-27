@@ -1,53 +1,43 @@
 # Open questions
 
-What we need before, and while, we build. Each one names who can answer it and which issue it blocks. When a question is answered, move it to the bottom with the answer and the date.
+What we still need, who can answer it and which issue it blocks. When a question is answered it moves to the bottom with the answer and the date.
 
 ## For Kairo
 
-Four quick ones. A voice memo each is enough.
-
-1. **Catalog.** Which of these are released on streaming today: Unknown, Luminous Paradox, First Reality, Glitch in the Mainframe, Blood in the Mirror? And the tracklists for Unknown and Luminous Paradox.
-2. **Fracture pairs.** Which three A-side and Fractured pairs do you want in the player on day one, and can you send a 30 to 60 second clip of each side?
-3. **Photos and links.** Four present-day photos you like of yourself, one of them a clear face shot for the mirror. Your exact store address, Apple Music address, and how your Instagram handle is spelled.
-4. **The crossover.** Do you want the full bracketed titles on the songs with King Maki, and a ticket in the footer that leads to Hotel Deadland?
-
-And three that decide what goes on the page:
-
-5. **Copy.** Read `COPY.md`. It is in your voice and it swears. Change anything that does not sound like you.
-6. **About you.** Is there anything about your life you want on the site, or kept off it? By default the site says nothing about you beyond your name, your music and what the bio says.
-7. **Reaching you.** Do you want a booking or contact address shown?
+1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
+2. **Releases not on Spotify.** Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror were in your draft and not on your Spotify on December 26th, 2026. Are they out somewhere else, or still coming? Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
+3. **Full songs.** Send the files for the songs you want playable in full, and for the album tracks that have twins, so The Observer can flip to The Observed. Until then the player uses Spotify's 30-second previews. Blocks [#5](https://github.com/Glass-Finch/realitybends/issues/5).
+4. **Taglines.** One line each for The Fractured Carnival, Resonance Saga and Fractured Destinies. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
+5. **Store.** The address of the store, and which artifact goes with which album. Blocks [#9](https://github.com/Glass-Finch/realitybends/issues/9).
+6. **Other apps.** Your Apple Music artist address, and YouTube links for the albums if you want them. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
+7. **Videos.** The list of videos for the page. Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
+8. **Reaching you.** Do you want a booking or contact address shown?
+9. **About you.** Anything about your life you want on the site, or kept off it? By default it says nothing beyond your name, your music and the bio.
 
 ## For Maki
 
-1. **Hosting.** Where does this go live, and when may the project be created? Nothing is created or deployed until you say so.
-2. **Domain.** Is there a domain for it, or does it launch on the host's address first?
-3. **Player audio.** Preview clips stored in the repository, or streaming embeds? The spec assumes clips.
-4. **Joint songs.** Links and release status for the six songs in the King Maki wing, and whether all six belong there.
-5. **The other door.** Should Hotel Deadland on your site get a door back to Reality Bends? That is a change to your site and needs its own word from you.
-6. **Body font.** The tightened spec offered Fredoka or Plus Jakarta Sans. The spec picks Plus Jakarta Sans. Say so if you want Fredoka.
+1. **Domain.** Does this get its own domain, or stay on the Vercel address? Blocks [#13](https://github.com/Glass-Finch/realitybends/issues/13).
+2. **The joint songs.** Links for the five that are not on Kairo's Spotify, so they can play from the Co-op list. Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
+3. **Your footer links.** [#14](https://github.com/Glass-Finch/realitybends/issues/14) says your site and social links go at the bottom of this page. Which ones, on his site?
+4. **The repo's website field.** It can only be set in GitHub's settings by you: paste https://realitybends.vercel.app into the About box.
 
-## Waiting on files
+## Needs a person with a phone
 
-- The sixteen-section draft from Kairo's AI. The tightened spec refers to its sections 01 through 16 and only the tightened version is in hand. Sections 08, 09 and 10 hold the release list, the video list and the store list.
-- Images. Covers for every released album, the Player One and Observer portraits, merch photos.
+The manual pass in [QA.md](QA.md): the player, Glitch, the sign-up, a screen reader and a paste test. Tracked in [#12](https://github.com/Glass-Finch/realitybends/issues/12).
 
 ## Answered
 
 Saturday, December 26th, 2026, from Maki:
 
-- **Hosting.** Vercel, created now, on her team. Supabase on her account for the sign-up list.
-- **Player audio.** Full songs stored in the repository.
-- **Start building.** Yes, the shell goes up now with what is in hand.
-- **Crossover.** All four: a door back from Hotel Deadland, ticket #017 leading to the hotel, full bracketed titles, and her own colors in his wing.
+- **Hosting.** Vercel, on her team, with her Supabase account for the sign-up list.
+- **Start building.** Yes.
+- **Crossover.** All four: a door back from Hotel Deadland, ticket #017 leading to the hotel, full bracketed titles, and her colors in his wing.
 - **Sign-up.** The site gets an email sign-up form.
-- **Photos.** Maki sent nine favorites. Six are on the page. Three are held: a shirtless selfie, waiting on Kairo's yes; and two that are photo-booth or close duplicates.
-
-
-## Sat 26 Dec 2026, redesign ("Player One: the game")
-
-- Maki rejected the first shell. Direction chosen: Player One as a game, dark neon. Fonts are now Jersey 25 (display) and Figtree (body), self-hosted, SIL OFL.
-- Catalog was rebuilt from Kairo's Spotify artist page: 5 albums/EPs, 15 singles, real covers and 30-second previews. Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror were not on Spotify when checked, so they are not shown as released. Kairo to confirm.
-- Site is indexable: canonical, sitemap.xml, robots.txt, MusicGroup structured data, share image.
-- Instagram link uses the handle realitybends1221, per Maki.
-- All nine kickoff photos are on the page.
-- Still needed: full song files (previews stand in until then), store link, Apple Music link.
+- **Photos.** Nine favorites, and all nine go on the page.
+- **Design.** The first shell was rejected. The direction is Player One as a game, in dark neon, with surrealist, futuristic, cyberpunk themes that match the music.
+- **Search.** The site is to be findable.
+- **Catalog.** Checked against Spotify; only what is there is shown as released.
+- **Instagram.** Kairo is `realitybends1221`. `realitybendsover` is Maki's parody account and stays off his site.
+- **Song title.** "I Found You in the Static", capital You.
+- **Security header.** Stays strict.
+- **Player audio.** Full songs stored in the repository, once Kairo sends them.

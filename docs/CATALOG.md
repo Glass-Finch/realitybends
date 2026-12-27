@@ -1,74 +1,67 @@
 # Catalog
 
-What Reality Bends has made, as known on Saturday, December 26th, 2026.
+What is on the site, where it came from, and how to add to it. The site renders all of this from `data/catalog.json`; this page is the human-readable copy and the log of rulings.
 
-**Where this comes from.** Tracklists are from The Reality Bends Protocol, the canon briefing Kairo's own archive sent on November 30th, 2026. The list of seven releases is from the site draft Maki passed along. Nothing here has been checked against Spotify yet, and Spotify is the reference for what is released and how a title is spelled. Until that check is done, every album below is marked **unconfirmed**.
+**Source.** Releases, links, covers and previews were read from Kairo's Spotify artist page on Saturday, December 26th, 2026. Tracklists are from his own archive of Monday, November 30th, 2026.
 
-The machine-readable version will be `data/catalog.json`. Field guide at the bottom.
+## Rulings
 
-## Answers to the three catalog questions in the draft
+- **I Found You in the Static** is spelled with a capital You on the site. Spotify lists it with a lower-case you. Maki's ruling, Saturday, December 26th, 2026.
+- **Instagram** is `realitybends1221`. `realitybendsover` is Maki's parody account and does not go on this site.
+- **Only what Spotify shows is shown as released.** Luminous Paradox, Unknown, First Reality, Glitch in the Mainframe and Blood in the Mirror were in Kairo's draft and were not on his Spotify when checked, so they are not on the page. Kairo to confirm.
+- **Joint songs** are credited to King Maki and carry their full bracketed titles.
 
-1. **What is the Nightmare Saga in the store?** By Kairo's canon it is the saga that The Fractured Carnival belongs to. The Fractured Carnival is Nightmare Saga, Chapter I. Chapter II, The Carnival Before Creation, is not made yet.
-2. **Where does the twelve-track "Quantum Mechanics / First Reality" video block sit?** It is not one album. "Let There Be Light" is from First Reality, Chapter I of The Four Realities Saga. "The Skin of a False God" is from Blood in the Mirror, in The Counterfeit Saga. The video list ran two sagas together. Which of those twelve are released needs Kairo.
-3. **Why seven releases and eighty-one tracks?** The seven named are Parallax, Parallax: Fractured, The Fractured Carnival, Resonance Saga, Unknown, Luminous Paradox and Fractured Destinies. The Protocol has tracklists for five of them. It has none for Unknown or Luminous Paradox, so those two need Kairo's lists.
+## Worlds
 
-## Sagas and albums
-
-### Fractured Destinies
-Six tracks. The emergence of Player One. Status: unconfirmed.
-
-1. Destiny
-2. Destiny Player One
-3. Destiny Player One (Fractured)
-4. Destiny Player One (Fractured 2)
-5. Destiny Player One (Fractured 3)
-6. Player One: Beyond the Grid
-
-### The Resonance Saga
-Seven recordings around three songs. Status: unconfirmed.
-
-- The Fracture That Feels Like Home: Original, OG, Fractured
-- False Reality: Original, Fractured
-- The Timeline Remembers: Original, Fractured
+The five albums and EPs in World select, in page order.
 
 ### Parallax
-Fourteen tracks. "The story you live. The choices you make. The truth you seek." Status: unconfirmed.
 
-1. Parallax
-2. Echoes of Tomorrow
-3. Static Gods
+Album, 14 tracks. Era color `#008CFF`. *The story you live. The choices you make. The truth you seek.*
+
+[Open in Spotify](https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC)
+
+1. Parallax (twin: Parallax (Fractured))
+2. Echoes of Tomorrow (twin: Echoes of Tomorrow (Fractured))
+3. Static Gods (twin: Dead Gods)
 4. Zero Point
 5. Ghost Frequency
-6. The Observer
+6. The Observer (twin: The Observed)
 7. Event Horizon
 8. False Dawn
-9. Quantum Heart
-10. Reality Bends
-11. Ascension Protocol
-12. Beyond Infinity
+9. Quantum Heart (twin: Ghost Heart)
+10. Reality Bends (twin: Reality Breaks)
+11. Ascension Protocol (twin: Descent Protocol)
+12. Beyond Infinity (twin: Beyond Infinity // ∞)
 13. The Last Parallax
 14. The Loop
 
-### Parallax: Fractured
-Fourteen tracks. "The story you watch. The patterns you see. The reason you listen." Status: unconfirmed.
+### Parallax : Fractured
 
-1. Parallax (Fractured)
-2. Echoes of Tomorrow (Fractured)
-3. Dead Gods
+Album, 14 tracks. Era color `#DC163F`. Parallax. *The story you watch. The patterns you see. The reason you listen.*
+
+[Open in Spotify](https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI)
+
+1. Parallax (Fractured) (twin: Parallax)
+2. Echoes of Tomorrow (Fractured) (twin: Echoes of Tomorrow)
+3. Dead Gods (twin: Static Gods)
 4. Fracture Theory
-5. The Observed
-6. The Observer (Fractured)
+5. The Observed (twin: The Observer)
+6. The Observer (Fractured) (twin: The Observer)
 7. Parallel Self
 8. Hostages
-9. Ghost Heart
-10. Reality Breaks
-11. Descent Protocol
-12. Beyond Infinity // ∞
+9. Ghost Heart (twin: Quantum Heart)
+10. Reality Breaks (twin: Reality Bends)
+11. Descent Protocol (twin: Ascension Protocol)
+12. Beyond Infinity // ∞ (twin: Beyond Infinity)
 13. The First Signal
 14. The Second Heartbeat
 
-### The Nightmare Saga, Chapter I: The Fractured Carnival
-Fourteen tracks, plus the single The Carnival Awakens. Status: unconfirmed.
+### The Fractured Carnival
+
+Album, 14 tracks. Era color `#AD50FF`. The Nightmare Saga, Chapter I.
+
+[Open in Spotify](https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp)
 
 1. The Gates Are Open
 2. Carnival of Fractures
@@ -85,70 +78,78 @@ Fourteen tracks, plus the single The Carnival Awakens. Status: unconfirmed.
 13. The Last Laugh
 14. Admit One: Eternity
 
-An expansion called Page 17 exists in the archive, with later pieces The Final Ticket and The Seventeenth Heartbeat. Its final order is not settled. This is where the footer ticket, #017, comes from.
+### Resonance Saga
 
-### Unknown
-Named in the draft as a release. No tracklist on file. Needs Kairo.
+Album, 7 tracks. Era color `#F5BE61`.
 
-### Luminous Paradox
-Named in the draft as a release. No tracklist on file. Needs Kairo.
+[Open in Spotify](https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90)
 
-### The Four Realities Saga
+1. The Fracture That Feels Like Home (twin: The Fracture That Feels Like Home (Fractured))
+2. The Fracture That Feels Like Home (OG)
+3. The Fracture That Feels Like Home (Fractured) (twin: The Fracture That Feels Like Home)
+4. False Reality (twin: False Reality (Fractured))
+5. False Reality (Fractured) (twin: False Reality)
+6. The Timeline Remembers (twin: The Timeline Remembers (Fractured))
+7. The Timeline Remembers (Fractured) (twin: The Timeline Remembers)
 
-**Chapter I: First Reality.** Titles on file; tracks 4 to 6 were flagged in the archive as needing confirmation. Status: unconfirmed.
+### Fractured Destinies
 
-1. First Reality
-2. Let There Be Light
-3. The Big Bang
-4. General Relativity
-5. Evolution
-6. Digital Creation
-7. Computer Code
-8. The Original Equation
-9. Genesis Protocol
-10. The First Observer
-11. The First Fracture
+EP, 6 tracks. Era color `#36F5FF`.
 
-**Chapter II: Glitch in the Mainframe.** Fourteen titles on file. Status: unconfirmed.
+[Open in Spotify](https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U)
 
-1. Simulation Theory
-2. Glitch
-3. Glitch in the Mainframe
-4. Anomaly
-5. Flicker
-6. Cognitive Mapping
-7. The Map
-8. Boundary
-9. House of Mirrors
-10. Is This a Dream or Reality
-11. Error 317
-12. Flicker (Fractured Version)
-13. System Override
-14. Beyond the Mainframe
+1. Destiny
+2. Destiny Player One (twin: Destiny Player One (Fractured))
+3. Destiny Player One (Fractured) (twin: Destiny Player One)
+4. Destiny Player One (Fractured 2)
+5. Destiny Player One (Fractured 3)
+6. Player One: Beyond the Grid
 
-**Chapter III: The Architect's Code** and **Chapter IV: Limitless.** Developing. Locked doors.
+## Side quests
 
-### The Counterfeit Saga: Blood in the Mirror
-Five titles on file; the archive says they varied during development. Status: unconfirmed.
+The singles strip, in page order.
 
-1. Identity Theft
-2. Reality Bleeds
-3. The Skin of a False God
-4. Autopsy of a Lie
-5. The Original Sin(g)al
+| Single | Spotify |
+| --- | --- |
+| I Found You in the Static | [open](https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp) |
+| The Carnival Awakens | [open](https://open.spotify.com/album/03fYex0SCRIKAaNLlQfRaD) |
+| Living Paradox | [open](https://open.spotify.com/album/4JyzaGqBkQHo0dNRqe5fAj) |
+| The Whisper | [open](https://open.spotify.com/album/5rfEChWmrrQkKB71goW0r8) |
+| Who's Dreaming Who | [open](https://open.spotify.com/album/7FlGLdnt2yhM0fsrg45pNR) |
+| I'll Find You Again | [open](https://open.spotify.com/album/5nkPHMUtVtFOpXid1afz08) |
+| The Signal | [open](https://open.spotify.com/album/1slSUkK2ajnrx7OTl7zm0S) |
+| The Timeline Remembers (Fractured) | [open](https://open.spotify.com/album/4JqPZOIpgwR3x6VBUe6kSv) |
+| Destiny Player 1 | [open](https://open.spotify.com/album/1zR8DiDJVBDoWBdf3StT4w) |
+| False Reality | [open](https://open.spotify.com/album/1TUWY2tJcB2Uote8OV0MkY) |
+| False Reality (Fractured) | [open](https://open.spotify.com/album/2SjBekN0Hz0sUnDL99Jjlh) |
+| The Timeline Remembers | [open](https://open.spotify.com/album/6uFA5gO67KFFrzjs03fFIf) |
+| The Fracture That Feels Like Home | [open](https://open.spotify.com/album/5Om6iCNDzw48D5LpKMvpN2) |
+| The Fracture That Feels Like Home (Fractured) | [open](https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr) |
+| The Fracture That Feels Like Home 0 | [open](https://open.spotify.com/album/0OTahZ7QXH6gKXVDxMvah6) |
 
-### Planned, not made
-Shown as locked doors at most: The Great Awakening, The Infinite Within the Infinite, Nightmare Saga Chapter II: The Carnival Before Creation, The Eternity Cycle.
+## Glitch pairs
 
-## Standalone songs
+The switch on the bottom bar works on these and only these. The B-side is what turns the page crimson.
 
-The Signal, The Whisper, Half Of The Halo, I'll Find You Again, Living Paradox, Who's Dreaming Who, Beneath the Static, Which One Remembers Me, Fragmented Reality.
+| A-side | B-side |
+| --- | --- |
+| Parallax | Parallax : Fractured |
+| False Reality | False Reality (Fractured) |
+| The Timeline Remembers | The Timeline Remembers (Fractured) |
+| The Fracture That Feels Like Home | The Fracture That Feels Like Home (Fractured) |
 
-Earlier songs named in the archive include Destiny, Free Me, My Way, Be Someone, Change, Fly, Find My Way, Hologram Heart, Unknown, Reality Isn't Fixed, Gravity, Fractured Timeline and others. Which of these are on streaming needs the Spotify check.
+The tracklists above name more twins than this (The Observer and The Observed, Quantum Heart and Ghost Heart, and others). Those become playable pairs when Kairo's full song files land in the repo, because Spotify gives one preview per release, not one per track.
+
+## Locked doors
+
+Named on the page as not released yet.
+
+- **The Architect's Code**, The Four Realities Saga, Chapter III
+- **The Carnival Before Creation**, The Nightmare Saga, Chapter II
 
 ## Reality Bends and King Maki
 
-Joint songs named in the copy deck. Titles are written with their brackets.
+The six joint transmissions in Co-op mode.
 
 - Elephant in the Mainframe [Maki Ate the Penguins]
 - 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]
@@ -157,76 +158,30 @@ Joint songs named in the copy deck. Titles are written with their brackets.
 - Merry Fucking Makimas
 - The Immaculate Navel: Prom Night Apocalypse
 
-Maki's music is credited to King Maki. Links and release status for each of these need Maki.
-
-## Fractured pairs
-
-The songs the Fracture Player can flip between.
-
-| A-side | Fractured side | Where |
-| --- | --- | --- |
-| Parallax | Parallax (Fractured) | Parallax, Parallax: Fractured |
-| Echoes of Tomorrow | Echoes of Tomorrow (Fractured) | same |
-| Static Gods | Dead Gods | same |
-| The Observer | The Observed, and The Observer (Fractured) | same |
-| Quantum Heart | Ghost Heart | same |
-| Reality Bends | Reality Breaks | same |
-| Ascension Protocol | Descent Protocol | same |
-| Beyond Infinity | Beyond Infinity // ∞ | same |
-| Destiny Player One | Destiny Player One (Fractured) | Fractured Destinies |
-| The Fracture That Feels Like Home | its Fractured version | The Resonance Saga |
-| False Reality | its Fractured version | The Resonance Saga |
-| The Timeline Remembers | its Fractured version | The Resonance Saga |
-| Flicker | Flicker (Fractured Version) | Glitch in the Mainframe |
-| I Found You in the Static | its Fractured version | with King Maki |
-| Hologram Heart | its Fractured version | standalone |
-
-The pairings by title match in Parallax are certain. Static Gods with Dead Gods, Quantum Heart with Ghost Heart, Reality Bends with Reality Breaks and Ascension Protocol with Descent Protocol are paired here by track position and name, and need Kairo's yes.
+Only I Found You in the Static is on Kairo's Spotify, so it is the one that plays from the list.
 
 ## Official links
 
-- Spotify: https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ
-- YouTube: https://youtube.com/@realitybends1221
-- TikTok: https://www.tiktok.com/@reality.bends
-- Instagram: https://www.instagram.com/realitybands1221 (the archive spells this "realitybands". Needs checking with Kairo before it goes on the page.)
-- Apple Music: not on file
-- Store: not on file
+| Where | Address |
+| --- | --- |
+| Spotify | https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ |
+| YouTube | https://youtube.com/@realitybends1221 |
+| TikTok | https://www.tiktok.com/@reality.bends |
+| Instagram | https://www.instagram.com/realitybends1221 |
 
 ## Field guide for `data/catalog.json`
 
-One album looks like this:
-
 ```json
 {
-  "id": "parallax-fractured",
-  "title": "Parallax: Fractured",
-  "saga": "Parallax",
-  "status": "released",
-  "era": "#DC163F",
-  "tagline": "The story you watch. The patterns you see. The reason you listen.",
-  "cover": "img/covers/parallax-fractured.webp",
-  "links": {
-    "spotify": "",
-    "appleMusic": "",
-    "youtube": ""
-  },
-  "tracks": [
-    { "n": 9, "title": "Ghost Heart", "fracturedOf": "parallax/quantum-heart", "clip": "audio/ghost-heart.mp3" }
-  ]
+  "worlds":  [ { "id", "title", "type", "spotify", "cover", "preview", "era", "saga", "tagline", "tracks": [ { "n", "title", "twin?" } ] } ],
+  "singles": [ { "id", "title", "type", "spotify", "cover", "preview" } ],
+  "locked":  [ { "title", "saga" } ],
+  "pairs":   [ { "a": { "title", "src", "cover", "spotify" }, "b": { ... } } ]
 }
 ```
 
-| Field | Meaning |
-| --- | --- |
-| `id` | Short name used in links. Lowercase, hyphens. |
-| `title` | Exactly as released. |
-| `saga` | The saga it belongs to, or empty for a standalone album. |
-| `status` | `released`, `developing` or `planned`. Only `released` gets streaming links. |
-| `era` | The color this album pours into the page. |
-| `tagline` | One line, Kairo's words. |
-| `cover` | Path to the cover image in this repository. |
-| `links` | Full addresses to the album on each service. Leave a service out if it is not there. |
-| `tracks[].n` | Track number. |
-| `tracks[].title` | Exactly as released. |
-| `tracks[].fracturedOf` | The A-side this track is the Fractured twin of, as `album-id/track-id`. |
-| `tracks[].clip` | Path to a preview clip, if there is one. |
+- **To add a single:** copy a block in `singles`, change the five values. `cover` is the Spotify image address, `preview` the Spotify preview address.
+- **To add a world:** copy a block in `worlds`, give it a new `id` (lower case, hyphens) and an `era` color, and list the tracks.
+- **To give a song a Fractured twin:** add one entry to `pairs` with the A-side as `a` and the Fractured side as `b`. Both titles must match a release exactly. The B-side of one pair can never be the A-side of another.
+- **To unlock a door:** move it out of `locked` and into `worlds` or `singles`.
+- Then run `npm test`. It checks every address, every pair and the counts.

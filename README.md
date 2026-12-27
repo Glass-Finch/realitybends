@@ -1,53 +1,112 @@
-# Reality Bends
+<!-- Hero -->
+<p align="center">
+  <img src="img/og.jpg" alt="Kairo Sol grinning at the camera in a backwards cap and a paint-spattered hoodie" width="640">
+</p>
 
-The home of Reality Bends, the music and worlds of Kairo Sol. Inside the music he is Player One.
+<h1 align="center">Reality Bends</h1>
 
-This repository holds the website: one fast static page where a visitor hears Kairo within three seconds, picks a saga, and can flip a song into its Fractured twin while it plays.
+<p align="center">
+  <strong>Kairo Sol's front door, built like a game because the music plays like one.</strong><br>
+  Press start. Pick a world. Hit Glitch and hear the timeline go sideways.
+</p>
 
-**Status:** planning. No pages are built yet and nothing is deployed. The work is tracked in [Issues](https://github.com/Glass-Finch/realitybends/issues), starting from the [launch tracker](https://github.com/Glass-Finch/realitybends/issues/15).
+<p align="center">
+  <a href="https://realitybends.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-realitybends.vercel.app-36f5ff?style=flat-square"></a>
+  <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-b6f24a?style=flat-square">
+  <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff304f?style=flat-square">
+  <img alt="Checks" src="https://img.shields.io/badge/checks-45_and_they_can_fail-f5be61?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/code-MIT-ad50ff?style=flat-square">
+</p>
 
-## What the site is
+---
 
-Six stops, top to bottom:
+Most musician websites are a press kit wearing a trench coat: a giant photo, a paragraph in the third person, and a row of logos begging you to leave. Kairo writes concept albums where every song has an evil twin, so his site got a title screen, a character sheet, a world select and a switch on the bottom bar that flips the song you are hearing into its Fractured version and turns the whole page red. If the site explained that to you in a paragraph, it would have failed. It makes you do it instead.
 
-1. **Hero and the Fracture Player.** A real photo of Kairo split against Player One, and an A/B player that cracks the page from cyan to crimson when a song flips to its Fractured version.
-2. **Choose Your Reality.** The sagas and albums. Each one changes the glow of the page.
-3. **The Transmission Room.** Videos, standalone songs, and the Reality Bends and King Maki wing.
-4. **Behind Player One.** One first-person piece, a few real photos, and a drag mirror between Kairo, Player One and The Observer.
-5. **Wear Your Reality.** Merch placed beside the saga it belongs to.
-6. **Keep the Signal Alive.** Streaming, social and store links, and a ticket stub in the footer that opens a hidden room.
+It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. The repo is wired to Vercel, so every merge to `main` goes out by itself and gets read back, as [CLAUDE.md](CLAUDE.md) says. There is nothing to build. It is three files, a catalog and a folder of photos.
 
-## How it is built
+## Who this is for
 
-- Plain HTML, CSS and JavaScript. No build step, no framework, no trackers.
-- Fonts are stored in this repository. The page makes no request to another site until a visitor taps play on an embed.
-- The catalog lives in one data file, so adding an album is one edit and no code.
-- Phone first. Every page works with a keyboard and a screen reader, and honors reduced motion.
+- **Somebody who just scrolled past a TikTok** and has ten seconds and a phone. They get sound in one tap.
+- **A listener who already loves one album** and wants to know what else is in the universe. The world select is the map.
+- **A Carnival kid** who came for the horrorcore. There is a door straight to The Fractured Carnival on the title screen.
+- **A guest from Hotel Deadland** who met Kairo as a character first and wants to hear the real man. The Co-op panel is the hallway between the two houses.
+- **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
+- **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-## Where things are
+All fourteen stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
-| File | What it holds |
+## What is actually in this repo
+
+| Thing | What it is |
 | --- | --- |
-| [docs/SPEC.md](docs/SPEC.md) | What we are building: structure, design tokens, the Fracture Player, budgets, privacy rules |
-| [docs/USER-STORIES.md](docs/USER-STORIES.md) | Who visits and what each of them must be able to do |
-| [docs/COPY.md](docs/COPY.md) | The words on the page, in Kairo's first person |
-| [docs/CATALOG.md](docs/CATALOG.md) | Sagas, albums and tracklists as known today, with what is confirmed and what is not |
-| [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md) | What we still need from Kairo and from Maki |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How changes ship: branch, issue, pull request |
+| `index.html` | The whole page. Title screen, world select, side quests, Co-op, journal, inventory, sign-up, and a ticket in the footer that is hiding something. No framework. |
+| `css/site.css` | One stylesheet. Every color and size is a token at the top. The page goes crimson by flipping one class. |
+| `js/site.js` | One script, no libraries: the player and its Glitch switch, the world select, the XP bar, the ticket, the sign-up. |
+| `data/catalog.json` | Every release, checked against Kairo's Spotify: 5 worlds, 15 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
+| `img/kairo/` | Nine photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
+| `fonts/` | Jersey 25 and Figtree, hosted here. Nobody gets pinged when the page loads. |
+| `vercel.json` | The security headers. Scripts and styles from this site only. |
+| `scripts/check.mjs` | 45 checks that run before every merge. No dependencies. Each one can fail. |
+| `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
+| `docs/` | The spec, the user stories, the copy deck, the catalog, the QA plan and the open questions. |
+| `robots.txt` / `sitemap.xml` | The welcome mat. This site wants to be found. |
 
-## Running it
+## The family
 
-Once pages exist, open `index.html` in a browser, or serve the folder:
+| Project | What it does | Why it belongs here |
+| --- | --- | --- |
+| **[King Maki Lisk](https://github.com/makijurowski/KingMakiLisk)** | The hub. One page that links to everything and answers to nobody. | The front door of the house this room is in. Hotel Deadland lives there, and Player One is on its guest list. |
+| **[Deception Pass](https://github.com/Glass-Finch/DeceptionPass)** | A locked vault that lives only on your own phone. | Same rule, hardest case: nothing sits between a person and what is theirs. |
+| **[TransTrackr](https://github.com/Glass-Finch/transtrackr)** | A map of the state laws that decide whether trans people are safe where they stand. | Plain files, no tracking, honest about its own age. The same bones. |
+| **[Starwoven](https://github.com/Glass-Finch/starwoven-site)** | Five AI oracles answer one question and a sixth weaves the answers together. | The Cerebral Magic wing, where Kairo is a partner. |
+| **[Audio Queendom](https://github.com/Glass-Finch/fl-server-site)** | Watches a Spotify playlist and registers a domain for the newest track. | The other repo in the family that talks to Spotify, and the unhinged one. |
+| **[The Frank Network](https://github.com/Glass-Finch/fl-domain-site)** | A device-aware network of live domains and a blog that writes itself. | Where the test and smoke-test habits in this repo were learned. |
+
+## House rules for the words
+
+- The name is **Kairo**, with a K. The check suite fails the build on the other spelling.
+- First person, his voice. It swears. The copy lives in [docs/COPY.md](docs/COPY.md) and changes there first.
+- Song and album titles are spelled the way Maki ruled, which is usually the way Spotify has them. The rulings are written down in [docs/CATALOG.md](docs/CATALOG.md).
+- His Instagram is **realitybends1221**. `realitybendsover` is Maki's parody account and belongs on her site, not his.
+- No em dashes, anywhere, including this file. The check suite fails on one.
+- Nothing about how the music or art was made goes in public copy unless Kairo asks for it.
+- Nothing about his private life goes on the site unless he gave it to us for the site.
+- The joint songs are credited to **King Maki**.
+
+## Where the decisions are written down
+
+Every change rides a pull request that closes an issue, and the issue carries the acceptance criteria. The planning set is [#1](https://github.com/Glass-Finch/realitybends/issues/1). The build is tracked in [#15](https://github.com/Glass-Finch/realitybends/issues/15), with one issue per part of the page: the catalog in [#3](https://github.com/Glass-Finch/realitybends/issues/3), the foundation in [#4](https://github.com/Glass-Finch/realitybends/issues/4), the player in [#5](https://github.com/Glass-Finch/realitybends/issues/5), the worlds in [#6](https://github.com/Glass-Finch/realitybends/issues/6), the Co-op wing in [#7](https://github.com/Glass-Finch/realitybends/issues/7), the journal in [#8](https://github.com/Glass-Finch/realitybends/issues/8), merch in [#9](https://github.com/Glass-Finch/realitybends/issues/9), the footer in [#10](https://github.com/Glass-Finch/realitybends/issues/10), search in [#11](https://github.com/Glass-Finch/realitybends/issues/11), the real-phone pass in [#12](https://github.com/Glass-Finch/realitybends/issues/12) and the domain in [#13](https://github.com/Glass-Finch/realitybends/issues/13). The review that caught five real bugs is [#20](https://github.com/Glass-Finch/realitybends/issues/20). What we are still waiting on, and from whom, is in [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md).
+
+## Changing it
 
 ```bash
-python3 -m http.server 8000
+npm start        # serves the folder at localhost:8080, that is the whole dev server
+npm test         # 45 checks: words, page, catalog, player, headers
+npm run test:smoke   # the live site, after a deploy
 ```
 
-## Who made it
+Edit the file, run the checks, open a pull request that closes an issue, merge. Vercel ships it. There is no `node_modules` and nothing to install. To add a release, add one block to `data/catalog.json`; to give it a Fractured twin, add one entry to `pairs`. The field guide is in [docs/CATALOG.md](docs/CATALOG.md), and what to test by hand is in **[docs/QA.md](docs/QA.md)**.
 
-Music, lyrics, worlds and characters: Kairo Sol (Reality Bends).
-Site: Glass Finch Studios, with King Maki Lisk.
+Before you touch anything, read **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[STYLE-GUIDE.md](STYLE-GUIDE.md)** (how the words are allowed to sound), **[CODE-STYLE.md](CODE-STYLE.md)** (how the code is allowed to look) and **[BRAND-KIT.md](BRAND-KIT.md)** (the paint).
 
-## License
+## Why contribute
 
-The code is under the MIT license in [LICENSE](LICENSE). The music, lyrics, artwork, photographs, names and characters belong to Kairo Sol and are not covered by that license.
+It is plain files on purpose, so any musician can read all of it, copy all of it and put their own name on the title screen. The most useful things right now: test the player on a real cheap phone, check a tracklist against the record, and find the thing a screen reader trips on. Small and correct beats clever and sprawling.
+
+## The bigger picture
+
+An artist's own page, at an address they control, that plays the music without an account, a tracker or a feed deciding who gets to hear it, is the smallest version of everything else in this family. The streaming apps rent him a shelf. This is the one room where the catalog is arranged the way he hears it: every song next to its twin.
+
+## Licence
+
+The code is **MIT**. The music, the cover art, the photos and the writing belong to Kairo Sol and are not licensed for reuse. Covers and previews are served from Spotify. Jersey 25 and Figtree are under the SIL Open Font License.
+
+## Who makes this
+
+**Kairo Sol** makes the music as Reality Bends, and inside it he is Player One. The words on the site are his.
+
+We are **Maki Lisk** (King Maki Lisk; on GitHub, makijurowski), a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual, the showrunner of Hotel Deadland, and the Architect in the Co-op panel. We design and direct everything in this repository.
+
+**Glass Finch Development Studios** is our open-source studio. It builds privacy and safety tools for people who need them and gives them away under the MIT licence.
+
+**Cerebral Magic** is the company we founded in 2026, where Kairo is a partner: [CerebralMagic.co](https://cerebralmagic.co).

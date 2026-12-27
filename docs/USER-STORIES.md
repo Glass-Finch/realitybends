@@ -1,121 +1,129 @@
 # User stories
 
-Each story names who is visiting, what they are trying to do, and how we will know it works. The acceptance checks here are the ones the issues point back to.
+Who shows up at realitybends.vercel.app, what they came for, and where the page hands it to them. The page is built to these. If a change breaks one, the change is wrong.
+
+The rule for all of them: sound is one tap away from anywhere, because the bottom bar never leaves.
+
+Status is as of Saturday, December 26th, 2026. **Built** means it is on the live page. **Needs a phone** means it is built and has not been tapped through on a real device yet. **Waiting** names what it is waiting on.
 
 ## The people
 
 | Who | Where they come from | What they have |
 | --- | --- | --- |
 | **The Scroller** | A TikTok or a YouTube short | A phone, cell data, ten seconds |
-| **The Listener** | Spotify or Apple Music, already a fan of one album | A favorite saga and curiosity |
+| **The Listener** | Spotify, already a fan of one album | A favorite saga and curiosity |
 | **The Carnival Kid** | Horrorcore circles, The Fractured Carnival | A taste for the dark and the funny |
 | **The Hotel Guest** | King Maki's site or Hotel Deadland | Knows Kairo as a character first |
 | **The Booker** | An email, a gala, a playlist pitch | A deadline and a need for facts |
 | **The Buyer** | A link in a bio | A wish to own the hoodie |
+| **The Explorer** | Anywhere, with time to poke at things | A habit of clicking what looks clickable |
 | **Kairo** | His own phone | New music, no patience for code |
+
+## The order of the page, and why
+
+1. **Title screen.** The name, the question, and Press start. Sound before explanation.
+2. **World select.** The albums, because a Listener came for one of them.
+3. **Side quests.** The singles, where most of the Glitch pairs live.
+4. **Co-op mode.** The hallway to King Maki's house.
+5. **Journal.** The man, after you have heard him.
+6. **Inventory.** Things to own, after you care.
+7. **Join the party.** The ask comes last.
+8. **Footer.** The loop and the ticket, for whoever reads to the end.
 
 ## Stories
 
 ### 1. Hear him first
 As the Scroller, I want sound right away, so I can decide whether to stay.
-
-- [ ] A play control is visible without scrolling on a 375 pixel wide screen.
-- [ ] Sound starts within three seconds of the tap on a 4G connection.
-- [ ] Nothing plays before I tap.
-- [ ] The song title and artist name are on screen while it plays.
+- Served by: Press start on the title screen; the bottom bar.
+- Done when: a play control is on screen without scrolling at 375px wide; nothing plays before I tap; the title is on screen while it plays.
+- Status: Built. Needs a phone.
 
 ### 2. Flip the song
 As the Scroller or the Listener, I want to flip a song into its Fractured twin, so I can feel what "Reality Bends" means without reading about it.
+- Served by: the Glitch switch on the bottom bar; the hint under Press start.
+- Done when: the word Glitch is visible on a phone; tapping it plays the twin from the same moment; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
+- Status: Built. Needs a phone.
 
-- [ ] A switch labeled Normal and Fractured sits on the player.
-- [ ] Flipping it changes the song and the page accent from cyan to crimson.
-- [ ] With preview clips, the twin picks up at the same moment in the song.
-- [ ] The switch works by keyboard and tells a screen reader which side is on.
-- [ ] With reduced motion on, the color changes with no animation.
+### 3. Know which songs have a twin
+As the Listener, I want to see which songs can be flipped before I tap them.
+- Served by: the Glitch badge on single tiles; "twin:" notes in every quest log.
+- Done when: every single with a pair carries the badge, and no single without one does.
+- Status: Built.
 
-### 3. Take it to my own app
+### 4. Take it to my own app
 As the Listener, I want the full song or album in the app I already use.
+- Served by: Open in Spotify in each quest log; the Spotify link on the bottom bar, which follows the song that is playing.
+- Done when: each link opens that exact release, not a search.
+- Status: Built for Spotify. Waiting on Kairo for Apple Music and YouTube album links.
 
-- [ ] Every released album has links to Spotify, Apple Music and YouTube.
-- [ ] Links open the album itself, not a search.
-- [ ] One tap from the player reaches the full version of the song that is playing.
+### 5. Find the saga a song belongs to
+As the Listener, I want the albums laid out as worlds, so I can see what else is in the story.
+- Served by: World select and the quest log.
+- Done when: all five albums and EPs on his Spotify are tiles; a tile opens its full tracklist in order; the page tint follows the world.
+- Status: Built.
 
-### 4. Find the saga a song belongs to
-As the Listener, I want to see how the albums fit together, so I know what to play next.
+### 6. Walk into the Carnival
+As the Carnival Kid, I want a straight door to The Fractured Carnival.
+- Served by: Enter the Carnival on the title screen.
+- Done when: one tap lands on the Carnival's quest log, opened, in violet.
+- Status: Built.
 
-- [ ] Every saga and album has a card with its name, a line about it and its cover.
-- [ ] Opening a card shows the tracklist in order, with titles exactly as released.
-- [ ] Songs with a Fractured twin show a link to it.
-- [ ] Work that is not released shows as a locked door and is not called an album that exists.
-
-### 5. Walk into the Carnival
-As the Carnival Kid, I want a way straight into The Fractured Carnival, so I am not made to read about quantum physics first.
-
-- [ ] "Enter the Carnival" is one of the three doors in the hero.
-- [ ] The Carnival card turns the page violet.
-- [ ] The Carnival's tracklist and videos are reachable in two taps from the top.
-
-### 6. Watch
-As any visitor, I want to watch the videos without the page crawling.
-
-- [ ] Videos are grouped as Canon Sagas, Standalone Transmissions, and Reality Bends and King Maki.
-- [ ] Each video shows a poster and loads the player only when tapped.
-- [ ] Before a tap, the page has made no request to a video host.
-
-### 7. Cross between the two worlds
-As the Hotel Guest, I want to find the songs Kairo made with King Maki, and get back to the hotel.
-
-- [ ] The King Maki wing lists the joint songs with their full bracketed titles.
-- [ ] A door links to Hotel Deadland on Maki's site.
-- [ ] Maki appears in her own colors: blacklight violet, lime and kelp.
+### 7. Cross between the two houses
+As the Hotel Guest, I want to get from Hotel Deadland to Kairo and back.
+- Served by: Co-op mode; the door on Hotel Deadland's page; the hidden room behind the ticket.
+- Done when: Hotel Deadland links here; this page links to Hotel Deadland in two places; the six joint songs are listed with their full bracketed titles; the one on his Spotify plays from the list.
+- Status: Built.
 
 ### 8. Meet the man
-As the Booker or a curious Listener, I want to know who Kairo is in a minute.
-
-- [ ] One bio, in first person, under 350 words.
-- [ ] Three to five present-day photos he chose.
-- [ ] The drag mirror between Kairo and Player One works by touch, mouse and arrow keys.
-- [ ] Nothing about his private life appears that he did not supply for the site.
+As anyone who liked what they heard, I want to know who made it, in his own words.
+- Served by: the character sheet; the Journal.
+- Done when: the bio is first person and reads like him; there are real photos with alt text; nothing private is on the page.
+- Status: Built. Waiting on Kairo's read of the copy.
 
 ### 9. Get the facts fast
-As the Booker, I want a name, a short description, links and a way to reach him.
-
-- [ ] The artist name, the person's name and one sentence about the music are in the first screen.
-- [ ] Links to Spotify, YouTube, TikTok and Instagram are in the footer and work.
-- [ ] If Kairo gives a booking address, it is shown as selectable text.
+As the Booker, I want the artist name, the links and the catalog without asking for a PDF.
+- Served by: the title screen, World select, the links row, and the structured data search engines read.
+- Done when: a search for "Reality Bends Kairo Sol" can find the page; the four official profiles are one tap from the links row.
+- Status: Built. Waiting on Google to index it, and on Kairo for a booking address if he wants one shown.
 
 ### 10. Buy the thing
-As the Buyer, I want to get from a piece of merch to its store page.
+As the Buyer, I want to own the artifact from my favorite album.
+- Served by: Inventory.
+- Done when: each artifact links to its store page.
+- Status: Waiting on the store link. The slots are built and say the vendor is setting up.
 
-- [ ] Each item shows a photo, a name and the saga it belongs to.
-- [ ] Each item links to its own page in the store.
-- [ ] The site never asks for payment details.
+### 11. Stay in the party
+As a new fan, I want to hear about the next release without following five accounts.
+- Served by: Join the party.
+- Done when: I can sign up with an email alone; a bad email is caught with a plain message; a repeat sign-up says I am already in; the list cannot be read from the page.
+- Status: Built. Needs a phone.
 
-### 11. Find the ticket
-As a visitor who reads to the very bottom, I want a reward for it.
+### 12. Poke at the weird stuff
+As the Explorer, I want the page to reward curiosity.
+- Served by: the system line and its clock; the Observer; the mirrored portrait; the heartbeat; Run the loop again; the ADMIT ONE ticket.
+- Done when: flipping Glitch changes at least five things I can see; the clock runs backward; the loop counts up; the ticket turns to #117 and opens the room.
+- Status: Built.
 
-- [ ] A ticket stub reading `ADMIT ONE: #017` sits in the footer.
-- [ ] Tapping it opens a hidden room and the number becomes #117.
-- [ ] The hidden room links to Hotel Deadland.
-- [ ] The stub is a real button, reachable by keyboard.
+### 13. Add a release without a developer
+As Kairo, I want to add a song by filling in one block.
+- Served by: `data/catalog.json` and the field guide in [CATALOG.md](CATALOG.md).
+- Done when: a new single is one copied block; a new Glitch pair is one more; `npm test` says whether I got it right.
+- Status: Built.
 
-### 12. Add a release without a developer
-As Kairo, I want to add a new album by editing one file.
+### 14. Use it without a mouse, without sight, or without motion
+As someone on a keyboard, a screen reader or with motion turned off, I want everything the page does.
+- Served by: semantic headings, real buttons, the skip link, live regions, the focus ring, the reduced-motion rule.
+- Done when: every control is reachable and named; the switch reports its state; with reduced motion on, nothing animates and the colors still change.
+- Status: Built. Needs a screen reader pass.
 
-- [ ] A new entry in `data/catalog.json` appears on the page with no other change.
-- [ ] `docs/CATALOG.md` explains each field in plain words, with one filled-in example.
-- [ ] A missing or misspelled field fails a check with a message that names the field.
+### 15. Share it
+As a fan, I want the link to look right when I paste it.
+- Served by: the title, description and share image.
+- Done when: a pasted link shows Kairo's photo, the name and one line.
+- Status: Built. Needs a paste test in Messages and Discord.
 
-### 13. Use it without a mouse, or without sight
-As a visitor using a keyboard or a screen reader, I want everything on the page.
-
-- [ ] Every control can be reached and used by keyboard, in a sensible order.
-- [ ] Every image has alt text that says what it shows.
-- [ ] Headings are in order and each stop is a landmark.
-- [ ] Text contrast is at least 4.5 to 1 everywhere.
-
-### 14. Share it
-As a fan, I want the link to look right when I post it.
-
-- [ ] A shared link shows the title, one line and an image.
-- [ ] A link to a saga opens the page at that saga.
+### 16. Trust it
+As anyone, I want the page to leave me alone.
+- Served by: no trackers, self-hosted fonts, the strict security header, sound only after a tap.
+- Done when: the only other host the page talks to before I tap is Spotify's image server.
+- Status: Built, and checked by `npm test` and `npm run test:smoke`.

@@ -1,0 +1,42 @@
+// Post-deploy smoke test against the live site. No dependencies: `npm run test:smoke`.
+// Set SITE to test a preview address instead of production.
+const SITE = (process.env.SITE || 'https://realitybends.vercel.app').replace(/\/$/, '');
+const fails = [];
+const ok = [];
+const check = (name, pass, detail = '') => (pass ? ok : fails).push(name + (pass || !detail ? '' : ': ' + detail));
+
+const get = async (path) => {
+  const r = await fetch(SITE + path, { redirect: 'follow' });
+  return { r, body: await r.text() };
+};
+
+const paths = ['/', '/css/site.css', '/js/site.js', '/data/catalog.json', '/robots.txt', '/sitemap.xml', '/img/og.jpg',
+  '/fonts/jersey-25-latin-400-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp'];
+for (const p of paths) {
+  const r = await fetch(SITE + p);
+  check('200 ' + p, r.status === 200, String(r.status));
+}
+
+const { r: home, body: html } = await get('/');
+const csp = home.headers.get('content-security-policy') || '';
+check('CSP header is served', /default-src 'self'/.test(csp));
+check('CSP is still strict', !/unsafe-inline|unsafe-eval/.test(csp));
+check('nosniff header is served', home.headers.get('x-content-type-options') === 'nosniff');
+check('home page is indexable', !/noindex/i.test(html) && !/noindex/i.test(home.headers.get('x-robots-tag') || ''));
+check('home page names Kairo Sol', html.includes('Kairo Sol') && html.includes('Reality Bends'));
+check('all nine photos are on the home page', (html.match(/img\/kairo\/[\w-]+\.webp/g) || []).length >= 9);
+
+const { body: cat } = await get('/data/catalog.json');
+let c = null;
+try { c = JSON.parse(cat); } catch { /* reported below */ }
+check('live catalog parses with worlds, singles and pairs', !!c && c.worlds.length === 5 && c.singles.length >= 15 && c.pairs.length >= 4);
+
+const { r: gone } = await get('/this-page-does-not-exist');
+check('a missing page is a 404', gone.status === 404, String(gone.status));
+
+console.log(ok.map((n) => '  pass  ' + n).join('\n'));
+if (fails.length) {
+  console.error('\n' + fails.map((n) => '  FAIL  ' + n).join('\n'));
+  process.exit(1);
+}
+console.log('\n' + ok.length + ' passed against ' + SITE);
