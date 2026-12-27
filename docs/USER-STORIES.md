@@ -12,7 +12,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 | --- | --- | --- |
 | 1 | **His music, in full** | 61 songs play in full and can be downloaded. Three are still open: see [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). |
 | 2 | **His lyrics** | No song has lyrics yet. Each one is a file in `data/songs/`. Waiting on Kairo. |
-| 3 | **The right links** | Spotify, YouTube, TikTok and Instagram are in. Apple Music and a store are waiting on Kairo. |
+| 3 | **The right links** | Spotify, YouTube, TikTok and Instagram are in. The store is linked. Apple Music is waiting on Kairo. |
 | 4 | **His graphics** | Thirteen paintings and nine photos are on the page. Anything custom he wants made is his to ask for. |
 | 5 | **A pass on a real phone** | Not done. Steps are in [QA.md](QA.md). |
 
@@ -105,7 +105,7 @@ As the Booker, I want the artist name, the links and the catalog without asking 
 As the Buyer, I want to own the artifact from my favorite album.
 - Served by: Inventory.
 - Done when: each artifact links to its store page.
-- Status: Waiting on the store link. The slots are built and say the vendor is setting up.
+- Status: The store opens from four places on the page. The three artifacts still need their own product links.
 
 ### 11. Stay in the party
 As a new fan, I want to hear about the next release without following five accounts.

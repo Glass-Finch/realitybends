@@ -17,6 +17,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Skip to music (Pause the music and Play the music once a song is on)
 - Pick a world
 - Enter the Carnival
+- Shop the merch
 - Signal acquired
 - Timeline 1221-A
 - Clock 12:21:00
@@ -179,7 +180,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - ★
 - The red-and-gold Admit One pin
 - The Fractured Carnival
-- The vendor is setting up. The store door opens here soon.
+- Open the store
+- What is on the shelf changes, so look inside for what you can get today. †
 
 ## Join the party
 
@@ -193,6 +195,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - YouTube
 - TikTok
 - Instagram
+- Store
 
 ## Footer: Continue?
 
@@ -205,6 +208,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Secret level found
 - You kept your ticket. Most people drop it on the midway. Page 17 is where the Carnival hides its history. Page 18 is next door, in a hotel where nobody can check out, and Player One is on the guest list.
 - Take the stairs to Hotel Deadland
+- Wear your reality: the store
 - Kairo Sol / Player One / Reality Bends.
 - Built by Glass Finch Studios. Visit King Maki Lisk at maki-lisk.vercel.app.
 
@@ -254,5 +258,4 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 ## Still to write
 
-- Store copy, once there is a store link.
 - A line for each world that has no tagline yet: The Fractured Carnival, Resonance Saga, Fractured Destinies. Kairo's to write.

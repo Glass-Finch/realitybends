@@ -37,7 +37,7 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 | **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
 | **Journal** | The bio, the character sheet, Player One in other timelines (three paintings) and in this one (five photos). |
-| **Inventory** | Three merch artifacts. No store link yet. |
+| **Inventory** | Three merch artifacts and the door to the store. |
 | **Join the party** | Email sign-up and the four official links. |
 | **Every song** | A fold-out list linking each song to its own page, grouped by album, so no page is an orphan. |
 | **Heartbeat and footer** | An ECG line, Continue?, Run the loop again, and the ADMIT ONE ticket. |
