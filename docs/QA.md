@@ -5,7 +5,7 @@ How this site gets checked before and after it ships. Pulled from the habits of 
 
 ## Where the tests are
 
-The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (62 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every deploy, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
+The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (62 checks, run by `npm test` and by GitHub on every pull request), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
 
 ## The three layers
 
