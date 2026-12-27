@@ -1,0 +1,238 @@
+// Song pages. One page per song, written from data/catalog.json, data/links.json and data/songs/<link>.md.
+// Run `npm run pages` after changing any of those. `npm test` fails if the pages on disk have drifted.
+//
+// The short link for a song (realitybends.vercel.app/false-reality) is kept in data/links.json.
+// A link is given once and never changed, because the book prints them.
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+
+export const SITE = 'https://realitybends.vercel.app/';
+// Names a link may not take, because something else lives there.
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'index', 'robots', 'sitemap', 'api'];
+const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
+
+export const key = (s) => String(s).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9]+/g, ' ').trim();
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const words = (s) => s.toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+
+// One or two telling words from the title, then whatever was in brackets: "False Reality (Fractured)" -> false-reality-fractured.
+export function suggest(title) {
+  const tail = [...title.matchAll(/\(([^)]*)\)/g)].flatMap((m) => words(m[1]));
+  const all = words(title.replace(/\([^)]*\)/g, ''));
+  const telling = all.filter((w) => !SMALL.has(w));
+  return [...(telling.length ? telling : all).slice(0, 2), ...tail].join('-');
+}
+
+// Every song once, however many releases it is on.
+export function songs(c, links) {
+  const by = new Map();
+  const add = (title) => { const k = key(title); if (!by.has(k)) by.set(k, { title, on: [] }); return by.get(k); };
+  c.worlds.forEach((w) => w.tracks.forEach((t, i) => {
+    const s = add(t.title);
+    s.on.push({ world: w, n: t.n, prev: w.tracks[i - 1], next: w.tracks[i + 1] });
+    if (t.twin) { s.twin = t.twin; add(t.twin).twin ??= t.title; }
+  }));
+  c.singles.forEach((r) => { add(r.title).single = r; });
+  c.pairs.forEach((p) => {
+    // Fractured is decided by the pairs list alone: a song that is a B-side, or any song on an album that is one.
+    c.worlds.filter((w) => key(w.title) === key(p.b.title)).forEach((w) => w.tracks.forEach((t) => { add(t.title).fractured = true; }));
+    const a = by.get(key(p.a.title)), b = by.get(key(p.b.title));
+    if (!a || !b) return;
+    a.twin ??= b.title; b.twin ??= a.title; b.fractured = true;
+    a.preview ??= p.a.src; b.preview ??= p.b.src;
+  });
+  const slugOf = Object.fromEntries(Object.entries(links).map(([slug, title]) => [key(title), slug]));
+  return [...by.values()].map((s) => {
+    const home = s.on[0];
+    return { ...s, slug: slugOf[key(s.title)],
+      cover: s.single?.cover || home?.world.cover || null,
+      spotify: s.single?.spotify || home?.world.spotify,
+      preview: s.single?.preview || s.preview || null,
+      era: home?.world.era || null, slugOf };
+  });
+}
+
+// Gives every song without a link a new one. Existing links are never touched.
+export function assign(c, links) {
+  const out = { ...links };
+  const taken = new Set(Object.keys(out));
+  const have = new Set(Object.values(out).map(key));
+  songs(c, out).forEach((s) => {
+    if (have.has(key(s.title))) return;
+    let slug = suggest(s.title), n = 2;
+    while (taken.has(slug) || RESERVED.includes(slug)) slug = suggest(s.title) + '-' + n++;
+    out[slug] = s.title; taken.add(slug); have.add(key(s.title));
+  });
+  return out;
+}
+
+// data/songs/<link>.md: optional "key: value" lines between --- marks, then "## Lyrics" and "## Behind the music".
+export function readNotes(text) {
+  const notes = { meta: {}, lyrics: '', story: '' };
+  if (!text) return notes;
+  let body = text.replace(/\r/g, '');
+  const fm = body.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (fm) {
+    fm[1].split('\n').forEach((l) => { const m = l.match(/^([a-z]+):\s*(.+)$/i); if (m) notes.meta[m[1].toLowerCase()] = m[2].trim(); });
+    body = body.slice(fm[0].length);
+  }
+  body.split(/^## +/m).slice(1).forEach((part) => {
+    const [head, ...rest] = part.split('\n');
+    const textOf = rest.join('\n').trim();
+    if (/^lyrics/i.test(head)) notes.lyrics = textOf;
+    else if (/^behind/i.test(head)) notes.story = textOf;
+  });
+  return notes;
+}
+const paras = (t, cls) => t.split(/\n{2,}/).map((p) => '      <p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('\n');
+const videoId = (v) => (String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || String(v).match(/^([\w-]{11})$/) || [])[1];
+
+export function page(s, notes) {
+  const url = SITE + s.slug;
+  const link = (title) => '/' + s.slugOf[key(title)];
+  const from = s.on.length
+    ? s.on.map((o) => esc(o.world.title) + ', track ' + o.n).join(' / ')
+    : 'Single';
+  const title = s.title + ' by Reality Bends';
+  const has = [notes.lyrics && 'lyrics', notes.story && 'the story behind it', videoId(notes.meta.video) && 'the video'].filter(Boolean);
+  const desc = s.title + ' by Reality Bends (Kairo Sol)' + (s.on[0] ? ', from ' + s.on[0].world.title : '') + '. '
+    + (has.length ? has.join(', ').replace(/^./, (ch) => ch.toUpperCase()) + ', the artwork' : 'The artwork') + ' and where to hear it.';
+  const image = s.cover || SITE + 'img/og.jpg';
+  const credit = notes.meta.credit || 'Reality Bends';
+  const ld = { '@context': 'https://schema.org', '@type': 'MusicRecording', name: s.title, url, image,
+    byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE }, creditText: credit,
+    ...(s.on[0] ? { inAlbum: { '@type': 'MusicAlbum', name: s.on[0].world.title, url: s.on[0].world.spotify } } : {}),
+    ...(notes.lyrics ? { recordingOf: { '@type': 'MusicComposition', name: s.title, lyrics: { '@type': 'CreativeWork', text: notes.lyrics } } } : {}),
+    sameAs: [s.spotify].filter(Boolean) };
+  const share = encodeURIComponent(url), say = encodeURIComponent(s.title + ' by Reality Bends');
+  const vid = videoId(notes.meta.video);
+  const nav = s.on[0];
+  const L = [];
+  L.push('<!doctype html>',
+    '<html lang="en"' + (s.fractured ? ' class="fractured"' : '') + '>',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    '<title>' + esc(title) + '</title>',
+    '<meta name="description" content="' + esc(desc) + '">',
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
+    '<link rel="canonical" href="' + url + '">',
+    '<meta name="theme-color" content="#07040D">',
+    '<meta property="og:type" content="music.song">',
+    '<meta property="og:site_name" content="Reality Bends">',
+    '<meta property="og:title" content="' + esc(title) + '">',
+    '<meta property="og:description" content="' + esc(desc) + '">',
+    '<meta property="og:url" content="' + url + '">',
+    '<meta property="og:image" content="' + esc(image) + '">',
+    '<meta property="og:image:alt" content="Cover art for ' + esc(s.title) + ' by Reality Bends.">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<link rel="preload" href="/fonts/cinzel-decorative-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>',
+    '<link rel="stylesheet" href="/css/site.css">',
+    '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>',
+    '</head>',
+    '<body class="song-page"' + (s.era ? ' data-era="' + esc(s.era) + '"' : '') + '>',
+    '<a class="skip" href="#main">Skip to the song</a>',
+    '<header class="top">',
+    '  <nav aria-label="Menu">',
+    '    <a href="/#worlds">Worlds</a>',
+    '    <a href="/#side-quests">Singles</a>',
+    '    <a class="mark" href="/">Reality Bends</a>',
+    '    <a href="/#journal">Journal</a>',
+    '    <a href="/#party">Join</a>',
+    '  </nav>',
+    '</header>',
+    '<main id="main" class="wrap song">',
+    '  <div class="song-top">',
+    '    <figure class="plate song-cover">',
+    s.cover
+      ? '      <img src="' + esc(s.cover) + '" width="300" height="300" alt="Cover art for ' + esc(s.title) + '.">'
+      : '      <img src="/img/og.jpg" width="1200" height="630" alt="Poster art for The First Reality by Reality Bends.">',
+    '    </figure>',
+    '    <div class="song-head">',
+    '      <p class="hud-label">' + (s.fractured ? 'Fractured / ' : '') + from + '</p>',
+    '      <h1 class="song-title">' + esc(s.title) + '</h1>',
+    '      <p class="song-by">' + esc(credit) + '</p>');
+  if (s.preview) L.push('      <audio class="song-audio" controls preload="none" src="' + esc(s.preview) + '" aria-label="Preview of ' + esc(s.title) + '"></audio>');
+  L.push('      <p class="start-row">');
+  if (s.spotify) L.push('        <a class="btn start" href="' + esc(s.spotify) + '" rel="noopener">Hear it on Spotify</a>');
+  if (s.twin && s.slugOf[key(s.twin)]) L.push('        <a class="btn glitch-link" href="' + link(s.twin) + '">' + (s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(s.twin) + '</a>');
+  L.push('      </p>', '    </div>', '  </div>');
+  if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
+    '    <div class="video" data-yt="' + vid + '" data-title="' + esc(s.title) + '">',
+    '      <a class="btn" href="https://youtu.be/' + vid + '" rel="noopener">Play the video</a>', '    </div>', '  </section>');
+  if (notes.story) L.push('  <section class="song-part prose" aria-labelledby="story-h">', '    <h2 id="story-h">Behind the music</h2>', paras(notes.story), '  </section>');
+  if (notes.lyrics) L.push('  <section class="song-part" aria-labelledby="lyrics-h">', '    <h2 id="lyrics-h">Lyrics</h2>', '    <div class="lyrics">', paras(notes.lyrics), '    </div>', '  </section>');
+  L.push('  <section class="song-part" aria-labelledby="find-h">', '    <h2 id="find-h">Where to hear it</h2>', '    <ul class="links">');
+  if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
+  L.push('      <li><a href="https://youtube.com/@realitybends1221" rel="noopener">YouTube</a></li>',
+    '      <li><a href="https://www.tiktok.com/@reality.bends" rel="noopener">TikTok</a></li>',
+    '      <li><a href="https://www.instagram.com/realitybends1221" rel="noopener">Instagram</a></li>',
+    '    </ul>', '  </section>',
+    '  <section class="song-part" aria-labelledby="share-h">', '    <h2 id="share-h">Send it to someone</h2>',
+    '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
+    '    <p class="note" id="copy-note" role="status"></p>',
+    '    <ul class="links">',
+    '      <li><a href="https://twitter.com/intent/tweet?url=' + share + '&amp;text=' + say + '" rel="noopener">X</a></li>',
+    '      <li><a href="https://www.facebook.com/sharer/sharer.php?u=' + share + '" rel="noopener">Facebook</a></li>',
+    '      <li><a href="https://www.reddit.com/submit?url=' + share + '&amp;title=' + say + '" rel="noopener">Reddit</a></li>',
+    '      <li><a href="https://wa.me/?text=' + say + '%20' + share + '" rel="noopener">WhatsApp</a></li>',
+    '    </ul>', '  </section>');
+  if (nav) {
+    L.push('  <nav class="song-nav" aria-label="More from ' + esc(nav.world.title) + '">');
+    L.push(nav.prev ? '    <a href="' + link(nav.prev.title) + '" rel="prev"><span>Before</span> ' + esc(nav.prev.title) + '</a>' : '    <span></span>');
+    L.push('    <a href="/#world-' + esc(nav.world.id) + '"><span>The whole world</span> ' + esc(nav.world.title) + '</a>');
+    L.push(nav.next ? '    <a href="' + link(nav.next.title) + '" rel="next"><span>After</span> ' + esc(nav.next.title) + '</a>' : '    <span></span>');
+    L.push('  </nav>');
+  }
+  L.push('</main>',
+    '<footer class="foot">', '  <div class="wrap">',
+    '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
+    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">King Maki Lisk at maki-lisk.vercel.app</a>.</p>',
+    '  </div>', '</footer>',
+    '<script src="/js/song.js" defer></script>', '</body>', '</html>', '');
+  return L.join('\n');
+}
+
+export function sitemap(list, today, art = []) {
+  const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
+  const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
+  return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    one(SITE, art.map(pic).join('')), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
+}
+
+// Everything this script writes, as { path: text }, so the checks can compare it with what is on disk.
+export function buildAll(read, exists) {
+  const c = JSON.parse(read('data/catalog.json'));
+  const links = assign(c, exists('data/links.json') ? JSON.parse(read('data/links.json')) : {});
+  const list = songs(c, links);
+  const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n' };
+  list.forEach((s) => {
+    const f = 'data/songs/' + s.slug + '.md';
+    files['s/' + s.slug + '.html'] = page(s, readNotes(exists(f) ? read(f) : ''));
+  });
+  files['docs/LINKS.md'] = ['# Short links', '',
+    'Every song has a page, and every page has a short link off the main address. The book prints these, so a link is given once and never changed. This file is written by `npm run pages` from `data/links.json`; change that file, not this one.', '',
+    'When the site moves to its own domain, the part after the slash stays the same.', '',
+    '| Song | Link | Side |', '| --- | --- | --- |',
+    ...list.map((s) => '| ' + s.title.replace(/\|/g, '/') + ' | ' + SITE.replace('https://', '') + s.slug + ' | ' + (s.fractured ? 'Fractured' : 'A-side') + ' |'), '',
+    '## The rules for a link', '',
+    '- One or two telling words from the title, lowercase, joined by a hyphen. Small words (the, of, in, you) are dropped.',
+    '- Whatever is in brackets goes on the end: `false-reality-fractured`.',
+    '- A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.',
+    '- Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.',
+    '- Maki rules on any link that is in doubt.', ''].join('\n');
+  return { files, list, links };
+}
+
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
+  const { files, list } = buildAll((f) => readFileSync(f, 'utf8'), existsSync);
+  mkdirSync('s', { recursive: true });
+  readdirSync('s').filter((f) => f.endsWith('.html') && !files['s/' + f]).forEach((f) => rmSync('s/' + f));
+  Object.entries(files).forEach(([f, text]) => writeFileSync(f, text));
+  // The date in the sitemap only moves when the list of pages does.
+  const old = existsSync('sitemap.xml') ? readFileSync('sitemap.xml', 'utf8') : '';
+  const today = new Date().toISOString().slice(0, 10);
+  const kept = (old.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || today;
+  const art = readdirSync('img/art').filter((f) => f.endsWith('.webp') && f !== 'speaker.webp').sort();
+  if (sitemap(list, kept, art) !== old) writeFileSync('sitemap.xml', sitemap(list, today, art));
+  console.log(list.length + ' song pages written to s/, links kept in data/links.json');
+}

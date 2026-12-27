@@ -1,0 +1,79 @@
+# Short links
+
+Every song has a page, and every page has a short link off the main address. The book prints these, so a link is given once and never changed. This file is written by `npm run pages` from `data/links.json`; change that file, not this one.
+
+When the site moves to its own domain, the part after the slash stays the same.
+
+| Song | Link | Side |
+| --- | --- | --- |
+| Parallax | realitybends.vercel.app/parallax | A-side |
+| Parallax (Fractured) | realitybends.vercel.app/parallax-fractured | Fractured |
+| Echoes of Tomorrow | realitybends.vercel.app/echoes-tomorrow | A-side |
+| Echoes of Tomorrow (Fractured) | realitybends.vercel.app/echoes-tomorrow-fractured | Fractured |
+| Static Gods | realitybends.vercel.app/static-gods | A-side |
+| Dead Gods | realitybends.vercel.app/dead-gods | Fractured |
+| Zero Point | realitybends.vercel.app/zero-point | A-side |
+| Ghost Frequency | realitybends.vercel.app/ghost-frequency | A-side |
+| The Observer | realitybends.vercel.app/observer | A-side |
+| The Observed | realitybends.vercel.app/observed | Fractured |
+| Event Horizon | realitybends.vercel.app/event-horizon | A-side |
+| False Dawn | realitybends.vercel.app/false-dawn | A-side |
+| Quantum Heart | realitybends.vercel.app/quantum-heart | A-side |
+| Ghost Heart | realitybends.vercel.app/ghost-heart | Fractured |
+| Reality Bends | realitybends.vercel.app/reality-bends | A-side |
+| Reality Breaks | realitybends.vercel.app/reality-breaks | Fractured |
+| Ascension Protocol | realitybends.vercel.app/ascension-protocol | A-side |
+| Descent Protocol | realitybends.vercel.app/descent-protocol | Fractured |
+| Beyond Infinity | realitybends.vercel.app/infinity | Fractured |
+| The Last Parallax | realitybends.vercel.app/last-parallax | A-side |
+| The Loop | realitybends.vercel.app/loop | A-side |
+| Fracture Theory | realitybends.vercel.app/fracture-theory | Fractured |
+| The Observer (Fractured) | realitybends.vercel.app/observer-fractured | Fractured |
+| Parallel Self | realitybends.vercel.app/parallel-self | Fractured |
+| Hostages | realitybends.vercel.app/hostages | Fractured |
+| The First Signal | realitybends.vercel.app/first-signal | Fractured |
+| The Second Heartbeat | realitybends.vercel.app/second-heartbeat | Fractured |
+| The Gates Are Open | realitybends.vercel.app/gates-open | A-side |
+| Carnival of Fractures | realitybends.vercel.app/carnival-fractures | A-side |
+| The Ringmaster's Debt | realitybends.vercel.app/ringmaster | A-side |
+| The Riddle of the Dead | realitybends.vercel.app/riddle-dead | A-side |
+| Laughing in the Static | realitybends.vercel.app/laughing-static | A-side |
+| Freakshow of Forgotten Souls | realitybends.vercel.app/freakshow | A-side |
+| The Devil's Carousel | realitybends.vercel.app/carousel | A-side |
+| Cotton Candy Cadavers | realitybends.vercel.app/cotton-candy | A-side |
+| The Milenko Mirror | realitybends.vercel.app/milenko | A-side |
+| Midnight Massacre on the Midway | realitybends.vercel.app/midnight-massacre | A-side |
+| The Clown Beneath My Skin | realitybends.vercel.app/clown | A-side |
+| The Observer's Last Laugh | realitybends.vercel.app/observers-laugh | A-side |
+| The Last Laugh | realitybends.vercel.app/last-laugh | A-side |
+| Admit One: Eternity | realitybends.vercel.app/admit-one | A-side |
+| The Fracture That Feels Like Home | realitybends.vercel.app/feels-home | A-side |
+| The Fracture That Feels Like Home (Fractured) | realitybends.vercel.app/feels-home-fractured | Fractured |
+| The Fracture That Feels Like Home (OG) | realitybends.vercel.app/feels-home-og | A-side |
+| False Reality | realitybends.vercel.app/false-reality | A-side |
+| False Reality (Fractured) | realitybends.vercel.app/false-reality-fractured | Fractured |
+| The Timeline Remembers | realitybends.vercel.app/timeline-remembers | A-side |
+| The Timeline Remembers (Fractured) | realitybends.vercel.app/timeline-remembers-fractured | Fractured |
+| Destiny | realitybends.vercel.app/destiny | A-side |
+| Destiny Player One | realitybends.vercel.app/destiny-player | A-side |
+| Destiny Player One (Fractured) | realitybends.vercel.app/destiny-player-fractured | A-side |
+| Destiny Player One (Fractured 2) | realitybends.vercel.app/destiny-player-fractured-2 | A-side |
+| Destiny Player One (Fractured 3) | realitybends.vercel.app/destiny-player-fractured-3 | A-side |
+| Player One: Beyond the Grid | realitybends.vercel.app/player-one | A-side |
+| I Found You in the Static | realitybends.vercel.app/static | A-side |
+| The Carnival Awakens | realitybends.vercel.app/carnival-awakens | A-side |
+| Living Paradox | realitybends.vercel.app/living-paradox | A-side |
+| The Whisper | realitybends.vercel.app/whisper | A-side |
+| Who's Dreaming Who | realitybends.vercel.app/whos-dreaming | A-side |
+| I'll Find You Again | realitybends.vercel.app/find-you | A-side |
+| The Signal | realitybends.vercel.app/signal | A-side |
+| Destiny Player 1 | realitybends.vercel.app/destiny-player-1 | A-side |
+| The Fracture That Feels Like Home 0 | realitybends.vercel.app/feels-home-0 | A-side |
+
+## The rules for a link
+
+- One or two telling words from the title, lowercase, joined by a hyphen. Small words (the, of, in, you) are dropped.
+- Whatever is in brackets goes on the end: `false-reality-fractured`.
+- A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.
+- Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.
+- Maki rules on any link that is in doubt.

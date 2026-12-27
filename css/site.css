@@ -347,9 +347,37 @@ input[type=email]:focus,input[type=text]:focus{border-color:var(--gold)}
 @keyframes drift{to{translate:0 -36px}}
 @keyframes hang{from{rotate:-3deg;scale:.96}to{rotate:0deg;scale:1}}
 
+/* Song pages: one song, its art, its words and where to hear it */
+.song-page{padding-bottom:0}
+.song{padding-block:clamp(1.5rem,1rem + 3vw,4rem)}
+.song-top{display:grid;gap:clamp(1.25rem,.8rem + 2.5vw,3rem);align-items:center}
+.song-top>*{min-width:0}
+@media (min-width:48rem){.song-top{grid-template-columns:minmax(0,22rem) 1fr}}
+.song-cover{margin:0;max-width:22rem;width:100%;justify-self:center;transform:rotate(-1.2deg)}
+.song-cover img{aspect-ratio:1;object-fit:cover;background:linear-gradient(135deg,var(--era),var(--deep))}
+.fractured .song-cover{transform:rotate(1.2deg) scaleX(-1)}
+.song-title{font-size:clamp(2.2rem,1.3rem + 4.5vw,4.5rem);line-height:1;margin:0 0 .25em;overflow-wrap:anywhere;background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.7))}
+.song-by{font:italic 400 1.35rem/1.2 var(--voice);color:var(--ink)}
+.song-audio{display:block;width:100%;max-width:26rem;margin:1rem 0 0}
+.glitch-link{color:var(--signal);box-shadow:inset 0 0 0 2px var(--signal),inset 0 0 0 5px var(--void);background:var(--void)}
+.fractured .glitch-link{color:var(--gold-hi);box-shadow:inset 0 0 0 2px var(--gold)}
+.song-part{margin-top:clamp(2rem,1.4rem + 3vw,4rem)}
+.song-part .links{margin-top:.5rem}
+.lyrics p{font:400 clamp(1.15rem,1.05rem + .5vw,1.4rem)/1.65 var(--voice);max-width:38ch}
+.video{position:relative;max-width:56rem;aspect-ratio:16/9;display:grid;place-items:center;background:var(--deep);box-shadow:var(--frame)}
+.video iframe{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border:0}
+.share-link{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;max-width:none;font:400 1.3rem/1.2 var(--pixel);overflow-wrap:anywhere}
+.song-nav{display:grid;gap:.6rem;margin-top:clamp(2.5rem,2rem + 3vw,5rem);border-top:1px solid var(--line);padding-top:1.5rem}
+@media (min-width:44rem){.song-nav{grid-template-columns:1fr 1fr 1fr}.song-nav>:nth-child(2){text-align:center}.song-nav>:last-child{text-align:right}}
+.song-nav a{display:block;min-height:48px;padding:.4rem 0;text-decoration:none;font:600 1rem/1.25 var(--label);color:var(--ink)}
+.song-nav a:hover{color:var(--accent)}
+.song-nav span{display:block;font-size:.8rem;letter-spacing:.12em;color:var(--accent)}
+.t-page{font-size:.8rem;white-space:nowrap;color:var(--muted);padding:.2rem 0 .2rem .6rem}
+.t-page:hover{color:var(--accent)}
+
 /* Windows high contrast and other forced-color modes: gilded text falls back to plain text so it never disappears. */
 @media (forced-colors:active){
-  h2,.logo{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText;filter:none}
+  h2,.logo,.song-title{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText;filter:none}
   .btn,.ticket,.vn-name{clip-path:none;border:1px solid ButtonText}
   .stage::before,.stage::after,.valance,.diamonds{display:none}
 }

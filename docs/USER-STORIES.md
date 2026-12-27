@@ -123,6 +123,12 @@ As a fan, I want the art, big.
 - Done when: all thirteen paintings are on the page in frames, each opens full size, each has a description.
 - Status: Built.
 
+### 19. Land on one song from a link
+As a reader of Maki's book, or anyone sent a link, I want to land on that one song.
+- Served by: the song pages in `s/` and the short links in `data/links.json`.
+- Done when: every song has a link of one or two words; the page shows art, a preview, where to hear it, its twin and share links; lyrics, story and video appear when Kairo adds them; a link never changes.
+- Status: Built. Lyrics, stories and videos are waiting on Kairo.
+
 ### 14. Use it without a mouse, without sight, or without motion
 As someone on a keyboard, a screen reader or with motion turned off, I want everything the page does.
 - Served by: semantic headings, real buttons, the skip link, live regions, the focus ring, the reduced-motion rule.

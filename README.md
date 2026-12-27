@@ -14,7 +14,7 @@
   <a href="https://realitybends.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-realitybends.vercel.app-36f5ff?style=flat-square"></a>
   <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-b6f24a?style=flat-square">
   <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff304f?style=flat-square">
-  <img alt="Checks" src="https://img.shields.io/badge/checks-53_and_they_can_fail-f5be61?style=flat-square">
+  <img alt="Checks" src="https://img.shields.io/badge/checks-62_and_they_can_fail-f5be61?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ad50ff?style=flat-square">
 </p>
 
@@ -33,7 +33,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All eighteen stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All nineteen stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 ## What is actually in this repo
 
@@ -47,8 +47,11 @@ All eighteen stories, with where the page serves each and how we know it worked,
 | `img/kairo/` | Nine photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
-| `scripts/seo.mjs` | Writes the structured data and the plain release list in `index.html` from the catalog. Run `npm run seo` after a catalog change. |
-| `scripts/check.mjs` | 53 checks that run before every merge. No dependencies. Each one can fail. |
+| `s/` | One page per song: art, preview, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
+| `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
+| `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
+| `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
+| `scripts/check.mjs` | 62 checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
@@ -87,7 +90,7 @@ Every change rides a pull request that closes an issue, and the issue carries th
 
 ```bash
 npm start        # serves the folder at localhost:8080, that is the whole dev server
-npm test         # 53 checks: words, page, catalog, player, headers
+npm test         # 62 checks: words, page, catalog, player, headers
 npm run test:smoke   # the live site, after a deploy
 ```
 

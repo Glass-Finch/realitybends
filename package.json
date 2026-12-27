@@ -9,7 +9,8 @@
     "test:smoke": "node scripts/smoke.mjs",
     "test:links": "node scripts/links.mjs",
     "start": "python3 -m http.server 8080",
-    "seo": "node scripts/seo.mjs"
+    "seo": "node scripts/seo.mjs && node scripts/pages.mjs",
+    "pages": "node scripts/seo.mjs && node scripts/pages.mjs"
   },
   "license": "MIT"
 }
