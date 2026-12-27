@@ -1,4 +1,4 @@
-/* Reality Bends. No libraries. See docs/SPEC.md. */
+/* Reality Bends: the game. No libraries. */
 (() => {
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
@@ -8,111 +8,155 @@
     if (text != null) n.textContent = text;
     return n;
   };
-  const STATE = { released: '', developing: 'In development', planned: 'Not released yet' };
-
-  /* ---------- Sagas ---------- */
-  const renderSagas = (albums) => {
-    const box = $('sagas');
-    box.textContent = '';
-    albums.forEach((a) => {
-      const d = el('details', 'saga' + (a.status === 'released' ? '' : ' locked'));
-      d.id = 'saga-' + a.id;
-      d.style.setProperty('--c', a.era);
-      const s = el('summary');
-      if (a.saga) s.append(el('span', 'of', a.saga));
-      s.append(el('span', 'name', a.title));
-      if (a.tagline) s.append(el('span', 'tag', a.tagline));
-      const state = STATE[a.status] || (a.tracks.length ? a.tracks.length + ' tracks' : '');
-      s.append(el('span', 'state', a.status === 'released' && a.tracks.length ? a.tracks.length + ' tracks' : state));
-      d.append(s);
-      const inside = el('div', 'inside');
-      if (a.tracks.length) {
-        const ol = el('ol');
-        a.tracks.forEach((t) => {
-          const li = el('li');
-          li.append(el('span', 'n', String(t.n).padStart(2, '0')), el('span', 't', t.title));
-          if (t.twin) li.append(el('span', 'twin', 'twin: ' + t.twin));
-          ol.append(li);
-        });
-        inside.append(ol);
-      } else {
-        inside.append(el('p', 'note', a.status === 'released' ? 'The tracklist is being added.' : 'This door is still locked.'));
-      }
-      d.append(inside);
-      const light = () => root.style.setProperty('--era', a.era);
-      d.addEventListener('toggle', () => { if (d.open) light(); });
-      d.addEventListener('pointerenter', light);
-      d.addEventListener('focusin', light);
-      box.append(d);
-    });
-    const open = () => {
-      const t = location.hash && document.querySelector(location.hash);
-      if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); }
-    };
-    addEventListener('hashchange', open);
-    open();
+  const cover = (src, title, size) => {
+    const i = el('img');
+    i.src = src; i.alt = 'Cover art for ' + title; i.width = size; i.height = size; i.loading = 'lazy'; i.decoding = 'async';
+    return i;
   };
 
-  /* ---------- The Fracture Player ---------- */
-  const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip');
-  let pairs = [], pair = null, side = 'a';
+  /* ---------- Now playing ---------- */
+  const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start');
+  let now = null, twins = {}, firstPair = null;
   const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+  const isFrac = (t) => /fractured/i.test(t.title);
 
-  const show = (keepTime) => {
-    if (!pair) return;
-    const t = pair[side];
-    const fractured = side === 'b';
-    root.classList.toggle('fractured', fractured);
-    flip.setAttribute('aria-checked', String(fractured));
-    $('flip-state').textContent = fractured ? 'Fractured' : 'Normal';
-    $('now-side').textContent = fractured ? 'Fractured' : 'A-side';
-    $('now-title').textContent = t.title;
-    $('now-from').textContent = t.album;
-    const was = audio.currentTime, playing = !audio.paused;
-    if (t.src) {
-      audio.src = t.src;
-      play.disabled = false; seek.disabled = false;
-      $('player-note').textContent = '';
-      if (keepTime) audio.addEventListener('loadedmetadata', () => { audio.currentTime = Math.min(was, audio.duration || was); if (playing) audio.play(); }, { once: true });
-    } else {
-      audio.removeAttribute('src');
-      play.disabled = true; seek.disabled = true;
-      play.textContent = 'Play';
-      $('player-note').textContent = 'The audio for this one is being loaded into the site. Flip the switch to see the timeline crack, or hear it now on Spotify.';
-    }
+  const load = (track, opts = {}) => {
+    const was = audio.currentTime, wasPlaying = !audio.paused;
+    now = track;
+    const frac = isFrac(track);
+    root.classList.toggle('fractured', frac);
+    $('hud-side').textContent = frac ? 'Fractured' : 'Now playing';
+    $('hud-title').textContent = track.title;
+    const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
+    $('full').href = track.spotify;
+    const twin = twins[track.title];
+    flip.disabled = !twin;
+    flip.setAttribute('aria-checked', String(frac));
+    flip.setAttribute('aria-label', twin ? 'Glitch: switch to ' + twin.title : 'Glitch: this song has no Fractured twin');
+    audio.src = track.src;
+    play.disabled = false; seek.disabled = false;
+    if (opts.keepTime) audio.addEventListener('loadedmetadata', () => { audio.currentTime = Math.min(was, (audio.duration || was) - 0.5); }, { once: true });
+    if (opts.autoplay || (opts.keepTime && wasPlaying)) audio.play().catch(() => {});
+    document.querySelectorAll('.tile,.world').forEach((b) => { if (b.dataset.track) b.setAttribute('aria-pressed', String(b.dataset.track === track.title)); });
   };
 
-  const renderPlayer = (list) => {
-    pairs = list;
-    const sel = $('pair');
-    list.forEach((p, i) => { const o = el('option', '', p.a.title + ' / ' + p.b.title); o.value = i; sel.append(o); });
-    sel.addEventListener('change', () => { pair = pairs[sel.value]; side = 'a'; audio.pause(); show(false); });
-    pair = pairs[0];
-    show(false);
-  };
-
-  flip.addEventListener('click', () => { side = side === 'a' ? 'b' : 'a'; show(true); });
-  play.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
-  audio.addEventListener('play', () => { play.textContent = 'Pause'; });
-  audio.addEventListener('pause', () => { play.textContent = 'Play'; });
+  flip.addEventListener('click', () => { const t = now && twins[now.title]; if (t) load(t, { keepTime: true }); });
+  play.addEventListener('click', () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+  start.addEventListener('click', () => {
+    if (now) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
+    if (firstPair) load(firstPair.a, { autoplay: true });
+  });
+  audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); start.textContent = 'Pause'; root.classList.add('playing'); });
+  audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); start.textContent = 'Press start'; root.classList.remove('playing'); });
   audio.addEventListener('timeupdate', () => {
     $('time').textContent = fmt(audio.currentTime);
     if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
   });
   audio.addEventListener('error', () => {
-    if (audio.getAttribute('src')) $('player-note').textContent = 'That song did not load. Try again, or hear the full song on Spotify.';
+    if (audio.getAttribute('src')) { $('hud-side').textContent = 'No signal'; $('hud-title').textContent = 'That preview did not load. Hear it on Spotify.'; }
   });
   seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration; });
 
-  /* ---------- Catalog ---------- */
+  /* ---------- Worlds ---------- */
+  const asTrack = (r) => ({ title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify });
+
+  const showQuest = (w, scroll) => {
+    const q = $('quest');
+    q.textContent = '';
+    q.hidden = false;
+    q.style.setProperty('--c', w.era);
+    root.style.setProperty('--era', w.era);
+    const head = el('div', 'quest-head');
+    const left = el('div');
+    if (w.saga && w.saga !== w.title) left.append(el('p', 'hud-label', w.saga));
+    left.append(el('h3', '', w.title));
+    if (w.tagline) left.append(el('p', 'tag', w.tagline));
+    const acts = el('div', 'quest-actions');
+    const pb = el('button', 'btn', 'Play preview'); pb.type = 'button';
+    pb.addEventListener('click', () => load(asTrack(w), { autoplay: true }));
+    const sp = el('a', 'btn ghost', 'Open in Spotify'); sp.href = w.spotify; sp.rel = 'noopener';
+    acts.append(pb, sp);
+    head.append(left, acts);
+    q.append(head);
+    if (w.tracks.length) {
+      const ol = el('ol');
+      w.tracks.forEach((t) => {
+        const li = el('li');
+        li.append(el('span', 'n', String(t.n).padStart(2, '0')), el('span', 't', t.title));
+        if (t.twin) li.append(el('span', 'twin', 'twin: ' + t.twin));
+        ol.append(li);
+      });
+      q.append(ol);
+    }
+    document.querySelectorAll('.world').forEach((b) => b.setAttribute('aria-pressed', String(b.id === 'world-' + w.id)));
+    if (scroll) q.scrollIntoView({ block: 'nearest' });
+  };
+
+  const render = (c) => {
+    c.pairs.forEach((p) => { twins[p.a.title] = p.b; twins[p.b.title] = p.a; });
+    firstPair = c.pairs[0];
+
+    const grid = $('world-grid');
+    grid.textContent = '';
+    c.worlds.forEach((w) => {
+      const b = el('button', 'world'); b.type = 'button'; b.id = 'world-' + w.id;
+      b.style.setProperty('--c', w.era);
+      b.setAttribute('aria-pressed', 'false');
+      const cap = el('span', 'cap');
+      cap.append(el('b', '', w.title), el('i', '', w.type + (w.tracks.length ? ' / ' + w.tracks.length + ' tracks' : '')));
+      b.append(cover(w.cover, w.title, 300), cap);
+      b.addEventListener('click', () => showQuest(w, true));
+      b.addEventListener('pointerenter', () => root.style.setProperty('--era', w.era));
+      b.addEventListener('focus', () => root.style.setProperty('--era', w.era));
+      grid.append(b);
+    });
+
+    const locked = $('locked');
+    c.locked.forEach((l) => { const d = el('div', 'lock'); d.append(el('b', '', l.title), document.createTextNode(l.saga + '. Not released yet.')); locked.append(d); });
+
+    const strip = $('singles');
+    c.singles.forEach((s) => {
+      const b = el('button', 'tile' + (isFrac(s) ? ' frac' : '')); b.type = 'button';
+      b.dataset.track = s.title;
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', 'Play ' + s.title);
+      b.append(cover(s.cover, s.title, 300), el('span', '', s.title));
+      b.addEventListener('click', () => load(asTrack(s), { autoplay: true }));
+      strip.append(b);
+    });
+
+    const fromHash = () => {
+      const id = location.hash.replace('#world-', '');
+      const w = location.hash.startsWith('#world-') && c.worlds.find((x) => x.id === id);
+      if (w) showQuest(w, true);
+    };
+    addEventListener('hashchange', fromHash);
+    showQuest(c.worlds[0], false);
+    fromHash();
+  };
+
   fetch('data/catalog.json')
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((c) => { renderSagas(c.albums); renderPlayer(c.pairs); })
+    .then(render)
     .catch(() => {
-      $('sagas').textContent = '';
-      $('sagas').append(el('p', 'note', 'The catalog did not load. Refresh the page, or hear everything on Spotify.'));
-      $('now-title').textContent = 'The catalog did not load';
+      $('world-grid').textContent = '';
+      $('world-grid').append(el('p', 'note', 'The catalog did not load. Refresh the page, or hear everything on Spotify.'));
     });
+
+  /* ---------- XP bar ---------- */
+  const xp = $('xp'), lv = $('xp-lv');
+  const stops = [...document.querySelectorAll('main > section')];
+  let ticking = false;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    xp.style.width = (max > 0 ? Math.min(100, (scrollY / max) * 100) : 0) + '%';
+    let n = 1;
+    stops.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.5) n = i + 1; });
+    lv.textContent = 'LV ' + n;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
 
   /* ---------- The ticket ---------- */
   const ticket = $('ticket'), room = $('room');
@@ -144,8 +188,8 @@
       headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ email, name: name || null, source: 'site' })
     }).then((r) => {
-      if (r.ok) { out.textContent = 'Signal received. You are on the list.'; form.reset(); }
-      else if (r.status === 409) { out.textContent = 'You are already on the list.'; }
+      if (r.ok) { out.textContent = 'Signal received. You are in the party.'; form.reset(); }
+      else if (r.status === 409) { out.textContent = 'You are already in the party.'; }
       else { out.textContent = 'That did not go through. Try again in a minute.'; }
     }).catch(() => {
       out.textContent = 'That did not go through. Check your connection and try again.';

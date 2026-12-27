@@ -1,105 +1,505 @@
 {
-  "note": "Tracklists are from Kairo's archive of November 30th, 2026 and are not yet checked against Spotify. See docs/CATALOG.md.",
-  "artist": {
-    "spotify": "https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ",
-    "youtube": "https://youtube.com/@realitybends1221",
-    "tiktok": "https://www.tiktok.com/@reality.bends"
+ "note": "Releases, links, covers and previews are from Kairo's Spotify profile, checked December 26th, 2026. Tracklists are from his archive of November 30th, 2026.",
+ "worlds": [
+  {
+   "title": "Parallax",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
+   "preview": "https://p.scdn.co/mp3-preview/bf52daa07d8336fc644a43c61539a95e8a4015e2",
+   "id": "parallax",
+   "era": "#008CFF",
+   "saga": "Parallax",
+   "tagline": "The story you live. The choices you make. The truth you seek.",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Parallax",
+     "twin": "Parallax (Fractured)"
+    },
+    {
+     "n": 2,
+     "title": "Echoes of Tomorrow",
+     "twin": "Echoes of Tomorrow (Fractured)"
+    },
+    {
+     "n": 3,
+     "title": "Static Gods",
+     "twin": "Dead Gods"
+    },
+    {
+     "n": 4,
+     "title": "Zero Point"
+    },
+    {
+     "n": 5,
+     "title": "Ghost Frequency"
+    },
+    {
+     "n": 6,
+     "title": "The Observer",
+     "twin": "The Observed"
+    },
+    {
+     "n": 7,
+     "title": "Event Horizon"
+    },
+    {
+     "n": 8,
+     "title": "False Dawn"
+    },
+    {
+     "n": 9,
+     "title": "Quantum Heart",
+     "twin": "Ghost Heart"
+    },
+    {
+     "n": 10,
+     "title": "Reality Bends",
+     "twin": "Reality Breaks"
+    },
+    {
+     "n": 11,
+     "title": "Ascension Protocol",
+     "twin": "Descent Protocol"
+    },
+    {
+     "n": 12,
+     "title": "Beyond Infinity",
+     "twin": "Beyond Infinity // ∞"
+    },
+    {
+     "n": 13,
+     "title": "The Last Parallax"
+    },
+    {
+     "n": 14,
+     "title": "The Loop"
+    }
+   ]
   },
-  "albums": [
+  {
+   "title": "Parallax : Fractured",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
+   "preview": "https://p.scdn.co/mp3-preview/a94c32200d020c6fcd8b80122fc1ef1fa50c784f",
+   "id": "parallax-fractured",
+   "era": "#DC163F",
+   "saga": "Parallax",
+   "tagline": "The story you watch. The patterns you see. The reason you listen.",
+   "tracks": [
     {
-      "id": "parallax", "title": "Parallax", "saga": "Parallax", "status": "released", "era": "#008CFF",
-      "tagline": "The story you live. The choices you make. The truth you seek.",
-      "tracks": [
-        {"n": 1, "title": "Parallax", "twin": "Parallax (Fractured)"},
-        {"n": 2, "title": "Echoes of Tomorrow", "twin": "Echoes of Tomorrow (Fractured)"},
-        {"n": 3, "title": "Static Gods", "twin": "Dead Gods"},
-        {"n": 4, "title": "Zero Point"},
-        {"n": 5, "title": "Ghost Frequency"},
-        {"n": 6, "title": "The Observer", "twin": "The Observed"},
-        {"n": 7, "title": "Event Horizon"},
-        {"n": 8, "title": "False Dawn"},
-        {"n": 9, "title": "Quantum Heart", "twin": "Ghost Heart"},
-        {"n": 10, "title": "Reality Bends", "twin": "Reality Breaks"},
-        {"n": 11, "title": "Ascension Protocol", "twin": "Descent Protocol"},
-        {"n": 12, "title": "Beyond Infinity", "twin": "Beyond Infinity // ∞"},
-        {"n": 13, "title": "The Last Parallax"},
-        {"n": 14, "title": "The Loop"}
-      ]
+     "n": 1,
+     "title": "Parallax (Fractured)",
+     "twin": "Parallax"
     },
     {
-      "id": "parallax-fractured", "title": "Parallax: Fractured", "saga": "Parallax", "status": "released", "era": "#DC163F",
-      "tagline": "The story you watch. The patterns you see. The reason you listen.",
-      "tracks": [
-        {"n": 1, "title": "Parallax (Fractured)", "twin": "Parallax"},
-        {"n": 2, "title": "Echoes of Tomorrow (Fractured)", "twin": "Echoes of Tomorrow"},
-        {"n": 3, "title": "Dead Gods", "twin": "Static Gods"},
-        {"n": 4, "title": "Fracture Theory"},
-        {"n": 5, "title": "The Observed", "twin": "The Observer"},
-        {"n": 6, "title": "The Observer (Fractured)", "twin": "The Observer"},
-        {"n": 7, "title": "Parallel Self"},
-        {"n": 8, "title": "Hostages"},
-        {"n": 9, "title": "Ghost Heart", "twin": "Quantum Heart"},
-        {"n": 10, "title": "Reality Breaks", "twin": "Reality Bends"},
-        {"n": 11, "title": "Descent Protocol", "twin": "Ascension Protocol"},
-        {"n": 12, "title": "Beyond Infinity // ∞", "twin": "Beyond Infinity"},
-        {"n": 13, "title": "The First Signal"},
-        {"n": 14, "title": "The Second Heartbeat"}
-      ]
+     "n": 2,
+     "title": "Echoes of Tomorrow (Fractured)",
+     "twin": "Echoes of Tomorrow"
     },
     {
-      "id": "fractured-carnival", "title": "The Fractured Carnival", "saga": "The Nightmare Saga, Chapter I", "status": "released", "era": "#AD50FF",
-      "tagline": "",
-      "tracks": [
-        {"n": 1, "title": "The Gates Are Open"},
-        {"n": 2, "title": "Carnival of Fractures"},
-        {"n": 3, "title": "The Ringmaster's Debt"},
-        {"n": 4, "title": "The Riddle of the Dead"},
-        {"n": 5, "title": "Laughing in the Static"},
-        {"n": 6, "title": "Freakshow of Forgotten Souls"},
-        {"n": 7, "title": "The Devil's Carousel"},
-        {"n": 8, "title": "Cotton Candy Cadavers"},
-        {"n": 9, "title": "The Milenko Mirror"},
-        {"n": 10, "title": "Midnight Massacre on the Midway"},
-        {"n": 11, "title": "The Clown Beneath My Skin"},
-        {"n": 12, "title": "The Observer's Last Laugh"},
-        {"n": 13, "title": "The Last Laugh"},
-        {"n": 14, "title": "Admit One: Eternity"}
-      ]
+     "n": 3,
+     "title": "Dead Gods",
+     "twin": "Static Gods"
     },
     {
-      "id": "resonance", "title": "The Resonance Saga", "saga": "", "status": "released", "era": "#F5BE61",
-      "tagline": "",
-      "tracks": [
-        {"n": 1, "title": "The Fracture That Feels Like Home", "twin": "The Fracture That Feels Like Home (Fractured)"},
-        {"n": 2, "title": "The Fracture That Feels Like Home (OG)"},
-        {"n": 3, "title": "The Fracture That Feels Like Home (Fractured)", "twin": "The Fracture That Feels Like Home"},
-        {"n": 4, "title": "False Reality", "twin": "False Reality (Fractured)"},
-        {"n": 5, "title": "False Reality (Fractured)", "twin": "False Reality"},
-        {"n": 6, "title": "The Timeline Remembers", "twin": "The Timeline Remembers (Fractured)"},
-        {"n": 7, "title": "The Timeline Remembers (Fractured)", "twin": "The Timeline Remembers"}
-      ]
+     "n": 4,
+     "title": "Fracture Theory"
     },
     {
-      "id": "fractured-destinies", "title": "Fractured Destinies", "saga": "", "status": "released", "era": "#36F5FF",
-      "tagline": "",
-      "tracks": [
-        {"n": 1, "title": "Destiny"},
-        {"n": 2, "title": "Destiny Player One", "twin": "Destiny Player One (Fractured)"},
-        {"n": 3, "title": "Destiny Player One (Fractured)", "twin": "Destiny Player One"},
-        {"n": 4, "title": "Destiny Player One (Fractured 2)"},
-        {"n": 5, "title": "Destiny Player One (Fractured 3)"},
-        {"n": 6, "title": "Player One: Beyond the Grid"}
-      ]
+     "n": 5,
+     "title": "The Observed",
+     "twin": "The Observer"
     },
-    {"id": "luminous-paradox", "title": "Luminous Paradox", "saga": "", "status": "released", "era": "#32EBD0", "tagline": "", "tracks": []},
-    {"id": "unknown", "title": "Unknown", "saga": "", "status": "released", "era": "#9FB0C7", "tagline": "", "tracks": []},
-    {"id": "architects-code", "title": "The Architect's Code", "saga": "The Four Realities Saga, Chapter III", "status": "developing", "era": "#B6F24A", "tagline": "", "tracks": []},
-    {"id": "carnival-before-creation", "title": "The Carnival Before Creation", "saga": "The Nightmare Saga, Chapter II", "status": "planned", "era": "#AD50FF", "tagline": "", "tracks": []}
-  ],
-  "pairs": [
-    {"a": {"title": "The Observer", "album": "Parallax", "src": ""}, "b": {"title": "The Observed", "album": "Parallax: Fractured", "src": ""}},
-    {"a": {"title": "Quantum Heart", "album": "Parallax", "src": ""}, "b": {"title": "Ghost Heart", "album": "Parallax: Fractured", "src": ""}},
-    {"a": {"title": "Reality Bends", "album": "Parallax", "src": ""}, "b": {"title": "Reality Breaks", "album": "Parallax: Fractured", "src": ""}},
-    {"a": {"title": "I Found You in the Static", "album": "with King Maki", "src": ""}, "b": {"title": "I Found You in the Static (Fractured)", "album": "with King Maki", "src": ""}}
-  ]
+    {
+     "n": 6,
+     "title": "The Observer (Fractured)",
+     "twin": "The Observer"
+    },
+    {
+     "n": 7,
+     "title": "Parallel Self"
+    },
+    {
+     "n": 8,
+     "title": "Hostages"
+    },
+    {
+     "n": 9,
+     "title": "Ghost Heart",
+     "twin": "Quantum Heart"
+    },
+    {
+     "n": 10,
+     "title": "Reality Breaks",
+     "twin": "Reality Bends"
+    },
+    {
+     "n": 11,
+     "title": "Descent Protocol",
+     "twin": "Ascension Protocol"
+    },
+    {
+     "n": 12,
+     "title": "Beyond Infinity // ∞",
+     "twin": "Beyond Infinity"
+    },
+    {
+     "n": 13,
+     "title": "The First Signal"
+    },
+    {
+     "n": 14,
+     "title": "The Second Heartbeat"
+    }
+   ]
+  },
+  {
+   "title": "The Fractured Carnival",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp",
+   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
+   "preview": "https://p.scdn.co/mp3-preview/2b5154be040c61d832957e74ac04399f09b13eb7",
+   "id": "fractured-carnival",
+   "era": "#AD50FF",
+   "saga": "The Nightmare Saga, Chapter I",
+   "tagline": "",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "The Gates Are Open"
+    },
+    {
+     "n": 2,
+     "title": "Carnival of Fractures"
+    },
+    {
+     "n": 3,
+     "title": "The Ringmaster's Debt"
+    },
+    {
+     "n": 4,
+     "title": "The Riddle of the Dead"
+    },
+    {
+     "n": 5,
+     "title": "Laughing in the Static"
+    },
+    {
+     "n": 6,
+     "title": "Freakshow of Forgotten Souls"
+    },
+    {
+     "n": 7,
+     "title": "The Devil's Carousel"
+    },
+    {
+     "n": 8,
+     "title": "Cotton Candy Cadavers"
+    },
+    {
+     "n": 9,
+     "title": "The Milenko Mirror"
+    },
+    {
+     "n": 10,
+     "title": "Midnight Massacre on the Midway"
+    },
+    {
+     "n": 11,
+     "title": "The Clown Beneath My Skin"
+    },
+    {
+     "n": 12,
+     "title": "The Observer's Last Laugh"
+    },
+    {
+     "n": 13,
+     "title": "The Last Laugh"
+    },
+    {
+     "n": 14,
+     "title": "Admit One: Eternity"
+    }
+   ]
+  },
+  {
+   "title": "Resonance Saga",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02f1f6083957f9b5fa3694e0ff",
+   "preview": "https://p.scdn.co/mp3-preview/09242aa43c5e87381ef4dd83a5cda6899b3c4f48",
+   "id": "resonance",
+   "era": "#F5BE61",
+   "saga": "",
+   "tagline": "",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "The Fracture That Feels Like Home",
+     "twin": "The Fracture That Feels Like Home (Fractured)"
+    },
+    {
+     "n": 2,
+     "title": "The Fracture That Feels Like Home (OG)"
+    },
+    {
+     "n": 3,
+     "title": "The Fracture That Feels Like Home (Fractured)",
+     "twin": "The Fracture That Feels Like Home"
+    },
+    {
+     "n": 4,
+     "title": "False Reality",
+     "twin": "False Reality (Fractured)"
+    },
+    {
+     "n": 5,
+     "title": "False Reality (Fractured)",
+     "twin": "False Reality"
+    },
+    {
+     "n": 6,
+     "title": "The Timeline Remembers",
+     "twin": "The Timeline Remembers (Fractured)"
+    },
+    {
+     "n": 7,
+     "title": "The Timeline Remembers (Fractured)",
+     "twin": "The Timeline Remembers"
+    }
+   ]
+  },
+  {
+   "title": "Fractured Destinies",
+   "type": "EP",
+   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
+   "preview": "https://p.scdn.co/mp3-preview/9014dc9c2b4c54e0ae7e6ad58250c3fbe4b5c0d3",
+   "id": "fractured-destinies",
+   "era": "#36F5FF",
+   "saga": "",
+   "tagline": "",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Destiny"
+    },
+    {
+     "n": 2,
+     "title": "Destiny Player One",
+     "twin": "Destiny Player One (Fractured)"
+    },
+    {
+     "n": 3,
+     "title": "Destiny Player One (Fractured)",
+     "twin": "Destiny Player One"
+    },
+    {
+     "n": 4,
+     "title": "Destiny Player One (Fractured 2)"
+    },
+    {
+     "n": 5,
+     "title": "Destiny Player One (Fractured 3)"
+    },
+    {
+     "n": 6,
+     "title": "Player One: Beyond the Grid"
+    }
+   ]
+  }
+ ],
+ "singles": [
+  {
+   "title": "I Found you in the Static",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02f0fdba8efc6935d815289a32",
+   "preview": "https://p.scdn.co/mp3-preview/ede7160be8b0afc3f610fdb992b69bac615b05a6",
+   "id": "i-found-you-in-the-static"
+  },
+  {
+   "title": "The Carnival Awakens",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/03fYex0SCRIKAaNLlQfRaD",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02cf428dcfb95fed9954c7e73f",
+   "preview": "https://p.scdn.co/mp3-preview/9aa17a554061dbd36eb8cc0201bf274ecee3cbb6",
+   "id": "the-carnival-awakens"
+  },
+  {
+   "title": "Living Paradox",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/4JyzaGqBkQHo0dNRqe5fAj",
+   "cover": "https://i.scdn.co/image/ab67616d00001e026463d6d29c2153e7c51c49b4",
+   "preview": "https://p.scdn.co/mp3-preview/f8cc57d06b3604231da42aa446cd755cbc4783fd",
+   "id": "living-paradox"
+  },
+  {
+   "title": "The Whisper",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/5rfEChWmrrQkKB71goW0r8",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02674216e98b4bcf5167bfde6a",
+   "preview": "https://p.scdn.co/mp3-preview/0936df1954651f37b22efe7329844019aaab3286",
+   "id": "the-whisper"
+  },
+  {
+   "title": "Who's Dreaming Who",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/7FlGLdnt2yhM0fsrg45pNR",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02f89c5fc4d6a8ae2a9377479c",
+   "preview": "https://p.scdn.co/mp3-preview/46cd42dc02bcc2dc394919cedda06348107c518f",
+   "id": "who-s-dreaming-who"
+  },
+  {
+   "title": "I'll Find You Again",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/5nkPHMUtVtFOpXid1afz08",
+   "cover": "https://i.scdn.co/image/ab67616d00001e027a20e3202ac644dc387e959c",
+   "preview": "https://p.scdn.co/mp3-preview/05b7dd7e7c6ab9cca1ebb0b09107fb7fd145707e",
+   "id": "i-ll-find-you-again"
+  },
+  {
+   "title": "The Signal",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/1slSUkK2ajnrx7OTl7zm0S",
+   "cover": "https://i.scdn.co/image/ab67616d00001e0237672a927869d6c1c59db894",
+   "preview": "https://p.scdn.co/mp3-preview/2acbce0fa268666f62ff111dd07039118353532b",
+   "id": "the-signal"
+  },
+  {
+   "title": "The Timeline Remembers (Fractured)",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/4JqPZOIpgwR3x6VBUe6kSv",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02ed5605ee1f215ade2c47c897",
+   "preview": "https://p.scdn.co/mp3-preview/d9e5cb69e6c2174d1df53ea4dd111958722f03fa",
+   "id": "the-timeline-remembers-fractured"
+  },
+  {
+   "title": "Destiny Player 1",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/1zR8DiDJVBDoWBdf3StT4w",
+   "cover": "https://i.scdn.co/image/ab67616d00001e022d7175917d08f44b9da654dc",
+   "preview": "https://p.scdn.co/mp3-preview/2ce4b41992aebd19cca9dcd1ced9884e8cc14c02",
+   "id": "destiny-player-1"
+  },
+  {
+   "title": "False Reality",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/1TUWY2tJcB2Uote8OV0MkY",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02163094e3bd5f362833bc783b",
+   "preview": "https://p.scdn.co/mp3-preview/a9ac9b1e51cdca5fb5ef0c196eef53756fe4d957",
+   "id": "false-reality"
+  },
+  {
+   "title": "False Reality (Fractured)",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/2SjBekN0Hz0sUnDL99Jjlh",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02eed21287ac262ba153d0e4a8",
+   "preview": "https://p.scdn.co/mp3-preview/4a81965ab139590ed86e1da07242ac812d3f1bac",
+   "id": "false-reality-fractured"
+  },
+  {
+   "title": "The Timeline Remembers",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/6uFA5gO67KFFrzjs03fFIf",
+   "cover": "https://i.scdn.co/image/ab67616d00001e021e1a233dcf53ae4166ba0019",
+   "preview": "https://p.scdn.co/mp3-preview/d2f18dd431d005869a121963ad860d43c74cc5db",
+   "id": "the-timeline-remembers"
+  },
+  {
+   "title": "The Fracture That Feels Like Home",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/5Om6iCNDzw48D5LpKMvpN2",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02f883e8f00725417bb1676369",
+   "preview": "https://p.scdn.co/mp3-preview/f0596aae8c6dfa5383ed40e65b2bcea36fe8cba8",
+   "id": "the-fracture-that-feels-like-home"
+  },
+  {
+   "title": "The Fracture That Feels Like Home (Fractured)",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02a86b4af803628b9b56a0effb",
+   "preview": "https://p.scdn.co/mp3-preview/c269287017102c113b38f619f907d9ce0fbb4d23",
+   "id": "the-fracture-that-feels-like-home-fractured"
+  },
+  {
+   "title": "The Fracture That Feels Like Home 0",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/0OTahZ7QXH6gKXVDxMvah6",
+   "cover": "https://i.scdn.co/image/ab67616d00001e0294b7862227c2e2992d7c4de8",
+   "preview": "https://p.scdn.co/mp3-preview/126f2fa78d3a586a8d9faff467580b0404a2042b",
+   "id": "the-fracture-that-feels-like-home-0"
+  }
+ ],
+ "locked": [
+  {
+   "title": "The Architect's Code",
+   "saga": "The Four Realities Saga, Chapter III"
+  },
+  {
+   "title": "The Carnival Before Creation",
+   "saga": "The Nightmare Saga, Chapter II"
+  }
+ ],
+ "pairs": [
+  {
+   "a": {
+    "title": "Parallax",
+    "src": "https://p.scdn.co/mp3-preview/bf52daa07d8336fc644a43c61539a95e8a4015e2",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
+    "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"
+   },
+   "b": {
+    "title": "Parallax : Fractured",
+    "src": "https://p.scdn.co/mp3-preview/a94c32200d020c6fcd8b80122fc1ef1fa50c784f",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
+    "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI"
+   }
+  },
+  {
+   "a": {
+    "title": "False Reality",
+    "src": "https://p.scdn.co/mp3-preview/a9ac9b1e51cdca5fb5ef0c196eef53756fe4d957",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02163094e3bd5f362833bc783b",
+    "spotify": "https://open.spotify.com/album/1TUWY2tJcB2Uote8OV0MkY"
+   },
+   "b": {
+    "title": "False Reality (Fractured)",
+    "src": "https://p.scdn.co/mp3-preview/4a81965ab139590ed86e1da07242ac812d3f1bac",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02eed21287ac262ba153d0e4a8",
+    "spotify": "https://open.spotify.com/album/2SjBekN0Hz0sUnDL99Jjlh"
+   }
+  },
+  {
+   "a": {
+    "title": "The Timeline Remembers",
+    "src": "https://p.scdn.co/mp3-preview/d2f18dd431d005869a121963ad860d43c74cc5db",
+    "cover": "https://i.scdn.co/image/ab67616d00001e021e1a233dcf53ae4166ba0019",
+    "spotify": "https://open.spotify.com/album/6uFA5gO67KFFrzjs03fFIf"
+   },
+   "b": {
+    "title": "The Timeline Remembers (Fractured)",
+    "src": "https://p.scdn.co/mp3-preview/d9e5cb69e6c2174d1df53ea4dd111958722f03fa",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02ed5605ee1f215ade2c47c897",
+    "spotify": "https://open.spotify.com/album/4JqPZOIpgwR3x6VBUe6kSv"
+   }
+  },
+  {
+   "a": {
+    "title": "The Fracture That Feels Like Home",
+    "src": "https://p.scdn.co/mp3-preview/f0596aae8c6dfa5383ed40e65b2bcea36fe8cba8",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02f883e8f00725417bb1676369",
+    "spotify": "https://open.spotify.com/album/5Om6iCNDzw48D5LpKMvpN2"
+   },
+   "b": {
+    "title": "The Fracture That Feels Like Home (Fractured)",
+    "src": "https://p.scdn.co/mp3-preview/c269287017102c113b38f619f907d9ce0fbb4d23",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02a86b4af803628b9b56a0effb",
+    "spotify": "https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr"
+   }
+  }
+ ]
 }

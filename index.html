@@ -3,146 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reality Bends | Kairo Sol</title>
-<meta name="description" content="Reality Bends is the music and worlds of Kairo Sol. Play a song, then flip it into its Fractured twin.">
-<meta name="robots" content="noindex">
+<title>Reality Bends | Kairo Sol, Player One</title>
+<meta name="description" content="Reality Bends is the music of Kairo Sol: cinematic rap-rock, dark electronic and a haunted carnival. Press start, pick a world, and flip any song into its Fractured twin.">
+<link rel="canonical" href="https://realitybends.vercel.app/">
 <meta name="theme-color" content="#050509">
-<meta property="og:title" content="Reality Bends | Kairo Sol">
-<meta property="og:description" content="Play a song, then flip it into its Fractured twin.">
-<meta property="og:type" content="website">
-<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="music.musician">
+<meta property="og:site_name" content="Reality Bends">
+<meta property="og:title" content="Reality Bends | Kairo Sol, Player One">
+<meta property="og:description" content="Press start, pick a world, and flip any song into its Fractured twin.">
+<meta property="og:url" content="https://realitybends.vercel.app/">
+<meta property="og:image" content="https://realitybends.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/jersey-25-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Reality Bends","alternateName":"Kairo Sol","url":"https://realitybends.vercel.app/","image":"https://realitybends.vercel.app/img/og.jpg","genre":["Rap rock","Electronic","Horrorcore"],"member":{"@type":"Person","name":"Kairo Sol"},"sameAs":["https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ","https://youtube.com/@realitybends1221","https://www.tiktok.com/@reality.bends","https://www.instagram.com/realitybends1221"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the music</a>
+<div class="xp" aria-hidden="true"><span class="xp-fill" id="xp"></span><span class="xp-lv" id="xp-lv">LV 1</span></div>
 
 <header class="top">
   <a class="mark" href="#main">Reality Bends</a>
-  <nav aria-label="Stops">
-    <a href="#realities">Sagas</a>
-    <a href="#transmissions">Videos</a>
-    <a href="#player-one">Kairo</a>
-    <a href="#signal">Sign up</a>
+  <nav aria-label="Menu">
+    <a href="#worlds">Worlds</a>
+    <a href="#side-quests">Singles</a>
+    <a href="#co-op">Co-op</a>
+    <a href="#journal">Journal</a>
+    <a href="#party">Join</a>
   </nav>
 </header>
 
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-h">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <img class="face" src="img/kairo/paint-selfie.webp" width="640" height="852" alt="Kairo Sol smiling at the camera in a backwards cap and a paint-spattered hoodie." fetchpriority="high">
-      <h1 id="hero-h">What if the life you are standing in is only the A-side?</h1>
-      <p class="lede">I'm Kairo Sol. Inside the music, I'm Player One.</p>
-      <p>I build songs and worlds out of the shit that keeps me staring at the ceiling at 3 AM: consciousness, physics, love across broken timelines, who watches back from the mirror, and the occasional joke so stupid the only honest move was scoring it like the end of the universe.</p>
-      <p>Tap play before you read anything else. Then flip the switch and hear what happens when the timeline fractures.</p>
-      <p class="doors">
-        <a class="door" href="#player">Play the Signal</a>
-        <a class="door" href="#realities">Pick a Timeline</a>
-        <a class="door" href="#saga-fractured-carnival">Enter the Carnival</a>
+<section class="title-screen" aria-labelledby="hero-h">
+  <div class="wrap title-grid">
+    <div class="title-copy">
+      <p class="hud-label">A Kairo Sol campaign</p>
+      <h1 id="hero-h" class="logo">Reality Bends</h1>
+      <p class="lede">What if the life you are standing in is only the A&#8209;side?</p>
+      <p>I'm Kairo Sol. Inside the music, I'm Player One. I build songs and worlds out of the shit that keeps me staring at the ceiling at 3 AM: consciousness, physics, love across broken timelines, who watches back from the mirror, and the occasional joke so stupid the only honest move was scoring it like the end of the universe.</p>
+      <p class="start-row">
+        <button type="button" class="btn start" id="start">Press start</button>
+        <a class="btn ghost" href="#worlds">Pick a world</a>
+        <a class="btn ghost" href="#world-fractured-carnival">Enter the Carnival</a>
       </p>
+      <p class="hint">Press start, then hit Glitch on the bar at the bottom to hear the timeline fracture.</p>
     </div>
 
-    <div class="player" id="player" aria-labelledby="player-h">
-      <svg class="crack" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M228 0 L206 62 L236 104 L188 168 L214 212 L176 300"/></svg>
-      <h2 id="player-h">The Fracture Player</h2>
-      <label class="pick">
-        <span>Song</span>
-        <select id="pair"></select>
-      </label>
-      <p class="now"><span class="mono" id="now-side">A-side</span> <strong id="now-title">Loading the catalog</strong> <span class="from" id="now-from"></span></p>
-      <audio id="audio" preload="none"></audio>
-      <div class="controls">
-        <button type="button" id="play" class="play" disabled>Play</button>
-        <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Position in the song" disabled>
-        <span class="mono" id="time">0:00</span>
+    <aside class="panel sheet" aria-label="Character sheet">
+      <img class="portrait" src="img/kairo/paint-selfie.webp" width="640" height="852" alt="Kairo Sol smiling at the camera in a backwards cap and a paint-spattered hoodie." fetchpriority="high">
+      <div class="sheet-body">
+        <p class="hud-label">Player 1</p>
+        <p class="name">Kairo Sol</p>
+        <dl class="stats">
+          <div><dt>Class</dt><dd>Player One</dd></div>
+          <div><dt>Questions asked</dt><dd><span class="bar v100"></span><span class="num">MAX</span></dd></div>
+          <div><dt>Polite answers accepted</dt><dd><span class="bar v3"></span><span class="num">0</span></dd></div>
+          <div><dt>Timelines fractured</dt><dd><span class="bar v78"></span><span class="num">and counting</span></dd></div>
+        </dl>
       </div>
-      <div class="flip">
-        <span id="flip-label">Timeline</span>
-        <button type="button" id="flip" role="switch" aria-checked="false" aria-labelledby="flip-label flip-state">
-          <span class="knob" aria-hidden="true"></span>
-        </button>
-        <span class="mono" id="flip-state">Normal</span>
-      </div>
-      <p class="note" id="player-note" role="status"></p>
-      <p class="more"><a id="full" href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ" rel="noopener">Hear the full song on Spotify</a></p>
-    </div>
+    </aside>
   </div>
 </section>
 
-<div class="beat" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 20 H250 L262 6 L276 34 L290 2 L304 30 L314 20 H600"/></svg></div>
-
-<section id="realities" class="wrap" aria-labelledby="realities-h">
-  <h2 id="realities-h">Choose your reality</h2>
-  <p class="sub">Every album pours its own color into the page. Open one for the tracklist. Songs with a Fractured twin are marked.</p>
-  <div id="sagas" class="sagas"><p class="note">Loading the catalog.</p></div>
-  <noscript><p class="note">The catalog needs JavaScript. You can hear everything on <a href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ">Spotify</a>.</p></noscript>
+<section id="worlds" class="wrap" aria-labelledby="worlds-h">
+  <p class="hud-label">World select</p>
+  <h2 id="worlds-h">Choose your reality</h2>
+  <p class="sub">Five worlds are open. Pick one to load its quest log, hear a preview, and take it to Spotify.</p>
+  <div class="world-grid" id="world-grid"><p class="note">Loading worlds.</p></div>
+  <div class="panel quest" id="quest" aria-live="polite" hidden></div>
+  <div class="locked-row" id="locked"></div>
+  <noscript><p class="note">The catalog needs JavaScript. Everything is on <a href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ">Spotify</a>.</p></noscript>
 </section>
 
-<div class="beat" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 20 H250 L262 6 L276 34 L290 2 L304 30 L314 20 H600"/></svg></div>
+<section id="side-quests" class="wrap" aria-labelledby="sq-h">
+  <p class="hud-label">Side quests</p>
+  <h2 id="sq-h">Singles and standalone signals</h2>
+  <p class="sub">Tap a cover to hear it. Songs with a Fractured twin light up the Glitch switch.</p>
+  <div class="strip" id="singles"></div>
+</section>
 
-<section id="transmissions" class="wrap" aria-labelledby="transmissions-h">
-  <h2 id="transmissions-h">The Transmission Room</h2>
-  <p class="sub">The videos are being wired in. Until then, every one of them is on the channel.</p>
-  <p><a class="door" href="https://youtube.com/@realitybends1221" rel="noopener">Watch on YouTube</a></p>
-
-  <div class="wing" id="architect">
-    <h3>The Architect Wing: Reality Bends and King Maki</h3>
-    <p>Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with King Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.</p>
-    <ul class="joint">
-      <li>Elephant in the Mainframe <span>[Maki Ate the Penguins]</span></li>
-      <li>9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet <span>[Sleepless in Antarctica]</span></li>
-      <li>The Goddess Got Bored <span>[The Big O]</span></li>
-      <li>I Found You in the Static <span>and its Fractured counterpart</span></li>
-      <li>Merry Fucking Makimas</li>
-      <li>The Immaculate Navel: Prom Night Apocalypse</li>
+<section id="co-op" class="wrap" aria-labelledby="coop-h">
+  <div class="panel coop">
+    <div class="coop-copy">
+      <p class="hud-label">Co-op mode</p>
+      <h2 id="coop-h">Reality Bends and King Maki</h2>
+      <p>Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with King Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.</p>
+      <ul class="joint">
+        <li>Elephant in the Mainframe <span>[Maki Ate the Penguins]</span></li>
+        <li>9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet <span>[Sleepless in Antarctica]</span></li>
+        <li>The Goddess Got Bored <span>[The Big O]</span></li>
+        <li>I Found you in the Static <span>and its Fractured counterpart</span></li>
+        <li>Merry Fucking Makimas</li>
+        <li>The Immaculate Navel: Prom Night Apocalypse</li>
+      </ul>
+      <p><a class="btn ghost lime" href="https://maki-lisk.vercel.app/hotel-deadland/" rel="noopener">Player One also stars in Hotel Deadland</a></p>
+    </div>
+    <ul class="shots three">
+      <li><img src="img/kairo/with-maki.webp" width="640" height="853" loading="lazy" alt="Kairo sticking his tongue out beside King Maki, who wears a crown, mirrored rainbow glasses and green hair."><span>Party formed</span></li>
+      <li><img src="img/kairo/gala-booth.webp" width="640" height="800" loading="lazy" alt="King Maki in a tiara and sequin jacket and Kairo in a paint-splash shirt, sitting inside a robotaxi photo booth at the GeekWire Gala 2026."><span>Fast travel unlocked</span></li>
+      <li><img src="img/kairo/selfie-with-maki.webp" width="640" height="853" loading="lazy" alt="A close selfie of King Maki and Kairo, both smiling."><span>Save point</span></li>
     </ul>
-    <img class="duo" src="img/kairo/with-maki.webp" width="640" height="853" loading="lazy" alt="Kairo sticking his tongue out beside King Maki, who wears a crown, mirrored rainbow glasses and green hair.">
-    <p>Also starring Player One next door: <a href="https://maki-lisk.vercel.app/hotel-deadland/" rel="noopener">Hotel Deadland</a>.</p>
   </div>
 </section>
 
-<div class="beat" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 20 H250 L262 6 L276 34 L290 2 L304 30 L314 20 H600"/></svg></div>
+<section id="journal" class="wrap" aria-labelledby="journal-h">
+  <p class="hud-label">Journal</p>
+  <h2 id="journal-h">Behind Player One</h2>
+  <div class="journal-grid">
+    <div class="prose">
+      <p>I have always been the guy still asking one more question twenty minutes after everybody else in the room settled for the polite answer.</p>
+      <p>Why are we wired like this? How much of your identity did you actually choose, and how much did you just inherit and forget to return? What happens if you change one move and let the whole board recalculate?</p>
+      <p>Reality Bends is where I run those experiments out loud. One track might drop you into hard rock at the edge of a collapsing star; the next flips into hip-hop, dark electronic pulse, a haunted carnival midway, or an elephant loose in the mainframe while penguins get eaten in Antarctica. Both halves belong here. You can take existence seriously without acting like a priest about it.</p>
+      <p>Songs don't sit still in this catalog. Characters come back wearing new scars. A Quantum Heart comes back as a Ghost Heart. The Observer becomes The Observed. When one version of a story isn't enough, I fracture it and record the timeline that went sideways.</p>
+      <p>I don't have a neat answer key for you. If I had the answers, I'd probably quit making records. I'm just leaving the door propped open, one riff, one ridiculous idea, and one heartbeat at a time. Walk around. Break something. Tell me which timeline you walked in from.</p>
+      <p class="signed">Signed, Kairo Sol</p>
+    </div>
+    <ul class="shots">
+      <li><img src="img/kairo/forest-profile.webp" width="640" height="853" loading="lazy" alt="Kairo in profile in an evergreen forest, hood up over his cap, wearing a great-wave print hoodie."><span>Zone: the old forest</span></li>
+      <li><img src="img/kairo/log-puppy.webp" width="640" height="853" loading="lazy" alt="Kairo sitting on a fallen log on a forest trail, laughing, with a Shiba puppy asleep in his arms."><span>Companion acquired</span></li>
+      <li><img src="img/kairo/moss-tree.webp" width="640" height="853" loading="lazy" alt="Kairo with his eyes closed, resting his face against a mossy tree trunk."><span>Resting at a save point</span></li>
+      <li><img src="img/kairo/bathtub-drink.webp" width="640" height="853" loading="lazy" alt="Kairo flashing two peace signs across a restaurant table, behind an orange drink served in a tiny bathtub with rubber ducks."><span>Potion: orange, comes in a bathtub</span></li>
+      <li><img src="img/kairo/rock-on.webp" width="640" height="853" loading="lazy" alt="Kairo with wet curly hair, grinning down at the camera and throwing a rock-on hand sign."><span>Emote: rock on</span></li>
+    </ul>
+  </div>
+</section>
 
-<section id="player-one" class="wrap prose" aria-labelledby="p1-h">
-  <h2 id="p1-h">Behind Player One</h2>
-  <p>I have always been the guy still asking one more question twenty minutes after everybody else in the room settled for the polite answer.</p>
-  <p>Why are we wired like this? How much of your identity did you actually choose, and how much did you just inherit and forget to return? What happens if you change one move and let the whole board recalculate?</p>
-  <p>Reality Bends is where I run those experiments out loud. One track might drop you into hard rock at the edge of a collapsing star; the next flips into hip-hop, dark electronic pulse, a haunted carnival midway, or an elephant loose in the mainframe while penguins get eaten in Antarctica. Both halves belong here. You can take existence seriously without acting like a priest about it.</p>
-  <p>Songs don't sit still in this catalog. Characters come back wearing new scars. A Quantum Heart comes back as a Ghost Heart. The Observer becomes The Observed. When one version of a story isn't enough, I fracture it and record the timeline that went sideways.</p>
-  <p>I don't have a neat answer key for you. If I had the answers, I'd probably quit making records. I'm just leaving the door propped open, one riff, one ridiculous idea, and one heartbeat at a time. Walk around. Break something. Tell me which timeline you walked in from.</p>
-  <p class="signed">Signed,<br>Kairo Sol</p>
-  <ul class="shots">
-    <li><img src="img/kairo/forest-profile.webp" width="640" height="853" loading="lazy" alt="Kairo in profile in an evergreen forest, hood up over his cap, wearing a great-wave print hoodie."></li>
-    <li><img src="img/kairo/log-puppy.webp" width="640" height="853" loading="lazy" alt="Kairo sitting on a fallen log on a forest trail, laughing, with a Shiba puppy asleep in his arms."></li>
-    <li><img src="img/kairo/moss-tree.webp" width="640" height="853" loading="lazy" alt="Kairo with his eyes closed, resting his face against a mossy tree trunk."></li>
-    <li><img src="img/kairo/bathtub-drink.webp" width="640" height="853" loading="lazy" alt="Kairo flashing two peace signs across a restaurant table, behind an orange drink served in a tiny bathtub with rubber ducks."></li>
+<section id="inventory" class="wrap" aria-labelledby="inv-h">
+  <p class="hud-label">Inventory</p>
+  <h2 id="inv-h">Wear your reality</h2>
+  <p class="sub wide">Most artist merch just asks you to be a walking billboard for somebody else's name. Fuck that. Pick the artifact from the timeline you actually lived through.</p>
+  <ul class="slots">
+    <li class="slot rare"><span class="glyph" aria-hidden="true">&#9670;</span><b>The Destiny hoodie</b><i>Fractured Destinies</i></li>
+    <li class="slot epic"><span class="glyph" aria-hidden="true">&#8734;</span><b>The infinity-and-heartbeat coin</b><i>Parallax</i></li>
+    <li class="slot legend"><span class="glyph" aria-hidden="true">&#9733;</span><b>The red-and-gold Admit One pin</b><i>The Fractured Carnival</i></li>
   </ul>
+  <p class="note">The vendor is setting up. The store door opens here soon.</p>
 </section>
 
-<section id="wear" class="wrap prose" aria-labelledby="wear-h">
-  <h2 id="wear-h">Wear your reality</h2>
-  <p>Most artist merch just asks you to be a walking billboard for somebody else's name. Fuck that. Pick the artifact from the timeline you actually lived through: the Destiny hoodie, the infinity-and-heartbeat coin, or the red-and-gold Admit One pin that proves you walked out of the Carnival with your pulse still ticking.</p>
-  <p class="note">The store door opens here soon.</p>
-</section>
-
-<div class="beat" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 20 H250 L262 6 L276 34 L290 2 L304 30 L314 20 H600"/></svg></div>
-
-<section id="signal" class="wrap" aria-labelledby="signal-h">
-  <h2 id="signal-h">Keep the signal alive</h2>
-  <p class="sub">New songs, new fractures, new doors. One email when something drops.</p>
-  <form id="join" class="join" novalidate>
-    <label for="join-email">Email</label>
-    <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@yourtimeline.com">
-    <label for="join-name">Name <span class="opt">optional</span></label>
-    <input id="join-name" name="name" type="text" autocomplete="given-name" maxlength="120">
-    <button type="submit" id="join-go" class="play">Send me the signal</button>
-    <p class="note" id="join-out" role="status" aria-live="polite"></p>
-  </form>
+<section id="party" class="wrap" aria-labelledby="party-h">
+  <div class="panel party">
+    <div>
+      <p class="hud-label">Join the party</p>
+      <h2 id="party-h">Keep the signal alive</h2>
+      <p class="sub">New songs, new fractures, new doors. One email when something drops.</p>
+    </div>
+    <form id="join" class="join" novalidate>
+      <label for="join-email">Email</label>
+      <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@yourtimeline.com">
+      <label for="join-name">Name <span class="opt">optional</span></label>
+      <input id="join-name" name="name" type="text" autocomplete="given-name" maxlength="120">
+      <button type="submit" id="join-go" class="btn start">Send me the signal</button>
+      <p class="note" id="join-out" role="status" aria-live="polite"></p>
+    </form>
+  </div>
   <ul class="links">
-    <li><a href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ" rel="noopener">Spotify</a></li>
-    <li><a href="https://youtube.com/@realitybends1221" rel="noopener">YouTube</a></li>
-    <li><a href="https://www.tiktok.com/@reality.bends" rel="noopener">TikTok</a></li>
+    <li><a href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ" rel="noopener me">Spotify</a></li>
+    <li><a href="https://youtube.com/@realitybends1221" rel="noopener me">YouTube</a></li>
+    <li><a href="https://www.tiktok.com/@reality.bends" rel="noopener me">TikTok</a></li>
+    <li><a href="https://www.instagram.com/realitybends1221" rel="noopener me">Instagram</a></li>
   </ul>
 </section>
 
@@ -150,19 +169,32 @@
 
 <footer class="foot">
   <div class="wrap">
+    <p class="continue">Continue?</p>
     <p>You reached the bottom of the page, or at least the bottom of this branch. Somewhere on a parallel tab, another version of you clicked a different track first and ended up in the Carnival. Glad we crossed paths in this one.</p>
     <p class="big">Reality isn't fixed. Keep moving.</p>
-    <p>Kairo Sol / Player One / Reality Bends</p>
-    <p class="mono thump">THUMP... THUMP...</p>
+    <p class="thump">THUMP... THUMP...</p>
     <p><button type="button" id="ticket" class="ticket" aria-expanded="false" aria-controls="room">ADMIT ONE: #017</button></p>
     <div id="room" class="room" hidden>
-      <p>You kept your ticket. Most people drop it on the midway.</p>
-      <p>Page 17 is where the Carnival hides its history. Page 18 is next door, in a hotel where nobody can check out, and Player One is on the guest list.</p>
-      <p><a class="door" href="https://maki-lisk.vercel.app/hotel-deadland/" rel="noopener">Take the stairs to Hotel Deadland</a></p>
+      <p class="hud-label">Secret level found</p>
+      <p>You kept your ticket. Most people drop it on the midway. Page 17 is where the Carnival hides its history. Page 18 is next door, in a hotel where nobody can check out, and Player One is on the guest list.</p>
+      <p><a class="btn ghost" href="https://maki-lisk.vercel.app/hotel-deadland/" rel="noopener">Take the stairs to Hotel Deadland</a></p>
     </div>
-    <p class="fine">Site by Glass Finch Studios with <a href="https://maki-lisk.vercel.app/" rel="noopener">King Maki Lisk</a>. Music, words and worlds by Kairo Sol.</p>
+    <p class="fine">Kairo Sol / Player One / Reality Bends. Site by Glass Finch Studios with <a href="https://maki-lisk.vercel.app/" rel="noopener">King Maki Lisk</a>.</p>
   </div>
 </footer>
+
+<div class="hud" id="hud" role="region" aria-label="Now playing">
+  <img class="hud-cover" id="hud-cover" alt="" width="56" height="56" hidden>
+  <button type="button" id="play" class="hud-play" aria-label="Play" disabled><span id="play-ico" aria-hidden="true">&#9654;</span></button>
+  <div class="hud-mid">
+    <p class="hud-title"><span class="hud-side" id="hud-side">Idle</span> <strong id="hud-title">Press start</strong></p>
+    <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Position in the song" disabled>
+  </div>
+  <span class="hud-time" id="time">0:00</span>
+  <button type="button" id="flip" class="glitch-switch" role="switch" aria-checked="false" disabled><span class="knob" aria-hidden="true"></span><span class="glitch-label">Glitch</span></button>
+  <a class="hud-out" id="full" href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ" rel="noopener">Spotify</a>
+  <audio id="audio" preload="none"></audio>
+</div>
 
 <script src="js/site.js" defer></script>
 </body>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://realitybends.vercel.app/sitemap.xml

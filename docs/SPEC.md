@@ -107,8 +107,8 @@ Three families in the page, all stored in the repository as `woff2`:
 
 | Role | Family | Notes |
 | --- | --- | --- |
-| Display and controls | Space Grotesk, 700 and 800 | Headlines, buttons, door labels |
-| Prose | Plus Jakarta Sans, 400 and 600 | Body copy, 65 characters wide at most |
+| Display and controls | Jersey 25, 700 and 800 | Headlines, buttons, door labels |
+| Prose | Figtree, 400 and 600 | Body copy, 65 characters wide at most |
 | Signal | IBM Plex Mono, 400 and 500 | Track numbers, times, coordinates, the ticket |
 
 Cinzel, Creepster, Permanent Marker and Orbitron stay inside album artwork. They are never loaded by the page.
