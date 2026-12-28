@@ -61,6 +61,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Choose your reality
 - Player One
 - The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
+- Taglines Kairo approved December 28th, 2026: The Fractured Carnival, "Every ride remembers your name." Resonance Saga, "Follow the heartbeat under the static." Fractured Destinies, "Every choice leaves another me behind."
 - Loading worlds.
 - The doors need JavaScript. Every song still has its own page, and everything is on Spotify.
 
@@ -246,7 +247,3 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Doors 0 of 5, up to All 5 doors opened (the counter at the top)
 - ADMIT ONE: #117 (the ticket, once it is torn)
 - Loop 2, Loop 3 and so on (each time someone runs the loop again)
-
-## Still to write
-
-- A line for each world that has no tagline yet: The Fractured Carnival, Resonance Saga, Fractured Destinies. Kairo's to write.
