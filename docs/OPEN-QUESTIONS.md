@@ -8,7 +8,7 @@ These are in the order the site needs them. The first five are what stands betwe
 
 1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
 2. **New releases.** When a song or album goes live on one of your platforms, say so and it goes on the page. Until then it is not named here. Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
-3. **The last full songs.** The files we have for The Milenko Mirror and Infinite Dawn are not the versions on Spotify, so those two play as previews. Can you send the released ones? The Fracture That Feels Like Home (OG) and The Fracture That Feels Like Home 0 are the same recording, and so are Destiny Player 1 and Destiny Player One; should each be one song? And under what terms may people share the music?
+3. **Doubled songs and sharing.** The Fracture That Feels Like Home (OG) and The Fracture That Feels Like Home 0 are the same recording, and so are Destiny Player 1 and Destiny Player One; should each be one song? And under what terms may people share the music?
 4. **Taglines.** One line each for The Fractured Carnival, Resonance Saga and Fractured Destinies. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
 5. **Store.** Is the infinity-and-heartbeat coin coming? And which collection should each album open? Today: Parallax opens The Observer, The Fractured Carnival opens Nightmare Saga, Resonance Saga opens Resonance, Fractured Destinies opens Player One, and the other three open the Cosmic Collection.
 6. **Other apps.** Your Apple Music artist address, and YouTube links for the albums if you want them. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
@@ -55,3 +55,4 @@ Saturday, December 26th, 2026, from Maki:
 - **Song title.** "I Found You in the Static", capital You.
 - **Security header.** Stays strict.
 - **Player audio.** Full songs stored in the repository, once Kairo sends them.
+- **The last full songs.** Kairo sent the released versions of The Milenko Mirror and Infinite Dawn on Monday, December 28th, 2026. Every released song on the site now plays in full.

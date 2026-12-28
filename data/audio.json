@@ -248,6 +248,12 @@
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
+  "title": "The Milenko Mirror",
+  "src": "/audio/milenko.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
+  "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
+ },
+ {
   "title": "Midnight Massacre on the Midway",
   "src": "/audio/midnight-massacre.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
@@ -481,6 +487,12 @@
  {
   "title": "Hologram Heart",
   "src": "/audio/hologram-heart.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
+  "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
+ },
+ {
+  "title": "Infinite Dawn",
+  "src": "/audio/infinite-dawn.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
