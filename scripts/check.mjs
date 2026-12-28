@@ -187,6 +187,7 @@ walkEntrance(ent.first, []);
 check('every entrance answer ends at a real world, with no loops', lost.length === 0, lost.join(', '));
 check('the entrance has at least two different doors', ends.size >= 2);
 check('Skip to music is on the first screen and in the entrance', /<button[^>]*id="music"[^>]*>Skip to music</.test(html) && /<dialog[\s\S]*id="gate-skip"[^>]*>Skip to music<[\s\S]*<\/dialog>/.test(html));
+check('the entrance gives the visitor a player number', /\{n\}/.test(ent.player) && read('js/entrance.js').includes("'rb-player'"));
 // Search and versions
 const known = new Set(made.list.map((s) => pageKey(s.title)));
 check('every alias belongs to a song and is not itself a song', Object.entries(c.aliases || {}).every(([t, list]) => known.has(pageKey(t)) && list.every((a) => !known.has(pageKey(a)))));

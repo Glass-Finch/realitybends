@@ -31,6 +31,19 @@ export function setup({ data, el, still, music, isPlaying, world, openWorld, foc
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && ctx) quiet(); });
 
+  /* ---------- The player number ---------- */
+  // Random, six digits, so never 1: that one is Kairo. Kept in this browser only; without storage it lasts for this visit.
+  let number = '';
+  const playerNumber = () => {
+    if (number) return number;
+    try { number = localStorage.getItem('rb-player') || ''; } catch { /* private window */ }
+    if (!/^[1-9]\d{5}$/.test(number)) {
+      number = String(100000 + Math.floor(Math.random() * 900000));
+      try { localStorage.setItem('rb-player', number); } catch { /* nothing to do */ }
+    }
+    return number;
+  };
+
   /* ---------- Steps ---------- */
   const stop = () => { clearTimeout(timer); quiet(); };
   // Every way out goes through here first, so nothing from the story can arrive after the music has started.
@@ -64,6 +77,7 @@ export function setup({ data, el, still, music, isPlaying, world, openWorld, foc
     show(q.ask, choices(q.answers.map((a) => [a.say, () => (a.next ? ask(a.next) : door(a.world))])));
   };
   const transmission = () => show('Incoming transmission', el('p', 'hud-label', 'From ' + data.from),
+    el('p', 'vn-text', data.player.replace('{n}', playerNumber())),
     ...data.transmission.map((t) => el('p', 'vn-text', t)), choices([[data.ready, () => ask(data.first)]]));
   const boot = () => {
     const ul = el('ul', 'gate-boot');

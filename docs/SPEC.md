@@ -49,7 +49,7 @@ Every song has a page at a short link off the main address, for example `/false-
 
 ## 5. The player
 
-- **Press start** opens the entrance: a short boot, a transmission from Player One and two questions that lead to one of the worlds. It asks for nothing and saves nothing. If any part of it does not load, Press start plays music instead.
+- **Press start** opens the entrance: a short boot, a transmission from Player One and one question that leads to one of three worlds. It asks for nothing. The only thing it saves is a random six-digit player number, kept in the visitor's browser. If any part of it does not load, Press start plays music instead.
 - **Skip to music** is beside Press start and on every step of the entrance. It stops the story and plays Parallax. Until a tap, nothing has loaded any audio.
 - **Find a song** (`js/find.js`) searches songs, worlds, versions, aliases and videos from the same catalog the worlds are drawn from.
 - A video stops the song. On a song page, playing the song puts the video away.
