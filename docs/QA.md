@@ -73,7 +73,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Glitch again returns everything to gold.
 - [ ] Skip to music plays the whole song, not 30 seconds.
 - [ ] The bar names the other side before you tap Glitch. Pause, then Glitch: it stays paused.
-- [ ] Destiny Player One, then Glitch: a list of three versions.
+- [ ] Destiny Player 1, then Glitch: a list of three versions.
 - [ ] Let a single play to the end, then tap Glitch: the twin starts from 0:00 with sound.
 - [ ] Tap Glitch six times fast: it ends on the right song, playing, with no stuck silence.
 - [ ] Drag the seek bar: the time follows.

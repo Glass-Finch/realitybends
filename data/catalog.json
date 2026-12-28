@@ -463,25 +463,25 @@
     },
     {
      "n": 2,
-     "title": "Destiny Player One",
-     "twin": "Destiny Player One (Fractured)"
+     "title": "Destiny Player 1",
+     "twin": "Destiny Player 1 (Fractured)"
     },
     {
      "n": 3,
-     "title": "Destiny Player One (Fractured)",
+     "title": "Destiny Player 1 (Fractured)",
      "fractured": true,
-     "twin": "Destiny Player One"
+     "twin": "Destiny Player 1"
     },
     {
      "n": 4,
-     "title": "Destiny Player One (Fractured 2)",
-     "versionOf": "Destiny Player One",
+     "title": "Destiny Player 1 (Fractured 2)",
+     "versionOf": "Destiny Player 1",
      "fractured": true
     },
     {
      "n": 5,
-     "title": "Destiny Player One (Fractured 3)",
-     "versionOf": "Destiny Player One",
+     "title": "Destiny Player 1 (Fractured 3)",
+     "versionOf": "Destiny Player 1",
      "fractured": true
     },
     {

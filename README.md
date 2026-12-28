@@ -49,7 +49,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
 | `img/covers/` | Covers for the singles that are not on Spotify |
-| `audio/` | The full songs, 99 MP3s, named after each song's short link. Free to download. |
+| `audio/` | The full songs, 98 MP3s, named after each song's short link. Free to download. |
 | `s/` | One page per song: art, the full song, a download, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |

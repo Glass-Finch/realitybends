@@ -513,52 +513,52 @@
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U"
  },
  {
-  "title": "Destiny Player One",
+  "title": "Destiny Player 1",
   "src": "/audio/destiny-player.mp3",
-  "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
-  "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
-  "twin": "Destiny Player One (Fractured)",
+  "cover": "https://i.scdn.co/image/ab67616d00001e022d7175917d08f44b9da654dc",
+  "spotify": "https://open.spotify.com/album/1zR8DiDJVBDoWBdf3StT4w",
+  "twin": "Destiny Player 1 (Fractured)",
   "versions": [
-   "Destiny Player One (Fractured)",
-   "Destiny Player One (Fractured 2)",
-   "Destiny Player One (Fractured 3)"
+   "Destiny Player 1 (Fractured)",
+   "Destiny Player 1 (Fractured 2)",
+   "Destiny Player 1 (Fractured 3)"
   ]
  },
  {
-  "title": "Destiny Player One (Fractured)",
+  "title": "Destiny Player 1 (Fractured)",
   "src": "/audio/destiny-player-fractured.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
   "fractured": true,
-  "twin": "Destiny Player One",
+  "twin": "Destiny Player 1",
   "versions": [
-   "Destiny Player One",
-   "Destiny Player One (Fractured 2)",
-   "Destiny Player One (Fractured 3)"
+   "Destiny Player 1",
+   "Destiny Player 1 (Fractured 2)",
+   "Destiny Player 1 (Fractured 3)"
   ]
  },
  {
-  "title": "Destiny Player One (Fractured 2)",
+  "title": "Destiny Player 1 (Fractured 2)",
   "src": "/audio/destiny-player-fractured-2.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
   "fractured": true,
   "versions": [
-   "Destiny Player One",
-   "Destiny Player One (Fractured)",
-   "Destiny Player One (Fractured 3)"
+   "Destiny Player 1",
+   "Destiny Player 1 (Fractured)",
+   "Destiny Player 1 (Fractured 3)"
   ]
  },
  {
-  "title": "Destiny Player One (Fractured 3)",
+  "title": "Destiny Player 1 (Fractured 3)",
   "src": "/audio/destiny-player-fractured-3.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
   "fractured": true,
   "versions": [
-   "Destiny Player One",
-   "Destiny Player One (Fractured)",
-   "Destiny Player One (Fractured 2)"
+   "Destiny Player 1",
+   "Destiny Player 1 (Fractured)",
+   "Destiny Player 1 (Fractured 2)"
   ]
  },
  {
@@ -609,12 +609,6 @@
   "src": "/audio/signal.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e0237672a927869d6c1c59db894",
   "spotify": "https://open.spotify.com/album/1slSUkK2ajnrx7OTl7zm0S"
- },
- {
-  "title": "Destiny Player 1",
-  "src": "/audio/destiny-player-1.mp3",
-  "cover": "https://i.scdn.co/image/ab67616d00001e022d7175917d08f44b9da654dc",
-  "spotify": "https://open.spotify.com/album/1zR8DiDJVBDoWBdf3StT4w"
  },
  {
   "title": "Fragmented Reality",
