@@ -49,8 +49,8 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
 | `img/covers/` | Covers for the singles that are not on Spotify |
-| `audio/` | The full songs, 98 MP3s, named after each song's short link. Free to download. |
-| `s/` | One page per song: art, the full song, a download, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
+| `audio/` | The full songs, 98 MP3s, named after each song's short link. They play on the site and are not offered as downloads. |
+| `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
@@ -113,7 +113,7 @@ An artist's own page, at an address they control, that plays the music without a
 
 ## Licence
 
-The code is **MIT**. The music, the cover art, the photos and the writing belong to Kairo Sol. The full songs are in `audio/`, and Kairo wants people to download, keep and share them. The cover art, the photos and the writing are not licensed for reuse. Covers are served from Spotify. The fonts are under the SIL Open Font License; credits are in [docs/CREDITS.md](docs/CREDITS.md).
+The code is **MIT**. The music, the cover art, the photos and the writing belong to Kairo Sol. The full songs are in `audio/` so the site can play them. None of it is licensed for reuse. Covers are served from Spotify. The fonts are under the SIL Open Font License; credits are in [docs/CREDITS.md](docs/CREDITS.md).
 
 ## Who makes this
 

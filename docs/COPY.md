@@ -256,7 +256,6 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The songs did not load. Refresh the page, or hear them on Spotify.
 - Finding the first song
 - Play the album (the button on an album; it says Play preview if we have no full songs for it)
-- Download the song (on every song page that has a full file)
 - That email does not look right. Check it and send again.
 - Sending.
 - Signal received. You are in the party.

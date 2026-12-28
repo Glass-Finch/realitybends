@@ -151,7 +151,8 @@ check('no video is listed twice on the home page or shown there and on a song', 
 check('a link that moved still opens a song', (v.redirects || []).every((r) => made.links[r.destination.slice(1)] && !made.links[r.source.slice(1)]) && (v.redirects || []).some((r) => r.source === '/observer-fractured'));
 const plist = playlist(made.list);
 check('full-song twins point at each other, one on each side', plist.filter((s) => s.twin).length >= 2 && plist.filter((s) => s.twin).every((s) => { const t = plist.find((x) => x.title === s.twin); return t && t.twin === s.title && !!t.fractured !== !!s.fractured; }), plist.filter((s) => s.twin && (plist.find((x) => x.title === s.twin) || {}).twin !== s.title).map((s) => s.title).join(', '));
-check('every song page with a full file has a download button', made.list.every((s) => !s.file || made.files['s/' + s.slug + '.html'].includes('href="' + s.file + '" download="Reality Bends - ')));
+// Kairo, December 28th, 2026: the songs play in full, and the site does not offer them as downloads.
+check('every full song plays on its page and none is offered as a download', made.list.every((s) => { const h = made.files['s/' + s.slug + '.html']; return !s.file || (h.includes('controlslist="nodownload" preload="none" src="' + s.file + '"') && h.split(s.file).length === 2 && !/ download[=>\s]/.test(h)); }));
 check('no song page without a song', extra.length === 0, extra.join(', '));
 const slugs = Object.keys(made.links);
 check('every song has a link', made.list.length > 0 && made.list.every((s) => s.slug));

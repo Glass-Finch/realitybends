@@ -241,7 +241,7 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 
 ### Adding a full song
 
-A full song is an MP3 in `audio/` named after the song's short link: `audio/false-reality.mp3` is the song at `/false-reality`. The links are in [LINKS.md](LINKS.md). Then run `npm run pages`. The player, the song page and its download button pick it up; there is nothing to type in the catalog.
+A full song is an MP3 in `audio/` named after the song's short link: `audio/false-reality.mp3` is the song at `/false-reality`. The links are in [LINKS.md](LINKS.md). Then run `npm run pages`. The player and the song page pick it up; there is nothing to type in the catalog.
 
 Before a file goes in, take out every hidden tag except title, artist, album and track number. Song files often carry an account name, notes and the full lyrics. `npm test` fails if any are left. This keeps the sound exactly as it was:
 
