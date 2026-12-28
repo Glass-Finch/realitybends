@@ -2,8 +2,37 @@
    The save lives in this browser and nowhere else. The answers are stored as fingerprints, so reading the files does not spoil them. */
 const SAVE = 'rb-hunt';
 const RANKS = ['Unknown', 'Wake Up', 'Red Pill', 'Tunnel Vision', 'Keep Moving', 'Living Paradox', 'Gravity', 'Parallel Self', 'The Observed', 'Echo Chamber', 'The Observer', 'Unbreakable', 'Event Horizon', 'Singularity', 'Beyond Infinity', 'Super Saiyan', 'Reality Bends'];
-export const XP = { song: 100, secret: 50, heard: 25, door: 10 };
-const TOP = 12000; // XP for the last rank. Slightly under everything there is, so new songs never take a rank away.
+export const XP = { song: 100, secret: 50, badge: 50, heard: 25, door: 10 };
+const TOP = 13500; // XP for the last rank. Slightly under everything there is, so new songs never take a rank away.
+
+// Achievements. Each one is a name, how to get it, and how far along a save is: [so far, needed].
+const most = (groups, has) => groups.reduce((best, g) => { const n = g.filter((x) => has.includes(x)).length; return n / g.length > best[0] / best[1] ? [n, g.length] : best; }, [0, groups.length ? groups[0].length : 1]);
+export const BADGES = [
+  ['listen-1', 'Needle drop', 'Hear a song to the end', (s) => [s.heard.length, 1]],
+  ['listen-10', 'Ten deep', 'Hear 10 songs to the end', (s) => [s.heard.length, 10]],
+  ['listen-25', 'Lost in the static', 'Hear 25 songs to the end', (s) => [s.heard.length, 25]],
+  ['listen-50', 'Fifty heartbeats', 'Hear 50 songs to the end', (s) => [s.heard.length, 50]],
+  ['listen-all', 'Every reality, out loud', 'Hear every song to the end', (s, c) => [s.heard.length, c.songs]],
+  ['twins', 'Both sides of the fracture', 'Hear a song and its Fractured twin', (s, c) => most(c.twins, s.heard)],
+  ['album', 'Front to back', 'Hear every song on one album', (s, c) => most(c.worlds, s.heard)],
+  ['egg-1', 'Something moved', 'Find an Easter egg', (s) => [s.secrets.length, 1]],
+  ['egg-5', 'Now you are suspicious', 'Find 5 Easter eggs', (s) => [s.secrets.length, 5]],
+  ['egg-10', 'Off the path', 'Find 10 Easter eggs', (s) => [s.secrets.length, 10]],
+  ['egg-17', 'Ticket holder', 'Find 17 Easter eggs', (s) => [s.secrets.length, 17]],
+  ['egg-all', 'Nothing left to hide', 'Find every Easter egg', (s, c) => [s.secrets.length, c.secrets]],
+  ['open-1', 'First lock', 'Open a song', (s) => [s.songs.length, 1]],
+  ['open-10', 'Locksmith', 'Open 10 songs', (s) => [s.songs.length, 10]],
+  ['open-25', 'Skeleton key', 'Open 25 songs', (s) => [s.songs.length, 25]],
+  ['world', 'World cleared', 'Open every song on one album', (s, c) => most(c.worlds, s.songs)],
+  ['open-all', 'Master key', 'Open every song', (s, c) => [s.songs.length, c.songs]]
+];
+// What the achievements need to know about the catalog. Without it, nothing is awarded until the next visit.
+let ctx = null;
+export const context = (catalog, idOf, songs, secrets) => ({
+  songs, secrets,
+  worlds: catalog.worlds.map((w) => w.tracks.map((t) => idOf(t.title)).filter(Boolean)),
+  twins: [...catalog.worlds.flatMap((w) => w.tracks.filter((t) => t.twin).map((t) => [t.title, t.twin])), ...catalog.pairs.map((p) => [p.a.title, p.b.title])].map((p) => p.map(idOf)).filter((p) => p[0] && p[1])
+});
 
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -13,13 +42,13 @@ const el = (tag, cls, text) => {
 };
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 const stored = (name) => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } };
-const load = () => { const s = stored(SAVE) || {}; return { songs: list(s.songs), secrets: list(s.secrets), heard: list(s.heard) }; };
+const load = () => { const s = stored(SAVE) || {}; return { songs: list(s.songs), secrets: list(s.secrets), heard: list(s.heard), badges: list(s.badges) }; };
 let memory = null; // A private window may refuse to save. The hunt still works until the page closes.
 const get = () => memory || load();
 const put = (s) => { try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch { memory = s; } };
 const doors = () => list(stored('rb-doors')).length;
 
-export const points = (s, d = 0) => s.songs.length * XP.song + s.secrets.length * XP.secret + s.heard.length * XP.heard + d * XP.door;
+export const points = (s, d = 0) => s.songs.length * XP.song + s.secrets.length * XP.secret + s.heard.length * XP.heard + (s.badges || []).length * XP.badge + d * XP.door;
 export const level = (xp) => Math.min(RANKS.length, 1 + Math.floor((RANKS.length - 1) * Math.sqrt(xp / TOP)));
 const floorOf = (lv) => Math.ceil(TOP * ((lv - 1) / (RANKS.length - 1)) ** 2);
 export const plain = (text) => String(text).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
@@ -44,12 +73,14 @@ const say = (title, text, link) => {
 const earn = (change) => {
   const s = get(), before = points(s, doors());
   change(s);
+  const won = ctx ? BADGES.filter(([id, , , far]) => { const [n, need] = far(s, ctx); return n >= need && !s.badges.includes(id); }) : [];
+  won.forEach(([id]) => s.badges.push(id));
   const after = points(s, doors());
   if (after === before) return null;
   put(s);
   paint();
   const lv = level(after);
-  return '+' + (after - before) + ' XP.' + (lv > level(before) ? ' Level ' + lv + ': ' + RANKS[lv - 1] + '.' : '');
+  return '+' + (after - before) + ' XP.' + (lv > level(before) ? ' Level ' + lv + ': ' + RANKS[lv - 1] + '.' : '') + won.map((b) => ' Achievement: ' + b[1] + '.').join('');
 };
 const add = (arr, v) => { if (!arr.includes(v)) arr.push(v); };
 const heard = (slug, title) => { const got = slug && earn((s) => add(s.heard, slug)); if (got) say('You heard it out', title + ', all the way to the end. ' + got); };
@@ -73,6 +104,12 @@ export function song() {
   };
   lock.hidden = false;
   show();
+  const json = (f) => fetch('/data/' + f + '.json').then((r) => r.json());
+  Promise.all([json('catalog'), json('links'), json('secrets')]).then(([catalog, links, secrets]) => {
+    const same = (t) => String(t).toLowerCase().replace(/\u221e/g, 'infinity').replace(/[^a-z0-9]+/g, ' ').trim();
+    const ids = Object.fromEntries(Object.entries(links).map(([s, t]) => [same(t), s]));
+    ctx = context(catalog, (t) => ids[same(t)], Object.keys(links).length, secrets.length);
+  }).catch(() => {});
   let misses = 0;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -97,30 +134,45 @@ export function song() {
 }
 
 /* ---------- The home page ---------- */
-export function home({ secrets, titles, doorCount, slugOf }) {
+export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   const $ = (id) => document.getElementById(id);
   const slugs = Object.keys(titles);
   // Without the song list there is nothing to check a save against, so leave the save alone.
   if (!slugs.length) throw new Error('no songs');
+  ctx = context(catalog, slugOf, slugs.length, secrets.length);
   // Anything saved from a song or secret that no longer exists does not count.
   const tidy = get(), was = JSON.stringify(tidy);
   tidy.songs = tidy.songs.filter((s) => titles[s]); tidy.heard = tidy.heard.filter((s) => titles[s]);
   tidy.secrets = tidy.secrets.filter((id) => secrets.some((x) => x.id === id));
+  tidy.badges = tidy.badges.filter((id) => BADGES.some((b) => b[0] === id));
   if (JSON.stringify(tidy) !== was) put(tidy);
 
-  const clues = $('hunt-clues'), mine = $('hunt-songs');
+  const clues = $('hunt-clues'), mine = $('hunt-songs'), log = $('hunt-log'), badges = $('hunt-badges');
   paint = () => {
     const s = get(), xp = points(s, doors()), lv = level(xp), last = lv === RANKS.length;
     $('hunt-rank').textContent = 'Level ' + lv + ': ' + RANKS[lv - 1];
     $('hunt-xp').textContent = last ? xp + ' XP. There is no level above this one.' : xp + ' XP. ' + (floorOf(lv + 1) - xp) + ' more to level ' + (lv + 1) + '.';
     const bar = $('hunt-bar'), from = floorOf(lv);
     bar.max = last ? 1 : floorOf(lv + 1) - from; bar.value = last ? 1 : xp - from;
-    $('hunt-count').textContent = s.songs.length + ' of ' + slugs.length + ' songs opened. ' + s.secrets.length + ' of ' + secrets.length + ' secrets found.';
+    $('hunt-count').textContent = s.songs.length + ' of ' + slugs.length + ' songs opened. ' + s.heard.length + ' heard to the end.';
+    $('hunt-log-n').textContent = 'Easter egg log: ' + s.secrets.length + ' of ' + secrets.length;
+    $('hunt-badges-n').textContent = 'Achievements: ' + s.badges.length + ' of ' + BADGES.length;
     clues.textContent = '';
-    secrets.forEach((x) => {
-      const has = s.secrets.includes(x.id), li = el('li', has ? 'found' : '', x.clue);
-      if (has) { li.append(' '); const a = el('a', '', 'Found. It opened ' + titles[x.song] + '.'); a.href = '/' + x.song; li.append(a); }
-      clues.append(li);
+    const left = secrets.filter((x) => !s.secrets.includes(x.id));
+    left.forEach((x) => clues.append(el('li', '', x.clue)));
+    $('hunt-clues-n').textContent = left.length ? 'Clues still open: ' + left.length : 'No clues left. You found them all.';
+    // The log keeps the order they were found in.
+    log.textContent = '';
+    s.secrets.forEach((id) => {
+      const x = secrets.find((y) => y.id === id), li = el('li', '', x.found + ' '), a = el('a', '', 'It opened ' + titles[x.song]);
+      a.href = '/' + x.song + '#lock'; li.append(a); log.append(li);
+    });
+    if (!s.secrets.length) log.append(el('li', 'none', 'Nothing yet. Start with a clue, or just start tapping.'));
+    badges.textContent = '';
+    BADGES.forEach(([id, name, how, far]) => {
+      const has = s.badges.includes(id), [n, need] = far(s, ctx), li = el('li', has ? 'won' : '');
+      li.append(el('b', '', name), el('span', '', how), el('i', '', has ? 'Earned' : Math.min(n, need) + ' of ' + need));
+      badges.append(li);
     });
     mine.textContent = '';
     s.songs.forEach((slug) => { const li = el('li'), a = el('a', '', titles[slug]); a.href = '/' + slug + '#lock'; li.append(a); mine.append(li); });
@@ -149,6 +201,16 @@ export function home({ secrets, titles, doorCount, slugOf }) {
     n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); find(x); } });
   });
   by('search').forEach((x) => $('find-q').addEventListener('input', (e) => { if (plain(e.target.value) === plain(x.at)) find(x); }));
+  $('hunt-say').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const box = e.target.word, out = $('hunt-say-out'), word = plain(box.value);
+    if (!word) { out.textContent = 'Say something.'; return; }
+    let got;
+    try { got = await print('word:' + word); } catch { out.textContent = 'This browser is too old to hear you. Try a newer one.'; return; }
+    const hit = by('word').find((x) => x.print === got);
+    out.textContent = !hit ? 'Nothing moved.' : missing(hit) ? 'Something heard that.' : 'You already said that one.';
+    if (hit) { find(hit); box.value = ''; } else box.select();
+  });
   let loops = 0;
   $('loop').addEventListener('click', () => { loops += 1; if (loops === 2) by('loop').forEach(find); });
   $('ticket').addEventListener('click', () => by('ticket').forEach(find));
@@ -168,10 +230,13 @@ export function home({ secrets, titles, doorCount, slugOf }) {
   reset.addEventListener('click', () => {
     if (!sure) { sure = true; reset.textContent = 'Erase my XP and songs? Tap again'; return; }
     sure = false; reset.textContent = 'Start over';
-    put({ songs: [], secrets: [], heard: [] });
+    put({ songs: [], secrets: [], heard: [], badges: [] });
     paint();
     $('hunt-h').focus();
   });
   $('hunt-game').hidden = false;
   allDoors();
+  // Anything a song page could not award shows up here.
+  const late = earn(() => {});
+  if (late) say('Save loaded', late);
 }

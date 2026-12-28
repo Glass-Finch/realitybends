@@ -149,6 +149,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Before its lock is opened, a song page has no download button, and the player's own menu has no download choice.
 - [ ] Type a wrong word three times: the lock gives a hint. Type the right one: a download button appears, and it saves an MP3 named Reality Bends and the title.
 - [ ] Follow three clues from the save file. Each opens a song and adds XP. Reload: the level is still there.
+- [ ] Say a word: a wrong word says nothing moved, a right one opens a song. The log and the achievements both count it.
 - [ ] Start over asks twice, then empties the save.
 - [ ] Glitch jumps to the twin and back. Fractured pages are neon; A-side pages are gold.
 - [ ] Copy the link works, and on a phone the Share button opens the share sheet.

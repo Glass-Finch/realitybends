@@ -4,7 +4,7 @@ import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
 import { buildAll, playlist, RESERVED, videoId, key as pageKey } from './pages.mjs';
 import { answers, print } from './hunt.mjs';
-import { level, points } from '../js/hunt.js';
+import { BADGES, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
 
 const fails = [];
@@ -165,9 +165,13 @@ const stuck = made.list.filter((s) => s.file).filter((s) => {
 }).map((s) => s.slug);
 check('every full song has a lock, and exactly one word in the lyrics opens it (npm run lock)', stuck.length === 0 && Object.keys(locks).every((s) => made.links[s]), stuck.join(', '));
 check('every lock is on its page with its clue', made.list.every((s) => !s.file || made.files['s/' + s.slug + '.html'].includes('data-print="' + locks[s.slug].print + '"')));
-check('seventeen secrets, each with its own song, clue and place on the page', secrets.length === 17 && new Set(secrets.map((x) => x.id)).size === 17 && new Set(secrets.map((x) => x.song)).size === 17
+check('twenty-four Easter eggs, each with its own song, clue and place on the page', secrets.length === 24 && html.includes('twenty-four Easter eggs') && new Set(secrets.map((x) => x.id)).size === 24 && new Set(secrets.map((x) => x.song)).size === 24
   && secrets.every((x) => existsSync('audio/' + x.song + '.mp3') && x.clue && x.found && (x.on !== 'tap' || html.includes(((x.at.match(/'([^']+)'/) || [])[1] || x.at.slice(1)) + '"'))));
-check('the last level can be reached', level(points({ songs: slugs, secrets: secrets.map((x) => x.id), heard: slugs }, JSON.parse(read('data/catalog.json')).worlds.length)) === 17 && level(0) === 1);
+// A spoken word must be somewhere a visitor can see it: on the page, in an album's tagline, or in the name tag the fracture swaps in.
+const said = (html.replace(/<[^>]+>/g, ' ') + ' ' + (html.match(/instagram\.com\/\w+/) || [''])[0].replace(/(\d+)/, ' $1 ') + ' ' + JSON.parse(read('data/catalog.json')).worlds.map((w) => w.tagline).join(' ') + ' ' + (js.match(/SPEAKER = \[[^\]]+\]/) || [''])[0]).toLowerCase().match(/[a-z0-9]+/g);
+const heardIt = new Set(said.flatMap((w, i) => [w, w + (said[i + 1] || '')]).map((w) => print('word', w)));
+check('every spoken word can be found on the site', secrets.filter((x) => x.on === 'word').length === 7 && secrets.every((x) => x.on !== 'word' || heardIt.has(x.print)));
+check('the last level can be reached', level(points({ songs: slugs, secrets: secrets.map((x) => x.id), heard: slugs, badges: BADGES.map((b) => b[0]) }, JSON.parse(read('data/catalog.json')).worlds.length)) === 17 && level(0) === 1);
 check('no song page without a song', extra.length === 0, extra.join(', '));
 check('every song has a link', made.list.length > 0 && made.list.every((s) => s.slug));
 check('links are lowercase words and hyphens, and none takes a reserved name', slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s) && !RESERVED.includes(s) && !existsSync(s)), slugs.filter((s) => RESERVED.includes(s) || existsSync(s)).join(', '));

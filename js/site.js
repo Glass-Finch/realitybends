@@ -303,7 +303,7 @@
 
     // So is the hunt.
     fetch('data/secrets.json').then((r) => r.json()).then((secrets) => import('./hunt.js').then((m) => m.home({
-      secrets, titles, doorCount, slugOf: (title) => links[key(title)]
+      secrets, titles, doorCount, catalog: c, slugOf: (title) => links[key(title)]
     }))).catch(() => { $('hunt-game').hidden = true; $('hunt-off').hidden = false; });
 
     // Search is extra. Without it, the whole list is still on the page.
