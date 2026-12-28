@@ -200,8 +200,10 @@
     const pb = el('button', 'btn', hasFull ? 'Play the album' : 'Play preview'); pb.type = 'button';
     pb.addEventListener('click', () => (hasFull ? playAlbum(w, 0) : load(asTrack(w), { autoplay: true })));
     const sp = el('a', 'btn ghost', 'Open in Spotify'); sp.href = w.spotify; sp.rel = 'noopener';
+    const am = w.apple && el('a', 'btn ghost', 'Apple Music');
+    if (am) { am.href = w.apple; am.rel = 'noopener'; am.setAttribute('aria-label', 'Apple Music: open ' + w.title); }
     const all = el('a', 'btn ghost', 'All worlds'); all.href = '#worlds';
-    acts.append(pb, sp);
+    acts.append(pb, sp, ...(am ? [am] : []));
     if (w.cd) { const cd = el('a', 'btn ghost', 'Get the CD'); cd.href = w.cd; cd.rel = 'noopener'; cd.setAttribute('aria-label', 'Get the CD of ' + w.title); acts.append(cd); }
     if (w.shop) { const shop = el('a', 'btn ghost', 'Shop this world'); shop.href = w.shop; shop.rel = 'noopener'; shop.setAttribute('aria-label', 'Shop ' + w.title + ' merch'); acts.append(shop); }
     acts.append(all);

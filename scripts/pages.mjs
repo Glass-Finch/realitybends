@@ -58,6 +58,8 @@ export function songs(c, links) {
     return { ...s, slug: slugOf[key(s.title)],
       cover: s.single?.cover || home?.world.cover || null,
       spotify: s.single?.spotify || home?.world.spotify,
+      // A song in an album opens the album when it has no Apple Music page of its own.
+      apple: s.single?.apple || home?.world.apple || null,
       preview: s.single?.preview || s.preview || null,
       era: home?.world.era || null, slugOf };
   });
@@ -134,7 +136,7 @@ export function page(s, notes) {
     ...(s.on[0] ? { inAlbum: { '@type': 'MusicAlbum', name: s.on[0].world.title, url: s.on[0].world.spotify } } : {}),
     ...(notes.lyrics ? { recordingOf: { '@type': 'MusicComposition', name: s.title, lyrics: { '@type': 'CreativeWork', text: notes.lyrics } } } : {}),
     ...(s.file ? { audio: { '@type': 'AudioObject', contentUrl: SITE + s.file.slice(1), encodingFormat: 'audio/mpeg' } } : {}),
-    sameAs: [s.spotify].filter(Boolean) };
+    sameAs: [s.spotify, s.apple].filter(Boolean) };
   const share = encodeURIComponent(url), say = encodeURIComponent(title);
   const vid = videoId(notes.meta.video);
   const nav = s.on[0];
@@ -199,6 +201,7 @@ export function page(s, notes) {
   if (notes.story) L.push('  <section class="song-part prose" aria-labelledby="story-h">', '    <h2 id="story-h">Behind the music</h2>', paras(notes.story), '  </section>');
   L.push('  <section class="song-part" aria-labelledby="find-h">', '    <h2 id="find-h">Where to hear it</h2>', '    <ul class="links">');
   if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
+  if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" rel="noopener">Apple Music</a></li>');
   L.push('      <li><a href="https://youtube.com/@realitybends1221" rel="noopener">YouTube</a></li>',
     '      <li><a href="https://www.tiktok.com/@reality.bends" rel="noopener">TikTok</a></li>',
     '      <li><a href="https://www.instagram.com/realitybends1221" rel="noopener">Instagram</a></li>',

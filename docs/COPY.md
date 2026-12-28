@@ -87,6 +87,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Open the map full size
 - The First Reality, the music video
 - The First Reality, the tall poster
+- See the First Reality songs
 
 ## Side quests
 
@@ -100,7 +101,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Videos
 - The Transmission Room
 - The music videos. Some play right here on their song page. The rest open on YouTube.
-- The titles come from `data/videos.json`.
+- The titles come from `data/videos.json`. The First Reality songs are listed under the heading First Reality.
 
 ## Co-op mode
 
@@ -185,6 +186,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Send me the signal
 - Spotify
 - YouTube
+- Apple Music
 - TikTok
 - Instagram
 - Store

@@ -332,6 +332,8 @@ html:has(.gate[open]){overflow:hidden}
 input[type=email],input[type=text],select{font:inherit;color:var(--ink);background:var(--void);border:2px solid var(--gold-lo);padding:.75rem .85rem;min-height:52px;width:100%}
 input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--gold)}
 .join .btn{justify-self:start;margin-top:.9rem;animation:none}
+.from{font-size:1.5rem;margin:2.25rem 0 0}
+.from+.links{margin-top:.75rem}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding:0;margin:2rem 0 0;list-style:none}
 .links a{display:inline-flex;align-items:center;min-height:48px;font:700 1.15rem/1 var(--label);letter-spacing:.08em}
 

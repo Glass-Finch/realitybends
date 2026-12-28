@@ -20,7 +20,7 @@ The seven albums and EPs in World select, in page order.
 
 Album, 14 tracks. Era color `#008CFF`. *The story you live. The choices you make. The truth you seek.*
 
-[Open in Spotify](https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC)
+[Open in Spotify](https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC) / [Open in Apple Music](https://music.apple.com/us/album/parallax/6828770155)
 
 1. Parallax (twin: Parallax (Fractured))
 2. Echoes of Tomorrow (twin: Echoes of Tomorrow (Fractured))
@@ -41,7 +41,7 @@ Album, 14 tracks. Era color `#008CFF`. *The story you live. The choices you make
 
 Album, 14 tracks. Era color `#DC163F`. Parallax. *The story you watch. The patterns you see. The reason you listen.*
 
-[Open in Spotify](https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI)
+[Open in Spotify](https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI) / [Open in Apple Music](https://music.apple.com/us/album/parallax-fractured/6835648383)
 
 1. Parallax (Fractured) (twin: Parallax)
 2. Echoes of Tomorrow (Fractured) (twin: Echoes of Tomorrow)
@@ -62,7 +62,7 @@ Album, 14 tracks. Era color `#DC163F`. Parallax. *The story you watch. The patte
 
 Album, 14 tracks. Era color `#AD50FF`. The Nightmare Saga, Chapter I.
 
-[Open in Spotify](https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp)
+[Open in Spotify](https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp) / [Open in Apple Music](https://music.apple.com/us/album/the-fractured-carnival/6837702728)
 
 1. The Gates Are Open
 2. Carnival of Fractures
@@ -83,21 +83,21 @@ Album, 14 tracks. Era color `#AD50FF`. The Nightmare Saga, Chapter I.
 
 Album, 7 tracks. Era color `#F5BE61`.
 
-[Open in Spotify](https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90)
+[Open in Spotify](https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90) / [Open in Apple Music](https://music.apple.com/us/album/resonance-saga/6815017859)
 
 1. The Fracture That Feels Like Home (twin: The Fracture That Feels Like Home (Fractured))
-2. The Fracture That Feels Like Home (OG)
-3. The Fracture That Feels Like Home (Fractured) (twin: The Fracture That Feels Like Home)
-4. False Reality (twin: False Reality (Fractured))
+2. False Reality (twin: False Reality (Fractured))
+3. The Timeline Remembers (twin: The Timeline Remembers (Fractured))
+4. The Fracture That Feels Like Home (Fractured) (twin: The Fracture That Feels Like Home)
 5. False Reality (Fractured) (twin: False Reality)
-6. The Timeline Remembers (twin: The Timeline Remembers (Fractured))
-7. The Timeline Remembers (Fractured) (twin: The Timeline Remembers)
+6. The Timeline Remembers (Fractured) (twin: The Timeline Remembers)
+7. The Fracture That Feels Like Home (OG)
 
 ### Unknown
 
 Album, 16 tracks. Era color `#FF65B8`. *Question the rules. Break the pattern. Discover who you are beyond the identity you inherited.*
 
-[Open in Spotify](https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2)
+[Open in Spotify](https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2) / [Open in Apple Music](https://music.apple.com/us/album/unknown/6795056327)
 
 1. Unknown (twin: Unknown (Fractured Version))
 2. Unknown (Fractured Version) (twin: Unknown)
@@ -120,7 +120,7 @@ Album, 16 tracks. Era color `#FF65B8`. *Question the rules. Break the pattern. D
 
 Album, 10 tracks. Era color `#32EBD0`. *Somewhere between a neon dream and a digital heartbeat, something begins to feel human.*
 
-[Open in Spotify](https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV)
+[Open in Spotify](https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV) / [Open in Apple Music](https://music.apple.com/us/album/luminous-paradox/1874468292)
 
 1. Electric Reverie
 2. Neon Alchemy
@@ -137,7 +137,7 @@ Album, 10 tracks. Era color `#32EBD0`. *Somewhere between a neon dream and a dig
 
 EP, 6 tracks. Era color `#36F5FF`.
 
-[Open in Spotify](https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U)
+[Open in Spotify](https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U) / [Open in Apple Music](https://music.apple.com/us/album/fractured-destinies-ep/6835358816)
 
 1. Destiny
 2. Destiny Player One (twin: Destiny Player One (Fractured))
@@ -209,8 +209,8 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 
 ```json
 {
-  "worlds":  [ { "id", "title", "type", "spotify", "cover", "preview", "era", "saga", "tagline", "tracks": [ { "n", "title", "twin?" } ] } ],
-  "singles": [ { "id", "title", "type", "spotify", "cover", "preview" } ],
+  "worlds":  [ { "id", "title", "type", "spotify", "apple?", "cover", "preview", "era", "saga", "tagline", "tracks": [ { "n", "title", "twin?" } ] } ],
+  "singles": [ { "id", "title", "type", "spotify", "apple?", "cover", "preview" } ],
   "pairs":   [ { "a": { "title", "src", "cover", "spotify" }, "b": { ... } } ]
 }
 ```
@@ -231,7 +231,7 @@ Before a file goes in, take out every hidden tag except title, artist, album and
 ```bash
 ffmpeg -i original.mp3 -map 0:a -c copy -map_metadata -1 -fflags +bitexact -id3v2_version 3 \
   -metadata title="False Reality" -metadata artist="Reality Bends" \
-  -metadata album="Resonance Saga" -metadata track="4/7" audio/false-reality.mp3
+  -metadata album="Resonance Saga" -metadata track="2/7" audio/false-reality.mp3
 ```
 
 A song with no file keeps Spotify's 30-second preview, if it has one. `data/audio.json` is the player's list of full songs. It is written by `npm run pages`; do not edit it by hand.
