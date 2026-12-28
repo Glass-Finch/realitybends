@@ -229,10 +229,12 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 - The hunt / Every song is locked
 - You can play everything here for free. Keeping it is a different game. Every song page has a lock, and the key is one word I already said out loud somewhere in the music. †
-- I also hid seventeen secrets on this page. Each one opens a song without the word. Tap things. I would. †
+- I also hid twenty-four Easter eggs on this page. Seventeen you find by touching things. Seven you find by saying the right word out loud, down here. Every one opens a song. Tap things. I would. †
 - Save file / Level 1 to 17, each named after one of his songs / Give me a lock to pick
-- Seventeen clues / Songs I opened / How I earn XP
-- Open a song: 100 / Find a secret: 50, and the song it opens / Hear a full song to the end: 25 / Open a world: 10
+- Say a word / Say it / Say something. / Nothing moved. / Something heard that. / You already said that one.
+- Clues still open: (number) / Easter egg log: (number) of 24 / Achievements: (number) of 17 / Songs I opened / How I earn XP
+- The names of the achievements are in `BADGES` in `js/hunt.js`. †
+- Open a song: 100 / Find an Easter egg: 50, and the song it opens / Earn an achievement: 50 / Hear a full song to the end: 25 / Open a world: 10
 - The save lives in this browser on this device. Clear the browser and it is gone. / Start over / Erase my XP and songs? Tap again
 - The locks did not load. Refresh the page to try again. The music still works.
 - On a song page: Pick the lock / This lock listens to this song. Finish the line. / The other side of the fracture knows this one. Hear (the twin) and finish the line. / The signal is coming from another world. Go to (the album), track (number), and finish the line. / The missing word / Turn the key / My save file

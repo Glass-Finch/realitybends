@@ -125,7 +125,7 @@
     <div class="vn-box">
       <p class="vn-name">Player One</p>
       <p class="vn-text" data-type>You can play everything here for free. Keeping it is a different game. Every song page has a lock, and the key is one word I already said out loud somewhere in the music.</p>
-      <p class="vn-text" data-type>I also hid seventeen secrets on this page. Each one opens a song without the word. Tap things. I would.</p>
+      <p class="vn-text" data-type>I also hid twenty-four Easter eggs on this page. Seventeen you find by touching things. Seven you find by saying the right word out loud, down here. Every one opens a song. Tap things. I would.</p>
     </div>
   </div>
   <div class="panel hunt" id="hunt-game" hidden>
@@ -135,9 +135,14 @@
     <p id="hunt-xp"></p>
     <p id="hunt-count"></p>
     <p class="start-row"><button type="button" class="btn start" id="hunt-next">Give me a lock to pick</button></p>
-    <details><summary>Seventeen clues</summary><ol id="hunt-clues" class="clues"></ol></details>
+    <form id="hunt-say"><label for="say-word">Say a word</label>
+      <div class="lock-row"><input id="say-word" name="word" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="40"> <button type="submit" class="btn">Say it</button></div>
+      <p class="note" id="hunt-say-out" role="status"></p></form>
+    <details><summary id="hunt-clues-n">Clues</summary><ul id="hunt-clues" class="clues"></ul></details>
+    <details><summary id="hunt-log-n">Easter egg log</summary><ol id="hunt-log" class="clues"></ol></details>
+    <details><summary id="hunt-badges-n">Achievements</summary><ul id="hunt-badges" class="badges"></ul></details>
     <details id="hunt-mine" hidden><summary>Songs I opened</summary><ul id="hunt-songs" class="clues"></ul></details>
-    <details><summary>How I earn XP</summary><ul class="clues"><li>Open a song: 100</li><li>Find a secret: 50, and the song it opens</li><li>Hear a full song to the end: 25</li><li>Open a world: 10</li></ul></details>
+    <details><summary>How I earn XP</summary><ul class="clues"><li>Open a song: 100</li><li>Find an Easter egg: 50, and the song it opens</li><li>Earn an achievement: 50</li><li>Hear a full song to the end: 25</li><li>Open a world: 10</li></ul></details>
     <p class="note">The save lives in this browser on this device. Clear the browser and it is gone. <button type="button" class="link-play" id="hunt-reset" hidden>Start over</button></p>
   </div>
   <p class="note" id="hunt-off" hidden>The locks did not load. Refresh the page to try again. The music still works.</p>

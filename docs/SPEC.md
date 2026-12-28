@@ -33,7 +33,7 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 | **The stage** | Curtains, valance, the gilded wordmark, the A-side question, Press start, the system line, and Player One painted in the spotlight. |
 | **Player One speaks** | The first dialogue box: who he is, then four choices that lead to the music, the doors, the Carnival and the Journal. |
 | **World select** | Covers hung like posters. Opening one shows its quest log: tracklist with twins marked, Play preview, Open in Spotify, Apple Music. |
-| **The hunt** | The visitor's save file: level, XP, seventeen clues and the songs they have opened. |
+| **The hunt** | The visitor's save file: level, XP, clues, the Easter egg log, achievements and the songs they have opened. |
 | **The map** | The painted RB Multiverse map, the posters for The First Reality, and three paintings of the worlds. |
 | **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
@@ -66,8 +66,9 @@ Every song has a page at a short link off the main address, for example `/false-
 Kairo asked for it on Monday, December 28th, 2026: each song is unlocked on its own, with clues in the lyrics, the pictures and the rest of the page, and experience for every find.
 
 - **Locks.** Every song page has a lock (`data/locks.json`). The clue is a lyric with one word missing. It comes from the same song, from its twin, or from a numbered track on another album. After three misses it gives the first letter and the length. The right word puts a download button on that page, for that song only.
-- **Secrets.** Seventeen on the home page (`data/secrets.json`), one for each number on the ticket. Each opens one song without its word. A hidden picture dims for a moment now and then; with motion off it does not. The clues are listed in the save file, and every secret works by keyboard.
-- **XP.** Song 100, secret 50, a full song heard to the end 25, a world opened 10. Seventeen levels, each named after a song.
+- **Easter eggs.** Twenty-four on the home page (`data/secrets.json`): seventeen to touch or do, like the number on the ticket, and seven words to type under Say a word, each found somewhere on the site. Each opens one song without its lock. A hidden picture dims for a moment now and then; with motion off it does not. The save file lists the clues still open and keeps a log of what was found, in order. Everything works by keyboard.
+- **XP.** Song 100, secret 50, a full song heard to the end 25, a world opened 10, an achievement 50. Seventeen levels, each named after a song.
+- **Achievements.** Seventeen, in `BADGES` in `js/hunt.js`: for songs heard to the end, Easter eggs found, songs opened, a whole album, and both sides of a pair. Once earned, one is never taken back.
 - **The save** is `rb-hunt` in the visitor's own browser. There is no account and nothing is sent anywhere.
 - **It is a game, not a security system.** The words are stored as fingerprints so the files do not spoil them, but the lyrics are public and so are the song files. Someone who knows how can go around it.
 - The code is `js/hunt.js`. If it does not load, the music, the words and the rest of the page still work.
