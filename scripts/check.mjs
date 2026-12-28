@@ -92,6 +92,7 @@ check('catalog parses', !!c);
 if (c) {
   const rel = [...c.worlds, ...c.singles];
   check('catalog has worlds and singles', c.worlds.length >= 1 && c.singles.length >= 1);
+  check('every world has an Apple Music link, and every Apple Music link is one', c.worlds.every((w) => w.apple) && rel.every((r) => !r.apple || /^https:\/\/music\.apple\.com\/us\/album\/(?:[\w-]+\/)?\d+$/.test(r.apple)));
   check('every release has a Spotify link', rel.every((r) => /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify)));
   check('every cover comes from Spotify', rel.every((r) => /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover)));
   check('every preview comes from Spotify', rel.every((r) => /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview)));

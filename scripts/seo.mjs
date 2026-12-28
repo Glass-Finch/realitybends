@@ -12,7 +12,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   const artist = { '@id': SITE + '#artist' };
   const release = (r, type) => ({
     '@type': 'MusicAlbum', name: r.title, albumReleaseType: 'https://schema.org/' + type,
-    byArtist: artist, url: r.spotify, ...(r.cover ? { image: r.cover } : {}),
+    byArtist: artist, url: r.spotify, ...(r.apple ? { sameAs: r.apple } : {}), ...(r.cover ? { image: r.cover } : {}),
     ...(r.tracks ? { numTracks: r.tracks.length } : {}),
   });
   const kind = (w) => (/^ep$/i.test(w.type) ? 'EPRelease' : 'AlbumRelease');
@@ -24,7 +24,8 @@ export function build(html, c, links = {}, videos = { more: [] }) {
       { '@type': 'MusicGroup', '@id': SITE + '#artist', name: 'Reality Bends', alternateName: ['Kairo Sol', 'Player One'],
         url: SITE, image: SITE + 'img/og.jpg', genre: ['Rap rock', 'Electronic', 'Horrorcore', 'Cinematic'],
         member: { '@type': 'Person', name: 'Kairo Sol' },
-        sameAs: ['https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ', 'https://youtube.com/@realitybends1221',
+        sameAs: ['https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ', 'https://music.apple.com/us/artist/reality-bends/1873613413',
+          'https://youtube.com/@realitybends1221',
           'https://www.tiktok.com/@reality.bends', 'https://www.instagram.com/realitybends1221'],
         album: [...c.worlds.map((w) => release(w, kind(w))), ...c.singles.map((s) => release(s, 'SingleRelease'))] },
     ],
@@ -41,10 +42,15 @@ export function build(html, c, links = {}, videos = { more: [] }) {
     '    </div>', '  </details>', '</section>', '<!-- releases:end -->'].join('\n');
   if (!/<script type="application\/ld\+json">[\s\S]*?<\/script>/.test(html)) throw new Error('structured data block not found');
   if (!/<!-- releases:start[\s\S]*?<!-- releases:end -->/.test(html)) throw new Error('releases markers not found');
+  const tube = (v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener">' + esc(v.title) + '<span class="where">' + (v.credit ? esc(v.credit) + ', ' : '') + 'opens on YouTube</span></a></li>';
   const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->', '  <ul class="links">',
     // A video whose song is here opens the song page. The rest open on YouTube.
     ...Object.entries(videos.songs || {}).filter(([, id], i, a) => a.findIndex((x) => x[1] === id) === i).map(([slug]) => '    <li><a href="/' + slug + '#video-h">' + esc(links[slug]) + '</a></li>'),
-    ...videos.more.map((v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener">' + esc(v.title) + '<span class="where">' + (v.credit ? esc(v.credit) + ', ' : '') + 'opens on YouTube</span></a></li>'), '  </ul>', '  <!-- videos:end -->'].join('\n');
+    ...videos.more.filter((v) => !v.from).map(tube), '  </ul>',
+    // Videos marked with the record they are from are grouped under its name.
+    ...[...new Set(videos.more.map((v) => v.from).filter(Boolean))].flatMap((name) => ['  <h3 class="from" id="from-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">' + esc(name) + '</h3>',
+      '  <ul class="links">', ...videos.more.filter((v) => v.from === name).map(tube), '  </ul>']),
+    '  <!-- videos:end -->'].join('\n');
   if (!/<!-- videos:start[\s\S]*?<!-- videos:end -->/.test(html)) throw new Error('videos markers not found');
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
     .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list)

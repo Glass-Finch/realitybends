@@ -11,7 +11,7 @@ These are in the order the site needs them. The first five are what stands betwe
 3. **Doubled songs and sharing.** The Fracture That Feels Like Home (OG) and The Fracture That Feels Like Home 0 are the same recording, and so are Destiny Player 1 and Destiny Player One; should each be one song? And under what terms may people share the music?
 4. **Taglines.** Answered Monday, December 28th, 2026: every world has one.
 5. **Store.** Is the infinity-and-heartbeat coin coming? And which collection should each album open? Today: Parallax opens The Observer, The Fractured Carnival opens Nightmare Saga, Resonance Saga opens Resonance, Fractured Destinies opens Player One, and the other three open the Cosmic Collection.
-6. **Other apps.** Your Apple Music artist address, and YouTube links for the albums if you want them. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
+6. **Other apps.** Answered Monday, December 28th, 2026: Apple Music links came from his website brief, and every one was opened and matched its album.
 7. **Videos.** The site lists the music videos named in your website brief, and no lyric videos. If any other video on your channel is a real music video, which one? Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
 8. **The joint songs.** Answered Sunday, December 27th, 2026: only the ones that are live on a platform are listed.
 9. **Reaching you.** Do you want a booking or contact address shown?

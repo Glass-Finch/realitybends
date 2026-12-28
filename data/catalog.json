@@ -9,6 +9,7 @@
    "title": "Parallax",
    "type": "Album",
    "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
+   "apple": "https://music.apple.com/us/album/parallax/6828770155",
    "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
    "preview": "https://p.scdn.co/mp3-preview/bf52daa07d8336fc644a43c61539a95e8a4015e2",
    "id": "parallax",
@@ -89,6 +90,7 @@
    "title": "Parallax : Fractured",
    "type": "Album",
    "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
+   "apple": "https://music.apple.com/us/album/parallax-fractured/6835648383",
    "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
    "preview": "https://p.scdn.co/mp3-preview/a94c32200d020c6fcd8b80122fc1ef1fa50c784f",
    "id": "parallax-fractured",
@@ -169,6 +171,7 @@
    "title": "The Fractured Carnival",
    "type": "Album",
    "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp",
+   "apple": "https://music.apple.com/us/album/the-fractured-carnival/6837702728",
    "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
    "preview": "https://p.scdn.co/mp3-preview/2b5154be040c61d832957e74ac04399f09b13eb7",
    "id": "fractured-carnival",
@@ -241,6 +244,7 @@
    "title": "Resonance Saga",
    "type": "Album",
    "spotify": "https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90",
+   "apple": "https://music.apple.com/us/album/resonance-saga/6815017859",
    "cover": "https://i.scdn.co/image/ab67616d00001e02f1f6083957f9b5fa3694e0ff",
    "preview": "https://p.scdn.co/mp3-preview/09242aa43c5e87381ef4dd83a5cda6899b3c4f48",
    "id": "resonance",
@@ -257,17 +261,18 @@
     },
     {
      "n": 2,
-     "title": "The Fracture That Feels Like Home (OG)"
+     "title": "False Reality",
+     "twin": "False Reality (Fractured)"
     },
     {
      "n": 3,
-     "title": "The Fracture That Feels Like Home (Fractured)",
-     "twin": "The Fracture That Feels Like Home"
+     "title": "The Timeline Remembers",
+     "twin": "The Timeline Remembers (Fractured)"
     },
     {
      "n": 4,
-     "title": "False Reality",
-     "twin": "False Reality (Fractured)"
+     "title": "The Fracture That Feels Like Home (Fractured)",
+     "twin": "The Fracture That Feels Like Home"
     },
     {
      "n": 5,
@@ -276,13 +281,12 @@
     },
     {
      "n": 6,
-     "title": "The Timeline Remembers",
-     "twin": "The Timeline Remembers (Fractured)"
+     "title": "The Timeline Remembers (Fractured)",
+     "twin": "The Timeline Remembers"
     },
     {
      "n": 7,
-     "title": "The Timeline Remembers (Fractured)",
-     "twin": "The Timeline Remembers"
+     "title": "The Fracture That Feels Like Home (OG)"
     }
    ]
   },
@@ -290,6 +294,7 @@
    "title": "Unknown",
    "type": "Album",
    "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
+   "apple": "https://music.apple.com/us/album/unknown/6795056327",
    "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
    "preview": "https://p.scdn.co/mp3-preview/d90b03ecdcbb3a90178af3b4465fd192653a84c9",
    "id": "unknown",
@@ -375,6 +380,7 @@
    "title": "Luminous Paradox",
    "type": "Album",
    "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV",
+   "apple": "https://music.apple.com/us/album/luminous-paradox/1874468292",
    "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
    "preview": "https://p.scdn.co/mp3-preview/aabe5baaad2d5be4b834d2d44aa61ff51372b929",
    "id": "luminous-paradox",
@@ -431,6 +437,7 @@
    "title": "Fractured Destinies",
    "type": "EP",
    "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
+   "apple": "https://music.apple.com/us/album/fractured-destinies-ep/6835358816",
    "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
    "preview": "https://p.scdn.co/mp3-preview/9014dc9c2b4c54e0ae7e6ad58250c3fbe4b5c0d3",
    "id": "fractured-destinies",
@@ -479,6 +486,7 @@
    "title": "I Found You in the Static",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp",
+   "apple": "https://music.apple.com/us/album/6843229877",
    "cover": "https://i.scdn.co/image/ab67616d00001e02f0fdba8efc6935d815289a32",
    "preview": "https://p.scdn.co/mp3-preview/ede7160be8b0afc3f610fdb992b69bac615b05a6",
    "id": "i-found-you-in-the-static"
@@ -487,6 +495,7 @@
    "title": "The Carnival Awakens",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/03fYex0SCRIKAaNLlQfRaD",
+   "apple": "https://music.apple.com/us/album/6835376327",
    "cover": "https://i.scdn.co/image/ab67616d00001e02cf428dcfb95fed9954c7e73f",
    "preview": "https://p.scdn.co/mp3-preview/9aa17a554061dbd36eb8cc0201bf274ecee3cbb6",
    "id": "the-carnival-awakens"
@@ -495,6 +504,7 @@
    "title": "Living Paradox",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/4JyzaGqBkQHo0dNRqe5fAj",
+   "apple": "https://music.apple.com/us/album/6830508828",
    "cover": "https://i.scdn.co/image/ab67616d00001e026463d6d29c2153e7c51c49b4",
    "preview": "https://p.scdn.co/mp3-preview/f8cc57d06b3604231da42aa446cd755cbc4783fd",
    "id": "living-paradox"
@@ -503,6 +513,7 @@
    "title": "The Whisper",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/5rfEChWmrrQkKB71goW0r8",
+   "apple": "https://music.apple.com/us/album/6830509272",
    "cover": "https://i.scdn.co/image/ab67616d00001e02674216e98b4bcf5167bfde6a",
    "preview": "https://p.scdn.co/mp3-preview/0936df1954651f37b22efe7329844019aaab3286",
    "id": "the-whisper"
@@ -511,6 +522,7 @@
    "title": "Who's Dreaming Who",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/7FlGLdnt2yhM0fsrg45pNR",
+   "apple": "https://music.apple.com/us/album/6830510569",
    "cover": "https://i.scdn.co/image/ab67616d00001e02f89c5fc4d6a8ae2a9377479c",
    "preview": "https://p.scdn.co/mp3-preview/46cd42dc02bcc2dc394919cedda06348107c518f",
    "id": "who-s-dreaming-who"
@@ -519,6 +531,7 @@
    "title": "I'll Find You Again",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/5nkPHMUtVtFOpXid1afz08",
+   "apple": "https://music.apple.com/us/album/6828734027",
    "cover": "https://i.scdn.co/image/ab67616d00001e027a20e3202ac644dc387e959c",
    "preview": "https://p.scdn.co/mp3-preview/05b7dd7e7c6ab9cca1ebb0b09107fb7fd145707e",
    "id": "i-ll-find-you-again"
@@ -527,6 +540,7 @@
    "title": "The Signal",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/1slSUkK2ajnrx7OTl7zm0S",
+   "apple": "https://music.apple.com/us/album/6814948879",
    "cover": "https://i.scdn.co/image/ab67616d00001e0237672a927869d6c1c59db894",
    "preview": "https://p.scdn.co/mp3-preview/2acbce0fa268666f62ff111dd07039118353532b",
    "id": "the-signal"
@@ -543,6 +557,7 @@
    "title": "Destiny Player 1",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/1zR8DiDJVBDoWBdf3StT4w",
+   "apple": "https://music.apple.com/us/album/6814292248",
    "cover": "https://i.scdn.co/image/ab67616d00001e022d7175917d08f44b9da654dc",
    "preview": "https://p.scdn.co/mp3-preview/2ce4b41992aebd19cca9dcd1ced9884e8cc14c02",
    "id": "destiny-player-1"
@@ -559,6 +574,7 @@
    "title": "False Reality (Fractured)",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/2SjBekN0Hz0sUnDL99Jjlh",
+   "apple": "https://music.apple.com/us/album/6814276713",
    "cover": "https://i.scdn.co/image/ab67616d00001e02eed21287ac262ba153d0e4a8",
    "preview": "https://p.scdn.co/mp3-preview/4a81965ab139590ed86e1da07242ac812d3f1bac",
    "id": "false-reality-fractured"
@@ -567,6 +583,7 @@
    "title": "The Timeline Remembers",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/6uFA5gO67KFFrzjs03fFIf",
+   "apple": "https://music.apple.com/us/album/6814289898",
    "cover": "https://i.scdn.co/image/ab67616d00001e021e1a233dcf53ae4166ba0019",
    "preview": "https://p.scdn.co/mp3-preview/d2f18dd431d005869a121963ad860d43c74cc5db",
    "id": "the-timeline-remembers"
@@ -583,6 +600,7 @@
    "title": "The Fracture That Feels Like Home (Fractured)",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr",
+   "apple": "https://music.apple.com/us/album/6813953585",
    "cover": "https://i.scdn.co/image/ab67616d00001e02a86b4af803628b9b56a0effb",
    "preview": "https://p.scdn.co/mp3-preview/c269287017102c113b38f619f907d9ce0fbb4d23",
    "id": "the-fracture-that-feels-like-home-fractured"
@@ -591,6 +609,7 @@
    "title": "The Fracture That Feels Like Home 0",
    "type": "Single",
    "spotify": "https://open.spotify.com/album/0OTahZ7QXH6gKXVDxMvah6",
+   "apple": "https://music.apple.com/us/album/6813964905",
    "cover": "https://i.scdn.co/image/ab67616d00001e0294b7862227c2e2992d7c4de8",
    "preview": "https://p.scdn.co/mp3-preview/126f2fa78d3a586a8d9faff467580b0404a2042b",
    "id": "the-fracture-that-feels-like-home-0"
