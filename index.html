@@ -29,13 +29,14 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the music</a>
-<div class="xp" aria-hidden="true"><span class="xp-fill" id="xp"></span><span class="xp-lv" id="xp-lv">Doors</span></div>
+<a class="xp" href="/achievements"><span class="xp-lv" id="xp-lv">My level</span><span class="xp-track"><span class="xp-fill" id="xp"></span></span></a>
 
 <header class="top">
   <nav aria-label="Menu">
     <a href="#worlds">Worlds</a>
     <a href="#find">Find</a>
     <a href="#side-quests">Singles</a>
+    <a href="/achievements">Achievements</a>
     <a class="mark" href="#main">Reality Bends</a>
     <a href="#co-op">Co-op</a>
     <a href="#journal">Journal</a>
@@ -140,9 +141,9 @@
       <p class="note" id="hunt-say-out" role="status"></p></form>
     <details><summary id="hunt-clues-n">Clues</summary><ul id="hunt-clues" class="clues"></ul></details>
     <details><summary id="hunt-log-n">Easter egg log</summary><ol id="hunt-log" class="clues"></ol></details>
-    <details><summary id="hunt-badges-n">Achievements</summary><ul id="hunt-badges" class="badges"></ul></details>
+    <p><a class="btn" id="hunt-badges-n" href="/achievements">My achievements</a></p>
     <details id="hunt-mine" hidden><summary>Songs I opened</summary><ul id="hunt-songs" class="clues"></ul></details>
-    <details><summary>How I earn XP</summary><ul class="clues"><li>Open a song: 100</li><li>Find an Easter egg: 50, and the song it opens</li><li>Earn an achievement: 50</li><li>Hear a full song to the end: 25</li><li>Open a world: 10</li></ul></details>
+    <details><summary>How I earn XP</summary><ul class="clues"><li>Open a song: 100</li><li>Find an Easter egg: 50, and the song it opens</li><li>Earn an achievement: 50, and the song it opens</li><li>Hear a full song to the end: 25</li><li>Open a world: 10</li></ul></details>
     <p class="note">The save lives in this browser on this device. Clear the browser and it is gone. <button type="button" class="link-play" id="hunt-reset" hidden>Start over</button></p>
   </div>
   <p class="note" id="hunt-off" hidden>The locks did not load. Refresh the page to try again. The music still works.</p>
@@ -239,6 +240,13 @@
       <li><img src="img/kairo/gala-booth.webp" width="640" height="800" loading="lazy" alt="King Maki in a tiara and sequin jacket and Kairo in a paint-splash shirt, sitting inside a robotaxi photo booth at the GeekWire Gala 2026."><span>Fast travel unlocked</span></li>
       <li><img src="img/kairo/selfie-with-maki.webp" width="640" height="853" loading="lazy" alt="A close selfie of King Maki and Kairo, both smiling."><span>Save point</span></li>
     </ul>
+  <div class="vn small">
+    <div class="vn-box">
+      <p class="vn-name">Player One</p>
+      <p class="vn-text" data-type>This is me and King Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here.</p>
+    </div>
+  </div>
+  <p class="start-row"><a class="btn start" href="/kairo-and-maki">See me and King Maki</a></p>
   </div>
   <div class="wrap">
     <p class="hud-label">The poster wall</p>
@@ -308,14 +316,36 @@
     <li><img src="img/kairo/night-catch.webp" width="640" height="853" loading="lazy" alt="Kairo at night, lit by a flash, grinning beside the big catfish in his hand."><span>Night quest complete</span></li>
     <li><img src="img/kairo/silver-hat.webp" width="640" height="853" loading="lazy" alt="Kairo in a shiny silver party hat and a fluffy green garland, smiling under pink lights."><span>Loot: one silver hat</span></li>
   </ul>
-  <p class="hud-label gap">Through my eyes</p>
-  <p class="sub">A strange reflection. A sky that makes you stop walking.</p>
+  <p class="hud-label gap" id="pets">The rest of the party</p>
+  <div class="vn small">
+    <div class="vn-box">
+      <p class="vn-name">Player One</p>
+      <p class="vn-text" data-type>These are my pets: Miko, Bella, Emiko and Nyx. They run this place. If you want to meet the rest of the party, go say hi.</p>
+    </div>
+  </div>
+  <ul class="shots views">
+    <li><img src="img/pets/miko-lawn.webp" width="1200" height="868" loading="lazy" alt="Miko, a brown tabby cat with a black-tipped tail, lying in green grass and staring straight at the camera."><span>Miko, holding the lawn</span></li>
+    <li><img src="img/pets/puppy-kitten.webp" width="1200" height="974" loading="lazy" alt="A Shiba puppy in a purple harness standing in a cat tree perch over a dark gray kitten."><span>Boss fight, small arena</span></li>
+    <li><img src="img/pets/grey-selfie.webp" width="800" height="834" loading="lazy" alt="Kairo lying down and smiling beside a silver tabby cat whose eye glows red in the flash."><span>Sleepover</span></li>
+    <li><img src="img/pets/tabby-watch.webp" width="800" height="682" loading="lazy" alt="A brown tabby cat with green eyes lying on a gray blanket, looking at something off to the side."><span>On watch</span></li>
+  </ul>
+  <p class="start-row"><a class="btn start" href="/pets">Meet my pets</a></p>
+  <p class="hud-label gap" id="photography">Through my eyes</p>
+  <div class="vn small">
+    <div class="vn-box">
+      <p class="vn-name">Player One</p>
+      <p class="vn-text" data-type>This is some of my photography, captured along my journey. If you like some nice scenery, check it out here.</p>
+    </div>
+  </div>
   <ul class="shots views">
     <li><img src="img/kairo/sunset-mirror.webp" width="1000" height="750" loading="lazy" alt="An orange sunset caught in the side mirror of a car under a darkening blue sky."><span>The way back, on fire</span></li>
     <li><img src="img/kairo/river-dusk.webp" width="1000" height="750" loading="lazy" alt="A still river at dusk between dark wooded hills, the sky pink and violet, a fallen branch reaching out of the water."><span>The river, last light</span></li>
     <li><img src="img/kairo/violet-sky.webp" width="1000" height="750" loading="lazy" alt="A bright white light burning through violet clouds, framed by the dark shapes of trees."><span>A purple sky, wide awake</span></li>
     <li><img src="img/kairo/campfire.webp" width="640" height="853" loading="lazy" alt="A tall campfire burning in a pile of branches against a black night."><span>Keep the fire going</span></li>
+    <li><img src="img/photos/gorge-path.webp" width="1200" height="636" loading="lazy" alt="A wet stone path beside a low rock wall, leading toward the sun going down behind trees over a river valley."><span>Follow the wall</span></li>
+    <li><img src="img/photos/geese-dusk.webp" width="1200" height="554" loading="lazy" alt="Long lines of birds crossing a gold and peach evening sky above a dark ridge of trees."><span>Everybody leaving at once</span></li>
   </ul>
+  <p class="start-row"><a class="btn start" href="/photography">See my photography</a></p>
 </section>
 
 <div class="diamonds" aria-hidden="true"></div>

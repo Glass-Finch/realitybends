@@ -24,6 +24,20 @@ for (const [slug, title] of Object.entries(linkMap)) {
   check('short link /' + slug, r.status === 200 && body.includes('<h1 class="song-title">'), String(r.status) + ' ' + title);
 }
 
+// The photo pages, and every picture on them.
+const galleries = await (await fetch(SITE + '/data/galleries.json')).json();
+for (const g of galleries) {
+  const { r, body } = await get('/' + g.slug);
+  check('photo page /' + g.slug, r.status === 200 && body.includes('class="gallery"'), String(r.status));
+}
+const feats = await get('/achievements');
+check('the achievements page opens', feats.r.status === 200 && feats.body.includes('id="badges"'), String(feats.r.status));
+for (const src of new Set(galleries.flatMap((g) => g.photos.map((f) => f.src)))) {
+  const r = await fetch(SITE + '/' + src);
+  await r.arrayBuffer();
+  check('photo ' + src, r.status === 200 && /image\/webp/.test(r.headers.get('content-type') || ''), String(r.status));
+}
+
 const moved = await fetch(SITE + '/observer-fractured');
 check('a link that moved still opens a song', moved.status === 200 && (await moved.text()).includes('<h1 class="song-title">The Observed</h1>'), String(moved.status));
 const merged = await fetch(SITE + '/feels-home-og');

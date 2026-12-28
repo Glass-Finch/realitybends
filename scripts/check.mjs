@@ -62,6 +62,14 @@ check('every image file exists', missing.length === 0, missing.join(', '));
 const photos = readdirSync('img/kairo').filter((f) => f.endsWith('.webp'));
 const unused = photos.filter((f) => !html.includes('img/kairo/' + f));
 check('every photo in img/kairo is on the page', unused.length === 0, unused.join(', '));
+// The photo pages: my photography, my pets, Kairo and King Maki.
+const galleries = JSON.parse(read('data/galleries.json')), shown = galleries.flatMap((g) => g.photos);
+const onPages = ['img/photos/', 'img/pets/'].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.webp')).map((f) => d + f));
+check('every photo in img/photos and img/pets is on a photo page', onPages.every((f) => shown.some((x) => x.src === f)), onPages.filter((f) => !shown.some((x) => x.src === f)).join(', '));
+check('every picture on a photo page exists, is described and has a size', shown.every((x) => existsSync(x.src) && x.alt.length >= 8 && x.caption && x.w > 0 && x.h > 0), shown.filter((x) => !existsSync(x.src)).map((x) => x.src).join(', '));
+check('the home page and the sitemap lead to every photo page', galleries.every((g) => html.includes('href="/' + g.slug + '"') && read('sitemap.xml').includes('/' + g.slug + '</loc>')));
+check('a photo page never takes a song link', galleries.every((g) => !JSON.parse(read('data/links.json'))[g.slug]));
+check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && ['achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')].every((f) => read(f).includes('id="xp-lv"')));
 check('footer credits Glass Finch Studios and links to Maki', /Built by Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/"'));
 const art = readdirSync('img/art').filter((f) => f.endsWith('.webp'));
 const unusedArt = art.filter((f) => !html.includes('img/art/' + f));
@@ -171,6 +179,9 @@ check('twenty-four Easter eggs, each with its own song, clue and place on the pa
 const said = (html.replace(/<[^>]+>/g, ' ') + ' ' + (html.match(/instagram\.com\/\w+/) || [''])[0].replace(/(\d+)/, ' $1 ') + ' ' + JSON.parse(read('data/catalog.json')).worlds.map((w) => w.tagline).join(' ') + ' ' + (js.match(/SPEAKER = \[[^\]]+\]/) || [''])[0]).toLowerCase().match(/[a-z0-9]+/g);
 const heardIt = new Set(said.flatMap((w, i) => [w, w + (said[i + 1] || '')]).map((w) => print('word', w)));
 check('every spoken word can be found on the site', secrets.filter((x) => x.on === 'word').length === 7 && secrets.every((x) => x.on !== 'word' || heardIt.has(x.print)));
+const prizes = BADGES.map((b) => b[4]).filter(Boolean);
+check('every achievement but the last opens a real song, and none repeats another achievement or an Easter egg', prizes.length === BADGES.length - 1 && prizes.every((x) => slugs.includes(x) && !secrets.some((y) => y.song === x)) && new Set(prizes).size === prizes.length, prizes.filter((x) => !slugs.includes(x)).join(', '));
+check('the achievements page does not give the locked ones away', BADGES.every((b) => !read('achievements.html').includes(b[1]) && !html.includes(b[2])) && html.includes('href="/achievements"'));
 check('the last level can be reached', level(points({ songs: slugs, secrets: secrets.map((x) => x.id), heard: slugs, badges: BADGES.map((b) => b[0]) }, JSON.parse(read('data/catalog.json')).worlds.length)) === 17 && level(0) === 1);
 check('no song page without a song', extra.length === 0, extra.join(', '));
 check('every song has a link', made.list.length > 0 && made.list.every((s) => s.slug));

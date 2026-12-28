@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync
 
 export const SITE = 'https://realitybends.vercel.app/';
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'pets', 'kairo-and-maki', 'achievements'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 // How two spellings of one title are matched. The infinity sign is spelled out, so "Beyond Infinity // \u221e" is not "Beyond Infinity".
@@ -137,6 +137,49 @@ function lockOn(s) {
     '      </section>'];
 }
 
+// The level meter, fixed in the bottom left corner of every page. js/hunt.js fills it in; a tap opens the achievements.
+export const METER = '<a class="xp" href="/achievements"><span class="xp-lv" id="xp-lv">My level</span><span class="xp-track"><span class="xp-fill" id="xp"></span></span></a>';
+
+// The frame around the pages that are not songs.
+function shell(g, picture, inside) {
+  const url = SITE + g.slug, title = g.title + ' / Reality Bends';
+  return ['<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    '<title>' + esc(title) + '</title>', '<meta name="description" content="' + esc(g.description) + '">',
+    '<meta name="robots" content="index, follow, max-image-preview:large">', '<link rel="canonical" href="' + url + '">',
+    '<meta name="theme-color" content="#07040D">', '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Reality Bends">',
+    '<meta property="og:title" content="' + esc(title) + '">', '<meta property="og:description" content="' + esc(g.description) + '">',
+    '<meta property="og:url" content="' + url + '">', '<meta property="og:image" content="' + SITE + picture.src + '">',
+    '<meta property="og:image:alt" content="' + esc(picture.alt) + '">', '<meta name="twitter:card" content="summary_large_image">',
+    '<link rel="preload" href="/fonts/cinzel-decorative-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>',
+    '<link rel="stylesheet" href="/css/site.css">', '</head>', '<body class="song-page">',
+    '<a class="skip" href="#main">Skip to the page</a>', METER,
+    '<header class="top">', '  <nav aria-label="Menu">',
+    '    <a href="/#worlds">Worlds</a>', '    <a href="/#side-quests">Singles</a>', '    <a href="/achievements"' + (g.slug === 'achievements' ? ' aria-current="page"' : '') + '>Achievements</a>', '    <a class="mark" href="/">Reality Bends</a>',
+    '    <a href="/#co-op">Co-op</a>', '    <a href="/#journal">Journal</a>', '    <a href="/#party">Join</a>', '  </nav>', '</header>',
+    '<main id="main" class="wrap">', '  <p class="hud-label">' + esc(g.label) + '</p>', '  <h1 class="song-title">' + esc(g.title) + '</h1>',
+    '  <div class="vn small"><div class="vn-box">', '    <p class="vn-name">Player One</p>', ...g.lines.map((l) => '    <p class="vn-text">' + esc(l) + '</p>'), '  </div></div>',
+    ...inside,
+    '</main>', '<footer class="foot">', '  <div class="wrap">', '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
+    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">King Maki Lisk at maki-lisk.vercel.app</a>.</p>',
+    '  </div>', '</footer>', '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
+}
+
+// The photo pages. One per entry in data/galleries.json: my photography, my pets, Kairo and King Maki.
+export const gallery = (g) => shell(g, g.photos[0], ['  <ul class="gallery">',
+  ...g.photos.map((f, i) => '    <li><img src="/' + f.src + '" width="' + f.w + '" height="' + f.h + '"' + (i ? ' loading="lazy"' : '') + ' alt="' + esc(f.alt) + '"><span>' + esc(f.caption) + '</span></li>'),
+  '  </ul>',
+  '  <p class="start-row">' + (g.more ? '<a class="btn start" href="' + g.more[1] + '">' + esc(g.more[0]) + '</a> ' : '') + '<a class="btn" href="/#journal">Back to the journal</a></p>']);
+
+// The achievements page. js/hunt.js fills the list from the visitor's own save: ??? until one is earned.
+export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achievements', label: 'Save file',
+  description: 'The achievements hidden in the world of Reality Bends. Listen, look around, open songs, and see what unlocks.',
+  lines: ['Seventeen of these. I am not telling you what they are. Listen, tap things, pick locks. When you earn one, it tells you what you did and what it opened.'] },
+{ src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
+['  <section class="panel hunt" aria-labelledby="a-rank">', '    <h2 id="a-rank">Level 1</h2>', '    <p id="a-xp"></p>', '    <p id="a-count" role="status">Loading your save.</p>', '  </section>',
+  '  <ul id="badges" class="badges"></ul>', '  <noscript><p class="note">Achievements need JavaScript. The music does not.</p></noscript>',
+  '  <p class="start-row"><a class="btn start" href="/#hunt">Go hunting</a></p>']);
+
 export function page(s, notes) {
   const url = SITE + s.slug;
   const link = (title) => '/' + s.slugOf[key(title)];
@@ -182,10 +225,12 @@ export function page(s, notes) {
     '</head>',
     '<body class="song-page"' + (s.era ? ' data-era="' + esc(s.era) + '"' : '') + '>',
     '<a class="skip" href="#main">Skip to the song</a>',
+    METER,
     '<header class="top">',
     '  <nav aria-label="Menu">',
     '    <a href="/#worlds">Worlds</a>',
     '    <a href="/#side-quests">Singles</a>',
+    '    <a href="/achievements">Achievements</a>',
     '    <a class="mark" href="/">Reality Bends</a>',
     '    <a href="/#co-op">Co-op</a>',
     '    <a href="/#journal">Journal</a>',
@@ -255,11 +300,11 @@ function withVideo(notes, id) {
   return notes;
 }
 
-export function sitemap(list, today, art = []) {
+export function sitemap(list, today, art = [], galleries = []) {
   const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
   const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    one(SITE, art.map(pic).join('')), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
+    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
 }
 
 // Everything this script writes, as { path: text }, so the checks can compare it with what is on disk.
@@ -277,6 +322,8 @@ export function buildAll(read, exists) {
   list.forEach((s) => { const { credit } = notesOf(s).meta; if (credit) s.credit = credit; });
   const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };
   list.forEach((s) => { files['s/' + s.slug + '.html'] = page(s, notesOf(s)); });
+  JSON.parse(read('data/galleries.json')).forEach((g) => { files[g.slug + '.html'] = gallery(g); });
+  files['achievements.html'] = achievementsPage();
   files['docs/LINKS.md'] = ['# Short links', '',
     'Every song has a page, and every page has a short link off the main address. The book prints these, so a link is given once and never changed. This file is written by `npm run pages` from `data/links.json`; change that file, not this one.', '',
     'When the site moves to its own domain, the part after the slash stays the same.', '',
@@ -302,6 +349,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const today = new Date().toISOString().slice(0, 10);
   const kept = (old.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || today;
   const art = readdirSync('img/art').filter((f) => f.endsWith('.webp') && f !== 'speaker.webp').sort();
-  if (sitemap(list, kept, art) !== old) writeFileSync('sitemap.xml', sitemap(list, today, art));
+  const galleries = JSON.parse(readFileSync('data/galleries.json', 'utf8'));
+  if (sitemap(list, kept, art, galleries) !== old) writeFileSync('sitemap.xml', sitemap(list, today, art, galleries));
   console.log(list.length + ' song pages written to s/, links kept in data/links.json');
 }
