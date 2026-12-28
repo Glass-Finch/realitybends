@@ -95,7 +95,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] In Resonance Saga, track titles that are also singles are tappable and play.
 
 ### Side quests
-- [ ] Fifteen covers. The strip scrolls sideways; the page does not.
+- [ ] Twenty-five covers. The strip scrolls sideways; the page does not.
 - [ ] Six tiles carry a Glitch badge (three pairs). Tapping one enables the switch.
 - [ ] A tile without a badge leaves the switch disabled.
 

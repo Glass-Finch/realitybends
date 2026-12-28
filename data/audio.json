@@ -611,5 +611,74 @@
   "src": "/audio/feels-home-0.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e0294b7862227c2e2992d7c4de8",
   "spotify": "https://open.spotify.com/album/0OTahZ7QXH6gKXVDxMvah6"
+ },
+ {
+  "title": "Fragmented Reality",
+  "src": "/audio/fragmented-reality.mp3",
+  "cover": "/img/covers/fragmented-reality.webp",
+  "apple": "https://music.apple.com/us/album/6811498719",
+  "twin": "Fragmented Reality (Fractured Version)"
+ },
+ {
+  "title": "Fragmented Reality (Fractured Version)",
+  "src": "/audio/fragmented-reality-fractured.mp3",
+  "cover": "/img/covers/fragmented-reality-fractured.webp",
+  "apple": "https://music.apple.com/us/album/6811498573",
+  "fractured": true,
+  "twin": "Fragmented Reality"
+ },
+ {
+  "title": "Which One Remembers Me",
+  "src": "/audio/remembers-me.mp3",
+  "cover": "/img/covers/remembers-me.webp",
+  "apple": "https://music.apple.com/us/album/6811470010",
+  "twin": "Which One Remembers Me (Fractured Version)"
+ },
+ {
+  "title": "Which One Remembers Me (Fractured Version)",
+  "src": "/audio/remembers-me-fractured.mp3",
+  "cover": "/img/covers/remembers-me-fractured.webp",
+  "apple": "https://music.apple.com/us/album/6811470316",
+  "fractured": true,
+  "twin": "Which One Remembers Me"
+ },
+ {
+  "title": "Half Of The Halo",
+  "src": "/audio/half-halo.mp3",
+  "cover": "/img/covers/half-halo.webp",
+  "apple": "https://music.apple.com/us/album/6806235906"
+ },
+ {
+  "title": "The Angle",
+  "src": "/audio/the-angle.mp3",
+  "cover": "/img/covers/the-angle.webp",
+  "apple": "https://music.apple.com/us/album/6800679835",
+  "twin": "The Angle (Fractured Version)"
+ },
+ {
+  "title": "The Angle (Fractured Version)",
+  "src": "/audio/the-angle-fractured.mp3",
+  "cover": "/img/covers/the-angle-fractured.webp",
+  "apple": "https://music.apple.com/us/album/6800681011",
+  "fractured": true,
+  "twin": "The Angle"
+ },
+ {
+  "title": "Starforged",
+  "src": "/audio/starforged.mp3",
+  "cover": "/img/covers/starforged.webp",
+  "apple": "https://music.apple.com/us/album/6776582509"
+ },
+ {
+  "title": "Super Saiyan",
+  "src": "/audio/super-saiyan.mp3",
+  "cover": "/img/covers/super-saiyan.webp",
+  "apple": "https://music.apple.com/us/album/1877860261"
+ },
+ {
+  "title": "My Way",
+  "src": "/audio/my-way.mp3",
+  "cover": "/img/covers/my-way.webp",
+  "apple": "https://music.apple.com/us/album/1873753259"
  }
 ]

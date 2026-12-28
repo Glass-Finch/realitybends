@@ -111,7 +111,7 @@ export function playlist(list) {
   const by = new Map(full.map((s) => [key(s.title), s]));
   return full.map((s) => {
     const twin = s.twin && by.get(key(s.twin));
-    return { title: s.title, src: s.file, cover: s.cover, spotify: s.spotify,
+    return { title: s.title, src: s.file, cover: s.cover, ...(s.spotify ? { spotify: s.spotify } : { apple: s.apple }),
       ...(s.fractured ? { fractured: true } : {}),
       ...(twin && !!twin.fractured !== !!s.fractured ? { twin: twin.title } : {}),
       ...(s.versions ? { versions: s.versions.filter((t) => by.has(key(t))) } : {}),
@@ -130,7 +130,7 @@ export function page(s, notes) {
   const has = [notes.lyrics && 'lyrics', notes.story && 'the story behind it', videoId(notes.meta.video) && 'the video'].filter(Boolean);
   const desc = title + (notes.meta.credit ? '' : ' (Kairo Sol)') + (s.on[0] ? ', from ' + s.on[0].world.title : '') + '. '
     + (has.length ? has.join(', ').replace(/^./, (ch) => ch.toUpperCase()) + ', the artwork' : 'The artwork') + ' and where to hear it.';
-  const image = s.cover || SITE + 'img/og.jpg';
+  const image = !s.cover ? SITE + 'img/og.jpg' : s.cover.startsWith('/') ? SITE + s.cover.slice(1) : s.cover;
   const ld = { '@context': 'https://schema.org', '@type': 'MusicRecording', name: s.title, url, image,
     byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE }, creditText: credit,
     ...(s.on[0] ? { inAlbum: { '@type': 'MusicAlbum', name: s.on[0].world.title, url: s.on[0].world.spotify } } : {}),
@@ -191,6 +191,7 @@ export function page(s, notes) {
   if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
   L.push('      <p class="start-row">');
   if (s.spotify) L.push('        <a class="btn start" href="' + esc(s.spotify) + '" rel="noopener">Hear it on Spotify</a>');
+  else if (s.apple) L.push('        <a class="btn start" href="' + esc(s.apple) + '" rel="noopener">Hear it on Apple Music</a>');
   if (s.file) L.push('        <a class="btn" href="' + s.file + '" download="' + esc(saveAs(s.title)) + '">Download the song</a>');
   if (s.versions) s.versions.forEach((t) => L.push('        <a class="btn glitch-link" href="' + link(t) + '">' + (key(t) === key(s.versionOf || s.twin) && s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'));
   else if (s.twin && s.slugOf[key(s.twin)]) L.push('        <a class="btn glitch-link" href="' + link(s.twin) + '">' + (s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(s.twin) + '</a>');

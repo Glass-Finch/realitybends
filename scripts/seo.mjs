@@ -12,7 +12,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   const artist = { '@id': SITE + '#artist' };
   const release = (r, type) => ({
     '@type': 'MusicAlbum', name: r.title, albumReleaseType: 'https://schema.org/' + type,
-    byArtist: artist, url: r.spotify, ...(r.apple ? { sameAs: r.apple } : {}), ...(r.cover ? { image: r.cover } : {}),
+    byArtist: artist, url: r.spotify || r.apple, ...(r.apple && r.spotify ? { sameAs: r.apple } : {}), ...(r.cover ? { image: r.cover.startsWith('/') ? SITE + r.cover.slice(1) : r.cover } : {}),
     ...(r.tracks ? { numTracks: r.tracks.length } : {}),
   });
   const kind = (w) => (/^ep$/i.test(w.type) ? 'EPRelease' : 'AlbumRelease');
