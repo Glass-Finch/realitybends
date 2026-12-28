@@ -9,7 +9,7 @@ These are in the order the site needs them. The first five are what stands betwe
 1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
 2. **New releases.** When a song or album goes live on one of your platforms, say so and it goes on the page. Until then it is not named here. Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
 3. **Doubled songs and sharing.** The Fracture That Feels Like Home (OG) and The Fracture That Feels Like Home 0 are the same recording, and so are Destiny Player 1 and Destiny Player One; should each be one song? And under what terms may people share the music?
-4. **Taglines.** One line each for The Fractured Carnival, Resonance Saga and Fractured Destinies. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
+4. **Taglines.** Answered Monday, December 28th, 2026: every world has one.
 5. **Store.** Is the infinity-and-heartbeat coin coming? And which collection should each album open? Today: Parallax opens The Observer, The Fractured Carnival opens Nightmare Saga, Resonance Saga opens Resonance, Fractured Destinies opens Player One, and the other three open the Cosmic Collection.
 6. **Other apps.** Your Apple Music artist address, and YouTube links for the albums if you want them. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
 7. **Videos.** The site lists the music videos named in your website brief, and no lyric videos. If any other video on your channel is a real music video, which one? Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
