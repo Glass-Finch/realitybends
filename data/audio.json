@@ -48,13 +48,31 @@
   "title": "Zero Point",
   "src": "/audio/zero-point.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
-  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"
+  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
+  "twin": "Fracture Theory"
+ },
+ {
+  "title": "Fracture Theory",
+  "src": "/audio/fracture-theory.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
+  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
+  "fractured": true,
+  "twin": "Zero Point"
  },
  {
   "title": "Ghost Frequency",
   "src": "/audio/ghost-frequency.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
-  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"
+  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
+  "twin": "Echo Chamber"
+ },
+ {
+  "title": "Echo Chamber",
+  "src": "/audio/echo-chamber.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
+  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
+  "fractured": true,
+  "twin": "Ghost Frequency"
  },
  {
   "title": "The Observer",
@@ -75,13 +93,31 @@
   "title": "Event Horizon",
   "src": "/audio/event-horizon.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
-  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"
+  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
+  "twin": "Parallel Self"
+ },
+ {
+  "title": "Parallel Self",
+  "src": "/audio/parallel-self.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
+  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
+  "fractured": true,
+  "twin": "Event Horizon"
  },
  {
   "title": "False Dawn",
   "src": "/audio/false-dawn.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
-  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"
+  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
+  "twin": "Hostages"
+ },
+ {
+  "title": "Hostages",
+  "src": "/audio/hostages.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
+  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
+  "fractured": true,
+  "twin": "False Dawn"
  },
  {
   "title": "Quantum Heart",
@@ -147,7 +183,16 @@
   "title": "The Last Parallax",
   "src": "/audio/last-parallax.mp3",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
-  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"
+  "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
+  "twin": "The First Signal"
+ },
+ {
+  "title": "The First Signal",
+  "src": "/audio/first-signal.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
+  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
+  "fractured": true,
+  "twin": "The Last Parallax"
  },
  {
   "title": "The Loop",
@@ -163,41 +208,6 @@
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
   "twin": "The Loop"
- },
- {
-  "title": "Fracture Theory",
-  "src": "/audio/fracture-theory.mp3",
-  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
-  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
-  "fractured": true
- },
- {
-  "title": "Echo Chamber",
-  "src": "/audio/echo-chamber.mp3",
-  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
-  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
-  "fractured": true
- },
- {
-  "title": "Parallel Self",
-  "src": "/audio/parallel-self.mp3",
-  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
-  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
-  "fractured": true
- },
- {
-  "title": "Hostages",
-  "src": "/audio/hostages.mp3",
-  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
-  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
-  "fractured": true
- },
- {
-  "title": "The First Signal",
-  "src": "/audio/first-signal.mp3",
-  "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
-  "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
-  "fractured": true
  },
  {
   "title": "The Gates Are Open",

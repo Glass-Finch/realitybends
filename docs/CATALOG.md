@@ -26,16 +26,16 @@ Album, 14 tracks. Era color `#008CFF`. *The story you live. The choices you make
 1. Parallax (twin: Parallax (Fractured))
 2. Echoes of Tomorrow (twin: Echoes of Tomorrow (Fractured))
 3. Static Gods (twin: Dead Gods)
-4. Zero Point
-5. Ghost Frequency
+4. Zero Point (twin: Fracture Theory)
+5. Ghost Frequency (twin: Echo Chamber)
 6. The Observer (twin: The Observed)
-7. Event Horizon
-8. False Dawn
+7. Event Horizon (twin: Parallel Self)
+8. False Dawn (twin: Hostages)
 9. Quantum Heart (twin: Ghost Heart)
 10. Reality Bends (twin: Reality Breaks)
 11. Ascension Protocol (twin: Descent Protocol)
 12. Beyond Infinity (twin: Beyond Infinity // ∞)
-13. The Last Parallax
+13. The Last Parallax (twin: The First Signal)
 14. The Loop (twin: The Second Heartbeat)
 
 ### Parallax : Fractured
@@ -47,16 +47,16 @@ Album, 14 tracks. Era color `#DC163F`. Parallax. *The story you watch. The patte
 1. Parallax (Fractured) (twin: Parallax)
 2. Echoes of Tomorrow (Fractured) (twin: Echoes of Tomorrow)
 3. Dead Gods (twin: Static Gods)
-4. Fracture Theory
-5. Echo Chamber
+4. Fracture Theory (twin: Zero Point)
+5. Echo Chamber (twin: Ghost Frequency)
 6. The Observed (twin: The Observer)
-7. Parallel Self
-8. Hostages
+7. Parallel Self (twin: Event Horizon)
+8. Hostages (twin: False Dawn)
 9. Ghost Heart (twin: Quantum Heart)
 10. Reality Breaks (twin: Reality Bends)
 11. Descent Protocol (twin: Ascension Protocol)
 12. Beyond Infinity // ∞ (twin: Beyond Infinity)
-13. The First Signal
+13. The First Signal (twin: The Last Parallax)
 14. The Second Heartbeat (twin: The Loop)
 
 ### The Fractured Carnival

@@ -36,11 +36,13 @@
     },
     {
      "n": 4,
-     "title": "Zero Point"
+     "title": "Zero Point",
+     "twin": "Fracture Theory"
     },
     {
      "n": 5,
-     "title": "Ghost Frequency"
+     "title": "Ghost Frequency",
+     "twin": "Echo Chamber"
     },
     {
      "n": 6,
@@ -49,11 +51,13 @@
     },
     {
      "n": 7,
-     "title": "Event Horizon"
+     "title": "Event Horizon",
+     "twin": "Parallel Self"
     },
     {
      "n": 8,
-     "title": "False Dawn"
+     "title": "False Dawn",
+     "twin": "Hostages"
     },
     {
      "n": 9,
@@ -77,7 +81,8 @@
     },
     {
      "n": 13,
-     "title": "The Last Parallax"
+     "title": "The Last Parallax",
+     "twin": "The First Signal"
     },
     {
      "n": 14,
@@ -117,11 +122,13 @@
     },
     {
      "n": 4,
-     "title": "Fracture Theory"
+     "title": "Fracture Theory",
+     "twin": "Zero Point"
     },
     {
      "n": 5,
-     "title": "Echo Chamber"
+     "title": "Echo Chamber",
+     "twin": "Ghost Frequency"
     },
     {
      "n": 6,
@@ -130,11 +137,13 @@
     },
     {
      "n": 7,
-     "title": "Parallel Self"
+     "title": "Parallel Self",
+     "twin": "Event Horizon"
     },
     {
      "n": 8,
-     "title": "Hostages"
+     "title": "Hostages",
+     "twin": "False Dawn"
     },
     {
      "n": 9,
@@ -158,7 +167,8 @@
     },
     {
      "n": 13,
-     "title": "The First Signal"
+     "title": "The First Signal",
+     "twin": "The Last Parallax"
     },
     {
      "n": 14,

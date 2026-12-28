@@ -13,11 +13,15 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Static Gods | realitybends.vercel.app/static-gods | A-side |
 | Dead Gods | realitybends.vercel.app/dead-gods | Fractured |
 | Zero Point | realitybends.vercel.app/zero-point | A-side |
+| Fracture Theory | realitybends.vercel.app/fracture-theory | Fractured |
 | Ghost Frequency | realitybends.vercel.app/ghost-frequency | A-side |
+| Echo Chamber | realitybends.vercel.app/echo-chamber | Fractured |
 | The Observer | realitybends.vercel.app/observer | A-side |
 | The Observed | realitybends.vercel.app/observed | Fractured |
 | Event Horizon | realitybends.vercel.app/event-horizon | A-side |
+| Parallel Self | realitybends.vercel.app/parallel-self | Fractured |
 | False Dawn | realitybends.vercel.app/false-dawn | A-side |
+| Hostages | realitybends.vercel.app/hostages | Fractured |
 | Quantum Heart | realitybends.vercel.app/quantum-heart | A-side |
 | Ghost Heart | realitybends.vercel.app/ghost-heart | Fractured |
 | Reality Bends | realitybends.vercel.app/reality-bends | A-side |
@@ -27,13 +31,9 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Beyond Infinity | realitybends.vercel.app/beyond-infinity | A-side |
 | Beyond Infinity // ∞ | realitybends.vercel.app/infinity | Fractured |
 | The Last Parallax | realitybends.vercel.app/last-parallax | A-side |
+| The First Signal | realitybends.vercel.app/first-signal | Fractured |
 | The Loop | realitybends.vercel.app/loop | A-side |
 | The Second Heartbeat | realitybends.vercel.app/second-heartbeat | Fractured |
-| Fracture Theory | realitybends.vercel.app/fracture-theory | Fractured |
-| Echo Chamber | realitybends.vercel.app/echo-chamber | Fractured |
-| Parallel Self | realitybends.vercel.app/parallel-self | Fractured |
-| Hostages | realitybends.vercel.app/hostages | Fractured |
-| The First Signal | realitybends.vercel.app/first-signal | Fractured |
 | The Gates Are Open | realitybends.vercel.app/gates-open | A-side |
 | Carnival of Fractures | realitybends.vercel.app/carnival-fractures | A-side |
 | The Ringmaster's Debt | realitybends.vercel.app/ringmaster | A-side |
