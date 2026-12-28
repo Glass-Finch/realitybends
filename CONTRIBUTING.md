@@ -56,4 +56,4 @@ Code is **MIT**, so your contribution ships under MIT too. The music, the art, t
 
 ## Who to thank
 
-**Kairo Sol** makes the music. **Queen Maki Lisk** designs and directs the site. **Glass Finch Development Studios** gives the code away for free.
+**Kairo Sol** makes the music. **King Maki Lisk** designs and directs the site. **Glass Finch Development Studios** gives the code away for free.
