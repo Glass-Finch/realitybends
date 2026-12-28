@@ -103,7 +103,9 @@
   const picker = $('versions');
   const closePicker = () => { picker.hidden = true; if (flip.hasAttribute('aria-expanded')) flip.setAttribute('aria-expanded', 'false'); };
   // A paused song stays paused on the other side. One that had just finished starts its twin from the top.
-  const swap = (t) => load(t, { keepTime: true, autoplay: audio.ended });
+  // What the hunt listens for: a song heard to the end, a door opened, the timeline broken.
+  const tell = (detail) => document.dispatchEvent(new CustomEvent('rb', { detail }));
+  const swap = (t) => { load(t, { keepTime: true, autoplay: audio.ended }); tell({ glitch: true }); };
   function paintFlip(track, frac) {
     const alt = others(track), many = alt.length > 1, line = $('hud-twin');
     closePicker();
@@ -151,7 +153,7 @@
   audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
   audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
   audio.addEventListener('playing', () => { if (hud.classList.contains('trouble')) paintHud(); });
-  audio.addEventListener('ended', () => { if (queue.length) load(queue[0], { autoplay: true, queue: queue.slice(1) }); });
+  audio.addEventListener('ended', () => { if (now) tell({ ended: now.title }); if (queue.length) load(queue[0], { autoplay: true, queue: queue.slice(1) }); });
   audio.addEventListener('timeupdate', () => {
     $('time').textContent = fmt(audio.currentTime);
     if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
@@ -299,6 +301,11 @@
     fromHash();
     if (wantsMusic) playFirst();
 
+    // So is the hunt.
+    fetch('data/secrets.json').then((r) => r.json()).then((secrets) => import('./hunt.js').then((m) => m.home({
+      secrets, titles, doorCount, slugOf: (title) => links[key(title)]
+    }))).catch(() => { $('hunt-game').hidden = true; $('hunt-off').hidden = false; });
+
     // Search is extra. Without it, the whole list is still on the page.
     fetch('data/videos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
       .then((videos) => import('./find.js').then((m) => m.setup({
@@ -315,9 +322,9 @@
     .then((list) => list.forEach((s) => { full[key(s.title)] = s; }));
 
   // Song title -> short link, from data/links.json. The page still works if it does not load.
-  const links = {};
+  const links = {}, titles = {};
   const getLinks = fetch('data/links.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-    .then((map) => Object.entries(map).forEach(([slug, title]) => { links[key(title)] = slug; }));
+    .then((map) => Object.entries(map).forEach(([slug, title]) => { links[key(title)] = slug; titles[slug] = title; }));
 
   fetch('data/catalog.json')
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -346,6 +353,7 @@
     doors.add(id);
     try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
     paintDoors();
+    tell({ door: true });
   }
   /* ---------- The dialogue box ---------- */
   // Player One's lines are in the page already. This only types them out when they scroll into view.

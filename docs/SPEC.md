@@ -33,6 +33,7 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 | **The stage** | Curtains, valance, the gilded wordmark, the A-side question, Press start, the system line, and Player One painted in the spotlight. |
 | **Player One speaks** | The first dialogue box: who he is, then four choices that lead to the music, the doors, the Carnival and the Journal. |
 | **World select** | Covers hung like posters. Opening one shows its quest log: tracklist with twins marked, Play preview, Open in Spotify, Apple Music. |
+| **The hunt** | The visitor's save file: level, XP, seventeen clues and the songs they have opened. |
 | **The map** | The painted RB Multiverse map, the posters for The First Reality, and three paintings of the worlds. |
 | **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
@@ -56,9 +57,20 @@ Every song has a page at a short link off the main address, for example `/false-
 - Any single's tile, Play the album button or track title loads that song into the bar and plays it. Playing from an album carries on through the rest of the album in order.
 - **Glitch** is enabled only when the loaded song has a twin: a track marked `twin` in the catalog where both halves have a full file, or a pair in `pairs`. The bar names the other side before you tap. Tapping it loads the twin and keeps your place; a playing song keeps playing and a paused one stays paused. A song with several versions opens a list to pick from. If the song had ended or was within a second and a half of ending, or the twin is shorter than your place in the song, the twin starts from 0:00.
 - **Fractured mode** is on when the loaded song is the B-side of a pair, is on an album that is one, or is marked `"fractured": true`. It is decided by the catalog and never by the words in a title, because The Fractured Carnival and Fractured Destinies are A-sides.
-- Songs play in full from the MP3s in `audio/`, and the site does not offer them as downloads: no button, no download choice in the song page's player, and no file address in the structured data. That is Kairo's call, made on Monday, December 28th, 2026. It replaces his call of December 27th to let anyone download them. A file a browser can play can still be saved by someone who knows how. A song with no file plays Spotify's 30-second preview.
+- Songs play in full from the MP3s in `audio/`, and the site does not offer them as downloads: no button, no download choice in the song page's player, and no file address in the structured data. That is Kairo's call, made on Monday, December 28th, 2026. It replaces his call of December 27th to let anyone download them. The one way to a download button is the hunt, below. A file a browser can play can still be saved by someone who knows how. A song with no file plays Spotify's 30-second preview.
 - The song files carry a title, artist, album and track number, and nothing else.
 - If a song fails to load or start, the bar says so, play tries again, and the Spotify link shows on every screen size.
+
+### The hunt
+
+Kairo asked for it on Monday, December 28th, 2026: each song is unlocked on its own, with clues in the lyrics, the pictures and the rest of the page, and experience for every find.
+
+- **Locks.** Every song page has a lock (`data/locks.json`). The clue is a lyric with one word missing. It comes from the same song, from its twin, or from a numbered track on another album. After three misses it gives the first letter and the length. The right word puts a download button on that page, for that song only.
+- **Secrets.** Seventeen on the home page (`data/secrets.json`), one for each number on the ticket. Each opens one song without its word. A hidden picture dims for a moment now and then; with motion off it does not. The clues are listed in the save file, and every secret works by keyboard.
+- **XP.** Song 100, secret 50, a full song heard to the end 25, a world opened 10. Seventeen levels, each named after a song.
+- **The save** is `rb-hunt` in the visitor's own browser. There is no account and nothing is sent anywhere.
+- **It is a game, not a security system.** The words are stored as fingerprints so the files do not spoil them, but the lyrics are public and so are the song files. Someone who knows how can go around it.
+- The code is `js/hunt.js`. If it does not load, the music, the words and the rest of the page still work.
 
 ### What Fractured mode changes
 

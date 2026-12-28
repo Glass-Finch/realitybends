@@ -190,3 +190,9 @@ As anyone, I want the page to leave me alone.
 - Served by: no trackers, self-hosted fonts, the strict security header, sound only after a tap.
 - Done when: the only other host the page talks to before I tap is Spotify's image server.
 - Status: Built, and checked by `npm test` and `npm run test:smoke`.
+
+### 25. Hunt for the songs
+As a fan, I want to earn each song by finding clues in the music and on the page, so keeping one means something.
+- Served by: the lock on each song page, the seventeen secrets and the save file on the home page.
+- Done when: every lock opens with a word from the lyrics; every secret opens a song; XP and levels survive a reload; it all works by keyboard and with motion off.
+- Status: Built. The lines Player One says need Kairo's read, and it needs a real phone.

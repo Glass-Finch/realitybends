@@ -56,7 +56,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;margin:0 0 .4e
 h2{font-size:var(--s2);background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
 .fractured h2{letter-spacing:.02em}
 /* The pixel face has one weight. Asking for bold makes the browser smear it. */
-.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.quest .n,.stats dd,.ticket,.xp-lv){font-weight:400}
+.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.quest .n,.stats dd,.ticket,.xp-lv,.hunt summary,.toast b){font-weight:400}
 .fractured .top nav a{font-size:1.2rem;letter-spacing:.04em}
 p{margin:0 0 1em;max-width:62ch}
 .wrap{max-width:74rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -443,6 +443,39 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .video{position:relative;max-width:56rem;aspect-ratio:16/9;display:grid;place-items:center;background:var(--deep);box-shadow:var(--frame)}
 .video iframe{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border:0}
 .share-link{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;max-width:none;font:400 1.3rem/1.2 var(--pixel);overflow-wrap:anywhere}
+/* The hunt: locks on the song pages, the save file and the found-it card. */
+.lock{margin-top:1.5rem;padding:1.1rem;max-width:38rem;border:1px solid var(--gold-lo);background:var(--deep)}
+.lock .lyrics-h{margin-top:0}
+.lock p{margin:0 0 .8rem}
+.lock .lock-line{font:italic 400 1.35rem/1.4 var(--voice);overflow-wrap:anywhere}
+.blank{display:inline-block;width:5em;max-width:100%;border-bottom:2px solid var(--gold)}
+.lock label{display:block;margin-bottom:.35rem}
+.lock-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:.7rem}
+.lock-row input{flex:1 1 12rem;width:auto;min-width:0}
+.hunt{margin-top:var(--gap)}
+.hunt h3{font-size:var(--s2)}
+.hunt p{margin:.6rem 0}
+.hunt progress{display:block;width:100%;height:16px;accent-color:var(--gold);margin:.4rem 0}
+.hunt summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font:700 1.05rem/1.2 var(--label);color:var(--gold-hi)}
+.hunt summary::before{content:"\25C6";margin-right:.6rem;font-size:.7rem}
+.hunt details{border-top:1px solid var(--line)}
+.hunt .link-play{font:inherit;color:var(--accent);background:none;border:0;padding:.8rem .2rem;min-height:48px;cursor:pointer;text-decoration:underline}
+.clues{margin:0 0 1rem;padding-left:1.8rem}
+.clues li{padding:.4rem 0}
+.clues li::marker{color:var(--gold)}
+.clues .found{color:var(--muted)}
+.clues a{display:inline-block;padding:.35rem 0}
+/* Something hidden sits very slightly wrong. That is the only tell. */
+.egg{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.egg{animation:tell 11s ease-in-out infinite}}
+@keyframes tell{0%,94%,100%{opacity:1}97%{opacity:.62}}
+.toast{position:fixed;z-index:60;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--hud-h) + 12px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;pointer-events:none}
+.song-page .toast{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.toast-card{pointer-events:auto;width:min(30rem,100%);padding:1rem 1.1rem;background:var(--raise);border:2px solid var(--gold);box-shadow:0 8px 40px var(--void)}
+.toast b{font:700 1.15rem/1.2 var(--label);color:var(--gold-hi)}
+.toast p{margin:.3rem 0}
+.toast a{display:inline-flex;align-items:center;min-height:48px;margin-right:1rem}
+.toast-x{font:inherit;color:var(--ink);background:none;border:0;min-height:48px;padding:0 .5rem;text-decoration:underline;cursor:pointer}
 .song-nav{display:grid;gap:.6rem;margin-top:clamp(2.5rem,2rem + 3vw,5rem);border-top:1px solid var(--line);padding-top:1.5rem}
 @media (min-width:44rem){.song-nav{grid-template-columns:1fr 1fr 1fr}.song-nav>:nth-child(2){text-align:center}.song-nav>:last-child{text-align:right}}
 .song-nav a{display:block;min-height:48px;padding:.4rem 0;text-decoration:none;font:600 1rem/1.25 var(--label);color:var(--ink)}

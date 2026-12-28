@@ -117,6 +117,26 @@ export function playlist(list) {
   });
 }
 
+// The lock on a song page. Its clue is a line with a missing word, from this song, its twin, or a track on another album.
+function lockOn(s) {
+  const { lock, from } = s, spot = from.on[0];
+  const lead = from.slug === s.slug ? 'This lock listens to this song. Finish the line.'
+    : [s.twin, s.versionOf].some((t) => t && key(t) === key(from.title)) ? 'The other side of the fracture knows this one. Hear <a href="/' + from.slug + '">' + esc(from.title) + '</a> and finish the line.'
+      : 'The signal is coming from another world. Go to <a href="/#world-' + esc(spot.world.id) + '">' + esc(spot.world.title) + '</a>, track ' + spot.n + ', and finish the line.';
+  return ['      <section class="lock" id="lock" hidden aria-labelledby="lock-h" data-slug="' + s.slug + '" data-title="' + esc(s.title) + '" data-print="' + lock.print + '" data-first="' + lock.first + '" data-size="' + lock.size + '">',
+    '        <h2 class="lyrics-h" id="lock-h">Pick the lock</h2>',
+    '        <div id="lock-shut">',
+    '          <p>' + lead + '</p>',
+    '          <p class="lock-line">' + esc(lock.line).replace('____', '<span class="blank" role="img" aria-label="missing word"></span>') + '</p>',
+    '          <form><label for="code">The missing word</label>',
+    '            <div class="lock-row"><input id="code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="40"> <button class="btn" type="submit">Turn the key</button></div></form>',
+    '          <p class="note" id="lock-out" role="status"></p>',
+    '        </div>',
+    '        <div id="lock-open" tabindex="-1" hidden><p>Unlocked. This one is yours to keep.</p></div>',
+    '        <p><a href="/#hunt">My save file</a></p>',
+    '      </section>'];
+}
+
 export function page(s, notes) {
   const url = SITE + s.slug;
   const link = (title) => '/' + s.slugOf[key(title)];
@@ -191,7 +211,9 @@ export function page(s, notes) {
   else if (s.apple) L.push('        <a class="btn start" href="' + esc(s.apple) + '" rel="noopener">Hear it on Apple Music</a>');
   if (s.versions) s.versions.forEach((t) => L.push('        <a class="btn glitch-link" href="' + link(t) + '">' + (key(t) === key(s.versionOf || s.twin) && s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'));
   else if (s.twin && s.slugOf[key(s.twin)]) L.push('        <a class="btn glitch-link" href="' + link(s.twin) + '">' + (s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(s.twin) + '</a>');
-  L.push('      </p>', '    </div>', '  </div>');
+  L.push('      </p>');
+  if (s.file && s.lock) L.push(...lockOn(s));
+  L.push('    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
     '    <div class="video" data-yt="' + vid + '" data-title="' + esc(s.title) + '">',
     '      <a class="btn" href="https://youtu.be/' + vid + '" rel="noopener">Play the video</a>', '    </div>', '  </section>');
@@ -249,6 +271,8 @@ export function buildAll(read, exists) {
   const videos = JSON.parse(read('data/videos.json'));
   // A full song is a file in audio/ named after the song's short link. Nothing else has to be typed.
   list.forEach((s) => { if (exists('audio/' + s.slug + '.mp3')) s.file = '/audio/' + s.slug + '.mp3'; });
+  const locks = JSON.parse(read('data/locks.json'));
+  list.forEach((s) => { if (locks[s.slug]) { s.lock = locks[s.slug]; s.from = list.find((x) => x.slug === s.lock.from); } });
   const notesOf = (s) => { const f = 'data/songs/' + s.slug + '.md'; return withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]); };
   list.forEach((s) => { const { credit } = notesOf(s).meta; if (credit) s.credit = credit; });
   const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };

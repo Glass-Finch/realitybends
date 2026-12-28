@@ -8,6 +8,9 @@
   // The songs are here to be played, not saved, so the player has no right-click menu with "Save audio as".
   document.querySelectorAll('.song-audio').forEach((a) => a.addEventListener('contextmenu', (e) => e.preventDefault()));
 
+  // The lock is extra. If it does not load, the song and the words are still here.
+  if ($('lock')) import('./hunt.js').then((m) => m.song()).catch(() => {});
+
   const copy = $('copy'), note = $('copy-note');
   if (copy) copy.addEventListener('click', () => {
     const done = () => { note.textContent = 'Link copied.'; };

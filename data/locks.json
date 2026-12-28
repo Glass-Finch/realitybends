@@ -1,0 +1,688 @@
+{
+ "infinity": {
+  "from": "beyond-infinity",
+  "line": "Every life and every road ____",
+  "first": "e",
+  "size": 8,
+  "print": "dba98de62cb4e1c554b7ff2f97c065d83f0c9de1a7d358f0c3c45d0121dc8214"
+ },
+ "feels-home": {
+  "from": "feels-home",
+  "line": "I can't believe this is ____",
+  "first": "h",
+  "size": 9,
+  "print": "5ecd5d0c051db4840de8521a55c268dabf3e38fe598d53bed1b6d49bdbd3dc69"
+ },
+ "feels-home-fractured": {
+  "from": "freakshow",
+  "line": "PAY YOUR PRICE AND SHARE THE ____!",
+  "first": "s",
+  "size": 5,
+  "print": "d26798430dc3a057fefdfcd56d7f8b11720fd54a6a4138245b013587954830ce"
+ },
+ "feels-home-0": {
+  "from": "zero-point",
+  "line": "You were never looking far ____",
+  "first": "e",
+  "size": 6,
+  "print": "00b4a0e96eb1f0c7647a79b76e794f9c463399c6d18929481398f45bd73f14a2"
+ },
+ "observers-laugh": {
+  "from": "unknown",
+  "line": "Into the unknown, where legends are ____",
+  "first": "g",
+  "size": 5,
+  "print": "7befeac73fd6033c888d7cad94e6ef90da08013b56fb632c5695e32098fd681d"
+ },
+ "freakshow": {
+  "from": "keep-moving",
+  "line": "You don’t gotta run, just don’t ____",
+  "first": "r",
+  "size": 7,
+  "print": "2a424247f272a02fe919f740c953e02fcd244456b0694e67703dacab348aabc5"
+ },
+ "ringmaster": {
+  "from": "ringmaster",
+  "line": "Black top hat with a blood-red ____",
+  "first": "f",
+  "size": 7,
+  "print": "2d6da598c22e7edbfc2b18fb2283b07d68df9b9e52555505062d72e2f542d517"
+ },
+ "carousel": {
+  "from": "carousel",
+  "line": "Round four, I'm somebody else's ____!",
+  "first": "t",
+  "size": 7,
+  "print": "6881e353e5d9166d4f7516426939abd4ff7491e977ed3ce200f8f28357a3425d"
+ },
+ "milenko": {
+  "from": "milenko",
+  "line": "Red nose, black eyes, got a trick up his ____",
+  "first": "s",
+  "size": 6,
+  "print": "acbbe818c35992184f9e3b72abdd3d185f15985b7ed9f4ad1cc1097f957d462a"
+ },
+ "clown": {
+  "from": "clown",
+  "line": "Red nose in the sink, black teeth in the ____",
+  "first": "d",
+  "size": 5,
+  "print": "89da7ba4080d7368e4c1247dfd7ca1937d76ec0916acdf10ce89f2200b14d01d"
+ },
+ "static": {
+  "from": "static",
+  "line": "We'll write a world where love ____",
+  "first": "p",
+  "size": 8,
+  "print": "04cc9be878069ee94dfb9ec31f5b9faf02204d313af1602594d4dde43e01a2cd"
+ },
+ "find-you": {
+  "from": "midnight-massacre",
+  "line": "Every reflection got a soul to ____!",
+  "first": "e",
+  "size": 7,
+  "print": "e4a5024dc91fddacb067bf1d7549d6fe03458bddc851766f3f34747e3b1207de"
+ },
+ "whos-dreaming": {
+  "from": "whos-dreaming",
+  "line": "If the mind creates the ____",
+  "first": "i",
+  "size": 5,
+  "print": "b30c215486d6cc47f35eaf2428fbb796137aeb2f2a0f2622b8c37d6b1240ba13"
+ },
+ "parallax": {
+  "from": "parallax",
+  "line": "One step sideways and the walls come ____",
+  "first": "l",
+  "size": 5,
+  "print": "5f359077033fcfe00800d1e66141f28f17d273b562d2023283b9202a331b07fa"
+ },
+ "parallax-fractured": {
+  "from": "parallax",
+  "line": "CHANGE THE ANGLE, WATCH THE WHOLE WORLD ____",
+  "first": "s",
+  "size": 5,
+  "print": "c4be1ddefb15c603b154d7e094ad9c3f08a4b575d0124223e622da14b3801ef3"
+ },
+ "echoes-tomorrow": {
+  "from": "cotton-candy",
+  "line": "Step right up to the sugar ____!",
+  "first": "s",
+  "size": 5,
+  "print": "410f0a67395866037c3e90f6a3e002c357b4f4c5a9e5aaab63239265b46f74b5"
+ },
+ "echoes-tomorrow-fractured": {
+  "from": "echoes-tomorrow",
+  "line": "Call it déjà vu, call me ____",
+  "first": "i",
+  "size": 6,
+  "print": "2ea79a15abed270d5c4260bddfc4d9066bbc6cf734507bb3314d1eb86cfb30a7"
+ },
+ "static-gods": {
+  "from": "static-gods",
+  "line": "Calling my name through a dead ____",
+  "first": "s",
+  "size": 9,
+  "print": "4269772bc9d68f9f8450331185630843aa98f8c4ec6e3034f8e4f2211c3d92e9"
+ },
+ "dead-gods": {
+  "from": "static-gods",
+  "line": "You don't own me just because you're ____",
+  "first": "u",
+  "size": 6,
+  "print": "bbfcc54005b36411b7ea83411f48d22c1f8ab5c7e660bc7ed65c6fc182f9dbf0"
+ },
+ "zero-point": {
+  "from": "destiny-player-fractured-2",
+  "line": "I spent too long on ____",
+  "first": "a",
+  "size": 9,
+  "print": "1cf7f7f0528b6e29b7a654c03e5ef79cc4db7ae8e1eaa0af94733b267ed2c2da"
+ },
+ "ghost-frequency": {
+  "from": "ghost-frequency",
+  "line": "Every answer makes the question ____",
+  "first": "c",
+  "size": 7,
+  "print": "2f097a6b96461d8ce2714de471fb7d38eeaa1d21043894a53a571568830aa378"
+ },
+ "observer": {
+  "from": "quantum-whispers",
+  "line": "Fade before they can ____",
+  "first": "t",
+  "size": 9,
+  "print": "b5765e2ff2107d91044abc5ee409751c42f6a4a1b941ada458097095170b9ea0"
+ },
+ "observed": {
+  "from": "observer",
+  "line": "I was here before you ____",
+  "first": "n",
+  "size": 7,
+  "print": "447ea3da0fb94ea9185b8506b3e01c7cc9cb115b93283ffef6329d83574ddb85"
+ },
+ "event-horizon": {
+  "from": "event-horizon",
+  "line": "Every second stretching toward ____",
+  "first": "d",
+  "size": 8,
+  "print": "ec64322087a662fa6558acbae46f5af725900e219a3b07a6162f10bbdd08434d"
+ },
+ "false-dawn": {
+  "from": "descent-protocol",
+  "line": "Two hearts beating out of ____",
+  "first": "j",
+  "size": 5,
+  "print": "5f23c799f394519acb6147b214c7469e7c6659f7e189fff173443a54233b5fd2"
+ },
+ "quantum-heart": {
+  "from": "quantum-heart",
+  "line": "Why do I feel their ____",
+  "first": "h",
+  "size": 10,
+  "print": "bedc56821045696aa3fc2b07eec23084fd7f43f64255cfd8c5d9995c9b7980a1"
+ },
+ "ghost-heart": {
+  "from": "quantum-heart",
+  "line": "What if consciousness is ____",
+  "first": "w",
+  "size": 5,
+  "print": "25f1abcee152a9d2a353e4b9f91d2c71001022303773043dc02e74b3a9386edc"
+ },
+ "reality-bends": {
+  "from": "milenko",
+  "line": "One's a king, one's a corpse, one's a ____",
+  "first": "c",
+  "size": 8,
+  "print": "5fca01538571222234eb961d57498a4e8f040c17cc4903b3a0390600674e2f96"
+ },
+ "reality-breaks": {
+  "from": "reality-bends",
+  "line": "Present is the only place the signal ____",
+  "first": "l",
+  "size": 5,
+  "print": "fceb1db2f29335351ea430bbce158fa66c9f76bc6c2ccf0865cfaefec0aa4d77"
+ },
+ "ascension-protocol": {
+  "from": "ascension-protocol",
+  "line": "Let the old reality ____!",
+  "first": "o",
+  "size": 8,
+  "print": "8b45772ab80d8d17d254f95009a78bed9ad172457cc863d7dff889ef0624724c"
+ },
+ "descent-protocol": {
+  "from": "ascension-protocol",
+  "line": "I can feel the whole horizon folding ____",
+  "first": "i",
+  "size": 6,
+  "print": "0d197681401eaa2d428256445ce4d5419a39aed554db3295795abcab91cfbbc9"
+ },
+ "last-parallax": {
+  "from": "last-parallax",
+  "line": "But something inside wouldn't let me ____",
+  "first": "s",
+  "size": 6,
+  "print": "2709d0e773d84379c0395c1d8f6a4c68272e8777b4d5fe90b281a6f59eb50dda"
+ },
+ "loop": {
+  "from": "parallel-self",
+  "line": "I thought I was watching another life ____",
+  "first": "u",
+  "size": 6,
+  "print": "649219382c2ebad9b079b5c59c092234a86d7dd55106f1dc93f650d6e50e8a30"
+ },
+ "fracture-theory": {
+  "from": "zero-point",
+  "line": "Lives I never lived still leave a ____",
+  "first": "t",
+  "size": 5,
+  "print": "be955461033c7dc41052d1b169000dce8c3d8db5eb0d7d28d2d0fc5f71dd08be"
+ },
+ "parallel-self": {
+  "from": "event-horizon",
+  "line": "I've felt these moments before they ____",
+  "first": "a",
+  "size": 6,
+  "print": "10cac82a5492623f5dd4989d864f93163934f176b0dc169d260ab3ad56c0baab"
+ },
+ "hostages": {
+  "from": "false-dawn",
+  "line": "The sky is burning ____!",
+  "first": "b",
+  "size": 11,
+  "print": "b8b64b0f8535317019bafc4a228139dc797eb4f0a03b4ed3fb465130f94619c3"
+ },
+ "first-signal": {
+  "from": "last-parallax",
+  "line": "It was every decision I finally ____",
+  "first": "e",
+  "size": 8,
+  "print": "f13f511fb36f2b4bad1e2a21750796cf816237058c22e5ef20b6ea1b9621162e"
+ },
+ "second-heartbeat": {
+  "from": "loop",
+  "line": "\"You weren't listening to the ____",
+  "first": "a",
+  "size": 5,
+  "print": "bf772e2319e0a09cd4473fa9f9b600a0cd30fa4ebc1dbca39e3a426a7e97cb4d"
+ },
+ "gates-open": {
+  "from": "gates-open",
+  "line": "Got a dead-eyed jester ____",
+  "first": "w",
+  "size": 6,
+  "print": "033dd22fd1f4d597d56b0797df581f4e6d0fadc21c2ced6f3cb96f3831e17912"
+ },
+ "carnival-fractures": {
+  "from": "observed",
+  "line": "Every door you opened, every road ____",
+  "first": "d",
+  "size": 8,
+  "print": "5c53e98cae8f44848caa602f9a84c88b4d4980d5d4c90e442e15d90e13dced9b"
+ },
+ "riddle-dead": {
+  "from": "fractured-timeline",
+  "line": "Time don’t move, it just ____",
+  "first": "p",
+  "size": 8,
+  "print": "710561e25110eadd9af60f03a2e73aea212ea46ba9b8fd301b28708787ee127b"
+ },
+ "laughing-static": {
+  "from": "laughing-static",
+  "line": "Six for the one nobody ____!",
+  "first": "s",
+  "size": 5,
+  "print": "e250124b85275f549915949f9af4f719152c5fe470ab4b63206555c7f6308be7"
+ },
+ "cotton-candy": {
+  "from": "observer",
+  "line": "Words on the radio answer ____",
+  "first": "i",
+  "size": 7,
+  "print": "a4557c124e95c0d00b1da8d4770b1cb6ba86460257d7739b53ac2eee254b0760"
+ },
+ "midnight-massacre": {
+  "from": "hostages",
+  "line": "They gave you choices painted different ____",
+  "first": "s",
+  "size": 6,
+  "print": "80c9e40d030cd9ccefa992310c5130c990a7930af572335c86904ea63b70bf84"
+ },
+ "last-laugh": {
+  "from": "last-laugh",
+  "line": "Ringmaster choking on his golden ____",
+  "first": "d",
+  "size": 6,
+  "print": "0fdf5705641b32e2dacf36e8bb588a9191376b4211a30823cd13dddb17f90f21"
+ },
+ "admit-one": {
+  "from": "quantum-heart",
+  "line": "What if every separate ____",
+  "first": "l",
+  "size": 8,
+  "print": "d8e03316b2d958811939f368cd6fc47a0b8c0180e340cd46eb0e7c549e24cf62"
+ },
+ "false-reality": {
+  "from": "veil-echoes",
+  "line": "A ghostly waltz in fading ____",
+  "first": "p",
+  "size": 5,
+  "print": "c7c55453d72505a36d4c38c82729f7cd181f0cd00b907d0ade10d85ad523408d"
+ },
+ "false-reality-fractured": {
+  "from": "ghost-heart",
+  "line": "Found a missing piece where the timelines ____",
+  "first": "r",
+  "size": 6,
+  "print": "7e6ce25dda0182b4fa6d5391de541ebb8f37ecb73bc8c14ae38a7b0b9fa6a4fc"
+ },
+ "timeline-remembers": {
+  "from": "timeline-remembers",
+  "line": "every step toward that illusion pulled me further from my ____",
+  "first": "r",
+  "size": 5,
+  "print": "3d6a7e36916432393b3f32e5338472b10cd2509b65cc9462923b7d1ba27e9299"
+ },
+ "timeline-remembers-fractured": {
+  "from": "timeline-remembers",
+  "line": "but something underneath the static kept ____:",
+  "first": "r",
+  "size": 9,
+  "print": "1bb3925b80a38794967f1afabbb4d984f748a2907bd697421122b0751a0eb971"
+ },
+ "destiny": {
+  "from": "destiny",
+  "line": "Reality bends to my own ____",
+  "first": "f",
+  "size": 6,
+  "print": "3cf2ba145492880b9476baf23ed10da42a1f72ad12456327d5319f3dfe9acee5"
+ },
+ "destiny-player": {
+  "from": "clown",
+  "line": "Every joke that I buried came back ____",
+  "first": "u",
+  "size": 6,
+  "print": "6dc6d0b96be9ee56ef6f3c263959e8057af4c47dc985bf915d686ed406b52e19"
+ },
+ "destiny-player-fractured": {
+  "from": "echo-chamber",
+  "line": "Passing one message through infinite ____",
+  "first": "h",
+  "size": 5,
+  "print": "02ced35d3e63666e52e8d93af74c5ba1db8a45b27e04c6edb13c34a7502bfca5"
+ },
+ "destiny-player-fractured-2": {
+  "from": "electric-reverie",
+  "line": "The wind it sings in backward ____",
+  "first": "s",
+  "size": 6,
+  "print": "d2091046637455fe498168b9b0f6926a76fc14d7d89a80cfe9b6c2c6bb9365f8"
+ },
+ "destiny-player-fractured-3": {
+  "from": "observers-laugh",
+  "line": "You can nail my shadow to the ____",
+  "first": "a",
+  "size": 9,
+  "print": "f0ca5ae43d9c4ef4bc5279d0e2f18c2c9a74e7ad47be453160740413095676ff"
+ },
+ "player-one": {
+  "from": "infinite",
+  "line": "But the lines turned into ____",
+  "first": "s",
+  "size": 6,
+  "print": "40689fdaabc2b435de83db6ee722c473823f9ecb6d8f25b56e5e9d5af3b6aaa2"
+ },
+ "carnival-awakens": {
+  "from": "carnival-awakens",
+  "line": "Hear the dead start dancing to a broken ____",
+  "first": "c",
+  "size": 7,
+  "print": "6b404f1876fd6f28652f88e008322ca7a87835532265c24057515c3d98506be0"
+ },
+ "living-paradox": {
+  "from": "wake-up",
+  "line": "Static in my head like a signal got ____",
+  "first": "h",
+  "size": 8,
+  "print": "e6f7989fb9442f57cdfcb9bac4641cb2faa20d82c52b2846b46303bb2d1b998f"
+ },
+ "whisper": {
+  "from": "whisper",
+  "line": "I HEARD THE WHISPER, and everything ____",
+  "first": "b",
+  "size": 5,
+  "print": "68c83e2d010799dc27afa85d2f5f37257ad2ad485649fec7800d0656a0c502ab"
+ },
+ "signal": {
+  "from": "feels-home-fractured",
+  "line": "Like every wrong turn that I ____",
+  "first": "c",
+  "size": 6,
+  "print": "3ee475f86078e14f450a3b6332030c29bc7e7f32b9b2a6e01ddd1ab6d94664fa"
+ },
+ "beyond-infinity": {
+  "from": "unknown-fractured",
+  "line": "Through the victories, the losses, and the growing ____",
+  "first": "p",
+  "size": 5,
+  "print": "f3b61f442794b39460e89de65552f3e067e31e8eb3901122b9aa163e5ef79cff"
+ },
+ "unknown": {
+  "from": "unknown",
+  "line": "Every road's a question, every answer ____",
+  "first": "u",
+  "size": 7,
+  "print": "6e5dff73ea68ce3f0cb3dd3fd3b6f6e3f2916b63ca596c5202bdc3d6d52a8db5"
+ },
+ "unknown-fractured": {
+  "from": "riddle-dead",
+  "line": "Stumbled through the graveyard, saw a clown with a ____",
+  "first": "s",
+  "size": 5,
+  "print": "6e4ef318a91e596a000fe7c8a84f5c28a4a43aecde3cee6720ac7b6bf9836ba7"
+ },
+ "reality-isnt-fixed": {
+  "from": "reality-isnt-fixed",
+  "line": "Even truth gets edited in ____",
+  "first": "p",
+  "size": 5,
+  "print": "37acd3a19d79e587b6e97d1dd40e67078708e3f72b0da9a7d363bd91f4381933"
+ },
+ "tunnel-vision": {
+  "from": "timeline-remembers",
+  "line": "but the path beneath the fracture has been calling all ____",
+  "first": "a",
+  "size": 5,
+  "print": "5947cc23df230279a1492df296210a2895284a85d1b8eb3dce6eac675f0cea02"
+ },
+ "red-pill": {
+  "from": "red-pill",
+  "line": "Facts get cropped for the ____",
+  "first": "d",
+  "size": 8,
+  "print": "a1de9d9bc343600334ba7779bf8e069ed913a31a4445292e8133c50bb9a78bc0"
+ },
+ "wake-up": {
+  "from": "destiny",
+  "line": "I'm player number one holding ____",
+  "first": "t",
+  "size": 5,
+  "print": "8a8dfe01ca5522de8ab2f536b284e1359b39425b14f94339b530b2aedf996cf7"
+ },
+ "keep-moving": {
+  "from": "keep-moving",
+  "line": "Friends don’t see it, they don’t feel the ____",
+  "first": "s",
+  "size": 6,
+  "print": "2e3946357375a52acd189dbfff067f95241dd6716659584a2c446cbc3bd5da84"
+ },
+ "unbreakable": {
+  "from": "false-reality",
+  "line": "I found my own pulse underneath the ____",
+  "first": "d",
+  "size": 6,
+  "print": "be2602d8c5e061c4e7612f4df7afccc843ddd570cc268968af8d86b8a2879978"
+ },
+ "group-7": {
+  "from": "group-7",
+  "line": "Fast life, fake highs, everybody chasing ____",
+  "first": "s",
+  "size": 5,
+  "print": "a6abe98a96d7c3759a52d235832240cf4d684ea8ec05418a4aeeacad7923f101"
+ },
+ "gravity": {
+  "from": "neon-alchemy",
+  "line": "The mirror cracks but won't ____",
+  "first": "r",
+  "size": 7,
+  "print": "89149bbb8aeafa2039e6d0ecf495e43edcb0417ed08e45495f8ea2f33c9c5d64"
+ },
+ "fractured-timeline": {
+  "from": "fractured-timeline",
+  "line": "I talk to echoes in parallel ____",
+  "first": "l",
+  "size": 5,
+  "print": "b8419a1b8daca5760c7b49d5d7ffd676597fb10666d006190fb205b7d0d7fb41"
+ },
+ "fractured-timeline-fractured": {
+  "from": "fractured-timeline",
+  "line": "Like I broke something it can’t ____",
+  "first": "p",
+  "size": 5,
+  "print": "d00a71cc1f59f12fc2e2a12c2b9e6a0653a4b827fef668c008b2953675d055ff"
+ },
+ "neon-souls": {
+  "from": "neon-souls",
+  "line": "Glowing loud where the lost are ____",
+  "first": "t",
+  "size": 6,
+  "print": "6789fcfb3c522ad4b2624aa61b13aeb2e404016175b6e83f3669924029bc9a40"
+ },
+ "beyond-veil": {
+  "from": "reality-bends",
+  "line": "No prophecy owns me, no pattern ____",
+  "first": "c",
+  "size": 8,
+  "print": "b62b15d8cb0b58e0e5985c6a6fd269809d3e84aac53bd57e3da242f0fdb42597"
+ },
+ "singularity": {
+  "from": "singularity",
+  "line": "I see my face in a thousand ____",
+  "first": "s",
+  "size": 7,
+  "print": "f697e66d373b54000b871988c62a721609428aff17a50dabacf88c5602c02302"
+ },
+ "infinite": {
+  "from": "parallax",
+  "line": "Memories arrive that I never ____",
+  "first": "b",
+  "size": 8,
+  "print": "7b1dfabadd2f17153c112acb5a0b943a2542197c4256f67cdd7cc63be65b80cf"
+ },
+ "electric-reverie": {
+  "from": "electric-reverie",
+  "line": "Lightning tongues and fractured ____",
+  "first": "t",
+  "size": 5,
+  "print": "137786aa893f411a6c9a7f510af18065d6d718e651483633a5948ed8b0f4f06a"
+ },
+ "neon-alchemy": {
+  "from": "singularity",
+  "line": "Now I exist in layered ____",
+  "first": "s",
+  "size": 6,
+  "print": "3c8524ee3196829c85918f46f2af94f45edfbe5e7cff901bde7b5b901cd4cd3f"
+ },
+ "quantum-whispers": {
+  "from": "quantum-whispers",
+  "line": "We are the echoes of ____",
+  "first": "c",
+  "size": 8,
+  "print": "145d5dfb5fc3eff85d6c2fe2dcbb3a8b92d39613a0e0e8f8aba4b7579d52f26f"
+ },
+ "fractal-mirage": {
+  "from": "group-7",
+  "line": "Funny how a number became a ____",
+  "first": "r",
+  "size": 10,
+  "print": "3e30bd690d4efe407345eb4c7cf11f94d76cf5d8c6ae1aaca3645b61e123a085"
+ },
+ "celestial-echo": {
+  "from": "celestial-echo",
+  "line": "The echoes coil like silver ____",
+  "first": "v",
+  "size": 5,
+  "print": "b6c8fb8f3b7e482aaa6c63f2642a96950ff849766ec3fcaf767603599e766a81"
+ },
+ "astral-crucible": {
+  "from": "beyond-veil",
+  "line": "Just echoes of a life I can’t ____",
+  "first": "r",
+  "size": 7,
+  "print": "efda7d328848a3261b186b4b5635563088796df43deef27f78377fdaba3877ff"
+ },
+ "veil-echoes": {
+  "from": "veil-echoes",
+  "line": "Dust of dreams in the ____",
+  "first": "u",
+  "size": 8,
+  "print": "c90824c1e9657ff9bd8f133573e7a7e173fe7ec87a5b57ebd6300ec9f76a0f4c"
+ },
+ "chrome-serpent": {
+  "from": "static-gods",
+  "line": "Teach us to scream while the signal ____",
+  "first": "d",
+  "size": 7,
+  "print": "975fa0160045e97fa2c552c90eed45a0b4a942887323a8e61245be4d37235774"
+ },
+ "hologram-heart": {
+  "from": "hologram-heart",
+  "line": "I hear your name in the hum of broken ____",
+  "first": "p",
+  "size": 6,
+  "print": "432c73949f4c53535685e778e39af1b70bda996ea38af2653e70f63b13f1ad08"
+ },
+ "infinite-dawn": {
+  "from": "dead-gods",
+  "line": "I didn't murder what you ____",
+  "first": "w",
+  "size": 10,
+  "print": "dffe1555efac77c4721bbc62c393454575c7003f35f7f71c7169fdcb6bbf7b57"
+ },
+ "echo-chamber": {
+  "from": "ghost-frequency",
+  "line": "Said, \"Don't trust what the mirror ____,\"",
+  "first": "s",
+  "size": 5,
+  "print": "256eb976bff0c5a47868389f220d0a32824bb275c49c18b68817223e8642835c"
+ },
+ "fragmented-reality": {
+  "from": "fragmented-reality",
+  "line": "If every choice becomes another world ____...",
+  "first": "e",
+  "size": 9,
+  "print": "ef017b8220d06eb3b80318e7d0c440442eb67e32e913a4238cb6fdf18990a775"
+ },
+ "fragmented-reality-fractured": {
+  "from": "false-reality-fractured",
+  "line": "So they gave me a ____",
+  "first": "d",
+  "size": 11,
+  "print": "9040f6bbab53b485dc56fae0f4189aae1a78319e2fdd472e826b48bd0787f6e4"
+ },
+ "remembers-me": {
+  "from": "remembers-me",
+  "line": "Maybe I'm the reason the timelines keep ____",
+  "first": "s",
+  "size": 9,
+  "print": "2055d18c9852c6d4e3ecc2399923a43200c284e67b5ecd997422a0c1495246d9"
+ },
+ "remembers-me-fractured": {
+  "from": "gates-open",
+  "line": "Cotton candy tastes like a chemical ____",
+  "first": "s",
+  "size": 5,
+  "print": "9772a8d6ffc0bc8f57fe0def1486836dbe52d9cc27eaa0bff2ee4812e7f25179"
+ },
+ "half-halo": {
+  "from": "half-halo",
+  "line": "I pointed at darkness and called it the ____",
+  "first": "t",
+  "size": 6,
+  "print": "4cc88f946bb4a9625736f1eb8bedd1df9a9af14d79fd13d8b130a3b87b60a809"
+ },
+ "the-angle": {
+  "from": "astral-crucible",
+  "line": "Furnace eyes see through the ____",
+  "first": "s",
+  "size": 5,
+  "print": "c4f0309de17d3a76aa3f104ad6ed444f85b6a32bbe5fecc5477a6b6bd4c5e117"
+ },
+ "the-angle-fractured": {
+  "from": "feels-home",
+  "line": "I've spent my life between the ____",
+  "first": "l",
+  "size": 5,
+  "print": "134481155edee836443cbb8e1d8b38e0658d87a281fe0113fff0d5ec4e3fe6c5"
+ },
+ "starforged": {
+  "from": "gravity",
+  "line": "Every day feels like a fight for ____",
+  "first": "e",
+  "size": 9,
+  "print": "1c2d58bf978b192020890ef66c308bc2e29ee206a87847aa7abda79a3196e86e"
+ },
+ "super-saiyan": {
+  "from": "super-saiyan",
+  "line": "That’s the sky pulling back before it ____",
+  "first": "s",
+  "size": 8,
+  "print": "c9a731ccfd3861da28aae74591886adff65a104ab2bc5f5ee717902c55f6f945"
+ },
+ "my-way": {
+  "from": "celestial-echo",
+  "line": "They write their names in liquid ____",
+  "first": "m",
+  "size": 7,
+  "print": "c98c06e65e34c22dbe320bd23049bf5f0a0ba9eb365c9934c97e41b9045379fc"
+ }
+}
