@@ -181,7 +181,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 ### The photo pages
 
-On this site she is Queen Maki, not King Maki. Kairo's call, December 28th, 2026. The credit on joint songs stays Reality Bends & Maki.
+On this site she is Queen Maki, not King Maki. Kairo's call, December 28th, 2026. The credit on joint songs stays Reality Bends & Maki. Her page with Kairo is real photos only, no cover art.
 
 The words and captions on `/photography`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †. Who is who, from Kairo: Miko is the brown tabby, Bella the gray calico with emerald eyes, Emiko the Shiba Inu, Nyx the gray and white cat, Azura the silver tabby.
 
