@@ -89,6 +89,9 @@ The pulse and the pixels, the ghost in the screen:
 I'm done being measured
 I'm breaking the frame
 
+[Whisper:]
+"Jeff..."
+
 How do you know me?
 
 [Whisper:]
