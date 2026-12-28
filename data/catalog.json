@@ -6,6 +6,246 @@
  },
  "worlds": [
   {
+   "title": "Luminous Paradox",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV",
+   "apple": "https://music.apple.com/us/album/luminous-paradox/1874468292",
+   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
+   "preview": "https://p.scdn.co/mp3-preview/aabe5baaad2d5be4b834d2d44aa61ff51372b929",
+   "id": "luminous-paradox",
+   "shop": "https://n8iw-i8fccq-75.myshopify.com/collections/cosmic-collection",
+   "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-luminous-paradox-cd",
+   "era": "#32EBD0",
+   "saga": "",
+   "tagline": "Somewhere between a neon dream and a digital heartbeat, something begins to feel human.",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Electric Reverie"
+    },
+    {
+     "n": 2,
+     "title": "Neon Alchemy"
+    },
+    {
+     "n": 3,
+     "title": "Quantum Whispers"
+    },
+    {
+     "n": 4,
+     "title": "Fractal Mirage"
+    },
+    {
+     "n": 5,
+     "title": "Celestial Echo"
+    },
+    {
+     "n": 6,
+     "title": "Astral Crucible"
+    },
+    {
+     "n": 7,
+     "title": "Veil of Echoes"
+    },
+    {
+     "n": 8,
+     "title": "Chrome Serpent"
+    },
+    {
+     "n": 9,
+     "title": "Hologram Heart"
+    },
+    {
+     "n": 10,
+     "title": "Infinite Dawn",
+     "preview": "https://p.scdn.co/mp3-preview/30c89865b15e26363a40af01eca038adf0576c5f"
+    }
+   ]
+  },
+  {
+   "title": "Unknown",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
+   "apple": "https://music.apple.com/us/album/unknown/6795056327",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
+   "preview": "https://p.scdn.co/mp3-preview/d90b03ecdcbb3a90178af3b4465fd192653a84c9",
+   "id": "unknown",
+   "shop": "https://n8iw-i8fccq-75.myshopify.com/collections/cosmic-collection",
+   "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-unknown-cd",
+   "era": "#FF65B8",
+   "saga": "",
+   "tagline": "Question the rules. Break the pattern. Discover who you are beyond the identity you inherited.",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Unknown",
+     "twin": "Unknown (Fractured Version)"
+    },
+    {
+     "n": 2,
+     "title": "Unknown (Fractured Version)",
+     "twin": "Unknown",
+     "fractured": true
+    },
+    {
+     "n": 3,
+     "title": "Reality Isn't Fixed"
+    },
+    {
+     "n": 4,
+     "title": "Tunnel Vision"
+    },
+    {
+     "n": 5,
+     "title": "Red Pill"
+    },
+    {
+     "n": 6,
+     "title": "Wake Up"
+    },
+    {
+     "n": 7,
+     "title": "Keep Moving"
+    },
+    {
+     "n": 8,
+     "title": "Unbreakable"
+    },
+    {
+     "n": 9,
+     "title": "Group 7"
+    },
+    {
+     "n": 10,
+     "title": "Gravity"
+    },
+    {
+     "n": 11,
+     "title": "Fractured Timeline",
+     "twin": "Fractured Timeline (Fractured Version)"
+    },
+    {
+     "n": 12,
+     "title": "Fractured Timeline (Fractured Version)",
+     "twin": "Fractured Timeline",
+     "fractured": true
+    },
+    {
+     "n": 13,
+     "title": "Neon Souls"
+    },
+    {
+     "n": 14,
+     "title": "Beyond the Veil"
+    },
+    {
+     "n": 15,
+     "title": "Singularity"
+    },
+    {
+     "n": 16,
+     "title": "Infinite"
+    }
+   ]
+  },
+  {
+   "title": "Resonance Saga",
+   "type": "Album",
+   "spotify": "https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90",
+   "apple": "https://music.apple.com/us/album/resonance-saga/6815017859",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02f1f6083957f9b5fa3694e0ff",
+   "preview": "https://p.scdn.co/mp3-preview/09242aa43c5e87381ef4dd83a5cda6899b3c4f48",
+   "id": "resonance",
+   "shop": "https://n8iw-i8fccq-75.myshopify.com/collections/resonance",
+   "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-resonance-saga-cd",
+   "era": "#F5BE61",
+   "saga": "",
+   "tagline": "Follow the heartbeat under the static.",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "The Fracture That Feels Like Home",
+     "twin": "The Fracture That Feels Like Home (Fractured)"
+    },
+    {
+     "n": 2,
+     "title": "False Reality",
+     "twin": "False Reality (Fractured)"
+    },
+    {
+     "n": 3,
+     "title": "The Timeline Remembers",
+     "twin": "The Timeline Remembers (Fractured)"
+    },
+    {
+     "n": 4,
+     "title": "The Fracture That Feels Like Home (Fractured)",
+     "twin": "The Fracture That Feels Like Home"
+    },
+    {
+     "n": 5,
+     "title": "False Reality (Fractured)",
+     "twin": "False Reality"
+    },
+    {
+     "n": 6,
+     "title": "The Timeline Remembers (Fractured)",
+     "twin": "The Timeline Remembers"
+    },
+    {
+     "n": 7,
+     "title": "The Fracture That Feels Like Home 0"
+    }
+   ]
+  },
+  {
+   "title": "Fractured Destinies",
+   "type": "EP",
+   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
+   "apple": "https://music.apple.com/us/album/fractured-destinies-ep/6835358816",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
+   "preview": "https://p.scdn.co/mp3-preview/9014dc9c2b4c54e0ae7e6ad58250c3fbe4b5c0d3",
+   "id": "fractured-destinies",
+   "shop": "https://n8iw-i8fccq-75.myshopify.com/collections/player-one",
+   "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-fractured-destinies-cd",
+   "era": "#36F5FF",
+   "saga": "",
+   "tagline": "Every choice leaves another me behind.",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Destiny"
+    },
+    {
+     "n": 2,
+     "title": "Destiny Player 1",
+     "twin": "Destiny Player 1 (Fractured)"
+    },
+    {
+     "n": 3,
+     "title": "Destiny Player 1 (Fractured)",
+     "fractured": true,
+     "twin": "Destiny Player 1"
+    },
+    {
+     "n": 4,
+     "title": "Destiny Player 1 (Fractured 2)",
+     "versionOf": "Destiny Player 1",
+     "fractured": true
+    },
+    {
+     "n": 5,
+     "title": "Destiny Player 1 (Fractured 3)",
+     "versionOf": "Destiny Player 1",
+     "fractured": true
+    },
+    {
+     "n": 6,
+     "title": "Player One: Beyond the Grid"
+    }
+   ]
+  },
+  {
    "title": "Parallax",
    "type": "Album",
    "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
@@ -247,246 +487,6 @@
     {
      "n": 14,
      "title": "Admit One: Eternity"
-    }
-   ]
-  },
-  {
-   "title": "Resonance Saga",
-   "type": "Album",
-   "spotify": "https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90",
-   "apple": "https://music.apple.com/us/album/resonance-saga/6815017859",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02f1f6083957f9b5fa3694e0ff",
-   "preview": "https://p.scdn.co/mp3-preview/09242aa43c5e87381ef4dd83a5cda6899b3c4f48",
-   "id": "resonance",
-   "shop": "https://n8iw-i8fccq-75.myshopify.com/collections/resonance",
-   "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-resonance-saga-cd",
-   "era": "#F5BE61",
-   "saga": "",
-   "tagline": "Follow the heartbeat under the static.",
-   "tracks": [
-    {
-     "n": 1,
-     "title": "The Fracture That Feels Like Home",
-     "twin": "The Fracture That Feels Like Home (Fractured)"
-    },
-    {
-     "n": 2,
-     "title": "False Reality",
-     "twin": "False Reality (Fractured)"
-    },
-    {
-     "n": 3,
-     "title": "The Timeline Remembers",
-     "twin": "The Timeline Remembers (Fractured)"
-    },
-    {
-     "n": 4,
-     "title": "The Fracture That Feels Like Home (Fractured)",
-     "twin": "The Fracture That Feels Like Home"
-    },
-    {
-     "n": 5,
-     "title": "False Reality (Fractured)",
-     "twin": "False Reality"
-    },
-    {
-     "n": 6,
-     "title": "The Timeline Remembers (Fractured)",
-     "twin": "The Timeline Remembers"
-    },
-    {
-     "n": 7,
-     "title": "The Fracture That Feels Like Home 0"
-    }
-   ]
-  },
-  {
-   "title": "Unknown",
-   "type": "Album",
-   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
-   "apple": "https://music.apple.com/us/album/unknown/6795056327",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
-   "preview": "https://p.scdn.co/mp3-preview/d90b03ecdcbb3a90178af3b4465fd192653a84c9",
-   "id": "unknown",
-   "shop": "https://n8iw-i8fccq-75.myshopify.com/collections/cosmic-collection",
-   "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-unknown-cd",
-   "era": "#FF65B8",
-   "saga": "",
-   "tagline": "Question the rules. Break the pattern. Discover who you are beyond the identity you inherited.",
-   "tracks": [
-    {
-     "n": 1,
-     "title": "Unknown",
-     "twin": "Unknown (Fractured Version)"
-    },
-    {
-     "n": 2,
-     "title": "Unknown (Fractured Version)",
-     "twin": "Unknown",
-     "fractured": true
-    },
-    {
-     "n": 3,
-     "title": "Reality Isn't Fixed"
-    },
-    {
-     "n": 4,
-     "title": "Tunnel Vision"
-    },
-    {
-     "n": 5,
-     "title": "Red Pill"
-    },
-    {
-     "n": 6,
-     "title": "Wake Up"
-    },
-    {
-     "n": 7,
-     "title": "Keep Moving"
-    },
-    {
-     "n": 8,
-     "title": "Unbreakable"
-    },
-    {
-     "n": 9,
-     "title": "Group 7"
-    },
-    {
-     "n": 10,
-     "title": "Gravity"
-    },
-    {
-     "n": 11,
-     "title": "Fractured Timeline",
-     "twin": "Fractured Timeline (Fractured Version)"
-    },
-    {
-     "n": 12,
-     "title": "Fractured Timeline (Fractured Version)",
-     "twin": "Fractured Timeline",
-     "fractured": true
-    },
-    {
-     "n": 13,
-     "title": "Neon Souls"
-    },
-    {
-     "n": 14,
-     "title": "Beyond the Veil"
-    },
-    {
-     "n": 15,
-     "title": "Singularity"
-    },
-    {
-     "n": 16,
-     "title": "Infinite"
-    }
-   ]
-  },
-  {
-   "title": "Luminous Paradox",
-   "type": "Album",
-   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV",
-   "apple": "https://music.apple.com/us/album/luminous-paradox/1874468292",
-   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
-   "preview": "https://p.scdn.co/mp3-preview/aabe5baaad2d5be4b834d2d44aa61ff51372b929",
-   "id": "luminous-paradox",
-   "shop": "https://n8iw-i8fccq-75.myshopify.com/collections/cosmic-collection",
-   "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-luminous-paradox-cd",
-   "era": "#32EBD0",
-   "saga": "",
-   "tagline": "Somewhere between a neon dream and a digital heartbeat, something begins to feel human.",
-   "tracks": [
-    {
-     "n": 1,
-     "title": "Electric Reverie"
-    },
-    {
-     "n": 2,
-     "title": "Neon Alchemy"
-    },
-    {
-     "n": 3,
-     "title": "Quantum Whispers"
-    },
-    {
-     "n": 4,
-     "title": "Fractal Mirage"
-    },
-    {
-     "n": 5,
-     "title": "Celestial Echo"
-    },
-    {
-     "n": 6,
-     "title": "Astral Crucible"
-    },
-    {
-     "n": 7,
-     "title": "Veil of Echoes"
-    },
-    {
-     "n": 8,
-     "title": "Chrome Serpent"
-    },
-    {
-     "n": 9,
-     "title": "Hologram Heart"
-    },
-    {
-     "n": 10,
-     "title": "Infinite Dawn",
-     "preview": "https://p.scdn.co/mp3-preview/30c89865b15e26363a40af01eca038adf0576c5f"
-    }
-   ]
-  },
-  {
-   "title": "Fractured Destinies",
-   "type": "EP",
-   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
-   "apple": "https://music.apple.com/us/album/fractured-destinies-ep/6835358816",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
-   "preview": "https://p.scdn.co/mp3-preview/9014dc9c2b4c54e0ae7e6ad58250c3fbe4b5c0d3",
-   "id": "fractured-destinies",
-   "shop": "https://n8iw-i8fccq-75.myshopify.com/collections/player-one",
-   "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-fractured-destinies-cd",
-   "era": "#36F5FF",
-   "saga": "",
-   "tagline": "Every choice leaves another me behind.",
-   "tracks": [
-    {
-     "n": 1,
-     "title": "Destiny"
-    },
-    {
-     "n": 2,
-     "title": "Destiny Player 1",
-     "twin": "Destiny Player 1 (Fractured)"
-    },
-    {
-     "n": 3,
-     "title": "Destiny Player 1 (Fractured)",
-     "fractured": true,
-     "twin": "Destiny Player 1"
-    },
-    {
-     "n": 4,
-     "title": "Destiny Player 1 (Fractured 2)",
-     "versionOf": "Destiny Player 1",
-     "fractured": true
-    },
-    {
-     "n": 5,
-     "title": "Destiny Player 1 (Fractured 3)",
-     "versionOf": "Destiny Player 1",
-     "fractured": true
-    },
-    {
-     "n": 6,
-     "title": "Player One: Beyond the Grid"
     }
    ]
   }

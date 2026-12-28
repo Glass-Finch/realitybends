@@ -6,6 +6,45 @@ When the site moves to its own domain, the part after the slash stays the same.
 
 | Song | Link | Side |
 | --- | --- | --- |
+| Electric Reverie | realitybends.vercel.app/electric-reverie | A-side |
+| Neon Alchemy | realitybends.vercel.app/neon-alchemy | A-side |
+| Quantum Whispers | realitybends.vercel.app/quantum-whispers | A-side |
+| Fractal Mirage | realitybends.vercel.app/fractal-mirage | A-side |
+| Celestial Echo | realitybends.vercel.app/celestial-echo | A-side |
+| Astral Crucible | realitybends.vercel.app/astral-crucible | A-side |
+| Veil of Echoes | realitybends.vercel.app/veil-echoes | A-side |
+| Chrome Serpent | realitybends.vercel.app/chrome-serpent | A-side |
+| Hologram Heart | realitybends.vercel.app/hologram-heart | A-side |
+| Infinite Dawn | realitybends.vercel.app/infinite-dawn | A-side |
+| Unknown | realitybends.vercel.app/unknown | A-side |
+| Unknown (Fractured Version) | realitybends.vercel.app/unknown-fractured | Fractured |
+| Reality Isn't Fixed | realitybends.vercel.app/reality-isnt-fixed | A-side |
+| Tunnel Vision | realitybends.vercel.app/tunnel-vision | A-side |
+| Red Pill | realitybends.vercel.app/red-pill | A-side |
+| Wake Up | realitybends.vercel.app/wake-up | A-side |
+| Keep Moving | realitybends.vercel.app/keep-moving | A-side |
+| Unbreakable | realitybends.vercel.app/unbreakable | A-side |
+| Group 7 | realitybends.vercel.app/group-7 | A-side |
+| Gravity | realitybends.vercel.app/gravity | A-side |
+| Fractured Timeline | realitybends.vercel.app/fractured-timeline | A-side |
+| Fractured Timeline (Fractured Version) | realitybends.vercel.app/fractured-timeline-fractured | Fractured |
+| Neon Souls | realitybends.vercel.app/neon-souls | A-side |
+| Beyond the Veil | realitybends.vercel.app/beyond-veil | A-side |
+| Singularity | realitybends.vercel.app/singularity | A-side |
+| Infinite | realitybends.vercel.app/infinite | A-side |
+| The Fracture That Feels Like Home | realitybends.vercel.app/feels-home | A-side |
+| The Fracture That Feels Like Home (Fractured) | realitybends.vercel.app/feels-home-fractured | Fractured |
+| False Reality | realitybends.vercel.app/false-reality | A-side |
+| False Reality (Fractured) | realitybends.vercel.app/false-reality-fractured | Fractured |
+| The Timeline Remembers | realitybends.vercel.app/timeline-remembers | A-side |
+| The Timeline Remembers (Fractured) | realitybends.vercel.app/timeline-remembers-fractured | Fractured |
+| The Fracture That Feels Like Home 0 | realitybends.vercel.app/feels-home-0 | A-side |
+| Destiny | realitybends.vercel.app/destiny | A-side |
+| Destiny Player 1 | realitybends.vercel.app/destiny-player | A-side |
+| Destiny Player 1 (Fractured) | realitybends.vercel.app/destiny-player-fractured | Fractured |
+| Destiny Player 1 (Fractured 2) | realitybends.vercel.app/destiny-player-fractured-2 | Fractured |
+| Destiny Player 1 (Fractured 3) | realitybends.vercel.app/destiny-player-fractured-3 | Fractured |
+| Player One: Beyond the Grid | realitybends.vercel.app/player-one | A-side |
 | Parallax | realitybends.vercel.app/parallax | A-side |
 | Parallax (Fractured) | realitybends.vercel.app/parallax-fractured | Fractured |
 | Echoes of Tomorrow | realitybends.vercel.app/echoes-tomorrow | A-side |
@@ -48,45 +87,6 @@ When the site moves to its own domain, the part after the slash stays the same.
 | The Observer's Last Laugh | realitybends.vercel.app/observers-laugh | A-side |
 | The Last Laugh | realitybends.vercel.app/last-laugh | A-side |
 | Admit One: Eternity | realitybends.vercel.app/admit-one | A-side |
-| The Fracture That Feels Like Home | realitybends.vercel.app/feels-home | A-side |
-| The Fracture That Feels Like Home (Fractured) | realitybends.vercel.app/feels-home-fractured | Fractured |
-| False Reality | realitybends.vercel.app/false-reality | A-side |
-| False Reality (Fractured) | realitybends.vercel.app/false-reality-fractured | Fractured |
-| The Timeline Remembers | realitybends.vercel.app/timeline-remembers | A-side |
-| The Timeline Remembers (Fractured) | realitybends.vercel.app/timeline-remembers-fractured | Fractured |
-| The Fracture That Feels Like Home 0 | realitybends.vercel.app/feels-home-0 | A-side |
-| Unknown | realitybends.vercel.app/unknown | A-side |
-| Unknown (Fractured Version) | realitybends.vercel.app/unknown-fractured | Fractured |
-| Reality Isn't Fixed | realitybends.vercel.app/reality-isnt-fixed | A-side |
-| Tunnel Vision | realitybends.vercel.app/tunnel-vision | A-side |
-| Red Pill | realitybends.vercel.app/red-pill | A-side |
-| Wake Up | realitybends.vercel.app/wake-up | A-side |
-| Keep Moving | realitybends.vercel.app/keep-moving | A-side |
-| Unbreakable | realitybends.vercel.app/unbreakable | A-side |
-| Group 7 | realitybends.vercel.app/group-7 | A-side |
-| Gravity | realitybends.vercel.app/gravity | A-side |
-| Fractured Timeline | realitybends.vercel.app/fractured-timeline | A-side |
-| Fractured Timeline (Fractured Version) | realitybends.vercel.app/fractured-timeline-fractured | Fractured |
-| Neon Souls | realitybends.vercel.app/neon-souls | A-side |
-| Beyond the Veil | realitybends.vercel.app/beyond-veil | A-side |
-| Singularity | realitybends.vercel.app/singularity | A-side |
-| Infinite | realitybends.vercel.app/infinite | A-side |
-| Electric Reverie | realitybends.vercel.app/electric-reverie | A-side |
-| Neon Alchemy | realitybends.vercel.app/neon-alchemy | A-side |
-| Quantum Whispers | realitybends.vercel.app/quantum-whispers | A-side |
-| Fractal Mirage | realitybends.vercel.app/fractal-mirage | A-side |
-| Celestial Echo | realitybends.vercel.app/celestial-echo | A-side |
-| Astral Crucible | realitybends.vercel.app/astral-crucible | A-side |
-| Veil of Echoes | realitybends.vercel.app/veil-echoes | A-side |
-| Chrome Serpent | realitybends.vercel.app/chrome-serpent | A-side |
-| Hologram Heart | realitybends.vercel.app/hologram-heart | A-side |
-| Infinite Dawn | realitybends.vercel.app/infinite-dawn | A-side |
-| Destiny | realitybends.vercel.app/destiny | A-side |
-| Destiny Player 1 | realitybends.vercel.app/destiny-player | A-side |
-| Destiny Player 1 (Fractured) | realitybends.vercel.app/destiny-player-fractured | Fractured |
-| Destiny Player 1 (Fractured 2) | realitybends.vercel.app/destiny-player-fractured-2 | Fractured |
-| Destiny Player 1 (Fractured 3) | realitybends.vercel.app/destiny-player-fractured-3 | Fractured |
-| Player One: Beyond the Grid | realitybends.vercel.app/player-one | A-side |
 | I Found You in the Static | realitybends.vercel.app/static | A-side |
 | The Carnival Awakens | realitybends.vercel.app/carnival-awakens | A-side |
 | Living Paradox | realitybends.vercel.app/living-paradox | A-side |

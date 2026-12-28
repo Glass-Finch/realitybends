@@ -11,11 +11,79 @@ What is on the site, where it came from, and how to add to it. The site renders 
 - **Only what Spotify shows is shown as released.** Unknown and Luminous Paradox are on Kairo's Spotify and were added on his word on Saturday, December 26th, 2026. Songs that are only on YouTube are not worlds here; their public videos are in the Transmission Room.
 - **Parallax : Fractured** follows Spotify's order: Echo Chamber is track 5 and The Observed is track 6. The Observer (Fractured) was in an older list and is not on Spotify. Its link, `/observer-fractured`, opens The Observed.
 - **Ten singles are on Apple Music and not on Spotify.** Kairo asked for them on Monday, December 28th, 2026. Each song file was compared with Apple's clip by sound and length.
+- **The albums run in story order**, not release order: Luminous Paradox, Unknown, Resonance Saga, Fractured Destinies, Parallax (with Parallax : Fractured beside it), The Fractured Carnival. The order comes from the `worlds` list. The first one is open when the page loads. For a new album, ask Kairo where it falls. Kairo's ruling, Monday, December 28th, 2026.
 - **Joint songs** are credited to Reality Bends & Maki, written exactly that way (Kairo's ruling, Saturday, December 26th, 2026), and carry their full bracketed titles.
 
 ## Worlds
 
-The seven albums and EPs in World select, in page order.
+The seven albums and EPs in World select, in page order, which is story order.
+
+### Luminous Paradox
+
+Album, 10 tracks. Era color `#32EBD0`. *Somewhere between a neon dream and a digital heartbeat, something begins to feel human.*
+
+[Open in Spotify](https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV) / [Open in Apple Music](https://music.apple.com/us/album/luminous-paradox/1874468292)
+
+1. Electric Reverie
+2. Neon Alchemy
+3. Quantum Whispers
+4. Fractal Mirage
+5. Celestial Echo
+6. Astral Crucible
+7. Veil of Echoes
+8. Chrome Serpent
+9. Hologram Heart
+10. Infinite Dawn
+
+### Unknown
+
+Album, 16 tracks. Era color `#FF65B8`. *Question the rules. Break the pattern. Discover who you are beyond the identity you inherited.*
+
+[Open in Spotify](https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2) / [Open in Apple Music](https://music.apple.com/us/album/unknown/6795056327)
+
+1. Unknown (twin: Unknown (Fractured Version))
+2. Unknown (Fractured Version) (twin: Unknown)
+3. Reality Isn't Fixed
+4. Tunnel Vision
+5. Red Pill
+6. Wake Up
+7. Keep Moving
+8. Unbreakable
+9. Group 7
+10. Gravity
+11. Fractured Timeline (twin: Fractured Timeline (Fractured Version))
+12. Fractured Timeline (Fractured Version) (twin: Fractured Timeline)
+13. Neon Souls
+14. Beyond the Veil
+15. Singularity
+16. Infinite
+
+### Resonance Saga
+
+Album, 7 tracks. Era color `#F5BE61`.
+
+[Open in Spotify](https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90) / [Open in Apple Music](https://music.apple.com/us/album/resonance-saga/6815017859)
+
+1. The Fracture That Feels Like Home (twin: The Fracture That Feels Like Home (Fractured))
+2. False Reality (twin: False Reality (Fractured))
+3. The Timeline Remembers (twin: The Timeline Remembers (Fractured))
+4. The Fracture That Feels Like Home (Fractured) (twin: The Fracture That Feels Like Home)
+5. False Reality (Fractured) (twin: False Reality)
+6. The Timeline Remembers (Fractured) (twin: The Timeline Remembers)
+7. The Fracture That Feels Like Home 0
+
+### Fractured Destinies
+
+EP, 6 tracks. Era color `#36F5FF`.
+
+[Open in Spotify](https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U) / [Open in Apple Music](https://music.apple.com/us/album/fractured-destinies-ep/6835358816)
+
+1. Destiny
+2. Destiny Player 1 (twin: Destiny Player 1 (Fractured))
+3. Destiny Player 1 (Fractured) (twin: Destiny Player 1)
+4. Destiny Player 1 (Fractured 2) (version of: Destiny Player 1)
+5. Destiny Player 1 (Fractured 3) (version of: Destiny Player 1)
+6. Player One: Beyond the Grid
 
 ### Parallax
 
@@ -79,73 +147,6 @@ Album, 14 tracks. Era color `#AD50FF`. The Nightmare Saga, Chapter I.
 12. The Observer's Last Laugh
 13. The Last Laugh
 14. Admit One: Eternity
-
-### Resonance Saga
-
-Album, 7 tracks. Era color `#F5BE61`.
-
-[Open in Spotify](https://open.spotify.com/album/5lTum7XenL5Nz3yqlkSo90) / [Open in Apple Music](https://music.apple.com/us/album/resonance-saga/6815017859)
-
-1. The Fracture That Feels Like Home (twin: The Fracture That Feels Like Home (Fractured))
-2. False Reality (twin: False Reality (Fractured))
-3. The Timeline Remembers (twin: The Timeline Remembers (Fractured))
-4. The Fracture That Feels Like Home (Fractured) (twin: The Fracture That Feels Like Home)
-5. False Reality (Fractured) (twin: False Reality)
-6. The Timeline Remembers (Fractured) (twin: The Timeline Remembers)
-7. The Fracture That Feels Like Home 0
-
-### Unknown
-
-Album, 16 tracks. Era color `#FF65B8`. *Question the rules. Break the pattern. Discover who you are beyond the identity you inherited.*
-
-[Open in Spotify](https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2) / [Open in Apple Music](https://music.apple.com/us/album/unknown/6795056327)
-
-1. Unknown (twin: Unknown (Fractured Version))
-2. Unknown (Fractured Version) (twin: Unknown)
-3. Reality Isn't Fixed
-4. Tunnel Vision
-5. Red Pill
-6. Wake Up
-7. Keep Moving
-8. Unbreakable
-9. Group 7
-10. Gravity
-11. Fractured Timeline (twin: Fractured Timeline (Fractured Version))
-12. Fractured Timeline (Fractured Version) (twin: Fractured Timeline)
-13. Neon Souls
-14. Beyond the Veil
-15. Singularity
-16. Infinite
-
-### Luminous Paradox
-
-Album, 10 tracks. Era color `#32EBD0`. *Somewhere between a neon dream and a digital heartbeat, something begins to feel human.*
-
-[Open in Spotify](https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV) / [Open in Apple Music](https://music.apple.com/us/album/luminous-paradox/1874468292)
-
-1. Electric Reverie
-2. Neon Alchemy
-3. Quantum Whispers
-4. Fractal Mirage
-5. Celestial Echo
-6. Astral Crucible
-7. Veil of Echoes
-8. Chrome Serpent
-9. Hologram Heart
-10. Infinite Dawn
-
-### Fractured Destinies
-
-EP, 6 tracks. Era color `#36F5FF`.
-
-[Open in Spotify](https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U) / [Open in Apple Music](https://music.apple.com/us/album/fractured-destinies-ep/6835358816)
-
-1. Destiny
-2. Destiny Player 1 (twin: Destiny Player 1 (Fractured))
-3. Destiny Player 1 (Fractured) (twin: Destiny Player 1)
-4. Destiny Player 1 (Fractured 2) (version of: Destiny Player 1)
-5. Destiny Player 1 (Fractured 3) (version of: Destiny Player 1)
-6. Player One: Beyond the Grid
 
 ## Side quests
 
