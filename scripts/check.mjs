@@ -70,6 +70,7 @@ check('every picture on a photo page exists, is described and has a size', shown
 check('the home page and the sitemap lead to every photo page', galleries.every((g) => html.includes('href="/' + g.slug + '"') && read('sitemap.xml').includes('/' + g.slug + '</loc>')));
 check('a photo page never takes a song link', galleries.every((g) => !JSON.parse(read('data/links.json'))[g.slug]));
 check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && ['achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')].every((f) => read(f).includes('id="xp-lv"')));
+check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', 'achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')].every((f) => !/King Maki/i.test(read(f))));
 check('footer credits Glass Finch Studios and links to Maki', /Built by Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/"'));
 const art = readdirSync('img/art').filter((f) => f.endsWith('.webp'));
 const unusedArt = art.filter((f) => !html.includes('img/art/' + f));
