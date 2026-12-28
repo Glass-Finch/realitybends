@@ -27,7 +27,7 @@ Status is as of Saturday, December 26th, 2026. **Built** means it is on the live
 | **The Scroller** | A TikTok or a YouTube short | A phone, cell data, ten seconds |
 | **The Listener** | Spotify, already a fan of one album | A favorite saga and curiosity |
 | **The Carnival Kid** | Horrorcore circles, The Fractured Carnival | A taste for the dark and the funny |
-| **The Hotel Guest** | King Maki's site or Hotel Deadland | Knows Kairo as a character first |
+| **The Hotel Guest** | Queen Maki's site or Hotel Deadland | Knows Kairo as a character first |
 | **The Booker** | An email, a gala, a playlist pitch | A deadline and a need for facts |
 | **The Buyer** | A link in a bio | A wish to own the hoodie |
 | **The Explorer** | Anywhere, with time to poke at things | A habit of clicking what looks clickable |
@@ -39,7 +39,7 @@ Status is as of Saturday, December 26th, 2026. **Built** means it is on the live
 2. **Player One speaks.** He says who he is and offers four doors, so nobody has to hunt for a menu.
 3. **World select.** The albums, because a Listener came for one of them.
 3. **Side quests.** The singles, where most of the Glitch pairs live.
-4. **Co-op mode.** The hallway to King Maki's house.
+4. **Co-op mode.** The hallway to Queen Maki's house.
 5. **Journal.** The man, after you have heard him.
 6. **Inventory.** Things to own, after you care.
 7. **Join the party.** The ask comes last.

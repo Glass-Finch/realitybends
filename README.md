@@ -69,7 +69,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 
 | Project | What it does | Why it belongs here |
 | --- | --- | --- |
-| **[King Maki Lisk](https://github.com/makijurowski/KingMakiLisk)** | The hub. One page that links to everything and answers to nobody. | The front door of the house this room is in. Hotel Deadland lives there, and Player One is on its guest list. |
+| **[Queen Maki Lisk](https://github.com/makijurowski/KingMakiLisk)** | The hub. One page that links to everything and answers to nobody. | The front door of the house this room is in. Hotel Deadland lives there, and Player One is on its guest list. |
 | **[Deception Pass](https://github.com/Glass-Finch/DeceptionPass)** | A locked vault that lives only on your own phone. | Same rule, hardest case: nothing sits between a person and what is theirs. |
 | **[TransTrackr](https://github.com/Glass-Finch/transtrackr)** | A map of the state laws that decide whether trans people are safe where they stand. | Plain files, no tracking, honest about its own age. The same bones. |
 | **[Starwoven](https://github.com/Glass-Finch/starwoven-site)** | Five AI oracles answer one question and a sixth weaves the answers together. | The Cerebral Magic wing, where Kairo is a partner. |
@@ -119,7 +119,7 @@ The code is **MIT**. The music, the cover art, the photos and the writing belong
 
 **Kairo Sol** makes the music as Reality Bends, and inside it he is Player One. The words on the site are his.
 
-We are **Maki Lisk** (King Maki Lisk; on GitHub, makijurowski), a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual, the showrunner of Hotel Deadland, and the Architect in the Co-op panel. We design and direct everything in this repository.
+We are **Maki Lisk** (Queen Maki Lisk; on GitHub, makijurowski), a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual, the showrunner of Hotel Deadland, and the Architect in the Co-op panel. We design and direct everything in this repository.
 
 **Glass Finch Development Studios** is our studio: one founder, no investors, and the work of whole teams shipped by one person.  
 It makes proof that God exists and a way in for everyone, websites built around one person at a time, games, and tools for people who are being watched, controlled or erased.  

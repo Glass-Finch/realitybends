@@ -62,7 +62,7 @@ check('every image file exists', missing.length === 0, missing.join(', '));
 const photos = readdirSync('img/kairo').filter((f) => f.endsWith('.webp'));
 const unused = photos.filter((f) => !html.includes('img/kairo/' + f));
 check('every photo in img/kairo is on the page', unused.length === 0, unused.join(', '));
-// The photo pages: my photography, my pets, Kairo and King Maki.
+// The photo pages: my photography, my pets, Kairo and Queen Maki.
 const galleries = JSON.parse(read('data/galleries.json')), shown = galleries.flatMap((g) => g.photos);
 const onPages = ['img/photos/', 'img/pets/'].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.webp')).map((f) => d + f));
 check('every photo in img/photos and img/pets is on a photo page', onPages.every((f) => shown.some((x) => x.src === f)), onPages.filter((f) => !shown.some((x) => x.src === f)).join(', '));
@@ -231,7 +231,7 @@ check('The Observer and The Observed open each other', plist.some((s) => s.title
 check('a song page has a video box only when it has a video', pagesHtml.every(([, t]) => t.includes('id="video-h"') === /data-yt="[\w-]{11}"/.test(t)));
 for (const f of ['find', 'entrance']) check('js/' + f + '.js loads and has a setup', await import('../js/' + f + '.js').then((m) => typeof m.setup === 'function', () => false));
 const joint = [...made.list.map((s) => s.credit), ...vids.more.map((x) => x.credit)].filter(Boolean);
-check('joint work is credited Reality Bends & Maki, exactly', joint.length >= 5 && joint.every((x) => x === 'Reality Bends & Maki') && ![html, ...pagesHtml.map(([, t]) => t)].some((t) => /Reality Bends and (King )?Maki/.test(t)));
+check('joint work is credited Reality Bends & Maki, exactly', joint.length >= 5 && joint.every((x) => x === 'Reality Bends & Maki') && ![html, ...pagesHtml.map(([, t]) => t)].some((t) => /Reality Bends and ((King|Queen) )?Maki/.test(t)));
 const shop = [...html.matchAll(/href="(https:\/\/[^"]*myshopify\.com[^"]*)"/g)].map((m) => m[1]);
 const door = 'https://n8iw-i8fccq-75.myshopify.com/';
 check('the store opens from the title screen, the inventory, the links row and the footer, at one address', shop.filter((u) => u === door).length === 4 && shop.every((u) => u.startsWith(door)));

@@ -161,11 +161,11 @@ function shell(g, picture, inside) {
     '  <div class="vn small"><div class="vn-box">', '    <p class="vn-name">Player One</p>', ...g.lines.map((l) => '    <p class="vn-text">' + esc(l) + '</p>'), '  </div></div>',
     ...inside,
     '</main>', '<footer class="foot">', '  <div class="wrap">', '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
-    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">King Maki Lisk at maki-lisk.vercel.app</a>.</p>',
+    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">Queen Maki Lisk at maki-lisk.vercel.app</a>.</p>',
     '  </div>', '</footer>', '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
 }
 
-// The photo pages. One per entry in data/galleries.json: my photography, my pets, Kairo and King Maki.
+// The photo pages. One per entry in data/galleries.json: my photography, my pets, Kairo and Queen Maki.
 export const gallery = (g) => shell(g, g.photos[0], ['  <ul class="gallery">',
   ...g.photos.map((f, i) => '    <li><img src="/' + f.src + '" width="' + f.w + '" height="' + f.h + '"' + (i ? ' loading="lazy"' : '') + ' alt="' + esc(f.alt) + '"><span>' + esc(f.caption) + '</span></li>'),
   '  </ul>',
@@ -289,7 +289,7 @@ export function page(s, notes) {
   L.push('</main>',
     '<footer class="foot">', '  <div class="wrap">',
     '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
-    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">King Maki Lisk at maki-lisk.vercel.app</a>.</p>',
+    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">Queen Maki Lisk at maki-lisk.vercel.app</a>.</p>',
     '  </div>', '</footer>',
     '<script src="/js/song.js" defer></script>', '</body>', '</html>', '');
   return L.join('\n');

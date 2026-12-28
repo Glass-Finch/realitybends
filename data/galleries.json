@@ -219,11 +219,11 @@
  },
  {
   "slug": "kairo-and-maki",
-  "title": "Kairo and King Maki",
+  "title": "Kairo and Queen Maki",
   "label": "Co-op mode",
-  "description": "Kairo Sol and King Maki: photos of the two of us, and the art from the songs we made together.",
+  "description": "Kairo Sol and Queen Maki: photos of the two of us, and the art from the songs we made together.",
   "lines": [
-   "This is me and King Maki. We make songs together, we get dressed up, and we end up in strange vehicles."
+   "This is me and Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles."
   ],
   "photos": [
    {
@@ -231,21 +231,28 @@
     "w": 640,
     "h": 853,
     "caption": "Party formed",
-    "alt": "Kairo sticking his tongue out beside King Maki, who wears a crown, mirrored rainbow glasses and green hair."
+    "alt": "Kairo sticking his tongue out beside Queen Maki, who wears a crown, mirrored rainbow glasses and green hair."
+   },
+   {
+    "src": "img/photos/queen-maki.webp",
+    "w": 810,
+    "h": 1080,
+    "caption": "Queen Maki",
+    "alt": "Queen Maki in a jeweled crown, green hair, glitter and a gold wire face piece, wearing a red fur coat in front of a white tile wall."
    },
    {
     "src": "img/kairo/gala-booth.webp",
     "w": 640,
     "h": 800,
     "caption": "Fast travel unlocked",
-    "alt": "King Maki in a tiara and sequin jacket and Kairo in a paint-splash shirt, sitting inside a robotaxi photo booth at the GeekWire Gala 2026."
+    "alt": "Queen Maki in a tiara and sequin jacket and Kairo in a paint-splash shirt, sitting inside a robotaxi photo booth at the GeekWire Gala 2026."
    },
    {
     "src": "img/kairo/selfie-with-maki.webp",
     "w": 640,
     "h": 853,
     "caption": "Save point",
-    "alt": "A close selfie of King Maki and Kairo, both smiling."
+    "alt": "A close selfie of Queen Maki and Kairo, both smiling."
    },
    {
     "src": "img/art/elephant-poster.webp",
