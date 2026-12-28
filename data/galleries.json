@@ -111,11 +111,39 @@
     "alt": "Miko, a brown tabby cat with a black-tipped tail, lying in green grass and staring straight at the camera."
    },
    {
+    "src": "img/pets/bella-chair.webp",
+    "w": 1190,
+    "h": 669,
+    "caption": "Bella, objecting",
+    "alt": "Bella, a gray calico cat with emerald eyes, lying in a round gray chair with one paw raised and mouth open."
+   },
+   {
     "src": "img/pets/puppy-kitten.webp",
     "w": 1200,
     "h": 974,
-    "caption": "Boss fight, small arena",
-    "alt": "A Shiba puppy in a purple harness standing in a cat tree perch over a dark gray kitten."
+    "caption": "Emiko and Nyx, boss fight",
+    "alt": "Emiko, a Shiba Inu puppy in a purple harness, standing in a cat tree perch over Nyx, a dark gray kitten."
+   },
+   {
+    "src": "img/pets/azura-nap.webp",
+    "w": 900,
+    "h": 744,
+    "caption": "Azura, same dream",
+    "alt": "Azura, a silver tabby cat, curled up with eyes shut beside Kairo, who is lying down in a cap and a blue shirt with gold knotwork."
+   },
+   {
+    "src": "img/pets/nyx-ledge.webp",
+    "w": 1000,
+    "h": 780,
+    "caption": "Nyx, on the ledge",
+    "alt": "Nyx, a gray kitten with a white chest and white paws, standing along the back of a couch and looking over with wide eyes."
+   },
+   {
+    "src": "img/pets/emiko-nap.webp",
+    "w": 1000,
+    "h": 801,
+    "caption": "Emiko, out of battery",
+    "alt": "Emiko, a red Shiba Inu puppy, asleep on a pile of white and gray blankets."
    },
    {
     "src": "img/pets/miko-sink.webp",
@@ -125,11 +153,18 @@
     "alt": "Miko the tabby curled up in a yellow bathroom sink with both eyes shut and one paw over the edge."
    },
    {
+    "src": "img/pets/lap-nap.webp",
+    "w": 1200,
+    "h": 697,
+    "caption": "Bella says do not move",
+    "alt": "Bella, a gray calico cat, stretched out on a lap with eyes closed while a hand rests on the soft fur."
+   },
+   {
     "src": "img/pets/white-paws.webp",
     "w": 800,
     "h": 968,
-    "caption": "White gloves, tiny bell",
-    "alt": "A gray kitten with white paws and a gold bell on a blue collar, stretched across a lap."
+    "caption": "Nyx, white gloves, tiny bell",
+    "alt": "Nyx, a gray cat with white paws and a gold bell on a blue collar, stretched across a lap."
    },
    {
     "src": "img/pets/grey-selfie.webp",
@@ -142,15 +177,22 @@
     "src": "img/pets/tabby-watch.webp",
     "w": 800,
     "h": 682,
-    "caption": "On watch",
-    "alt": "A brown tabby cat with green eyes lying on a gray blanket, looking at something off to the side."
+    "caption": "Miko, on watch",
+    "alt": "Miko, a brown tabby cat with green eyes, lying on a gray blanket and looking at something off to the side."
    },
    {
-    "src": "img/pets/lap-nap.webp",
-    "w": 1200,
-    "h": 697,
-    "caption": "Do not move",
-    "alt": "A pale gray cat stretched out on a lap with eyes closed while a hand rests on its back."
+    "src": "img/pets/nyx-couch.webp",
+    "w": 900,
+    "h": 955,
+    "caption": "Nyx, unimpressed",
+    "alt": "Nyx, a gray cat with white paws, stretched out in a long curve on a gray couch with eyes half open."
+   },
+   {
+    "src": "img/kairo/log-puppy.webp",
+    "w": 640,
+    "h": 853,
+    "caption": "Emiko, companion acquired",
+    "alt": "Kairo sitting on a fallen log on a forest trail, laughing, with Emiko the Shiba Inu puppy asleep in his arms."
    },
    {
     "src": "img/pets/miko-hand.webp",
@@ -163,22 +205,15 @@
     "src": "img/pets/crossed-paws.webp",
     "w": 800,
     "h": 671,
-    "caption": "The interview",
-    "alt": "A brown tabby cat lying on a bed with front paws crossed, looking into the camera."
+    "caption": "Miko, the interview",
+    "alt": "Miko, a brown tabby cat, lying on a bed with front paws crossed, looking into the camera."
    },
    {
     "src": "img/pets/paws-on.webp",
     "w": 800,
     "h": 922,
-    "caption": "Paws on",
-    "alt": "Kairo in a cap and a blue shirt with gold knotwork, smiling while a cat rests both front paws on his chest."
-   },
-   {
-    "src": "img/kairo/log-puppy.webp",
-    "w": 640,
-    "h": 853,
-    "caption": "Companion acquired",
-    "alt": "Kairo sitting on a fallen log on a forest trail, laughing, with a Shiba puppy asleep in his arms."
+    "caption": "Azura, paws on",
+    "alt": "Kairo in a cap and a blue shirt with gold knotwork, smiling while Azura rests both striped front paws on his chest."
    }
   ]
  },
