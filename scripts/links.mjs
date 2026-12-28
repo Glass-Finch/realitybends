@@ -4,10 +4,11 @@ import { readFileSync } from 'node:fs';
 
 const c = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
 const rel = [...c.worlds, ...c.singles];
+// Releases that are not on Spotify keep their cover in img/covers and have no preview.
 const targets = rel.flatMap((r) => [
-  { what: 'cover', title: r.title, url: r.cover },
-  { what: 'preview', title: r.title, url: r.preview },
-  { what: 'spotify', title: r.title, url: r.spotify },
+  ...(r.spotify ? [{ what: 'cover', title: r.title, url: r.cover },
+    { what: 'preview', title: r.title, url: r.preview },
+    { what: 'spotify', title: r.title, url: r.spotify }] : []),
   ...(r.apple ? [{ what: 'apple', title: r.title, url: r.apple }] : [])
 ]);
 

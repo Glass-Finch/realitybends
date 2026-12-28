@@ -96,6 +96,16 @@ When the site moves to its own domain, the part after the slash stays the same.
 | The Signal | realitybends.vercel.app/signal | A-side |
 | Destiny Player 1 | realitybends.vercel.app/destiny-player-1 | A-side |
 | The Fracture That Feels Like Home 0 | realitybends.vercel.app/feels-home-0 | A-side |
+| Fragmented Reality | realitybends.vercel.app/fragmented-reality | A-side |
+| Fragmented Reality (Fractured Version) | realitybends.vercel.app/fragmented-reality-fractured | Fractured |
+| Which One Remembers Me | realitybends.vercel.app/remembers-me | A-side |
+| Which One Remembers Me (Fractured Version) | realitybends.vercel.app/remembers-me-fractured | Fractured |
+| Half Of The Halo | realitybends.vercel.app/half-halo | A-side |
+| The Angle | realitybends.vercel.app/the-angle | A-side |
+| The Angle (Fractured Version) | realitybends.vercel.app/the-angle-fractured | Fractured |
+| Starforged | realitybends.vercel.app/starforged | A-side |
+| Super Saiyan | realitybends.vercel.app/super-saiyan | A-side |
+| My Way | realitybends.vercel.app/my-way | A-side |
 
 ## The rules for a link
 

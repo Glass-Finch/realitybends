@@ -613,6 +613,76 @@
    "cover": "https://i.scdn.co/image/ab67616d00001e0294b7862227c2e2992d7c4de8",
    "preview": "https://p.scdn.co/mp3-preview/126f2fa78d3a586a8d9faff467580b0404a2042b",
    "id": "the-fracture-that-feels-like-home-0"
+  },
+  {
+   "title": "Fragmented Reality",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6811498719",
+   "cover": "/img/covers/fragmented-reality.webp",
+   "id": "fragmented-reality"
+  },
+  {
+   "title": "Fragmented Reality (Fractured Version)",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6811498573",
+   "cover": "/img/covers/fragmented-reality-fractured.webp",
+   "id": "fragmented-reality-fractured"
+  },
+  {
+   "title": "Which One Remembers Me",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6811470010",
+   "cover": "/img/covers/remembers-me.webp",
+   "id": "remembers-me"
+  },
+  {
+   "title": "Which One Remembers Me (Fractured Version)",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6811470316",
+   "cover": "/img/covers/remembers-me-fractured.webp",
+   "id": "remembers-me-fractured"
+  },
+  {
+   "title": "Half Of The Halo",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6806235906",
+   "cover": "/img/covers/half-halo.webp",
+   "id": "half-halo"
+  },
+  {
+   "title": "The Angle",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6800679835",
+   "cover": "/img/covers/the-angle.webp",
+   "id": "the-angle"
+  },
+  {
+   "title": "The Angle (Fractured Version)",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6800681011",
+   "cover": "/img/covers/the-angle-fractured.webp",
+   "id": "the-angle-fractured"
+  },
+  {
+   "title": "Starforged",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6776582509",
+   "cover": "/img/covers/starforged.webp",
+   "id": "starforged"
+  },
+  {
+   "title": "Super Saiyan",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1877860261",
+   "cover": "/img/covers/super-saiyan.webp",
+   "id": "super-saiyan"
+  },
+  {
+   "title": "My Way",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873753259",
+   "cover": "/img/covers/my-way.webp",
+   "id": "my-way"
   }
  ],
  "pairs": [
@@ -670,6 +740,48 @@
     "src": "https://p.scdn.co/mp3-preview/c269287017102c113b38f619f907d9ce0fbb4d23",
     "cover": "https://i.scdn.co/image/ab67616d00001e02a86b4af803628b9b56a0effb",
     "spotify": "https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr"
+   }
+  },
+  {
+   "a": {
+    "title": "Fragmented Reality",
+    "src": "/audio/fragmented-reality.mp3",
+    "cover": "/img/covers/fragmented-reality.webp",
+    "apple": "https://music.apple.com/us/album/6811498719"
+   },
+   "b": {
+    "title": "Fragmented Reality (Fractured Version)",
+    "src": "/audio/fragmented-reality-fractured.mp3",
+    "cover": "/img/covers/fragmented-reality-fractured.webp",
+    "apple": "https://music.apple.com/us/album/6811498573"
+   }
+  },
+  {
+   "a": {
+    "title": "Which One Remembers Me",
+    "src": "/audio/remembers-me.mp3",
+    "cover": "/img/covers/remembers-me.webp",
+    "apple": "https://music.apple.com/us/album/6811470010"
+   },
+   "b": {
+    "title": "Which One Remembers Me (Fractured Version)",
+    "src": "/audio/remembers-me-fractured.mp3",
+    "cover": "/img/covers/remembers-me-fractured.webp",
+    "apple": "https://music.apple.com/us/album/6811470316"
+   }
+  },
+  {
+   "a": {
+    "title": "The Angle",
+    "src": "/audio/the-angle.mp3",
+    "cover": "/img/covers/the-angle.webp",
+    "apple": "https://music.apple.com/us/album/6800679835"
+   },
+   "b": {
+    "title": "The Angle (Fractured Version)",
+    "src": "/audio/the-angle-fractured.mp3",
+    "cover": "/img/covers/the-angle-fractured.webp",
+    "apple": "https://music.apple.com/us/album/6800681011"
    }
   }
  ]

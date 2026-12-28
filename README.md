@@ -43,12 +43,13 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `css/site.css` | One stylesheet. Every color, face and frame is a token at the top. The page fractures by flipping one class. |
 | `js/site.js` | One script: the player and its Glitch switch, the dialogue box, the doors counter, the world select, the ticket, the sign-up. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
-| `data/catalog.json` | Every release, checked against Kairo's Spotify: 5 worlds, 15 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
+| `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 25 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
 | `img/art/` | Thirteen of his paintings and posters, in gilded frames on the page. |
 | `img/kairo/` | Nine photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
-| `audio/` | The full songs, 90 MP3s, named after each song's short link. Free to download. |
+| `img/covers/` | Covers for the singles that are not on Spotify |
+| `audio/` | The full songs, 100 MP3s, named after each song's short link. Free to download. |
 | `s/` | One page per song: art, the full song, a download, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |

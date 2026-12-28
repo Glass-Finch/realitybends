@@ -93,9 +93,10 @@ if (c) {
   const rel = [...c.worlds, ...c.singles];
   check('catalog has worlds and singles', c.worlds.length >= 1 && c.singles.length >= 1);
   check('every world has an Apple Music link, and every Apple Music link is one', c.worlds.every((w) => w.apple) && rel.every((r) => !r.apple || /^https:\/\/music\.apple\.com\/us\/album\/(?:[\w-]+\/)?\d+$/.test(r.apple)));
-  check('every release has a Spotify link', rel.every((r) => /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify)));
-  check('every cover comes from Spotify', rel.every((r) => /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover)));
-  check('every preview comes from Spotify', rel.every((r) => /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview)));
+  check('every release has a Spotify link, or an Apple Music link if it is not on Spotify', rel.every((r) => (r.spotify ? /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify) : !!r.apple)));
+  check('every cover comes from Spotify, or from img/covers for a release that is not there', rel.every((r) => (r.spotify ? /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover) : /^\/img\/covers\/[\w-]+\.webp$/.test(r.cover) && existsSync(r.cover.slice(1)))));
+  check('every file in img/covers is a cover in use', readdirSync('img/covers').every((f) => rel.some((r) => r.cover === '/img/covers/' + f)));
+  check('every preview comes from Spotify, and a release without one has its full song', rel.every((r) => (r.spotify ? /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview) : !r.preview && c.singles.includes(r) && existsSync('audio/' + r.id + '.mp3'))));
   check('every track preview comes from Spotify', c.worlds.every((w) => w.tracks.every((t, i) => t.n === i + 1 && (!t.preview || /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(t.preview)))));
   const wid = c.worlds.map((w) => w.id);
   check('world ids are unique and the Carnival door resolves', new Set(wid).size === wid.length && wid.includes('fractured-carnival') && html.includes('#world-fractured-carnival'));

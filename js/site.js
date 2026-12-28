@@ -84,7 +84,8 @@
     if (era) root.style.setProperty('--era', era);
     paintHud();
     const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
-    $('full').href = track.spotify;
+    // A few singles are on Apple Music and not on Spotify.
+    $('full').href = track.spotify || track.apple; $('full').textContent = track.spotify ? 'Spotify' : 'Apple Music';
     const slug = links[key(track.title)];
     $('words').hidden = !slug;
     if (slug) $('words').href = '/' + slug;
@@ -164,7 +165,7 @@
 
   /* ---------- Worlds ---------- */
   // The full song when we have it, Spotify's 30-second preview when we do not.
-  const asTrack = (r) => full[key(r.title)] || { title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify };
+  const asTrack = (r) => full[key(r.title)] || { title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify, apple: r.apple };
   const playAlbum = (w, from) => {
     const line = w.tracks.slice(from).map((t) => full[key(t.title)]).filter(Boolean);
     load(line[0], { autoplay: true, era: w.era, queue: line.slice(1) });

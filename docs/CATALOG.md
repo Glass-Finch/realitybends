@@ -10,6 +10,7 @@ What is on the site, where it came from, and how to add to it. The site renders 
 - **Instagram** is `realitybends1221`. `realitybendsover` is Maki's parody account and does not go on this site.
 - **Only what Spotify shows is shown as released.** Unknown and Luminous Paradox are on Kairo's Spotify and were added on his word on Saturday, December 26th, 2026. Songs that are only on YouTube are not worlds here; their public videos are in the Transmission Room.
 - **Parallax : Fractured** follows Spotify's order: Echo Chamber is track 5 and The Observed is track 6. The Observer (Fractured) was in an older list and is not on Spotify. Its link, `/observer-fractured`, opens The Observed.
+- **Ten singles are on Apple Music and not on Spotify.** Kairo asked for them on Monday, December 28th, 2026. Each song file was compared with Apple's clip by sound and length.
 - **Joint songs** are credited to Reality Bends & Maki, written exactly that way (Kairo's ruling, Saturday, December 26th, 2026), and carry their full bracketed titles.
 
 ## Worlds
@@ -150,23 +151,33 @@ EP, 6 tracks. Era color `#36F5FF`.
 
 The singles strip, in page order.
 
-| Single | Spotify |
-| --- | --- |
-| I Found You in the Static | [open](https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp) |
-| The Carnival Awakens | [open](https://open.spotify.com/album/03fYex0SCRIKAaNLlQfRaD) |
-| Living Paradox | [open](https://open.spotify.com/album/4JyzaGqBkQHo0dNRqe5fAj) |
-| The Whisper | [open](https://open.spotify.com/album/5rfEChWmrrQkKB71goW0r8) |
-| Who's Dreaming Who | [open](https://open.spotify.com/album/7FlGLdnt2yhM0fsrg45pNR) |
-| I'll Find You Again | [open](https://open.spotify.com/album/5nkPHMUtVtFOpXid1afz08) |
-| The Signal | [open](https://open.spotify.com/album/1slSUkK2ajnrx7OTl7zm0S) |
-| The Timeline Remembers (Fractured) | [open](https://open.spotify.com/album/4JqPZOIpgwR3x6VBUe6kSv) |
-| Destiny Player 1 | [open](https://open.spotify.com/album/1zR8DiDJVBDoWBdf3StT4w) |
-| False Reality | [open](https://open.spotify.com/album/1TUWY2tJcB2Uote8OV0MkY) |
-| False Reality (Fractured) | [open](https://open.spotify.com/album/2SjBekN0Hz0sUnDL99Jjlh) |
-| The Timeline Remembers | [open](https://open.spotify.com/album/6uFA5gO67KFFrzjs03fFIf) |
-| The Fracture That Feels Like Home | [open](https://open.spotify.com/album/5Om6iCNDzw48D5LpKMvpN2) |
-| The Fracture That Feels Like Home (Fractured) | [open](https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr) |
-| The Fracture That Feels Like Home 0 | [open](https://open.spotify.com/album/0OTahZ7QXH6gKXVDxMvah6) |
+| Single | Spotify | Apple Music |
+| --- | --- | --- |
+| I Found You in the Static | [open](https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp) | [open](https://music.apple.com/us/album/6843229877) |
+| The Carnival Awakens | [open](https://open.spotify.com/album/03fYex0SCRIKAaNLlQfRaD) | [open](https://music.apple.com/us/album/6835376327) |
+| Living Paradox | [open](https://open.spotify.com/album/4JyzaGqBkQHo0dNRqe5fAj) | [open](https://music.apple.com/us/album/6830508828) |
+| The Whisper | [open](https://open.spotify.com/album/5rfEChWmrrQkKB71goW0r8) | [open](https://music.apple.com/us/album/6830509272) |
+| Who's Dreaming Who | [open](https://open.spotify.com/album/7FlGLdnt2yhM0fsrg45pNR) | [open](https://music.apple.com/us/album/6830510569) |
+| I'll Find You Again | [open](https://open.spotify.com/album/5nkPHMUtVtFOpXid1afz08) | [open](https://music.apple.com/us/album/6828734027) |
+| The Signal | [open](https://open.spotify.com/album/1slSUkK2ajnrx7OTl7zm0S) | [open](https://music.apple.com/us/album/6814948879) |
+| The Timeline Remembers (Fractured) | [open](https://open.spotify.com/album/4JqPZOIpgwR3x6VBUe6kSv) | on its album |
+| Destiny Player 1 | [open](https://open.spotify.com/album/1zR8DiDJVBDoWBdf3StT4w) | [open](https://music.apple.com/us/album/6814292248) |
+| False Reality | [open](https://open.spotify.com/album/1TUWY2tJcB2Uote8OV0MkY) | on its album |
+| False Reality (Fractured) | [open](https://open.spotify.com/album/2SjBekN0Hz0sUnDL99Jjlh) | [open](https://music.apple.com/us/album/6814276713) |
+| The Timeline Remembers | [open](https://open.spotify.com/album/6uFA5gO67KFFrzjs03fFIf) | [open](https://music.apple.com/us/album/6814289898) |
+| The Fracture That Feels Like Home | [open](https://open.spotify.com/album/5Om6iCNDzw48D5LpKMvpN2) | on its album |
+| The Fracture That Feels Like Home (Fractured) | [open](https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr) | [open](https://music.apple.com/us/album/6813953585) |
+| The Fracture That Feels Like Home 0 | [open](https://open.spotify.com/album/0OTahZ7QXH6gKXVDxMvah6) | [open](https://music.apple.com/us/album/6813964905) |
+| Fragmented Reality | not there | [open](https://music.apple.com/us/album/6811498719) |
+| Fragmented Reality (Fractured Version) | not there | [open](https://music.apple.com/us/album/6811498573) |
+| Which One Remembers Me | not there | [open](https://music.apple.com/us/album/6811470010) |
+| Which One Remembers Me (Fractured Version) | not there | [open](https://music.apple.com/us/album/6811470316) |
+| Half Of The Halo | not there | [open](https://music.apple.com/us/album/6806235906) |
+| The Angle | not there | [open](https://music.apple.com/us/album/6800679835) |
+| The Angle (Fractured Version) | not there | [open](https://music.apple.com/us/album/6800681011) |
+| Starforged | not there | [open](https://music.apple.com/us/album/6776582509) |
+| Super Saiyan | not there | [open](https://music.apple.com/us/album/1877860261) |
+| My Way | not there | [open](https://music.apple.com/us/album/1873753259) |
 
 ## Glitch pairs
 
@@ -178,12 +189,15 @@ The switch on the bottom bar works on these and only these. The B-side is what t
 | False Reality | False Reality (Fractured) |
 | The Timeline Remembers | The Timeline Remembers (Fractured) |
 | The Fracture That Feels Like Home | The Fracture That Feels Like Home (Fractured) |
+| Fragmented Reality | Fragmented Reality (Fractured Version) |
+| Which One Remembers Me | Which One Remembers Me (Fractured Version) |
+| The Angle | The Angle (Fractured Version) |
 
-The tracklists above name more twins than this (The Observer and The Observed, Quantum Heart and Ghost Heart, and others). Those became playable pairs on Sunday, December 27th, 2026, when Kairo's full songs went in. Twelve pairs play in full now: a track with a `twin` flips as soon as both halves have a file in `audio/`.
+The tracklists above name more twins than this (The Observer and The Observed, Quantum Heart and Ghost Heart, and others). Those became playable pairs on Sunday, December 27th, 2026, when Kairo's full songs went in. A track with a `twin` flips as soon as both halves have a file in `audio/`.
 
 ## Unreleased work
 
-Never named here, on the page or anywhere in this repository. The repository is public. A song or album goes in when it is live on one of Kairo's platforms (Spotify, YouTube, Suno, Mureka). Kairo's ruling, Sunday, December 27th, 2026.
+Never named here, on the page or anywhere in this repository. The repository is public. A song or album goes in when it is live on one of Kairo's platforms (Spotify, Apple Music, YouTube, Suno, Mureka). Kairo's ruling, Sunday, December 27th, 2026.
 
 ## Reality Bends & Maki
 
@@ -201,6 +215,7 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 | Where | Address |
 | --- | --- |
 | Spotify | https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ |
+| Apple Music | https://music.apple.com/us/artist/reality-bends/1873613413 |
 | YouTube | https://youtube.com/@realitybends1221 |
 | TikTok | https://www.tiktok.com/@reality.bends |
 | Instagram | https://www.instagram.com/realitybends1221 |
@@ -216,6 +231,7 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 ```
 
 - **To add a single:** copy a block in `singles`, change the five values. `cover` is the Spotify image address, `preview` the Spotify preview address.
+- **To add a single that is not on Spotify:** leave out `spotify` and `preview`, give it `apple`, put its cover in `img/covers/` as a WebP under 220 KB, and add the full song. The Fractured side of a pair can use the same `/audio/` and `/img/covers/` addresses.
 - **To add a world:** copy a block in `worlds`, give it a new `id` (lower case, hyphens) and an `era` color, and list the tracks.
 - **To give a song a Fractured twin:** add one entry to `pairs` with the A-side as `a` and the Fractured side as `b`. Both titles must match a release exactly. The B-side of one pair can never be the A-side of another.
 - **To add a third or fourth version of a song:** give the extra track `"versionOf"` with the original title, and `"fractured": true`. Glitch then offers a list.
