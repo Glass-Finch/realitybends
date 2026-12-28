@@ -134,7 +134,7 @@ As anyone landing cold, I want the artist to speak to me and offer me somewhere 
 ### 18. See the world he paints
 As a fan, I want the art, big.
 - Served by: the hero painting, the map, the poster wall, and "In other timelines".
-- Done when: all eleven paintings are on the page in frames, each opens full size, each has a description.
+- Done when: all seventeen paintings are on the page in frames, each opens full size, each has a description.
 - Status: Built.
 
 ### 19. Land on one song from a link

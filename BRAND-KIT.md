@@ -81,7 +81,7 @@ All five are self-hosted in `fonts/` under the SIL Open Font License.
 ## Art and photos
 
 - **His art is the hero.** Painted posters go in gilded frames, link to the full image, and carry alt text that describes what is in the picture.
-- **Real photos live in the Journal**, under "In this one", captioned in his voice.
+- **Real photos live in the Journal**, under "In this one" and "Earlier saves", captioned in his voice. Pictures he took go under "Through my eyes".
 - Everything is WebP with location data stripped, and under 220 KB. The checks enforce the size and that every image in `img/art` and `img/kairo` is on the page.
 
 ## Motion and sound

@@ -87,6 +87,9 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Open the map full size
 - The First Reality, the music video
 - The First Reality, the tall poster
+- One traveler, two loops †
+- Pick a crack, step through †
+- Ticket 17
 - See the First Reality songs
 
 ## Side quests
@@ -149,12 +152,24 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The one who kept the pelt †
 - The one who kept the evidence †
 - The one with a Player Two †
+- The one plugged into the heartbeat †
+- The one who waits in the rain †
+- The one who yelled back †
 - In this one †
 - Zone: the old forest
 - Companion acquired
 - Resting at a save point
 - Potion: orange, comes in a bathtub
 - Emote: rock on
+- Earlier saves †
+- Tutorial level †
+- Emote: peace †
+- Night quest complete †
+- Loot: one silver hat †
+- Through my eyes
+- A strange reflection. A sky that makes you stop walking.
+- The way back, on fire †
+- The river, last light †
 
 ## Inventory: Wear your reality
 
