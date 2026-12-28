@@ -10,6 +10,11 @@
       "source": "/feels-home-og",
       "destination": "/feels-home-0",
       "permanent": false
+    },
+    {
+      "source": "/destiny-player-1",
+      "destination": "/destiny-player",
+      "permanent": false
     }
   ],
   "rewrites": [

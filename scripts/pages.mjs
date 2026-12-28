@@ -267,7 +267,7 @@ export function buildAll(read, exists) {
     '- Whatever is in brackets goes on the end: `false-reality-fractured`.',
     '- A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.',
     '- Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.',
-    '- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`, and `/feels-home-og` opens `/feels-home-0`.',
+    '- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`, `/feels-home-og` opens `/feels-home-0`, and `/destiny-player-1` opens `/destiny-player`.',
     '- Tell Maki before changing a link that already exists, because her book prints them. New links need no one\'s say but Kairo\'s.', ''].join('\n');
   return { files, list, links };
 }

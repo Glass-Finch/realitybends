@@ -28,6 +28,8 @@ const moved = await fetch(SITE + '/observer-fractured');
 check('a link that moved still opens a song', moved.status === 200 && (await moved.text()).includes('<h1 class="song-title">The Observed</h1>'), String(moved.status));
 const merged = await fetch(SITE + '/feels-home-og');
 check('the old OG link opens the 0 page', merged.status === 200 && new URL(merged.url).pathname === '/feels-home-0', merged.status + ' ' + merged.url);
+const destiny = await fetch(SITE + '/destiny-player-1');
+check('the old Destiny Player 1 link opens the kept page', destiny.status === 200 && new URL(destiny.url).pathname === '/destiny-player', destiny.status + ' ' + destiny.url);
 
 // Every full song must answer as audio, and let the player jump around inside it.
 const songs = await (await fetch(SITE + '/data/audio.json')).json();

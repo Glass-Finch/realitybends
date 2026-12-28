@@ -141,10 +141,10 @@ EP, 6 tracks. Era color `#36F5FF`.
 [Open in Spotify](https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U) / [Open in Apple Music](https://music.apple.com/us/album/fractured-destinies-ep/6835358816)
 
 1. Destiny
-2. Destiny Player One (twin: Destiny Player One (Fractured))
-3. Destiny Player One (Fractured) (twin: Destiny Player One)
-4. Destiny Player One (Fractured 2) (version of: Destiny Player One)
-5. Destiny Player One (Fractured 3) (version of: Destiny Player One)
+2. Destiny Player 1 (twin: Destiny Player 1 (Fractured))
+3. Destiny Player 1 (Fractured) (twin: Destiny Player 1)
+4. Destiny Player 1 (Fractured 2) (version of: Destiny Player 1)
+5. Destiny Player 1 (Fractured 3) (version of: Destiny Player 1)
 6. Player One: Beyond the Grid
 
 ## Side quests
@@ -260,4 +260,4 @@ A track with no full song can carry its own `preview`, the Spotify preview addre
 
 ### Marking a track as a B-side
 
-A song with a preview on Spotify is paired in the `pairs` list, and the second half of a pair is its Fractured side. A track with no pair of its own can still be marked: add `"fractured": true` beside its title. Its song page is then drawn in the Fractured look and its button reads Back to the A-side. Maki ruled this on Saturday, December 26th, 2026, for the three Fractured versions of Destiny Player One.
+A song with a preview on Spotify is paired in the `pairs` list, and the second half of a pair is its Fractured side. A track with no pair of its own can still be marked: add `"fractured": true` beside its title. Its song page is then drawn in the Fractured look and its button reads Back to the A-side. Maki ruled this on Saturday, December 26th, 2026, for the three Fractured versions of Destiny Player 1.

@@ -82,10 +82,10 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Hologram Heart | realitybends.vercel.app/hologram-heart | A-side |
 | Infinite Dawn | realitybends.vercel.app/infinite-dawn | A-side |
 | Destiny | realitybends.vercel.app/destiny | A-side |
-| Destiny Player One | realitybends.vercel.app/destiny-player | A-side |
-| Destiny Player One (Fractured) | realitybends.vercel.app/destiny-player-fractured | Fractured |
-| Destiny Player One (Fractured 2) | realitybends.vercel.app/destiny-player-fractured-2 | Fractured |
-| Destiny Player One (Fractured 3) | realitybends.vercel.app/destiny-player-fractured-3 | Fractured |
+| Destiny Player 1 | realitybends.vercel.app/destiny-player | A-side |
+| Destiny Player 1 (Fractured) | realitybends.vercel.app/destiny-player-fractured | Fractured |
+| Destiny Player 1 (Fractured 2) | realitybends.vercel.app/destiny-player-fractured-2 | Fractured |
+| Destiny Player 1 (Fractured 3) | realitybends.vercel.app/destiny-player-fractured-3 | Fractured |
 | Player One: Beyond the Grid | realitybends.vercel.app/player-one | A-side |
 | I Found You in the Static | realitybends.vercel.app/static | A-side |
 | The Carnival Awakens | realitybends.vercel.app/carnival-awakens | A-side |
@@ -94,7 +94,6 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Who's Dreaming Who | realitybends.vercel.app/whos-dreaming | A-side |
 | I'll Find You Again | realitybends.vercel.app/find-you | A-side |
 | The Signal | realitybends.vercel.app/signal | A-side |
-| Destiny Player 1 | realitybends.vercel.app/destiny-player-1 | A-side |
 | Fragmented Reality | realitybends.vercel.app/fragmented-reality | A-side |
 | Fragmented Reality (Fractured Version) | realitybends.vercel.app/fragmented-reality-fractured | Fractured |
 | Which One Remembers Me | realitybends.vercel.app/remembers-me | A-side |
@@ -112,5 +111,5 @@ When the site moves to its own domain, the part after the slash stays the same.
 - Whatever is in brackets goes on the end: `false-reality-fractured`.
 - A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.
 - Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.
-- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`, and `/feels-home-og` opens `/feels-home-0`.
+- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`, `/feels-home-og` opens `/feels-home-0`, and `/destiny-player-1` opens `/destiny-player`.
 - Tell Maki before changing a link that already exists, because her book prints them. New links need no one's say but Kairo's.
