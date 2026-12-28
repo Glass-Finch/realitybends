@@ -256,6 +256,8 @@ html:has(.gate[open]){overflow:hidden}
 .posters>li{min-width:0}
 .posters>li:has(.plate:not(.tall)){grid-column:1/-1}
 @media (min-width:48rem){.posters{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}.posters>li:has(.plate:not(.tall)){grid-column:span 2}}
+.trio{margin-top:var(--gap)}
+@media (max-width:47.99rem){.trio>li:first-child{grid-column:1/-1}}
 
 /* Singles strip */
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(9.5rem,11rem);gap:.9rem;overflow-x:auto;padding:.5rem 2px 1.2rem;scroll-snap-type:x proximity;margin-top:1rem}
@@ -285,6 +287,10 @@ html:has(.gate[open]){overflow:hidden}
 .shots.three{grid-template-columns:repeat(3,1fr)}
 .shots.five{margin-top:1rem}
 @media (min-width:48rem){.shots.five{grid-template-columns:repeat(5,1fr)}}
+.shots:is(.four,.views){margin-top:1rem}
+@media (min-width:48rem){.shots.four{grid-template-columns:repeat(4,1fr)}}
+.shots.views img{aspect-ratio:4/3}
+@media (max-width:30rem){.shots.views{grid-template-columns:1fr}}
 .journal-grid{display:grid;gap:clamp(1.5rem,1rem + 3vw,3.5rem);margin-top:1.5rem}
 .journal-grid>*{min-width:0}
 @media (min-width:58rem){.journal-grid{grid-template-columns:1.25fr .75fr;align-items:start}}

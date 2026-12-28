@@ -45,7 +45,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 25 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
 | `img/art/` | Thirteen of his paintings and posters, in gilded frames on the page. |
-| `img/kairo/` | Nine photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
+| `img/kairo/` | Fifteen photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
 | `img/covers/` | Covers for the singles that are not on Spotify |
