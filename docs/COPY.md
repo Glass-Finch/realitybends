@@ -173,6 +173,16 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - A purple sky, wide awake †
 - Keep the fire going †
 
+### The three photo spots
+
+- This is some of my photography, captured along my journey. If you like some nice scenery, check it out here. (Kairo's words, December 28th, 2026.) / See my photography
+- These are my pets: Miko, Bella, Emiko and Nyx. They run this place. If you want to meet the rest of the party, go say hi. † / Meet my pets
+- This is me and King Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. † / See me and King Maki
+
+### The photo pages
+
+The words and captions on `/photography`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †. A pet is named only where Kairo's own files name the pet.
+
 ## Inventory: Wear your reality
 
 - Inventory
@@ -232,7 +242,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - I also hid twenty-four Easter eggs on this page. Seventeen you find by touching things. Seven you find by saying the right word out loud, down here. Every one opens a song. Tap things. I would. †
 - Save file / Level 1 to 17, each named after one of his songs / Give me a lock to pick
 - Say a word / Say it / Say something. / Nothing moved. / Something heard that. / You already said that one.
-- Clues still open: (number) / Easter egg log: (number) of 24 / Achievements: (number) of 17 / Songs I opened / How I earn XP
+- Clues still open: (number) / Easter egg log: (number) of 24 / My achievements: (number) of 17 / Songs I opened / How I earn XP
+- The achievements page: Seventeen of these. I am not telling you what they are. Listen, tap things, pick locks. When you earn one, it tells you what you did and what it opened. † / ??? / Unlocked: (song) / Go hunting
 - The names of the achievements are in `BADGES` in `js/hunt.js`. †
 - Open a song: 100 / Find an Easter egg: 50, and the song it opens / Earn an achievement: 50 / Hear a full song to the end: 25 / Open a world: 10
 - The save lives in this browser on this device. Clear the browser and it is gone. / Start over / Erase my XP and songs? Tap again
@@ -279,6 +290,6 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - You are already in the party.
 - That did not go through. Try again in a minute.
 - That did not go through. Check your connection and try again.
-- Doors 0 of 5, up to All 5 doors opened (the counter at the top)
+- Level 1, 0 XP (the meter in the bottom left corner of every page)
 - ADMIT ONE: #117 (the ticket, once it is torn)
 - Loop 2, Loop 3 and so on (each time someone runs the loop again)

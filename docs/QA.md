@@ -140,7 +140,9 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] On a wide monitor the hero text lines up with the sections under it.
 - [ ] When a song with a page is playing, the bar shows Words and it opens that page.
 - [ ] A screen reader reads each line once, whole.
-- [ ] Opening a world raises the doors counter; reloading keeps the count.
+- [ ] The meter stays in the bottom left corner while scrolling, on the home page, a song page, a photo page and the achievements page, and does not cover the player. Opening a world adds 10 XP; reloading keeps it.
+- [ ] Achievements in the menu and a tap on the meter both open `/achievements`. Locked ones say ???. Earn one: it says what you did and names the song it opened.
+- [ ] The three photo buttons (photography, pets, me and King Maki) open their pages, and every picture loads.
 - [ ] Every painting opens full size when tapped.
 
 ### Song pages and short links

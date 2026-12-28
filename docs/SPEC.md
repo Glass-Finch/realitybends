@@ -26,7 +26,7 @@ This section describes the site today. It is meant to be built on. See "Room to 
 
 ## 4. Page structure
 
-One scroll. A counter in the top bar shows how many doors (worlds) you have opened.
+One scroll. A level meter is fixed in the bottom left corner of every page, above the player on the home page: level, XP and how far to the next level. A tap on it opens the achievements. Kairo's call, December 28th, 2026.
 
 | Section | What it does |
 | --- | --- |
@@ -48,6 +48,10 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 
 Every song has a page at a short link off the main address, for example `/false-reality`, so the book and anyone else can point at one song. A page carries the cover in a frame, the title and credit, the full song (or a preview if we have no file), the lyrics in a scrolling box right under the player, a button to its Fractured twin, the video (loaded on tap), behind the music, where to hear it, share links, and the songs before and after it on the album. Pages for B-sides are drawn in the Fractured look. The pages are plain HTML written by `scripts/pages.mjs` from the catalog, `data/links.json` and `data/songs/`, so each has its own title, description and share card for search engines and link previews. `vercel.json` sends `/anything` to `/s/anything`; real files win first. The links and their rules are in [LINKS.md](LINKS.md).
 
+### Photo pages
+
+`/photography`, `/pets` and `/kairo-and-maki` are written by `npm run pages` from `data/galleries.json`. Each has a spot on the home page with a line from Player One and a button. To add a photo: put the WebP in `img/photos/` or `img/pets/` (800 wide if tall, 1200 if wide, no location data, under 220 KB), add a block to `data/galleries.json`, and run `npm run pages`. Those two folders are for the photo pages, so a photo there does not have to be on the home page. Leave out other people, house numbers, plates and papers.
+
 ## 5. The player
 
 - **Press start** opens the entrance: a short boot, a transmission from Player One and one question that leads to one of three worlds. It asks for nothing. The only thing it saves is a random six-digit player number, kept in the visitor's browser. If any part of it does not load, Press start plays music instead.
@@ -68,7 +72,7 @@ Kairo asked for it on Monday, December 28th, 2026: each song is unlocked on its 
 - **Locks.** Every song page has a lock (`data/locks.json`). The clue is a lyric with one word missing. It comes from the same song, from its twin, or from a numbered track on another album. After three misses it gives the first letter and the length. The right word puts a download button on that page, for that song only.
 - **Easter eggs.** Twenty-four on the home page (`data/secrets.json`): seventeen to touch or do, like the number on the ticket, and seven words to type under Say a word, each found somewhere on the site. Each opens one song without its lock. A hidden picture dims for a moment now and then; with motion off it does not. The save file lists the clues still open and keeps a log of what was found, in order. Everything works by keyboard.
 - **XP.** Song 100, secret 50, a full song heard to the end 25, a world opened 10, an achievement 50. Seventeen levels, each named after a song.
-- **Achievements.** Seventeen, in `BADGES` in `js/hunt.js`: for songs heard to the end, Easter eggs found, songs opened, a whole album, and both sides of a pair. Once earned, one is never taken back.
+- **Achievements.** Seventeen, in `BADGES` in `js/hunt.js`: for songs heard to the end, Easter eggs found, songs opened, a whole album, and both sides of a pair. Once earned, one is never taken back. They have their own page, `/achievements`, in the menu at the top of every page. Each says ??? until it is earned; then it says what was done and which song it opened. Every one but the last opens a song that no Easter egg opens.
 - **The save** is `rb-hunt` in the visitor's own browser. There is no account and nothing is sent anywhere.
 - **It is a game, not a security system.** The words are stored as fingerprints so the files do not spoil them, but the lyrics are public and so are the song files. Someone who knows how can go around it.
 - The code is `js/hunt.js`. If it does not load, the music, the words and the rest of the page still work.

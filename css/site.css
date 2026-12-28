@@ -56,7 +56,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;margin:0 0 .4e
 h2{font-size:var(--s2);background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
 .fractured h2{letter-spacing:.02em}
 /* The pixel face has one weight. Asking for bold makes the browser smear it. */
-.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.quest .n,.stats dd,.ticket,.xp-lv,.hunt summary,.toast b,.badges b){font-weight:400}
+.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.quest .n,.stats dd,.ticket,.xp-lv b,.hunt summary,.toast b,.badges b){font-weight:400}
 .fractured .top nav a{font-size:1.2rem;letter-spacing:.04em}
 p{margin:0 0 1em;max-width:62ch}
 .wrap{max-width:74rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -72,15 +72,22 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--void);padding:.6rem 1rem;z-index:50}
 .skip:focus{left:8px;top:8px}
 
-/* Progress: doors opened */
-.xp{position:sticky;top:0;z-index:30;height:8px;background:var(--deep);border-bottom:1px solid var(--line)}
-.xp-fill{display:block;height:100%;width:0;background:var(--gilt);box-shadow:0 0 12px var(--gold)}
-.xp-lv{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:11px;font:600 .8rem/1 var(--label);letter-spacing:.08em;color:var(--gold-hi);background:rgba(7,4,13,.9);border:1px solid var(--gold-lo);padding:.3rem .55rem}
+/* The level meter: fixed in the bottom left corner of every page, above the player where there is one. A tap opens the achievements. */
+.xp{position:fixed;z-index:35;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(var(--hud-h) + 10px + env(safe-area-inset-bottom,0px));display:grid;gap:.4rem;min-width:9.5rem;padding:.55rem .75rem .65rem;background:rgba(7,4,13,.94);border:1px solid var(--gold);color:var(--ink);text-decoration:none}
+.song-page .xp{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.xp:hover{background:var(--velvet)}
+.xp-lv{display:flex;justify-content:space-between;gap:.8rem;font:600 .95rem/1.1 var(--label);font-variant-numeric:tabular-nums}
+.xp-lv b{color:var(--gold-hi)}
+.xp-track{display:block;height:8px;background:var(--deep);box-shadow:inset 0 0 0 1px var(--gold-lo)}
+.xp-fill{display:block;height:100%;width:0;background:var(--gilt);transition:width .6s}
+.song-page .foot{padding-bottom:5.5rem}
+@media (prefers-reduced-motion:reduce){.xp-fill{transition:none}}
 
 /* Menu: the name sits in the middle of the row */
-.top{padding:1.9rem max(16px,env(safe-area-inset-right,0px)) .4rem max(16px,env(safe-area-inset-left,0px))}
+.top{padding:1.2rem max(16px,env(safe-area-inset-right,0px)) .4rem max(16px,env(safe-area-inset-left,0px))}
 .top nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 clamp(.8rem,.2rem + 2vw,2rem)}
 .top nav a{color:var(--muted);text-decoration:none;font:600 .9rem/1 var(--label);letter-spacing:.12em;min-height:44px;display:inline-flex;align-items:center}
+.top nav [aria-current]{color:var(--gold-hi);text-decoration:underline;text-underline-offset:.4em}
 .top nav a:hover{color:var(--accent)}
 .top nav .mark{font:700 1.15rem/1 var(--display);letter-spacing:.04em;color:var(--gold-hi);padding-inline:.4rem}
 @media (max-width:40rem){.top nav .mark{order:-1;flex-basis:100%;justify-content:center}}
@@ -443,6 +450,12 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .video{position:relative;max-width:56rem;aspect-ratio:16/9;display:grid;place-items:center;background:var(--deep);box-shadow:var(--frame)}
 .video iframe{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border:0}
 .share-link{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;max-width:none;font:400 1.3rem/1.2 var(--pixel);overflow-wrap:anywhere}
+/* Photo pages: every picture at its own shape, in columns. */
+.gallery{list-style:none;padding:0;margin:var(--gap) 0;columns:3 17rem;column-gap:1rem}
+.gallery li{break-inside:avoid;margin-bottom:1rem;background:var(--surface);padding:8px 8px 0;box-shadow:inset 0 0 0 1px var(--gold-lo)}
+.gallery img{display:block;width:100%;height:auto}
+.gallery span{display:block;padding:.6rem .3rem .75rem;font:italic 400 1.15rem/1.25 var(--voice);color:var(--ink)}
+
 /* The hunt: locks on the song pages, the save file and the found-it card. */
 .lock{margin-top:1.5rem;padding:1.1rem;max-width:38rem;border:1px solid var(--gold-lo);background:var(--deep)}
 .lock .lyrics-h{margin-top:0}
@@ -471,13 +484,17 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .badges i{font-style:normal;font-variant-numeric:tabular-nums}
 .badges .won{border-color:var(--gold)}
 .badges .won :is(b,i){color:var(--gold-hi)}
+.badges a{display:inline-block;padding:.5rem 0;color:var(--gold-hi)}
+.badges .shut{place-items:center;min-height:6.5rem}
+.badges .shut b{font-size:var(--s2);color:var(--muted);letter-spacing:.12em}
+.badges .won span{color:var(--ink)}
 .clues a{display:inline-block;padding:.35rem 0}
 /* Something hidden sits very slightly wrong. That is the only tell. */
 .egg{cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.egg{animation:tell 11s ease-in-out infinite}}
 @keyframes tell{0%,94%,100%{opacity:1}97%{opacity:.62}}
-.toast{position:fixed;z-index:60;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--hud-h) + 12px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;pointer-events:none}
-.song-page .toast{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.toast{position:fixed;z-index:60;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--hud-h) + 84px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;pointer-events:none}
+.song-page .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .toast-card{pointer-events:auto;width:min(30rem,100%);padding:1rem 1.1rem;background:var(--raise);border:2px solid var(--gold);box-shadow:0 8px 40px var(--void)}
 .toast b{font:700 1.15rem/1.2 var(--label);color:var(--gold-hi)}
 .toast p{margin:.3rem 0}

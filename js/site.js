@@ -246,7 +246,6 @@
     // Stale door ids from an older catalog do not count.
     doorCount = c.worlds.length;
     doors = new Set([...doors].filter((id) => c.worlds.some((w) => w.id === id)));
-    paintDoors();
 
     const grid = $('world-grid');
     grid.textContent = '';
@@ -339,20 +338,12 @@
 
   /* ---------- Doors opened ---------- */
   // Each world you open is a door. The count is kept in this browser only, and the page works without it.
-  const xp = $('xp'), lv = $('xp-lv');
   let doors = new Set(), doorCount = 0;
   try { doors = new Set(JSON.parse(localStorage.getItem('rb-doors') || '[]')); } catch { /* private window: start at zero */ }
-  const paintDoors = () => {
-    if (!doorCount) return;
-    const n = Math.min(doors.size, doorCount);
-    xp.style.width = (n / doorCount) * 100 + '%';
-    lv.textContent = n >= doorCount ? 'All ' + doorCount + ' doors opened' : 'Doors ' + n + ' of ' + doorCount;
-  };
   function openDoor(id) {
     if (doors.has(id)) return;
     doors.add(id);
     try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
-    paintDoors();
     tell({ door: true });
   }
   /* ---------- The dialogue box ---------- */

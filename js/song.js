@@ -1,4 +1,4 @@
-/* Song pages: copy the link, share from the phone, and load the video only after a tap. */
+/* Song pages, photo pages and the achievements page: copy the link, share from the phone, and load the video only after a tap. */
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -8,8 +8,8 @@
   // The songs are here to be played, not saved, so the player has no right-click menu with "Save audio as".
   document.querySelectorAll('.song-audio').forEach((a) => a.addEventListener('contextmenu', (e) => e.preventDefault()));
 
-  // The lock is extra. If it does not load, the song and the words are still here.
-  if ($('lock')) import('./hunt.js').then((m) => m.song()).catch(() => {});
+  // The meter and the lock are extra. If they do not load, the page still works.
+  import('./hunt.js').then((m) => { m.meter(); m.song(); m.achievements(); }).catch(() => {});
 
   const copy = $('copy'), note = $('copy-note');
   if (copy) copy.addEventListener('click', () => {

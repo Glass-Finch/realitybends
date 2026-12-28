@@ -1,0 +1,242 @@
+[
+ {
+  "slug": "photography",
+  "title": "Through My Eyes",
+  "label": "Photography",
+  "description": "Photography by Kairo Sol of Reality Bends: gorges, rivers, skies and fires, captured along the way.",
+  "lines": [
+   "This is some of my photography, captured along my journey. If you like some nice scenery, stay a while."
+  ],
+  "photos": [
+   {
+    "src": "img/photos/gorge-falls.webp",
+    "w": 800,
+    "h": 1067,
+    "caption": "Bridge over the falls",
+    "alt": "A waterfall pouring into a green gorge at sunset, with a steel arch bridge high above it and wild plants along a stone wall."
+   },
+   {
+    "src": "img/photos/geese-dusk.webp",
+    "w": 1200,
+    "h": 554,
+    "caption": "Everybody leaving at once",
+    "alt": "Long lines of birds crossing a gold and peach evening sky above a dark ridge of trees."
+   },
+   {
+    "src": "img/photos/gorge-path.webp",
+    "w": 1200,
+    "h": 636,
+    "caption": "Follow the wall",
+    "alt": "A wet stone path beside a low rock wall, leading toward the sun going down behind trees over a river valley."
+   },
+   {
+    "src": "img/photos/damselfly.webp",
+    "w": 1200,
+    "h": 974,
+    "caption": "Small, blue, not in a hurry",
+    "alt": "A bright blue damselfly resting on weathered gray wood in the sun."
+   },
+   {
+    "src": "img/photos/creek.webp",
+    "w": 800,
+    "h": 1069,
+    "caption": "Loud water",
+    "alt": "White water rushing past an old stone wall and a wooden fence under bright green trees."
+   },
+   {
+    "src": "img/kairo/violet-sky.webp",
+    "w": 1000,
+    "h": 750,
+    "caption": "A purple sky, wide awake",
+    "alt": "A bright white light burning through violet clouds, framed by the dark shapes of trees."
+   },
+   {
+    "src": "img/photos/fire-bowl.webp",
+    "w": 800,
+    "h": 1009,
+    "caption": "Feed it",
+    "alt": "Tall orange flames climbing off stacked logs in a fire bowl at night, with fallen leaves around it."
+   },
+   {
+    "src": "img/kairo/river-dusk.webp",
+    "w": 1000,
+    "h": 750,
+    "caption": "The river, last light",
+    "alt": "A still river at dusk between dark wooded hills, the sky pink and violet, a fallen branch reaching out of the water."
+   },
+   {
+    "src": "img/photos/woodpecker.webp",
+    "w": 800,
+    "h": 858,
+    "caption": "Find the bird",
+    "alt": "A small black and white woodpecker sitting on a thick bare branch, with green leaves behind it."
+   },
+   {
+    "src": "img/kairo/sunset-mirror.webp",
+    "w": 1000,
+    "h": 750,
+    "caption": "The way back, on fire",
+    "alt": "An orange sunset caught in the side mirror of a car under a darkening blue sky."
+   },
+   {
+    "src": "img/photos/night-garage.webp",
+    "w": 1200,
+    "h": 528,
+    "caption": "Two eras, one shelf",
+    "alt": "A red vintage car and a yellow race car parked on lifts, lit by deep blue light."
+   },
+   {
+    "src": "img/kairo/campfire.webp",
+    "w": 640,
+    "h": 853,
+    "caption": "Keep the fire going",
+    "alt": "A tall campfire burning in a pile of branches against a black night."
+   }
+  ]
+ },
+ {
+  "slug": "pets",
+  "title": "The Rest of the Party",
+  "label": "My pets",
+  "description": "Miko, Bella, Emiko and Nyx: the pets of Kairo Sol, Player One of Reality Bends.",
+  "lines": [
+   "Meet Miko, Bella, Emiko and Nyx. They have heard every song before you did, and they have notes."
+  ],
+  "photos": [
+   {
+    "src": "img/pets/miko-lawn.webp",
+    "w": 1200,
+    "h": 868,
+    "caption": "Miko, holding the lawn",
+    "alt": "Miko, a brown tabby cat with a black-tipped tail, lying in green grass and staring straight at the camera."
+   },
+   {
+    "src": "img/pets/puppy-kitten.webp",
+    "w": 1200,
+    "h": 974,
+    "caption": "Boss fight, small arena",
+    "alt": "A Shiba puppy in a purple harness standing in a cat tree perch over a dark gray kitten."
+   },
+   {
+    "src": "img/pets/miko-sink.webp",
+    "w": 1200,
+    "h": 764,
+    "caption": "Miko, in the sink",
+    "alt": "Miko the tabby curled up in a yellow bathroom sink with both eyes shut and one paw over the edge."
+   },
+   {
+    "src": "img/pets/white-paws.webp",
+    "w": 800,
+    "h": 968,
+    "caption": "White gloves, tiny bell",
+    "alt": "A gray kitten with white paws and a gold bell on a blue collar, stretched across a lap."
+   },
+   {
+    "src": "img/pets/grey-selfie.webp",
+    "w": 800,
+    "h": 834,
+    "caption": "Sleepover",
+    "alt": "Kairo lying down and smiling beside a silver tabby cat whose eye glows red in the flash."
+   },
+   {
+    "src": "img/pets/tabby-watch.webp",
+    "w": 800,
+    "h": 682,
+    "caption": "On watch",
+    "alt": "A brown tabby cat with green eyes lying on a gray blanket, looking at something off to the side."
+   },
+   {
+    "src": "img/pets/lap-nap.webp",
+    "w": 1200,
+    "h": 697,
+    "caption": "Do not move",
+    "alt": "A pale gray cat stretched out on a lap with eyes closed while a hand rests on its back."
+   },
+   {
+    "src": "img/pets/miko-hand.webp",
+    "w": 1200,
+    "h": 740,
+    "caption": "Miko, still in the sink",
+    "alt": "Miko the tabby curled in a white sink, holding the tip of a finger with both front paws."
+   },
+   {
+    "src": "img/pets/crossed-paws.webp",
+    "w": 800,
+    "h": 671,
+    "caption": "The interview",
+    "alt": "A brown tabby cat lying on a bed with front paws crossed, looking into the camera."
+   },
+   {
+    "src": "img/pets/paws-on.webp",
+    "w": 800,
+    "h": 922,
+    "caption": "Paws on",
+    "alt": "Kairo in a cap and a blue shirt with gold knotwork, smiling while a cat rests both front paws on his chest."
+   },
+   {
+    "src": "img/kairo/log-puppy.webp",
+    "w": 640,
+    "h": 853,
+    "caption": "Companion acquired",
+    "alt": "Kairo sitting on a fallen log on a forest trail, laughing, with a Shiba puppy asleep in his arms."
+   }
+  ]
+ },
+ {
+  "slug": "kairo-and-maki",
+  "title": "Kairo and King Maki",
+  "label": "Co-op mode",
+  "description": "Kairo Sol and King Maki: photos of the two of us, and the art from the songs we made together.",
+  "lines": [
+   "This is me and King Maki. We make songs together, we get dressed up, and we end up in strange vehicles."
+  ],
+  "photos": [
+   {
+    "src": "img/kairo/with-maki.webp",
+    "w": 640,
+    "h": 853,
+    "caption": "Party formed",
+    "alt": "Kairo sticking his tongue out beside King Maki, who wears a crown, mirrored rainbow glasses and green hair."
+   },
+   {
+    "src": "img/kairo/gala-booth.webp",
+    "w": 640,
+    "h": 800,
+    "caption": "Fast travel unlocked",
+    "alt": "King Maki in a tiara and sequin jacket and Kairo in a paint-splash shirt, sitting inside a robotaxi photo booth at the GeekWire Gala 2026."
+   },
+   {
+    "src": "img/kairo/selfie-with-maki.webp",
+    "w": 640,
+    "h": 853,
+    "caption": "Save point",
+    "alt": "A close selfie of King Maki and Kairo, both smiling."
+   },
+   {
+    "src": "img/art/elephant-poster.webp",
+    "w": 720,
+    "h": 1279,
+    "caption": "Elephant in the Mainframe",
+    "alt": "The tall poster for Elephant in the Mainframe: Kairo and Maki beneath the jeweled elephant, tentacles curling in from both sides."
+   },
+   {
+    "src": "img/art/nine-tits-poster.webp",
+    "w": 720,
+    "h": 1279,
+    "caption": "9 Tits 2 Gods 12 Tentacles",
+    "alt": "Poster for 9 Tits 2 Gods 12 Tentacles: Kairo as the Seal Hell King in clown paint and Maki as the Kraken Queen, both clawing toward the viewer over ice."
+   },
+   {
+    "src": "img/art/goddess-got-bored.webp",
+    "w": 1400,
+    "h": 793,
+    "caption": "The Goddess Got Bored [The Big O]",
+    "alt": "Art for The Goddess Got Bored: Maki in a crown of gold spikes resting her chin on her hand, Kairo beside her in a snow-leopard fur, red asteroids burning behind them."
+   }
+  ],
+  "more": [
+   "Hear and watch what we made",
+   "/#co-op"
+  ]
+ }
+]
