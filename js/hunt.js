@@ -6,7 +6,7 @@ export const XP = { song: 100, secret: 50, badge: 50, heard: 25, door: 10 };
 const TOP = 13500; // XP for the last rank. Slightly under everything there is, so new songs never take a rank away.
 
 // Achievements. Each one is a name, how to get it, and how far along a save is: [so far, needed].
-const most = (groups, has) => groups.reduce((best, g) => { const n = g.filter((x) => has.includes(x)).length; return n / g.length > best[0] / best[1] ? [n, g.length] : best; }, [0, 1]);
+const most = (groups, has) => groups.reduce((best, g) => { const n = g.filter((x) => has.includes(x)).length; return n / g.length > best[0] / best[1] ? [n, g.length] : best; }, [0, groups.length ? groups[0].length : 1]);
 export const BADGES = [
   ['listen-1', 'Needle drop', 'Hear a song to the end', (s) => [s.heard.length, 1]],
   ['listen-10', 'Ten deep', 'Hear 10 songs to the end', (s) => [s.heard.length, 10]],
