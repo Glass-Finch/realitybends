@@ -111,7 +111,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Elephant in the Mainframe
 - Co-op mode
 - Reality Bends & Maki
-- Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with King Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.
+- Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with Queen Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.
 - Elephant in the Mainframe [Maki Ate the Penguins]
 - 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]
 - The Goddess Got Bored [The Big O]
@@ -177,9 +177,11 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 - This is some of my photography, captured along my journey. If you like some nice scenery, check it out here. (Kairo's words, December 28th, 2026.) / See my photography
 - These are my pets: Miko, Bella, Emiko, Nyx and Azura. They run this place. If you want to meet the rest of the party, go say hi. † / Meet my pets
-- This is me and King Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. † / See me and King Maki
+- This is me and Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. † / See me and Queen Maki
 
 ### The photo pages
+
+On this site she is Queen Maki, not King Maki. Kairo's call, December 28th, 2026. The credit on joint songs stays Reality Bends & Maki.
 
 The words and captions on `/photography`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †. Who is who, from Kairo: Miko is the brown tabby, Bella the gray calico with emerald eyes, Emiko the Shiba Inu, Nyx the gray and white cat, Azura the silver tabby.
 
@@ -231,7 +233,7 @@ The words and captions on `/photography`, `/pets` and `/kairo-and-maki` live in 
 - Take the stairs to Hotel Deadland
 - Wear your reality: the store
 - Kairo Sol / Player One / Reality Bends.
-- Built by Glass Finch Studios. Visit King Maki Lisk at maki-lisk.vercel.app.
+- Built by Glass Finch Studios. Visit Queen Maki Lisk at maki-lisk.vercel.app.
 
 ## The hunt
 

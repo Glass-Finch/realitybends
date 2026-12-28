@@ -16,7 +16,7 @@ This kit describes where the site is today. It is a starting point, not a fence.
 - **Reality Bends.** The project.
 - **Kairo Sol.** The artist. Kairo with a K.
 - **Player One.** Who he is inside the music, and the name on the dialogue box.
-- **King Maki.** The Architect on this site. The credit on the joint songs is Reality Bends & Maki.
+- **Queen Maki.** The Architect on this site. The credit on the joint songs is Reality Bends & Maki.
 
 ## The two states
 
@@ -49,7 +49,7 @@ These are the real tokens from `css/site.css`. Use the names, never raw hex.
 | `--magenta` | `#FF3D9A` | the heartbeat, twin marks |
 | `--signal` | `#36F5FF` | neon cyan: the accent once fractured |
 | `--fracture` | `#FF304F` | neon crimson: the other half of the glitch |
-| `--lime` / `--kelp` | `#B6F24A` / `#3FD6A6` | King Maki's colors, used in Co-op, and the focus ring |
+| `--lime` / `--kelp` | `#B6F24A` / `#3FD6A6` | Queen Maki's colors, used in Co-op, and the focus ring |
 
 Three tokens do the storytelling. `--accent` is gold until the root is `fractured`, then cyan. `--era` is the color of the world you are in and tints the sky. `--gilt` is the gold gradient that fills lettering and frames.
 
