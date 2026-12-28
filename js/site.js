@@ -178,7 +178,7 @@
     if (n) li.append(el('span', 'n', String(n).padStart(2, '0')));
     li.append(name);
     const slug = links[key(title)];
-    if (slug) { const more = el('a', 't-page', 'words and more'); more.href = '/' + slug; more.setAttribute('aria-label', title + ': words, art and more'); li.append(more); }
+    if (slug) { const more = el('a', 't-page', 'lyrics and more'); more.href = '/' + slug; more.setAttribute('aria-label', title + ': lyrics and more'); li.append(more); }
     return li;
   };
 

@@ -26,7 +26,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 
 ## The entrance (behind Press start)
 
-All of it is in `data/entrance.json`. Kairo approved the questions, the answers and the world each one opens on Saturday, December 27th, 2026.
+All of it is in `data/entrance.json`. Kairo approved the questions, the answers and the world each one opens on Sunday, December 27th, 2026.
 
 - Unidentified signal detected / Heartbeat locked / Timeline 1221-A / Incoming transmission
 - You are Player #(a random six-digit number). Status: Observer.

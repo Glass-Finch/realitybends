@@ -45,7 +45,7 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 
 ### Song pages and short links
 
-Every song has a page at a short link off the main address, for example `/false-reality`, so the book and anyone else can point at one song. A page carries the cover in a frame, the title and credit, the full song and a button to download it (or a preview if we have no file), a button to its Fractured twin, the video (loaded on tap), behind the music, the lyrics, where to hear it, share links, and the songs before and after it on the album. Pages for B-sides are drawn in the Fractured look. The pages are plain HTML written by `scripts/pages.mjs` from the catalog, `data/links.json` and `data/songs/`, so each has its own title, description and share card for search engines and link previews. `vercel.json` sends `/anything` to `/s/anything`; real files win first. The links and their rules are in [LINKS.md](LINKS.md).
+Every song has a page at a short link off the main address, for example `/false-reality`, so the book and anyone else can point at one song. A page carries the cover in a frame, the title and credit, the full song and a button to download it (or a preview if we have no file), the lyrics in a scrolling box right under the player, a button to its Fractured twin, the video (loaded on tap), behind the music, where to hear it, share links, and the songs before and after it on the album. Pages for B-sides are drawn in the Fractured look. The pages are plain HTML written by `scripts/pages.mjs` from the catalog, `data/links.json` and `data/songs/`, so each has its own title, description and share card for search engines and link previews. `vercel.json` sends `/anything` to `/s/anything`; real files win first. The links and their rules are in [LINKS.md](LINKS.md).
 
 ## 5. The player
 
@@ -144,7 +144,7 @@ Vercel project `realitybends` on Maki's team, connected to this repository. `mai
 
 ## 14. Out of scope for version 1
 
-Payments, accounts, comments, a blog, an unsubscribe flow (no mail is sent from the site yet), lyrics, and video embeds until Kairo sends the list.
+Payments, accounts, comments, a blog, an unsubscribe flow (no mail is sent from the site yet), and video embeds until Kairo sends the list.
 
 ## 15. Done means
 
