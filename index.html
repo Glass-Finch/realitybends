@@ -118,6 +118,31 @@
   <p><a class="to-list" href="#every-song">Or read the whole list</a></p>
 </section>
 
+<section id="hunt" class="wrap" aria-labelledby="hunt-h">
+  <p class="hud-label">The hunt</p>
+  <h2 id="hunt-h" tabindex="-1">Every song is locked</h2>
+  <div class="vn small">
+    <div class="vn-box">
+      <p class="vn-name">Player One</p>
+      <p class="vn-text" data-type>You can play everything here for free. Keeping it is a different game. Every song page has a lock, and the key is one word I already said out loud somewhere in the music.</p>
+      <p class="vn-text" data-type>I also hid seventeen secrets on this page. Each one opens a song without the word. Tap things. I would.</p>
+    </div>
+  </div>
+  <div class="panel hunt" id="hunt-game" hidden>
+    <p class="hud-label">Save file</p>
+    <h3 id="hunt-rank">Level 1</h3>
+    <progress id="hunt-bar" max="1" value="0" aria-labelledby="hunt-rank" aria-describedby="hunt-xp"></progress>
+    <p id="hunt-xp"></p>
+    <p id="hunt-count"></p>
+    <p class="start-row"><button type="button" class="btn start" id="hunt-next">Give me a lock to pick</button></p>
+    <details><summary>Seventeen clues</summary><ol id="hunt-clues" class="clues"></ol></details>
+    <details id="hunt-mine" hidden><summary>Songs I opened</summary><ul id="hunt-songs" class="clues"></ul></details>
+    <details><summary>How I earn XP</summary><ul class="clues"><li>Open a song: 100</li><li>Find a secret: 50, and the song it opens</li><li>Hear a full song to the end: 25</li><li>Open a world: 10</li></ul></details>
+    <p class="note">The save lives in this browser on this device. Clear the browser and it is gone. <button type="button" class="link-play" id="hunt-reset" hidden>Start over</button></p>
+  </div>
+  <p class="note" id="hunt-off" hidden>The locks did not load. Refresh the page to try again. The music still works.</p>
+</section>
+
 <section id="map" class="band" aria-labelledby="map-h">
   <div class="wrap">
     <p class="hud-label">The map</p>

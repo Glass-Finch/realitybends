@@ -3,6 +3,8 @@
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
 import { buildAll, playlist, RESERVED, videoId, key as pageKey } from './pages.mjs';
+import { answers, print } from './hunt.mjs';
+import { level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
 
 const fails = [];
@@ -153,8 +155,20 @@ const plist = playlist(made.list);
 check('full-song twins point at each other, one on each side', plist.filter((s) => s.twin).length >= 2 && plist.filter((s) => s.twin).every((s) => { const t = plist.find((x) => x.title === s.twin); return t && t.twin === s.title && !!t.fractured !== !!s.fractured; }), plist.filter((s) => s.twin && (plist.find((x) => x.title === s.twin) || {}).twin !== s.title).map((s) => s.title).join(', '));
 // Kairo, December 28th, 2026: the songs play in full, and the site does not offer them as downloads.
 check('every full song plays on its page and none is offered as a download', made.list.every((s) => { const h = made.files['s/' + s.slug + '.html']; return !s.file || (h.includes('controlslist="nodownload" preload="none" src="' + s.file + '"') && h.split(s.file).length === 2 && !/ download[=>\s]/.test(h)); }));
-check('no song page without a song', extra.length === 0, extra.join(', '));
 const slugs = Object.keys(made.links);
+// The hunt. Every lock must open with the words on the site, and every secret must have something to tap.
+const locks = JSON.parse(read('data/locks.json')), secrets = JSON.parse(read('data/secrets.json'));
+const wordsOf = (slug) => read('data/songs/' + slug + '.md').split('## Lyrics')[1] || '';
+const stuck = made.list.filter((s) => s.file).filter((s) => {
+  const l = locks[s.slug], fit = l && l.line.split('____').length === 2 && s.from ? answers(l.line, wordsOf(l.from)) : [];
+  return fit.length !== 1 || print(s.slug, fit[0]) !== l.print || fit[0][0] !== l.first || fit[0].length !== l.size || (l.from !== s.slug && !s.from.on.length && s.twin !== s.from.title);
+}).map((s) => s.slug);
+check('every full song has a lock, and exactly one word in the lyrics opens it (npm run lock)', stuck.length === 0 && Object.keys(locks).every((s) => made.links[s]), stuck.join(', '));
+check('every lock is on its page with its clue', made.list.every((s) => !s.file || made.files['s/' + s.slug + '.html'].includes('data-print="' + locks[s.slug].print + '"')));
+check('seventeen secrets, each with its own song, clue and place on the page', secrets.length === 17 && new Set(secrets.map((x) => x.id)).size === 17 && new Set(secrets.map((x) => x.song)).size === 17
+  && secrets.every((x) => existsSync('audio/' + x.song + '.mp3') && x.clue && x.found && (x.on !== 'tap' || html.includes(((x.at.match(/'([^']+)'/) || [])[1] || x.at.slice(1)) + '"'))));
+check('the last level can be reached', level(points({ songs: slugs, secrets: secrets.map((x) => x.id), heard: slugs }, JSON.parse(read('data/catalog.json')).worlds.length)) === 17 && level(0) === 1);
+check('no song page without a song', extra.length === 0, extra.join(', '));
 check('every song has a link', made.list.length > 0 && made.list.every((s) => s.slug));
 check('links are lowercase words and hyphens, and none takes a reserved name', slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s) && !RESERVED.includes(s) && !existsSync(s)), slugs.filter((s) => RESERVED.includes(s) || existsSync(s)).join(', '));
 check('no two songs share a link', new Set(Object.values(made.links).map((t) => t.toLowerCase())).size === slugs.length);

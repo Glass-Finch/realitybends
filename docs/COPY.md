@@ -223,6 +223,21 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Kairo Sol / Player One / Reality Bends.
 - Built by Glass Finch Studios. Visit King Maki Lisk at maki-lisk.vercel.app.
 
+## The hunt
+
+† All of it was written for Kairo on Monday, December 28th, 2026, and is waiting for his read. The clues and found lines are in `data/secrets.json`.
+
+- The hunt / Every song is locked
+- You can play everything here for free. Keeping it is a different game. Every song page has a lock, and the key is one word I already said out loud somewhere in the music. †
+- I also hid seventeen secrets on this page. Each one opens a song without the word. Tap things. I would. †
+- Save file / Level 1 to 17, each named after one of his songs / Give me a lock to pick
+- Seventeen clues / Songs I opened / How I earn XP
+- Open a song: 100 / Find a secret: 50, and the song it opens / Hear a full song to the end: 25 / Open a world: 10
+- The save lives in this browser on this device. Clear the browser and it is gone. / Start over / Erase my XP and songs? Tap again
+- The locks did not load. Refresh the page to try again. The music still works.
+- On a song page: Pick the lock / This lock listens to this song. Finish the line. / The other side of the fracture knows this one. Hear (the twin) and finish the line. / The signal is coming from another world. Go to (the album), track (number), and finish the line. / The missing word / Turn the key / My save file
+- Not that word. Listen again. / Not that word. It starts with (letter) and has (number) letters. / Unlocked. This one is yours to keep. / Download the song
+
 ## Now playing bar
 
 - ▶
