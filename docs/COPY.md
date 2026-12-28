@@ -92,8 +92,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The RB Multiverse
 - All realities. All versions. All outcomes. No rules.
 - Open the map full size
-- The Four Realities Saga, Chapter I
-- The First Reality
+- The First Reality, the music video
+- The First Reality, the tall poster
 
 ## Side quests
 
@@ -111,7 +111,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 ## Co-op mode
 
-- Elephant in the Mainframe, track 01
+- Elephant in the Mainframe
 - Co-op mode
 - Reality Bends & Maki
 - Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with King Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.
@@ -120,8 +120,6 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The Goddess Got Bored [The Big O]
 - I Found You in the Static
 - and its Fractured counterpart
-- Merry Fucking Makimas
-- The Immaculate Navel: Prom Night Apocalypse
 - Player One also stars in Hotel Deadland
 - Party formed
 - Fast travel unlocked
@@ -130,8 +128,6 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Elephant in the Mainframe
 - 9 Tits 2 Gods 12 Tentacles
 - The Goddess Got Bored [The Big O]
-- Frank's Structural Regret, track 05
-- Frank's Structural Regret, the poster
 
 ## Journal: Behind Player One
 

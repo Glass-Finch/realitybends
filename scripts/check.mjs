@@ -160,6 +160,7 @@ check('every song page has one h1, a canonical short link and described images',
 check('song pages carry no inline style and no script from another host', pagesHtml.every(([, t]) => !/ style="/.test(t) && !/<script[^>]+src="https?:/.test(t)));
 check('short links are rewritten to the song pages', (v.rewrites || []).some((r) => r.destination === '/s/:link'));
 check('every song page is linked from the home page', made.list.every((s) => html.includes('<a href="/' + s.slug + '">')), made.list.filter((s) => !html.includes('<a href="/' + s.slug + '">')).map((s) => s.slug).join(', '));
+check('the catalog holds released work only, with no list of locked or coming titles', !('locked' in JSON.parse(readFileSync('data/catalog.json', 'utf8'))));
 check('a video note must be a real YouTube address', videoId('https://youtu.be/abcdefghijk') === 'abcdefghijk' && videoId('https://www.youtube.com/watch?v=abcdefghijk') === 'abcdefghijk' && !videoId('coming_soon') && !videoId(''));
 check('the pixel face is never asked for bold', /\.fractured :is\([^)]*\)\{font-weight:400\}/.test(css));
 check('typed dialogue reserves its space', /\.untyped\{visibility:hidden\}/.test(css) && js.includes("'untyped'"));

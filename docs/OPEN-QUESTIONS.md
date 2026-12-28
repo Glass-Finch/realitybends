@@ -7,13 +7,13 @@ What we still need, who can answer it and which issue it blocks. When a question
 These are in the order the site needs them. The first five are what stands between today and a finished site.
 
 1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
-2. **Releases not on Spotify.** First Reality, Glitch in the Mainframe and Blood in the Mirror are not on your Spotify. Are they still coming? Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
+2. **New releases.** When a song or album goes live on one of your platforms, say so and it goes on the page. Until then it is not named here. Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
 3. **The last full songs.** The files we have for The Milenko Mirror and Infinite Dawn are not the versions on Spotify, so those two play as previews. Can you send the released ones? The Fracture That Feels Like Home (OG) and The Fracture That Feels Like Home 0 are the same recording, and so are Destiny Player 1 and Destiny Player One; should each be one song? And under what terms may people share the music?
 4. **Taglines.** One line each for The Fractured Carnival, Resonance Saga and Fractured Destinies. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
 5. **Store.** Is the infinity-and-heartbeat coin coming? And which collection should each album open? Today: Parallax opens The Observer, The Fractured Carnival opens Nightmare Saga, Resonance Saga opens Resonance, Fractured Destinies opens Player One, and the other three open the Cosmic Collection.
 6. **Other apps.** Your Apple Music artist address, and YouTube links for the albums if you want them. Blocks [#6](https://github.com/Glass-Finch/realitybends/issues/6).
 7. **Videos.** The site lists the music videos named in your website brief, and no lyric videos. If any other video on your channel is a real music video, which one? Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
-8. **The joint songs.** Merry Fucking Makimas and The Immaculate Navel: Prom Night Apocalypse are named in the Co-op list with no release found for either. Do they stay?
+8. **The joint songs.** Answered Sunday, December 27th, 2026: only the ones that are live on a platform are listed.
 9. **Reaching you.** Do you want a booking or contact address shown?
 10. **About you.** Anything about your life you want on the site, or kept off it? By default it says nothing beyond your name, your music and the bio.
 

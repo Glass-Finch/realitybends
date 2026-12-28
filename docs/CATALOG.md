@@ -8,7 +8,7 @@ What is on the site, where it came from, and how to add to it. The site renders 
 
 - **I Found You in the Static** is spelled with a capital You on the site. Spotify lists it with a lower-case you. Maki's ruling, Saturday, December 26th, 2026.
 - **Instagram** is `realitybends1221`. `realitybendsover` is Maki's parody account and does not go on this site.
-- **Only what Spotify shows is shown as released.** Unknown and Luminous Paradox are on Kairo's Spotify and were added on his word on Saturday, December 26th, 2026. First Reality, Glitch in the Mainframe and Blood in the Mirror are not on Spotify, so they are not worlds here; their public videos are in the Transmission Room.
+- **Only what Spotify shows is shown as released.** Unknown and Luminous Paradox are on Kairo's Spotify and were added on his word on Saturday, December 26th, 2026. Songs that are only on YouTube are not worlds here; their public videos are in the Transmission Room.
 - **Parallax : Fractured** follows Spotify's order: Echo Chamber is track 5 and The Observed is track 6. The Observer (Fractured) was in an older list and is not on Spotify. Its link, `/observer-fractured`, opens The Observed.
 - **Joint songs** are credited to Reality Bends & Maki, written exactly that way (Kairo's ruling, Saturday, December 26th, 2026), and carry their full bracketed titles.
 
@@ -181,23 +181,18 @@ The switch on the bottom bar works on these and only these. The B-side is what t
 
 The tracklists above name more twins than this (The Observer and The Observed, Quantum Heart and Ghost Heart, and others). Those became playable pairs on Sunday, December 27th, 2026, when Kairo's full songs went in. Twelve pairs play in full now: a track with a `twin` flips as soon as both halves have a file in `audio/`.
 
-## Locked doors
+## Unreleased work
 
-Named on the page as not released yet.
-
-- **The Architect's Code**, The Four Realities Saga, Chapter III
-- **The Carnival Before Creation**, The Nightmare Saga, Chapter II
+Never named here, on the page or anywhere in this repository. The repository is public. A song or album goes in when it is live on one of Kairo's platforms (Spotify, YouTube, Suno, Mureka). Kairo's ruling, Sunday, December 27th, 2026.
 
 ## Reality Bends & Maki
 
-The six joint transmissions in Co-op mode.
+The four joint transmissions in Co-op mode.
 
 - Elephant in the Mainframe [Maki Ate the Penguins]
 - 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]
 - The Goddess Got Bored [The Big O]
 - I Found You in the Static, and its Fractured counterpart
-- Merry Fucking Makimas
-- The Immaculate Navel: Prom Night Apocalypse
 
 Only I Found You in the Static is on Kairo's Spotify, so it is the one that plays from the list.
 
@@ -216,7 +211,6 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 {
   "worlds":  [ { "id", "title", "type", "spotify", "cover", "preview", "era", "saga", "tagline", "tracks": [ { "n", "title", "twin?" } ] } ],
   "singles": [ { "id", "title", "type", "spotify", "cover", "preview" } ],
-  "locked":  [ { "title", "saga" } ],
   "pairs":   [ { "a": { "title", "src", "cover", "spotify" }, "b": { ... } } ]
 }
 ```
@@ -226,7 +220,6 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 - **To give a song a Fractured twin:** add one entry to `pairs` with the A-side as `a` and the Fractured side as `b`. Both titles must match a release exactly. The B-side of one pair can never be the A-side of another.
 - **To add a third or fourth version of a song:** give the extra track `"versionOf"` with the original title, and `"fractured": true`. Glitch then offers a list.
 - **To help search find a song by another name:** add it under `aliases`.
-- **To unlock a door:** move it out of `locked` and into `worlds` or `singles`.
 - Then run `npm test`. It checks every address, every pair and the counts.
 
 ### Adding a full song

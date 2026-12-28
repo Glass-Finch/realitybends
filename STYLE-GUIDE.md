@@ -32,7 +32,7 @@ Chaos goblin with a software engineering degree. Funny before kind, technical be
 2. **The name is Kairo, with a K.** `npm test` fails on the other spelling.
 3. **No AI tells.** Ban on sight: "dive in," "it's worth noting," "furthermore," "unlock," "leverage," "robust," "seamless," "game-changer," "journey," "elevate your."
 4. **No staccato fragments for drama.** The one exception on the page is "THUMP... THUMP...", which is a heartbeat and has earned it.
-5. **Technically honest.** If all we have is a thirty second preview, the button says "Play preview". If we have the full songs, it says "Play the album". Locked worlds say "Not released yet." Nothing on the page claims a thing the catalog does not back.
+5. **Technically honest.** If all we have is a thirty second preview, the button says "Play preview". If we have the full songs, it says "Play the album". Anything that is not live on one of Kairo's platforms is not named on the page. Nothing on the page claims a thing the catalog does not back.
 6. **Titles as ruled.** A song or album title is spelled the way Maki ruled it. The rulings are in [docs/CATALOG.md](docs/CATALOG.md).
 7. **Say nothing about how it was made.** No copy describes the music or art as AI-made unless Kairo asks.
 8. **His life is his.** Nothing about Kairo beyond his name, his music and the bio he approved.

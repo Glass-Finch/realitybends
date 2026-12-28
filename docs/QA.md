@@ -90,7 +90,6 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Play the album on **The Fractured Carnival** stays gold and does **not** fracture the page.
 - [ ] Play the album on **Fractured Destinies** starts gold, and fractures only when it reaches a Fractured track.
 - [ ] Enter the Carnival on the title screen lands on the Carnival's quest log.
-- [ ] Two locked doors say Not released yet.
 - [ ] Hover across the covers, then move the pointer away: the page tint returns to the open world.
 - [ ] Enter the Carnival, open another world, Enter the Carnival again: the Carnival reopens.
 - [ ] In Resonance Saga, track titles that are also singles are tappable and play.
@@ -101,7 +100,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] A tile without a badge leaves the switch disabled.
 
 ### Co-op, Journal, Inventory
-- [ ] Nine photos (three in Co-op, five in the Journal, one on the character sheet) and thirteen paintings, none stretched.
+- [ ] Nine photos (three in Co-op, five in the Journal, one on the character sheet) and eleven paintings, none stretched.
 - [ ] "I Found You in the Static" in the Co-op list plays.
 - [ ] The Hotel Deadland button opens the hotel.
 - [ ] Shop the merch, Open the store, Store and the footer button all open the store, with no password page.
