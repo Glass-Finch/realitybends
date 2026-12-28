@@ -56,7 +56,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;margin:0 0 .4e
 h2{font-size:var(--s2);background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
 .fractured h2{letter-spacing:.02em}
 /* The pixel face has one weight. Asking for bold makes the browser smear it. */
-.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.quest .n,.lock b,.stats dd,.ticket,.xp-lv){font-weight:400}
+.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.quest .n,.stats dd,.ticket,.xp-lv){font-weight:400}
 .fractured .top nav a{font-size:1.2rem;letter-spacing:.04em}
 p{margin:0 0 1em;max-width:62ch}
 .wrap{max-width:74rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -204,9 +204,6 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 :is(.quest,.rows) .t-play{color:var(--ink)}
 :is(.quest,.rows) .t-play:hover{color:var(--c)}
 .joint .link-play{color:var(--lime)}
-.locked-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
-.lock{border:2px dashed var(--gold-lo);padding:.7rem 1rem;color:var(--muted);font-size:var(--s-1)}
-.lock b{display:block;font:700 1rem/1.2 var(--label);color:var(--ink)}
 
 /* Find a song */
 .find{display:grid;gap:.8rem;margin:1.2rem 0 .8rem}

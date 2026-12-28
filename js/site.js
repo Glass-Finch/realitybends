@@ -266,8 +266,6 @@
       });
     });
 
-    const locked = $('locked');
-    c.locked.forEach((l) => { const d = el('div', 'lock'); d.append(el('b', '', l.title), document.createTextNode(l.saga + '. Not released yet.')); locked.append(d); });
 
     const strip = $('singles');
     c.singles.forEach((s) => {

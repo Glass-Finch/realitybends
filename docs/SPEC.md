@@ -32,7 +32,7 @@ One scroll. A counter in the top bar shows how many doors (worlds) you have open
 | --- | --- |
 | **The stage** | Curtains, valance, the gilded wordmark, the A-side question, Press start, the system line, and Player One painted in the spotlight. |
 | **Player One speaks** | The first dialogue box: who he is, then four choices that lead to the music, the doors, the Carnival and the Journal. |
-| **World select** | Covers hung like posters. Opening one shows its quest log: tracklist with twins marked, Play preview, Open in Spotify. Locked doors underneath. |
+| **World select** | Covers hung like posters. Opening one shows its quest log: tracklist with twins marked, Play preview, Open in Spotify. |
 | **The map** | The painted RB Multiverse map, and the posters for The First Reality. |
 | **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
