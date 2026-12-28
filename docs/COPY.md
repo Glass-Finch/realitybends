@@ -157,7 +157,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The one who yelled back †
 - In this one †
 - Zone: the old forest
-- Companion acquired
+- Emiko, companion acquired
 - Resting at a save point
 - Potion: orange, comes in a bathtub
 - Emote: rock on
@@ -181,7 +181,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 ### The photo pages
 
-The words and captions on `/photography`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †. A pet is named only where Kairo's own files name the pet.
+The words and captions on `/photography`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †. Who is who, from Kairo: Miko is the brown tabby, Bella the gray calico with emerald eyes, Emiko the Shiba Inu, Nyx the gray and white cat, Azura the silver tabby.
 
 ## Inventory: Wear your reality
 
