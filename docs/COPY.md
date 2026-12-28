@@ -176,7 +176,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 ### The three photo spots
 
 - This is some of my photography, captured along my journey. If you like some nice scenery, check it out here. (Kairo's words, December 28th, 2026.) / See my photography
-- These are my pets: Miko, Bella, Emiko and Nyx. They run this place. If you want to meet the rest of the party, go say hi. † / Meet my pets
+- These are my pets: Miko, Bella, Emiko, Nyx and Azura. They run this place. If you want to meet the rest of the party, go say hi. † / Meet my pets
 - This is me and King Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. † / See me and King Maki
 
 ### The photo pages
