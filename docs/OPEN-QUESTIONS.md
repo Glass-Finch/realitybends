@@ -8,7 +8,7 @@ These are in the order the site needs them. The first five are what stands betwe
 
 1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
 2. **New releases.** When a song or album goes live on one of your platforms, say so and it goes on the page. Until then it is not named here. Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
-3. **Doubled songs and sharing.** Settled on Monday, December 28th, 2026: Kairo asked for no duplicates, so each recording has one page, under the name the stores use (The Fracture That Feels Like Home 0, and Destiny Player 1). And under what terms may people share the music?
+3. **Doubled songs and sharing.** Settled on Monday, December 28th, 2026: Kairo asked for no duplicates, so each recording has one page, under the name the stores use (The Fracture That Feels Like Home 0, and Destiny Player 1). Kairo also asked, the same day, for the site to stop offering downloads.
 4. **Taglines.** Answered Monday, December 28th, 2026: every world has one.
 5. **Store.** Is the infinity-and-heartbeat coin coming? And which collection should each album open? Today: Parallax opens The Observer, The Fractured Carnival opens Nightmare Saga, Resonance Saga opens Resonance, Fractured Destinies opens Player One, and the other three open the Cosmic Collection.
 6. **Other apps.** Answered Monday, December 28th, 2026: Apple Music links came from his website brief, and every one was opened and matched its album.

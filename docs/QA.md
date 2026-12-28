@@ -146,7 +146,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 ### Song pages and short links
 - [ ] A short link from `docs/LINKS.md` opens the right song.
 - [ ] The song plays after a tap and not before.
-- [ ] Download the song saves an MP3 named Reality Bends and the title.
+- [ ] A song page has no download button, and the player's own menu has no download choice.
 - [ ] Glitch jumps to the twin and back. Fractured pages are neon; A-side pages are gold.
 - [ ] Copy the link works, and on a phone the Share button opens the share sheet.
 - [ ] Play the video loads the video only after the tap.

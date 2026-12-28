@@ -101,8 +101,6 @@ const paras = (t, cls) => t.split(/\n{2,}/).map((p) => '      <p' + (cls ? ' cla
 // Only a real YouTube address counts. A bare word that happens to be eleven letters long does not.
 export const videoId = (v) => (v ? (String(v).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] : undefined);
 
-// The name a downloaded song gets: "Reality Bends - Parallax.mp3", without characters a computer refuses in a file name.
-const saveAs = (title) => 'Reality Bends - ' + title.replace(/\u221e/g, 'Infinity').replace(/\s*[\/\\:*?"<>|]+\s*/g, ' ').trim() + '.mp3';
 
 // What the player on the home page needs to know about every song that has a full file in audio/.
 // A twin is listed only when both halves have a file, so Glitch never jumps between a full song and a clip.
@@ -135,7 +133,6 @@ export function page(s, notes) {
     byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE }, creditText: credit,
     ...(s.on[0] ? { inAlbum: { '@type': 'MusicAlbum', name: s.on[0].world.title, url: s.on[0].world.spotify } } : {}),
     ...(notes.lyrics ? { recordingOf: { '@type': 'MusicComposition', name: s.title, lyrics: { '@type': 'CreativeWork', text: notes.lyrics } } } : {}),
-    ...(s.file ? { audio: { '@type': 'AudioObject', contentUrl: SITE + s.file.slice(1), encodingFormat: 'audio/mpeg' } } : {}),
     sameAs: [s.spotify, s.apple].filter(Boolean) };
   const share = encodeURIComponent(url), say = encodeURIComponent(title);
   const vid = videoId(notes.meta.video);
@@ -186,13 +183,12 @@ export function page(s, notes) {
     '      <p class="hud-label">' + (s.fractured ? 'Fractured / ' : '') + from + '</p>',
     '      <h1 class="song-title">' + esc(s.title) + '</h1>',
     '      <p class="song-by">' + esc(credit) + '</p>');
-  if (s.file || s.preview) L.push('      <audio class="song-audio" controls preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
+  if (s.file || s.preview) L.push('      <audio class="song-audio" controls controlslist="nodownload" preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
   // The words sit right under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
   if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
   L.push('      <p class="start-row">');
   if (s.spotify) L.push('        <a class="btn start" href="' + esc(s.spotify) + '" rel="noopener">Hear it on Spotify</a>');
   else if (s.apple) L.push('        <a class="btn start" href="' + esc(s.apple) + '" rel="noopener">Hear it on Apple Music</a>');
-  if (s.file) L.push('        <a class="btn" href="' + s.file + '" download="' + esc(saveAs(s.title)) + '">Download the song</a>');
   if (s.versions) s.versions.forEach((t) => L.push('        <a class="btn glitch-link" href="' + link(t) + '">' + (key(t) === key(s.versionOf || s.twin) && s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'));
   else if (s.twin && s.slugOf[key(s.twin)]) L.push('        <a class="btn glitch-link" href="' + link(s.twin) + '">' + (s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(s.twin) + '</a>');
   L.push('      </p>', '    </div>', '  </div>');

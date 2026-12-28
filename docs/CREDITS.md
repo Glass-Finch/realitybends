@@ -36,7 +36,7 @@ All SIL Open Font License 1.1, served from `fonts/`, from the Fontsource package
 
 ## Music, covers and previews
 
-All music and cover art belongs to Kairo Sol. The full songs are in `audio/`, put there by Kairo to be played, downloaded and kept. Covers, and the 30-second previews for songs we have no file for, are loaded from Spotify's servers and link back to Spotify.
+All music and cover art belongs to Kairo Sol. The full songs are in `audio/`, put there by Kairo to be played on the site. They are not offered as downloads. Covers, and the 30-second previews for songs we have no file for, are loaded from Spotify's servers and link back to Spotify.
 
 ## Art and photos
 

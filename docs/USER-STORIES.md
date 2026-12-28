@@ -10,7 +10,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 
 | # | What | Where it stands on Saturday, December 26th, 2026 |
 | --- | --- | --- |
-| 1 | **His music, in full** | 61 songs play in full and can be downloaded. Three are still open: see [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). |
+| 1 | **His music, in full** | 98 songs play in full on the site. |
 | 2 | **His lyrics** | No song has lyrics yet. Each one is a file in `data/songs/`. Waiting on Kairo. |
 | 3 | **The right links** | Spotify, YouTube, TikTok and Instagram are in. The store is linked. Apple Music is waiting on Kairo. |
 | 4 | **His graphics** | Seventeen paintings and seventeen photos are on the page. Anything custom he wants made is his to ask for. |
@@ -143,11 +143,11 @@ As a reader of Maki's book, or anyone sent a link, I want to land on that one so
 - Done when: every song has a link of one or two words; the page shows art, a preview, where to hear it, its twin and share links; lyrics, story and video appear when Kairo adds them; a link never changes.
 - Status: Built. Lyrics, stories and videos are waiting on Kairo.
 
-### 20. Hear the whole song, and keep it
-As a fan, I want the full song, not a clip, and I want to take it with me.
-- Served by: the MP3s in `audio/`, the player bar, and the download on each song page.
-- Done when: every song Kairo has a finished file for plays in full from the page and can be downloaded from its own page.
-- Status: Built for 61 songs. Three are open in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). Needs a phone.
+### 20. Hear the whole song
+As a fan, I want the full song, not a clip.
+- Served by: the MP3s in `audio/`, the player bar, and the player on each song page.
+- Done when: every song Kairo has a finished file for plays in full from the page, and the page does not offer it as a download.
+- Status: Built for 98 songs. Needs a phone.
 
 ### 21. Never be asked to make an account
 As anyone, I want to listen, read and wander without signing up for anything.
