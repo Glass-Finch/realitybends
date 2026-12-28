@@ -26,11 +26,12 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 
 ## The entrance (behind Press start)
 
-All of it is in `data/entrance.json`. Kairo approved the questions, the answers and the world each one opens on Saturday, December 26th, 2026.
+All of it is in `data/entrance.json`. Kairo approved the questions, the answers and the world each one opens on Saturday, December 27th, 2026.
 
-- Unidentified signal found / Heartbeat locked / Timeline 1221-A / Incoming transmission
+- Unidentified signal detected / Heartbeat locked / Timeline 1221-A / Incoming transmission
+- You are Player #(a random six-digit number). Status: Observer.
 - Hey. You're awake. Good. Most people sleep right through this part.
-- I have two questions, and then I open a door. There is no wrong answer. There are only different rooms.
+- I have one question, and then I open a door. There is no wrong answer. There are only different rooms.
 - I'm listening
 - Your door
 - Open the door and play / Show me all the worlds
@@ -40,18 +41,9 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 | Question | Answer | Goes to |
 | --- | --- | --- |
-| You looked in the mirror this morning. Who blinked first? | I did | the watcher |
-| | The other one | the warm door |
-| | Nobody blinked | the heartbeat |
-| | It was laughing | the ticket |
-| Something is watching you read this. What do you do about it? | Look back at it | Parallax |
-| | Ask who put it there | Unknown |
-| There is a door in your hallway that was not there yesterday. The handle is warm. | Open it | Parallax : Fractured |
-| | Count how many other doors changed | Fractured Destinies |
-| There is a heartbeat under the static. Whose is it? | Somebody I have met before | Resonance Saga |
-| | The machine's | Luminous Paradox |
-| The Ringmaster is holding out a ticket. Your name is already on it. | Take it | The Fractured Carnival |
-| | Ask what it costs | The Fractured Carnival |
+| Something's looking back at you. What do you do? | Look closer | Parallax |
+| | Break the glass | Parallax : Fractured |
+| | Buy a ticket anyway | The Fractured Carnival |
 
 ## Player One speaks
 
