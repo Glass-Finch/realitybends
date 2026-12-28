@@ -8,7 +8,7 @@ These are in the order the site needs them. The first five are what stands betwe
 
 1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
 2. **New releases.** When a song or album goes live on one of your platforms, say so and it goes on the page. Until then it is not named here. Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
-3. **Doubled songs and sharing.** The Fracture That Feels Like Home (OG) and The Fracture That Feels Like Home 0 are the same recording, and so are Destiny Player 1 and Destiny Player One; should each be one song? And under what terms may people share the music?
+3. **Doubled songs and sharing.** Destiny Player 1 and Destiny Player One are the same recording; should they be one song? (The Fracture That Feels Like Home is settled: Kairo said it is 0, not OG, on Monday, December 28th, 2026.) And under what terms may people share the music?
 4. **Taglines.** Answered Monday, December 28th, 2026: every world has one.
 5. **Store.** Is the infinity-and-heartbeat coin coming? And which collection should each album open? Today: Parallax opens The Observer, The Fractured Carnival opens Nightmare Saga, Resonance Saga opens Resonance, Fractured Destinies opens Player One, and the other three open the Cosmic Collection.
 6. **Other apps.** Answered Monday, December 28th, 2026: Apple Music links came from his website brief, and every one was opened and matched its album.
@@ -56,4 +56,4 @@ Saturday, December 26th, 2026, from Maki:
 - **Security header.** Stays strict.
 - **Player audio.** Full songs stored in the repository, once Kairo sends them.
 - **The last full songs.** Kairo sent the released versions of The Milenko Mirror and Infinite Dawn on Monday, December 28th, 2026. Every released song on the site now plays in full.
-- **Lyrics.** Kairo said yes to lyrics on the song pages on Monday, December 28th, 2026, under the player. All 100 released songs have them. New songs get theirs when he sends the words.
+- **Lyrics.** Kairo said yes to lyrics on the song pages on Monday, December 28th, 2026, under the player. All 99 released songs have them. New songs get theirs when he sends the words.

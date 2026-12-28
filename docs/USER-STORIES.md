@@ -13,7 +13,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 | 1 | **His music, in full** | 61 songs play in full and can be downloaded. Three are still open: see [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). |
 | 2 | **His lyrics** | No song has lyrics yet. Each one is a file in `data/songs/`. Waiting on Kairo. |
 | 3 | **The right links** | Spotify, YouTube, TikTok and Instagram are in. The store is linked. Apple Music is waiting on Kairo. |
-| 4 | **His graphics** | Eleven paintings and nine photos are on the page. Anything custom he wants made is his to ask for. |
+| 4 | **His graphics** | Seventeen paintings and seventeen photos are on the page. Anything custom he wants made is his to ask for. |
 | 5 | **A pass on a real phone** | Not done. Steps are in [QA.md](QA.md). |
 
 New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no for now.

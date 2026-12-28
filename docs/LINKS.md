@@ -54,7 +54,7 @@ When the site moves to its own domain, the part after the slash stays the same.
 | False Reality (Fractured) | realitybends.vercel.app/false-reality-fractured | Fractured |
 | The Timeline Remembers | realitybends.vercel.app/timeline-remembers | A-side |
 | The Timeline Remembers (Fractured) | realitybends.vercel.app/timeline-remembers-fractured | Fractured |
-| The Fracture That Feels Like Home (OG) | realitybends.vercel.app/feels-home-og | A-side |
+| The Fracture That Feels Like Home 0 | realitybends.vercel.app/feels-home-0 | A-side |
 | Unknown | realitybends.vercel.app/unknown | A-side |
 | Unknown (Fractured Version) | realitybends.vercel.app/unknown-fractured | Fractured |
 | Reality Isn't Fixed | realitybends.vercel.app/reality-isnt-fixed | A-side |
@@ -95,7 +95,6 @@ When the site moves to its own domain, the part after the slash stays the same.
 | I'll Find You Again | realitybends.vercel.app/find-you | A-side |
 | The Signal | realitybends.vercel.app/signal | A-side |
 | Destiny Player 1 | realitybends.vercel.app/destiny-player-1 | A-side |
-| The Fracture That Feels Like Home 0 | realitybends.vercel.app/feels-home-0 | A-side |
 | Fragmented Reality | realitybends.vercel.app/fragmented-reality | A-side |
 | Fragmented Reality (Fractured Version) | realitybends.vercel.app/fragmented-reality-fractured | Fractured |
 | Which One Remembers Me | realitybends.vercel.app/remembers-me | A-side |
@@ -113,5 +112,5 @@ When the site moves to its own domain, the part after the slash stays the same.
 - Whatever is in brackets goes on the end: `false-reality-fractured`.
 - A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.
 - Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.
-- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`.
+- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`, and `/feels-home-og` opens `/feels-home-0`.
 - Tell Maki before changing a link that already exists, because her book prints them. New links need no one's say but Kairo's.
