@@ -92,7 +92,7 @@ Album, 7 tracks. Era color `#F5BE61`.
 4. The Fracture That Feels Like Home (Fractured) (twin: The Fracture That Feels Like Home)
 5. False Reality (Fractured) (twin: False Reality)
 6. The Timeline Remembers (Fractured) (twin: The Timeline Remembers)
-7. The Fracture That Feels Like Home (OG)
+7. The Fracture That Feels Like Home 0
 
 ### Unknown
 

@@ -5,6 +5,11 @@
       "source": "/observer-fractured",
       "destination": "/observed",
       "permanent": false
+    },
+    {
+      "source": "/feels-home-og",
+      "destination": "/feels-home-0",
+      "permanent": false
     }
   ],
   "rewrites": [

@@ -100,7 +100,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] A tile without a badge leaves the switch disabled.
 
 ### Co-op, Journal, Inventory
-- [ ] Fifteen photos (three in Co-op, eleven in the Journal, one on the character sheet) and seventeen paintings, none stretched.
+- [ ] Seventeen photos (three in Co-op, thirteen in the Journal, one on the character sheet) and seventeen paintings, none stretched.
 - [ ] "I Found You in the Static" in the Co-op list plays.
 - [ ] The Hotel Deadland button opens the hotel.
 - [ ] Shop the merch, Open the store, Store and the footer button all open the store, with no password page.

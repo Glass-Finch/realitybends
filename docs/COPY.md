@@ -170,6 +170,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - A strange reflection. A sky that makes you stop walking.
 - The way back, on fire †
 - The river, last light †
+- A purple sky, wide awake †
+- Keep the fire going †
 
 ## Inventory: Wear your reality
 
