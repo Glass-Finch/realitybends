@@ -185,6 +185,8 @@ export function page(s, notes) {
     '      <h1 class="song-title">' + esc(s.title) + '</h1>',
     '      <p class="song-by">' + esc(credit) + '</p>');
   if (s.file || s.preview) L.push('      <audio class="song-audio" controls preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
+  // The words sit right under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
+  if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
   L.push('      <p class="start-row">');
   if (s.spotify) L.push('        <a class="btn start" href="' + esc(s.spotify) + '" rel="noopener">Hear it on Spotify</a>');
   if (s.file) L.push('        <a class="btn" href="' + s.file + '" download="' + esc(saveAs(s.title)) + '">Download the song</a>');
@@ -195,7 +197,6 @@ export function page(s, notes) {
     '    <div class="video" data-yt="' + vid + '" data-title="' + esc(s.title) + '">',
     '      <a class="btn" href="https://youtu.be/' + vid + '" rel="noopener">Play the video</a>', '    </div>', '  </section>');
   if (notes.story) L.push('  <section class="song-part prose" aria-labelledby="story-h">', '    <h2 id="story-h">Behind the music</h2>', paras(notes.story), '  </section>');
-  if (notes.lyrics) L.push('  <section class="song-part" aria-labelledby="lyrics-h">', '    <h2 id="lyrics-h">Lyrics</h2>', '    <div class="lyrics">', paras(notes.lyrics), '    </div>', '  </section>');
   L.push('  <section class="song-part" aria-labelledby="find-h">', '    <h2 id="find-h">Where to hear it</h2>', '    <ul class="links">');
   if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
   L.push('      <li><a href="https://youtube.com/@realitybends1221" rel="noopener">YouTube</a></li>',
