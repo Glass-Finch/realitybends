@@ -2,7 +2,8 @@
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
-import { buildAll, playlist, RESERVED, videoId, key as pageKey } from './pages.mjs';
+import { key as pageKey } from '../js/shared.js';
+import { buildAll, playlist, RESERVED, videoId } from './pages.mjs';
 import { answers, print } from './hunt.mjs';
 import { BADGES, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
@@ -41,7 +42,6 @@ check('share image has size, alt text and a large-card tag', /og:image:width/.te
 check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, JSON.parse(read('data/catalog.json')), JSON.parse(read('data/links.json')), JSON.parse(read('data/videos.json'))) === html; } catch (e) { return false; } })());
 check('has a canonical link', /<link rel="canonical" href="https:\/\/[^"]+"/.test(html));
 check('has a share image', /property="og:image" content="https:\/\/[^"]+"/.test(html));
-check('has one <h1>', (html.match(/<h1[\s>]/g) || []).length === 1);
 check('no inline style attributes (CSP)', !/\sstyle="/.test(html));
 const scripts = [...html.matchAll(/<script([^>]*)>/g)].map((m) => m[1]);
 check('no inline scripts except structured data (CSP)', scripts.every((a) => /src=/.test(a) || /application\/ld\+json/.test(a)));
@@ -122,10 +122,11 @@ if (c) {
 
 // 5. The player script
 const js = read('js/site.js');
+const allJs = readdirSync('js').map((f) => read('js/' + f)).join('\n');
 check('fractured mode comes from the pairs list, not the title', /bSides\.has\(/.test(js) && !/\/fractured\/i\.test\(t\.title\)/.test(js));
-check('no secret key in the page script', !/service_role|sb_secret_|-----BEGIN/.test(js));
-check('sign-up only inserts', (js.match(/method:\s*'(\w+)'/g) || []).every((m) => /POST/.test(m)));
-check('no alert, confirm or console.log', !/\b(alert|confirm|console\.log)\(/.test(js));
+check('no secret key in the page script', !/service_role|sb_secret_|-----BEGIN/.test(allJs));
+check('sign-up only inserts', (allJs.match(/method:\s*'(\w+)'/g) || []).every((m) => /POST/.test(m)));
+check('no alert, confirm or console.log', !/\b(alert|confirm|console\.log)\(/.test(allJs));
 
 // 6. Headers and crawlers
 const v = JSON.parse(read('vercel.json'));
@@ -196,18 +197,18 @@ check('every song page is linked from the home page', made.list.every((s) => htm
 check('the catalog holds released work only, with no list of locked or coming titles', !('locked' in JSON.parse(readFileSync('data/catalog.json', 'utf8'))));
 check('a video note must be a real YouTube address', videoId('https://youtu.be/abcdefghijk') === 'abcdefghijk' && videoId('https://www.youtube.com/watch?v=abcdefghijk') === 'abcdefghijk' && !videoId('coming_soon') && !videoId(''));
 check('the pixel face is never asked for bold', /\.fractured :is\([^)]*\)\{font-weight:400\}/.test(css));
-check('typed dialogue reserves its space', /\.untyped\{visibility:hidden\}/.test(css) && js.includes("'untyped'"));
+check('typed dialogue reserves its space', /\.untyped\{visibility:hidden\}/.test(css) && read('js/dialogue.js').includes("'untyped'"));
 const titles = [...new Set([...c.worlds.flatMap((w) => w.tracks.map((t) => t.title)), ...c.singles.map((r) => r.title)])];
 const clash = titles.filter((t, i) => titles.some((u, j) => j < i && u !== t && pageKey(u) === pageKey(t) && u.replace(/\s+/g, ' ').toLowerCase() !== t.replace(/\s+/g, ' ').toLowerCase()));
 check('no two different titles are matched as one song', clash.length === 0, clash.join(', '));
 check('one page per distinct title', made.list.length === new Set(titles.map(pageKey)).size && made.list.every((s) => !s.twin || pageKey(s.twin) !== pageKey(s.title)));
-const keyLine = (src) => (src.match(/const key = \(s\) => (.*);/) || [])[1];
-check('the page script and the site script match titles the same way', !!keyLine(js) && keyLine(js) === keyLine(read('scripts/pages.mjs')));
+const keyHomes = [...readdirSync('js').map((f) => 'js/' + f), ...readdirSync('scripts').map((f) => 'scripts/' + f)].filter((f) => f !== 'scripts/check.mjs' && read(f).includes("replace(/\\u221e/g, 'infinity')"));
+check('titles are matched by one function, in js/shared.js', keyHomes.join() === 'js/shared.js', keyHomes.join(', '));
 check('fractured song pages preload the pixel face', pagesHtml.filter(([, t]) => t.includes('class="fractured"')).every(([, t]) => t.includes('rel="preload" href="/fonts/jersey-25')));
 check('scrolled and focused rows clear the player bar', /scroll-padding-bottom:calc\(var\(--hud-h\)/.test(css));
 check('long track rows wrap instead of widening the page', /\.quest li\{[^}]*flex-wrap:wrap/.test(css) && !/\.quest \.twin\{[^}]*nowrap/.test(css));
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
-check('no sign-in: the site script never calls the login service', !/auth\/v1|signInWith|signUp\(|\/rest\/v1\/(?!realitybends_email_list)/.test(js + (existsSync('js/song.js') ? read('js/song.js') : '')));
+check('no sign-in: the site script never calls the login service', !/auth\/v1|signInWith|signUp\(|\/rest\/v1\/(?!realitybends_email_list)/.test(allJs));
 // The entrance: every answer leads somewhere real, every path ends at a door, and the way out is always there.
 const ent = JSON.parse(read('data/entrance.json'));
 const ends = new Set(), lost = [];

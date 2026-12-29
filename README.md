@@ -41,7 +41,9 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | --- | --- |
 | `index.html` | The whole page. The stage, Player One's dialogue, world select, the map, side quests, Co-op, journal, inventory, sign-up, and a ticket in the footer that is hiding something. |
 | `css/site.css` | One stylesheet. Every color, face and frame is a token at the top. The page fractures by flipping one class. |
-| `js/site.js` | One script: the player and its Glitch switch, the dialogue box, the doors counter, the world select, the ticket, the sign-up. |
+| `js/site.js` | The home page script: the player and its Glitch switch, the doors counter, the world select, the ticket, the sign-up. |
+| `js/shared.js`, `js/dialogue.js` | What every script shares (title matching, making an element), and the typing in the dialogue box. |
+| `js/hunt.js`, `js/song.js` | The locks, Easter eggs, achievements and level meter, and the small script on every page that is not the home page. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 25 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
 | `img/art/` | Thirteen of his paintings and posters, in gilded frames on the page. |
@@ -55,7 +57,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
-| `scripts/check.mjs` (the tests) | 96 checks that run before every merge. No dependencies. Each one can fail. |
+| `scripts/check.mjs` (the tests) | The checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |

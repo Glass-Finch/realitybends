@@ -1,8 +1,9 @@
 /* Find a song: search over the same catalog the worlds are drawn from. Loaded by site.js once the catalog is in. */
-const $ = (id) => document.getElementById(id);
+import { $, el, key } from './shared.js';
+
 const NUMBERS = new Map(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].map((w, n) => [String(n), w]));
 
-export function setup({ c, links, videos, key, el, songRow, isFrac, creditOf, play, openWorld }) {
+export function setup({ c, links, videos, songRow, isFrac, creditOf, play, openWorld }) {
   // "player 1", "Player1" and "Player One" are the same search. So are "whos" and "Who's".
   const words = (s) => key(String(s || '').replace(/['\u2018\u2019]/g, '').replace(/([a-z])(\d)/gi, '$1 $2'))
     .split(' ').filter(Boolean).map((w) => NUMBERS.get(w) || w);

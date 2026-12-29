@@ -11,7 +11,7 @@ House rules for every Glass Finch repo, with the parts that are specific to this
 
 - **No dead code.** Unused means deleted.
 - **No bloat.** No helper that is used once, no abstraction built to be admired.
-- **Do not repeat yourself.** Two rules that draw the same frame become one token. Two functions that build the same element become one. A value that appears in the HTML and the catalog lives in the catalog.
+- **Do not repeat yourself.** Two rules that draw the same frame become one token. Two functions that build the same element become one. Every written page gets its head, menu and footer from `frame()` in `scripts/pages.mjs`. A value that appears in the HTML and the catalog lives in the catalog.
 - **Comments explain _why_, never _what_.**
 - **One source of truth.** Releases live in `data/catalog.json`. Colors, type sizes and spacing live in the tokens at the top of `css/site.css`. Import, do not copy.
 
@@ -32,10 +32,10 @@ House rules for every Glass Finch repo, with the parts that are specific to this
 
 ## This repo: JavaScript
 
-- One file and no libraries today, `const` by default. If a feature needs a library or a second script, self-host it and say why in the pull request.
+- Plain modules and no libraries, `const` by default. Anything two scripts need lives in `js/shared.js`. If a feature needs a library, self-host it and say why in the pull request.
 - `camelCase` for variables and functions. Booleans read like questions: `isFrac`, `hasTwin`, `wasPlaying`. Functions are verb plus noun: `showQuest`, `load`.
 - Build DOM with `createElement` and `textContent`. Never `innerHTML` with catalog data.
-- Titles are compared through `key()` (trimmed, lower case), so a capital letter never breaks a Glitch pair.
+- Titles are compared through `key()` in `js/shared.js` (trimmed, lower case), so a capital letter never breaks a Glitch pair.
 - Fractured mode comes from the `pairs` list. Never from a regular expression on the title.
 - Every `fetch` and every `audio.play()` has a failure path that tells the person what happened and what to do, in the page's own voice.
 - No `alert`, no `confirm`, no `console.log`.

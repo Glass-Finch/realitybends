@@ -1,5 +1,7 @@
 /* The hunt: every song is locked, and this is how a visitor opens it. Loaded by site.js on the home page and song.js on a song page.
    The save lives in this browser and nowhere else. The answers are stored as fingerprints, so reading the files does not spoil them. */
+import { $, el, key } from './shared.js';
+
 const SAVE = 'rb-hunt';
 const RANKS = ['Unknown', 'Wake Up', 'Red Pill', 'Tunnel Vision', 'Keep Moving', 'Living Paradox', 'Gravity', 'Parallel Self', 'The Observed', 'Echo Chamber', 'The Observer', 'Unbreakable', 'Event Horizon', 'Singularity', 'Beyond Infinity', 'Super Saiyan', 'Reality Bends'];
 export const XP = { song: 100, secret: 50, badge: 50, heard: 25, door: 10 };
@@ -35,12 +37,6 @@ export const context = (catalog, idOf, songs, secrets, titles) => ({
   twins: [...catalog.worlds.flatMap((w) => w.tracks.filter((t) => t.twin).map((t) => [t.title, t.twin])), ...catalog.pairs.map((p) => [p.a.title, p.b.title])].map((p) => p.map(idOf)).filter((p) => p[0] && p[1])
 });
 
-const el = (tag, cls, text) => {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = text;
-  return n;
-};
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 const stored = (name) => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } };
 const load = () => { const s = stored(SAVE) || {}; return { songs: list(s.songs), secrets: list(s.secrets), heard: list(s.heard), badges: list(s.badges) }; };
@@ -55,12 +51,21 @@ const floorOf = (lv) => Math.ceil(TOP * ((lv - 1) / (RANKS.length - 1)) ** 2);
 export const plain = (text) => String(text).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const print = async (text) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
+// Where a save stands: its XP, its level, how far into that level it is, and the words for all of it.
+const standing = (s) => {
+  const xp = points(s, doors()), lv = level(xp), last = lv === RANKS.length, from = floorOf(lv);
+  const size = last ? 1 : floorOf(lv + 1) - from, into = last ? 1 : xp - from;
+  return { xp, lv, size, into, name: 'Level ' + lv + ': ' + RANKS[lv - 1],
+    line: xp + ' XP. ' + (last ? 'There is no level above this one.' : (size - into) + ' more to level ' + (lv + 1) + '.') };
+};
+const songLink = (slug, text) => { const a = el('a', '', text); a.href = '/' + slug + '#lock'; return a; };
+
 // The meter in the corner of every page: the level, the XP, and how far to the next level.
 export const meter = () => {
-  const bar = document.getElementById('xp'), label = document.getElementById('xp-lv');
+  const bar = $('xp'), label = $('xp-lv');
   if (!bar) return;
-  const xp = points(get(), doors()), lv = level(xp), last = lv === RANKS.length, from = floorOf(lv);
-  bar.style.width = (last ? 100 : ((xp - from) / (floorOf(lv + 1) - from)) * 100) + '%';
+  const { xp, lv, size, into } = standing(get());
+  bar.style.width = (into / size) * 100 + '%';
   label.textContent = '';
   label.append(el('b', '', 'Level ' + lv), ' ' + xp + ' XP');
 };
@@ -113,29 +118,28 @@ const heard = (slug, title) => { const got = slug && earn((s) => add(s.heard, sl
 const know = () => {
   const json = (f) => fetch('/data/' + f + '.json').then((r) => r.json());
   return Promise.all([json('catalog'), json('links'), json('secrets')]).then(([catalog, links, secrets]) => {
-    const same = (t) => String(t).toLowerCase().replace(/\u221e/g, 'infinity').replace(/[^a-z0-9]+/g, ' ').trim();
-    const ids = Object.fromEntries(Object.entries(links).map(([s, t]) => [same(t), s]));
-    ctx = context(catalog, (t) => ids[same(t)], Object.keys(links).length, secrets.length, links);
+    const ids = Object.fromEntries(Object.entries(links).map(([s, t]) => [key(t), s]));
+    ctx = context(catalog, (t) => ids[key(t)], Object.keys(links).length, secrets.length, links);
   });
 };
 
 /* ---------- The achievements page ---------- */
 // A locked one says ??? and nothing else. An earned one says what was done and what it opened.
 export function achievements() {
-  const box = document.getElementById('badges');
+  const box = $('badges');
   if (!box) return;
   paint = () => {
     meter();
-    const s = get(), xp = points(s, doors()), lv = level(xp), last = lv === RANKS.length, titles = ctx.titles;
-    document.getElementById('a-rank').textContent = 'Level ' + lv + ': ' + RANKS[lv - 1];
-    document.getElementById('a-xp').textContent = xp + ' XP. ' + (last ? 'There is no level above this one.' : (floorOf(lv + 1) - xp) + ' more to level ' + (lv + 1) + '.');
-    document.getElementById('a-count').textContent = s.badges.length + ' of ' + BADGES.length + ' achievements unlocked.';
+    const s = get(), at = standing(s), titles = ctx.titles;
+    $('a-rank').textContent = at.name;
+    $('a-xp').textContent = at.line;
+    $('a-count').textContent = s.badges.length + ' of ' + BADGES.length + ' achievements unlocked.';
     box.textContent = '';
     BADGES.forEach(([id, name, did, , opens]) => {
       const has = s.badges.includes(id), li = el('li', has ? 'won' : 'shut');
       if (!has) { const q = el('b', '', '???'); q.setAttribute('aria-hidden', 'true'); li.append(q, el('span', 'sr', 'Locked achievement')); box.append(li); return; }
       li.append(el('b', '', name), el('span', '', did));
-      if (opens && titles[opens]) { const a = el('a', '', 'Unlocked: ' + titles[opens]); a.href = '/' + opens + '#lock'; li.append(a); }
+      if (opens && titles[opens]) li.append(songLink(opens, 'Unlocked: ' + titles[opens]));
       else li.append(el('span', '', 'Unlocked: everything. There is nothing left to open.'));
       box.append(li);
     });
@@ -144,15 +148,15 @@ export function achievements() {
     const late = earn(() => {});
     paint();
     if (late) say('Save loaded', late);
-  }).catch(() => { document.getElementById('a-count').textContent = 'The achievements did not load. Refresh the page to try again.'; });
+  }).catch(() => { $('a-count').textContent = 'The achievements did not load. Refresh the page to try again.'; });
 }
 
 /* ---------- A song page ---------- */
 export function song() {
-  const lock = document.getElementById('lock');
+  const lock = $('lock');
   if (!lock) return;
   const { slug, title, print: want, first, size } = lock.dataset;
-  const form = lock.querySelector('form'), out = document.getElementById('lock-out'), open = document.getElementById('lock-open'), shut = document.getElementById('lock-shut');
+  const form = lock.querySelector('form'), out = $('lock-out'), open = $('lock-open'), shut = $('lock-shut');
   const show = () => {
     const mine = get().songs.includes(slug);
     shut.hidden = mine; open.hidden = !mine;
@@ -192,7 +196,6 @@ export function song() {
 
 /* ---------- The home page ---------- */
 export function home({ secrets, titles, doorCount, slugOf, catalog }) {
-  const $ = (id) => document.getElementById(id);
   const slugs = Object.keys(titles);
   // Without the song list there is nothing to check a save against, so leave the save alone.
   if (!slugs.length) throw new Error('no songs');
@@ -207,11 +210,10 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   const clues = $('hunt-clues'), mine = $('hunt-songs'), log = $('hunt-log');
   paint = () => {
     meter();
-    const s = get(), xp = points(s, doors()), lv = level(xp), last = lv === RANKS.length;
-    $('hunt-rank').textContent = 'Level ' + lv + ': ' + RANKS[lv - 1];
-    $('hunt-xp').textContent = last ? xp + ' XP. There is no level above this one.' : xp + ' XP. ' + (floorOf(lv + 1) - xp) + ' more to level ' + (lv + 1) + '.';
-    const bar = $('hunt-bar'), from = floorOf(lv);
-    bar.max = last ? 1 : floorOf(lv + 1) - from; bar.value = last ? 1 : xp - from;
+    const s = get(), at = standing(s), bar = $('hunt-bar');
+    $('hunt-rank').textContent = at.name;
+    $('hunt-xp').textContent = at.line;
+    bar.max = at.size; bar.value = at.into;
     $('hunt-count').textContent = s.songs.length + ' of ' + slugs.length + ' songs opened. ' + s.heard.length + ' heard to the end. ' + Math.min(doors(), doorCount) + ' of ' + doorCount + ' worlds opened.';
     $('hunt-log-n').textContent = 'Easter egg log: ' + s.secrets.length + ' of ' + secrets.length;
     $('hunt-badges-n').textContent = 'My achievements: ' + s.badges.length + ' of ' + BADGES.length;
@@ -222,14 +224,15 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     // The log keeps the order they were found in.
     log.textContent = '';
     s.secrets.forEach((id) => {
-      const x = secrets.find((y) => y.id === id), li = el('li', '', x.found + ' '), a = el('a', '', 'It opened ' + titles[x.song]);
-      a.href = '/' + x.song + '#lock'; li.append(a); log.append(li);
+      const x = secrets.find((y) => y.id === id), li = el('li', '', x.found + ' ');
+      li.append(songLink(x.song, 'It opened ' + titles[x.song]));
+      log.append(li);
     });
     if (!s.secrets.length) log.append(el('li', 'none', 'Nothing yet. Start with a clue, or just start tapping.'));
     mine.textContent = '';
-    s.songs.forEach((slug) => { const li = el('li'), a = el('a', '', titles[slug]); a.href = '/' + slug + '#lock'; li.append(a); mine.append(li); });
+    s.songs.forEach((slug) => { const li = el('li'); li.append(songLink(slug, titles[slug])); mine.append(li); });
     $('hunt-mine').hidden = !s.songs.length;
-    $('hunt-reset').hidden = !xp;
+    $('hunt-reset').hidden = !at.xp;
     $('hunt-next').hidden = s.songs.length >= slugs.length;
   };
   const find = (x) => {

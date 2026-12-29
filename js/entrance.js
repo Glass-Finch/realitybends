@@ -1,9 +1,10 @@
 /* The story entrance behind Press start: a boot, a transmission, a few questions, a door.
    The words and the doors live in data/entrance.json. Loaded by site.js, which plays music instead if this is missing. */
-const $ = (id) => document.getElementById(id);
+import { $, el } from './shared.js';
+
 const BOOT = 2600, BEAT = 1300;
 
-export function setup({ data, el, still, music, isPlaying, world, openWorld, focusPlayer }) {
+export function setup({ data, still, music, isPlaying, world, openWorld, focusPlayer }) {
   const gate = $('gate'), box = $('gate-step'), skip = $('gate-skip'), sound = $('gate-sound');
   if (typeof gate.showModal !== 'function') return null;
   let timer = 0, beat = 0, ctx = null;
