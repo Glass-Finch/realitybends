@@ -111,7 +111,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Elephant in the Mainframe
 - Co-op mode
 - Reality Bends & Maki
-- Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the joint transmissions built with Queen Maki Lisk (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.
+- Two worlds crashed into the same mainframe and refused to pick a genre. This corner of the archive holds the transmissions I built with my Queen Maki (the Architect), where cosmic lore, horrorcore, comedy, and Hotel Deadland share the same room and the dimensional rift stays contested property.
 - Elephant in the Mainframe [Maki Ate the Penguins]
 - 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]
 - The Goddess Got Bored [The Big O]
@@ -181,11 +181,11 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - I meet a lot of wild animals out there. They never ask for an autograph. If you want to see who crossed my path, come this way. † / Meet the wild ones
 - When the music gets loud, I go sit by a river and wait for something big. If you want to see what pulled back, come fishing with me. † / See my catches
 - These are my pets: Miko, Bella, Emiko, Nyx and Azura. They run this place. If you want to meet the rest of the party, go say hi. † / Meet my pets
-- This is me and Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. † / See me and Queen Maki
+- This is me and my Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. † / See me and my Queen
 
 ### The photo pages
 
-On this site she is Queen Maki, not King Maki. Kairo's call, December 28th, 2026. The credit on joint songs stays Reality Bends & Maki. Her page with Kairo is real photos only, no cover art.
+On this site she is Queen Maki, not King Maki. Kairo's call, December 28th, 2026. Write about her the way Kairo would say it, in the first person: "my Queen Maki" (Kairo, December 29th, 2026). She is King Maki on her own pages. The credit on joint songs stays Reality Bends & Maki. Her page with Kairo is real photos only, no cover art.
 
 The words and captions on `/photography`, `/wildlife`, `/fishing`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †, and so are the section names on `/photography` and `/wildlife` and the line under each. Job photos stay off for now (Kairo's call, December 29th, 2026). Kairo also asked for the city and state on his photography, and only there: `/photography` and `/wildlife`. They come from the original files; a photo whose file does not say has none, and "Near" means the nearest town. Some say "Rochester, New York" in place of a smaller town on purpose, for privacy: keep those wide. Who is who, from Kairo: Miko is the brown tabby, Bella the gray calico with emerald eyes, Emiko the Shiba Inu, Nyx the gray and white cat, Azura the silver tabby.
 
@@ -238,7 +238,7 @@ The words and captions on `/photography`, `/wildlife`, `/fishing`, `/pets` and `
 - Take the stairs to Hotel Deadland
 - Wear your reality: the store
 - Kairo Sol / Player One / Reality Bends.
-- Built by Glass Finch Studios. Visit Queen Maki Lisk at maki-lisk.vercel.app.
+- Built by Glass Finch Studios. Visit my Queen Maki at maki-lisk.vercel.app.
 
 ## The hunt
 

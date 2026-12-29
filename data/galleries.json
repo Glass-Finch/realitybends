@@ -1608,11 +1608,11 @@
  },
  {
   "slug": "kairo-and-maki",
-  "title": "Kairo and Queen Maki",
+  "title": "Me and my Queen Maki",
   "label": "Co-op mode",
-  "description": "Kairo Sol and Queen Maki: photos of the two of us.",
+  "description": "Photos of me, Kairo Sol of Reality Bends, and my Queen Maki.",
   "lines": [
-   "This is me and Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles."
+   "This is me and my Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles."
   ],
   "photos": [
    {
@@ -1633,7 +1633,7 @@
     "src": "img/photos/queen-maki.webp",
     "w": 810,
     "h": 1080,
-    "caption": "Queen Maki",
+    "caption": "My Queen Maki",
     "alt": "Queen Maki in a jeweled crown, green hair, glitter and a gold wire face piece, wearing a red fur coat in front of a white tile wall."
    },
    {
@@ -1706,19 +1706,19 @@
   ],
   "about": [
    {
-    "title": "Queen Maki's own page",
+    "title": "My Queen's own page",
     "text": [
-     "Queen Maki is a goblin queen, an engineer, an author, a musician and the showrunner of Hotel Deadland. Her page holds the stories, the music, the show and everything else she makes."
+     "My Queen Maki is a goblin queen, an engineer, an author, a musician and the showrunner of Hotel Deadland. Her page holds the stories, the music, the show and everything else she makes. Go see her world."
     ],
     "link": [
-     "Visit Queen Maki's page",
+     "Visit my Queen Maki's page",
      "https://maki-lisk.vercel.app/"
     ]
    },
    {
     "title": "The Book of Maki",
     "text": [
-     "She wrote a book, and it comes out Sunday, February 14th, 2027. It is a memoir, a love story, a holy book, a grimoire, a puzzle box and a game, all in one."
+     "My Queen wrote a book, and it comes out Sunday, February 14th, 2027. It is a memoir, a love story, a holy book, a grimoire, a puzzle box and a game, all in one."
     ],
     "link": [
      "Read about The Book of Maki",
