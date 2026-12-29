@@ -14,7 +14,7 @@ export const SOCIAL = {
   Facebook: 'https://www.facebook.com/RealityBends1221'
 };
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'pets', 'kairo-and-maki', 'achievements'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -197,7 +197,7 @@ const shell = (g, picture, inside) => frame({
     ...inside]
 });
 
-// The photo pages. One per entry in data/galleries.json: my photography, wild animals, fishing, my work, my pets, Kairo and Queen Maki.
+// The photo pages. One per entry in data/galleries.json: my photography, wild animals, fishing, my work, my adventures, my pets, Kairo and Queen Maki.
 const pictures = (photos, isTop) => ['  <ul class="gallery">',
   ...photos.map((f, i) => '    <li><img src="/' + f.src + '" width="' + f.w + '" height="' + f.h + '"' + (isTop && !i ? '' : ' loading="lazy"') + ' alt="' + esc(f.alt) + '"><span>' + esc(f.caption) + (f.place ? '<small>' + esc(f.place) + '</small>' : '') + '</span></li>'),
   '  </ul>'];

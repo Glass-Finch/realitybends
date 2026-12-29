@@ -175,12 +175,13 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - A purple sky, wide awake †
 - Keep the fire going †
 
-### The six photo spots
+### The seven photo spots
 
 - This is some of my photography, captured along my journey. If you like some nice scenery, check it out here. (Kairo's words, December 28th, 2026.) / See my photography
 - I meet a lot of wild animals out there. They never ask for an autograph. If you want to see who crossed my path, come this way. † / Meet the wild ones
 - When the music gets loud, I go sit by a river and wait for something big. If you want to see what pulled back, come fishing with me. † / See my catches
 - Before the tent, there was the ladder. I have painted, framed, roofed, driven and delivered just about everything. If you want to see the work that built me, climb up. † / See the grind
+- Not everything I do is on the main quest. Sometimes I jump out of a plane. Sometimes I sit down with a pencil. If you want to see where I go off the map, this door is open. † / Go off the map
 - These are my pets: Miko, Bella, Emiko, Nyx and Azura. They run this place. If you want to meet the rest of the party, go say hi. † / Meet my pets
 - This is me and my Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. † / See me and my Queen
 
@@ -188,7 +189,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 On this site she is Queen Maki, not King Maki. Kairo's call, December 28th, 2026. Write about her the way Kairo would say it, in the first person: "my Queen Maki" (Kairo, December 29th, 2026). She is King Maki on her own pages. The credit on joint songs stays Reality Bends & Maki. Her page with Kairo is real photos only, no cover art.
 
-The words and captions on `/photography`, `/wildlife`, `/fishing`, `/work`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †, and so are the section names on `/photography`, `/wildlife` and `/work` and the line under each. The list of jobs on `/work` is Kairo's own (December 29th, 2026); the sentences around it are †. Add a job only when he names it. Kairo also asked for the city and state on his photography, and only there: `/photography` and `/wildlife`. They come from the original files; a photo whose file does not say has none, and "Near" means the nearest town. Some say "Rochester, New York" in place of a smaller town on purpose, for privacy: keep those wide. Who is who, from Kairo: Miko is the brown tabby, Bella the gray calico with emerald eyes, Emiko the Shiba Inu, Nyx the gray and white cat, Azura the silver tabby.
+The words and captions on `/photography`, `/wildlife`, `/fishing`, `/work`, `/off-the-map`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †, and so are the section names on `/photography`, `/wildlife`, `/work` and `/off-the-map` and the line under each. The list of jobs on `/work` is Kairo's own (December 29th, 2026); the sentences around it are †. Add a job only when he names it. Kairo also asked for the city and state on his photography, and only there: `/photography` and `/wildlife`. They come from the original files; a photo whose file does not say has none, and "Near" means the nearest town. Some say "Rochester, New York" in place of a smaller town on purpose, for privacy: keep those wide. Who is who, from Kairo: Miko is the brown tabby, Bella the gray calico with emerald eyes, Emiko the Shiba Inu, Nyx the gray and white cat, Azura the silver tabby.
 
 ## Inventory: Wear your reality
 
