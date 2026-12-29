@@ -50,7 +50,7 @@ Every song has a page at a short link off the main address, for example `/false-
 
 ### Photo pages
 
-`/photography`, `/pets` and `/kairo-and-maki` are written by `npm run pages` from `data/galleries.json`. Each has a spot on the home page with a line from Player One and a button. A page can also carry an `about` list in that file: short sections under the photos, each with a title, a description and one link. To add a photo: put the WebP in `img/photos/` or `img/pets/` (800 wide if tall, 1200 if wide, no location data, under 220 KB), add a block to `data/galleries.json`, and run `npm run pages`. Those two folders are for the photo pages, so a photo there does not have to be on the home page. Leave out other people, house numbers, plates and papers.
+`/photography`, `/pets` and `/kairo-and-maki` are written by `npm run pages` from `data/galleries.json`. Each has a spot on the home page with a line from Player One and a button. A page can also carry an `about` list in that file: short sections under the photos, each with a title, a description and one link. `/photography` is sorted: its `sections` list names each section, every photo carries the `section` it belongs to, and the page writes a row of links that jump to each one. To add a photo: put the WebP in `img/photos/` or `img/pets/` (800 wide if tall, 1200 if wide, no location data, under 220 KB), add a block to `data/galleries.json`, and run `npm run pages`. Those two folders are for the photo pages, so a photo there does not have to be on the home page. Leave out other people, house numbers, plates and papers.
 
 ## 5. The player
 

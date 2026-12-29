@@ -455,6 +455,11 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .gallery li{break-inside:avoid;margin-bottom:1rem;background:var(--surface);padding:8px 8px 0;box-shadow:inset 0 0 0 1px var(--gold-lo)}
 .gallery img{display:block;width:100%;height:auto}
 .gallery span{display:block;padding:.6rem .3rem .75rem;font:italic 400 1.15rem/1.25 var(--voice);color:var(--ink)}
+/* Links that jump to each section of a sorted photo page. */
+.jump{display:flex;flex-wrap:wrap;gap:.6rem;max-width:none;margin:var(--gap) 0}
+.jump a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.4rem 1rem;font:700 .95rem/1.1 var(--label);color:var(--ink);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 1px var(--gold-lo)}
+.jump a:hover{background:var(--velvet)}
+.jump a span{color:var(--gold-hi)}
 
 /* The hunt: locks on the song pages, the save file and the found-it card. */
 .lock{margin-top:1.5rem;padding:1.1rem;max-width:38rem;border:1px solid var(--gold-lo);background:var(--deep)}
