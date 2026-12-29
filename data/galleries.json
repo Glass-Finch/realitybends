@@ -300,6 +300,28 @@
   "more": [
    "Hear and watch what we made",
    "/#co-op"
+  ],
+  "about": [
+   {
+    "title": "Queen Maki's own page",
+    "text": [
+     "Queen Maki is a goblin queen, an engineer, an author, a musician and the showrunner of Hotel Deadland. Her page holds the stories, the music, the show and everything else she makes."
+    ],
+    "link": [
+     "Visit Queen Maki's page",
+     "https://maki-lisk.vercel.app/"
+    ]
+   },
+   {
+    "title": "The Book of Maki",
+    "text": [
+     "She wrote a book, and it comes out Sunday, February 14th, 2027. It is a memoir, a love story, a holy book, a grimoire, a puzzle box and a game, all in one."
+    ],
+    "link": [
+     "Read about The Book of Maki",
+     "https://maki-lisk.vercel.app/#read"
+    ]
+   }
   ]
  }
 ]
