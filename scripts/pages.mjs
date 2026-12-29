@@ -183,7 +183,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '</main>',
     '<footer class="foot">', '  <div class="wrap">',
     '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
-    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">Queen Maki Lisk at maki-lisk.vercel.app</a>.</p>',
+    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">my Queen Maki at maki-lisk.vercel.app</a>.</p>',
     '  </div>', '</footer>',
     '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
 }
