@@ -1269,6 +1269,95 @@
   ]
  },
  {
+  "slug": "fishing",
+  "title": "Gone Fishing",
+  "label": "Gone fishing",
+  "description": "Kairo Sol of Reality Bends on the riverbank: big catfish, silver drum, night fishing by the fire and one very small turtle.",
+  "lines": [
+   "Some worlds you build. Some you just sit beside until the line moves.",
+   "These are my catches, from the riverbank, in daylight and long after dark."
+  ],
+  "photos": [
+   {
+    "src": "img/fishing/big-drum.webp",
+    "w": 775,
+    "h": 1000,
+    "caption": "The boss of this river",
+    "alt": "Kairo on a riverbank in a blue hooded shirt, holding a big silver drum fish across his chest with both hands."
+   },
+   {
+    "src": "img/fishing/tongues-out.webp",
+    "w": 904,
+    "h": 1000,
+    "caption": "We both had our mouths open",
+    "alt": "A selfie of Kairo by the river, laughing with his tongue out and holding up a catfish."
+   },
+   {
+    "src": "img/fishing/side-eye.webp",
+    "w": 974,
+    "h": 1000,
+    "caption": "Neither of us expected this",
+    "alt": "A selfie of Kairo making a surprised face at the silver drum fish in his raised hand, a green river behind him."
+   },
+   {
+    "src": "img/fishing/river-cat.webp",
+    "w": 890,
+    "h": 1000,
+    "caption": "Whiskers and all",
+    "alt": "Kairo smiling beside a green river, holding a long catfish with both hands under leafy branches."
+   },
+   {
+    "src": "img/fishing/midnight-smile.webp",
+    "w": 913,
+    "h": 1000,
+    "caption": "Midnight, and still casting",
+    "alt": "A night selfie of Kairo grinning in a blue hoodie, holding a huge pale catfish up beside his face."
+   },
+   {
+    "src": "img/fishing/night-hoist.webp",
+    "w": 1000,
+    "h": 933,
+    "caption": "It barely fit in the picture",
+    "alt": "A night selfie of Kairo smiling behind a very large catfish stretched across the frame."
+   },
+   {
+    "src": "img/fishing/dusk-cat.webp",
+    "w": 576,
+    "h": 367,
+    "caption": "One more before dark",
+    "alt": "Kairo at dusk on a dirt riverbank, holding a golden brown catfish out in front of him."
+   },
+   {
+    "src": "img/fishing/campfire-catch.webp",
+    "w": 729,
+    "h": 507,
+    "caption": "Caught by firelight",
+    "alt": "Two hands holding a muddy golden drum fish at night, with a small campfire glowing in the background."
+   },
+   {
+    "src": "img/fishing/tiny-turtle.webp",
+    "w": 971,
+    "h": 1000,
+    "caption": "Smallest catch of the day",
+    "alt": "A baby turtle held between finger and thumb above dark rippling water."
+   },
+   {
+    "src": "img/fishing/reel.webp",
+    "w": 720,
+    "h": 572,
+    "caption": "Ready player",
+    "alt": "A silver and black fishing reel on its rod, standing in bright green grass."
+   },
+   {
+    "src": "img/fishing/boat.webp",
+    "w": 720,
+    "h": 540,
+    "caption": "Waiting on the captain",
+    "alt": "An empty bass boat floating on a still, teal lake at dusk, with low hills on the horizon."
+   }
+  ]
+ },
+ {
   "slug": "pets",
   "title": "The Rest of the Party",
   "label": "My pets",
