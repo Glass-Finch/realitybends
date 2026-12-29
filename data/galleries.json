@@ -3,7 +3,7 @@
   "slug": "photography",
   "title": "Through My Eyes",
   "label": "Photography",
-  "description": "Photography by Kairo Sol of Reality Bends: sunsets, big skies, shorelines, rivers, gorges, the moon and small finds, captured along the way.",
+  "description": "Photography by Kairo Sol of Reality Bends: sunsets, big skies, shorelines, rivers, gorges, snow, the moon and small finds, captured along the way.",
   "lines": [
    "This is some of my photography, captured along my journey. If you like some nice scenery, stay a while. Pick a door and it takes you straight there."
   ],
@@ -32,6 +32,11 @@
     "id": "gorges",
     "title": "Gorges and woods",
     "line": "Hidden levels. Watch your step."
+   },
+   {
+    "id": "snow",
+    "title": "Snow days",
+    "line": "The world on mute."
    },
    {
     "id": "night",
@@ -142,6 +147,46 @@
     "section": "sunsets"
    },
    {
+    "src": "img/photos/lake-sunset.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Last call over the water",
+    "alt": "A thin orange sunset over a wide lake, its light laid across the ripples, with dark rocks in front and a point of trees to the left.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/treeline-fire.webp",
+    "w": 1200,
+    "h": 702,
+    "caption": "Every branch gets a say",
+    "alt": "Bare and leafy trees in black outline against a sky that runs from yellow and pink up to gray violet.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/pink-sweep.webp",
+    "w": 1200,
+    "h": 855,
+    "caption": "Brushstrokes",
+    "alt": "Pink and orange clouds swept across a blue evening sky above two dark treetops.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/corn-sunset.webp",
+    "w": 1200,
+    "h": 630,
+    "caption": "Soft landing",
+    "alt": "A pale gold sun low in striped clouds over a dark cornfield.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/hay-field.webp",
+    "w": 1200,
+    "h": 643,
+    "caption": "The sky came in pieces",
+    "alt": "Small broken clouds, gold underneath, scattered across a yellow and blue sunset above a line of bare trees.",
+    "section": "sunsets"
+   },
+   {
     "src": "img/photos/pink-dusk.webp",
     "w": 1200,
     "h": 810,
@@ -203,6 +248,70 @@
     "h": 539,
     "caption": "Hole in the sky",
     "alt": "A pale sun glowing through swirling, torn clouds.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/electric-sky.webp",
+    "w": 1200,
+    "h": 675,
+    "caption": "Turned up to eleven",
+    "alt": "The sun behind torn clouds in a deep electric blue sky with yellow along the horizon.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/cloud-quilt.webp",
+    "w": 1200,
+    "h": 716,
+    "caption": "Stitched together",
+    "alt": "A blue sky quilted edge to edge with small white and gold clouds.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/corn-road.webp",
+    "w": 1200,
+    "h": 617,
+    "caption": "Pulled toward the light",
+    "alt": "Long thin clouds sweeping across a blue sky toward a low sun behind dark trees.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/cloud-sweep.webp",
+    "w": 1200,
+    "h": 459,
+    "caption": "Wide open",
+    "alt": "A broad field under fanned out clouds, with the sun bright on the horizon.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/country-road.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Straight on until it bends",
+    "alt": "A country road running to the horizon beside a plowed field, under a hazy sun and gray clouds.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/green-field.webp",
+    "w": 1200,
+    "h": 1000,
+    "caption": "Holding its breath",
+    "alt": "Heavy gray clouds over a bright green field, with a strip of clear light along the treeline.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/old-barn.webp",
+    "w": 800,
+    "h": 885,
+    "caption": "Reality bends here too",
+    "alt": "An old dark barn photographed at a steep tilt under a long white cloud.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/moon-hill.webp",
+    "w": 1200,
+    "h": 765,
+    "caption": "Edge of the map",
+    "alt": "A smooth dark green hill with a small clump of trees on top, under a lavender blue sky.",
     "section": "skies"
    },
    {
@@ -334,6 +443,38 @@
     "section": "water"
    },
    {
+    "src": "img/photos/mountain-lake.webp",
+    "w": 1200,
+    "h": 554,
+    "caption": "Quiet is a place",
+    "alt": "A still, dark mountain lake with a pale boulder in the middle, ringed by evergreens and a forested ridge.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/lake-wide.webp",
+    "w": 1200,
+    "h": 472,
+    "caption": "Room to think",
+    "alt": "A wide blue lake glittering in the sun, with low green hills and small white clouds on the far side.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/lake-dusk.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "One dock, no hurry",
+    "alt": "A dock in black outline on a rippling lake at dusk, with an orange glow behind a long dark hill.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/rapids-shade.webp",
+    "w": 800,
+    "h": 1067,
+    "caption": "Out of the shadows",
+    "alt": "White rapids lit by the sun between dark woods, framed by bright green leaves.",
+    "section": "water"
+   },
+   {
     "src": "img/photos/gorge-falls.webp",
     "w": 800,
     "h": 1067,
@@ -372,6 +513,110 @@
     "caption": "Fractured forest",
     "alt": "A woodland stream with the colors flipped: pink and purple trees around bright teal water.",
     "section": "gorges"
+   },
+   {
+    "src": "img/photos/twin-peak.webp",
+    "w": 1200,
+    "h": 766,
+    "caption": "The final boss",
+    "alt": "A jagged gray mountain with two rock towers at the top, rising over evergreen trees.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/moss-tree.webp",
+    "w": 800,
+    "h": 866,
+    "caption": "Older than the story",
+    "alt": "A mossy tree with many bare arms growing from the top of a split boulder.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/bent-tree.webp",
+    "w": 1056,
+    "h": 800,
+    "caption": "It bent. It did not break.",
+    "alt": "A tree trunk bent flat at a right angle over its own mossy, tangled roots.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/tree-door.webp",
+    "w": 704,
+    "h": 838,
+    "caption": "A door, if you knock right",
+    "alt": "A tall pointed hollow, shaped like a doorway, in the base of a huge mossy tree.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/green-path.webp",
+    "w": 800,
+    "h": 853,
+    "caption": "The path picked me",
+    "alt": "A narrow dirt path running uphill through bright green grass and trees.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/wood-trail.webp",
+    "w": 800,
+    "h": 906,
+    "caption": "Left or right",
+    "alt": "A woodland trail curving past stacked logs and a tree covered in dark knots.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/sunlit-trees.webp",
+    "w": 1056,
+    "h": 792,
+    "caption": "Spotlight",
+    "alt": "Evening sun on a cluster of tall trunks in a deep green wood.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/leaf-window.webp",
+    "w": 800,
+    "h": 1067,
+    "caption": "Skylight",
+    "alt": "A bright cloud in a blue sky, seen through a ring of dark leaves.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/snow-river.webp",
+    "w": 1200,
+    "h": 1034,
+    "caption": "Cold light",
+    "alt": "A low sun flaring over a river between snowy banks, with a small arched bridge in the distance.",
+    "section": "snow"
+   },
+   {
+    "src": "img/photos/snow-creek.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Too loud to freeze",
+    "alt": "A creek rushing around bare trees and fallen logs in the snow under a blue sky.",
+    "section": "snow"
+   },
+   {
+    "src": "img/photos/iron-bridge.webp",
+    "w": 1200,
+    "h": 868,
+    "caption": "Half water, half ice",
+    "alt": "A black iron bridge over a waterway that is half open water and half thin ice, with snow on the banks and three ducks swimming.",
+    "section": "snow"
+   },
+   {
+    "src": "img/photos/snow-sunset.webp",
+    "w": 1200,
+    "h": 549,
+    "caption": "Warm sky, cold ground",
+    "alt": "An orange sunset behind bare trees with patches of snow in front.",
+    "section": "snow"
+   },
+   {
+    "src": "img/photos/snow-pond.webp",
+    "w": 1200,
+    "h": 1084,
+    "caption": "Winter kept the colors",
+    "alt": "A pink and orange dusk behind bare trees at the edge of a snow covered pond.",
+    "section": "snow"
    },
    {
     "src": "img/photos/moon-ring.webp",
@@ -459,6 +704,30 @@
     "h": 528,
     "caption": "Two eras, one shelf",
     "alt": "A red vintage car and a yellow race car parked on lifts, lit by deep blue light.",
+    "section": "finds"
+   },
+   {
+    "src": "img/photos/rabbit.webp",
+    "w": 1200,
+    "h": 736,
+    "caption": "Did not see me. Or did.",
+    "alt": "A brown rabbit nibbling grass in front of a leafy hedge.",
+    "section": "finds"
+   },
+   {
+    "src": "img/photos/mushroom.webp",
+    "w": 1200,
+    "h": 727,
+    "caption": "Small planet",
+    "alt": "An orange mushroom with a hollow center on a floor of dry leaves.",
+    "section": "finds"
+   },
+   {
+    "src": "img/photos/cut-log.webp",
+    "w": 704,
+    "h": 914,
+    "caption": "The rings remember",
+    "alt": "The cut end of an old log ringed with small white mushrooms, with ferns below.",
     "section": "finds"
    }
   ]
