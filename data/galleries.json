@@ -64,7 +64,8 @@
     "h": 898,
     "caption": "Same sun, first take",
     "alt": "A huge orange sun and its reflection in calm water, seen through the dark bars of a railing.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Oldsmar, Florida"
    },
    {
     "src": "img/photos/sunset-purple.webp",
@@ -72,7 +73,8 @@
     "h": 897,
     "caption": "Same sun, other reality",
     "alt": "The same sun over the same water and railing, turned electric blue and violet.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Oldsmar, Florida"
    },
    {
     "src": "img/photos/last-sun.webp",
@@ -80,7 +82,8 @@
     "h": 900,
     "caption": "One more second",
     "alt": "The sun touching a dark ridge, throwing red light across a wide field under gold clouds.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Holcomb, New York"
    },
    {
     "src": "img/photos/red-horizon.webp",
@@ -88,7 +91,8 @@
     "h": 720,
     "caption": "Going down swinging",
     "alt": "A white-hot sun sinking into an orange and red sky above black hills.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Holcomb, New York"
    },
    {
     "src": "img/photos/gold-field.webp",
@@ -96,7 +100,8 @@
     "h": 900,
     "caption": "Gold on the grass",
     "alt": "A yellow and violet sunset behind a dark line of trees, with tall dry grass in front.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Churchville, New York"
    },
    {
     "src": "img/photos/field-rays.webp",
@@ -104,7 +109,8 @@
     "h": 900,
     "caption": "The sky threw its arms out",
     "alt": "Streaks of gold cloud fanning out from a sunset over green farm fields.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Canandaigua, New York"
    },
    {
     "src": "img/photos/valley-dusk.webp",
@@ -112,7 +118,8 @@
     "h": 900,
     "caption": "Room to breathe",
     "alt": "A soft peach and blue dusk over green fields, scattered trees and a long blue ridge.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Holcomb, New York"
    },
    {
     "src": "img/photos/blue-gold.webp",
@@ -120,7 +127,8 @@
     "h": 900,
     "caption": "Everything at once",
     "alt": "Layers of blue, cream and orange cloud above a small red sun setting behind trees.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Livonia, New York"
    },
    {
     "src": "img/photos/lake-dock.webp",
@@ -128,7 +136,8 @@
     "h": 900,
     "caption": "End of the dock",
     "alt": "A lake at dusk, orange along the far hills, with a small dock in silhouette.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Keuka Park, New York"
    },
    {
     "src": "img/photos/sunset-clouds.webp",
@@ -136,7 +145,8 @@
     "h": 720,
     "caption": "Heavy weather, soft landing",
     "alt": "A low sun glowing under dark, brushed clouds above a black horizon.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Churchville, New York"
    },
    {
     "src": "img/photos/twilight-line.webp",
@@ -144,7 +154,8 @@
     "h": 765,
     "caption": "The last thin line",
     "alt": "A deep blue sky with one thin line of orange left along a black horizon.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Scottsville, New York"
    },
    {
     "src": "img/photos/lake-sunset.webp",
@@ -152,7 +163,8 @@
     "h": 900,
     "caption": "Last call over the water",
     "alt": "A thin orange sunset over a wide lake, its light laid across the ripples, with dark rocks in front and a point of trees to the left.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Hamlin, New York"
    },
    {
     "src": "img/photos/treeline-fire.webp",
@@ -160,7 +172,8 @@
     "h": 702,
     "caption": "Every branch gets a say",
     "alt": "Bare and leafy trees in black outline against a sky that runs from yellow and pink up to gray violet.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Batavia, New York"
    },
    {
     "src": "img/photos/pink-sweep.webp",
@@ -168,7 +181,8 @@
     "h": 855,
     "caption": "Brushstrokes",
     "alt": "Pink and orange clouds swept across a blue evening sky above two dark treetops.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Churchville, New York"
    },
    {
     "src": "img/photos/corn-sunset.webp",
@@ -176,7 +190,8 @@
     "h": 630,
     "caption": "Soft landing",
     "alt": "A pale gold sun low in striped clouds over a dark cornfield.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Honeoye Falls, New York"
    },
    {
     "src": "img/photos/hay-field.webp",
@@ -184,7 +199,8 @@
     "h": 643,
     "caption": "The sky came in pieces",
     "alt": "Small broken clouds, gold underneath, scattered across a yellow and blue sunset above a line of bare trees.",
-    "section": "sunsets"
+    "section": "sunsets",
+    "place": "Near Churchville, New York"
    },
    {
     "src": "img/photos/pink-dusk.webp",
@@ -192,7 +208,8 @@
     "h": 810,
     "caption": "Somebody lit the clouds",
     "alt": "Red and pink clouds crossed by a vapor trail in a dark blue evening sky, with two trees below.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Near Churchville, New York"
    },
    {
     "src": "img/photos/geese-dusk.webp",
@@ -200,7 +217,8 @@
     "h": 554,
     "caption": "Everybody leaving at once",
     "alt": "Long lines of birds crossing a gold and peach evening sky above a dark ridge of trees.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Mount Morris, New York"
    },
    {
     "src": "img/kairo/violet-sky.webp",
@@ -216,7 +234,8 @@
     "h": 900,
     "caption": "Cloud with wings",
     "alt": "A bright white cloud spread like a bird in flight across a deep blue sky.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Near Scottsville, New York"
    },
    {
     "src": "img/photos/cloud-scales.webp",
@@ -224,7 +243,8 @@
     "h": 760,
     "caption": "Dragon skin",
     "alt": "Hundreds of small white clouds packed like scales across a blue sky.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Near Churchville, New York"
    },
    {
     "src": "img/photos/sunbeams.webp",
@@ -232,7 +252,8 @@
     "h": 675,
     "caption": "Signal coming through",
     "alt": "Sunbeams breaking through layers of blue and gray cloud above a dark line of trees.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Oldsmar, Florida"
    },
    {
     "src": "img/photos/sunburst.webp",
@@ -240,7 +261,8 @@
     "h": 702,
     "caption": "Straight through the trees",
     "alt": "A starburst of white sun over the tops of two dark trees in a deep blue sky.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Near Churchville, New York"
    },
    {
     "src": "img/photos/sun-halo.webp",
@@ -256,7 +278,8 @@
     "h": 675,
     "caption": "Turned up to eleven",
     "alt": "The sun behind torn clouds in a deep electric blue sky with yellow along the horizon.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Oldsmar, Florida"
    },
    {
     "src": "img/photos/cloud-quilt.webp",
@@ -272,7 +295,8 @@
     "h": 617,
     "caption": "Pulled toward the light",
     "alt": "Long thin clouds sweeping across a blue sky toward a low sun behind dark trees.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Near Holley, New York"
    },
    {
     "src": "img/photos/cloud-sweep.webp",
@@ -280,7 +304,8 @@
     "h": 459,
     "caption": "Wide open",
     "alt": "A broad field under fanned out clouds, with the sun bright on the horizon.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Scottsville, New York"
    },
    {
     "src": "img/photos/country-road.webp",
@@ -288,7 +313,8 @@
     "h": 900,
     "caption": "Straight on until it bends",
     "alt": "A country road running to the horizon beside a plowed field, under a hazy sun and gray clouds.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Near Batavia, New York"
    },
    {
     "src": "img/photos/green-field.webp",
@@ -296,7 +322,8 @@
     "h": 1000,
     "caption": "Holding its breath",
     "alt": "Heavy gray clouds over a bright green field, with a strip of clear light along the treeline.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Near Honeoye Falls, New York"
    },
    {
     "src": "img/photos/old-barn.webp",
@@ -304,7 +331,8 @@
     "h": 885,
     "caption": "Reality bends here too",
     "alt": "An old dark barn photographed at a steep tilt under a long white cloud.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Near Geneseo, New York"
    },
    {
     "src": "img/photos/moon-hill.webp",
@@ -312,7 +340,8 @@
     "h": 765,
     "caption": "Edge of the map",
     "alt": "A smooth dark green hill with a small clump of trees on top, under a lavender blue sky.",
-    "section": "skies"
+    "section": "skies",
+    "place": "Solvay, New York"
    },
    {
     "src": "img/photos/palm-row.webp",
@@ -320,7 +349,8 @@
     "h": 919,
     "caption": "The whole party",
     "alt": "A row of palm trees in black silhouette against a hazy sun over glittering water.",
-    "section": "shore"
+    "section": "shore",
+    "place": "Near Dunedin, Florida"
    },
    {
     "src": "img/photos/open-sea.webp",
@@ -328,7 +358,8 @@
     "h": 675,
     "caption": "Path of light",
     "alt": "A hazy sun over open sea, laying a white path across the waves to the sand.",
-    "section": "shore"
+    "section": "shore",
+    "place": "Near Dunedin, Florida"
    },
    {
     "src": "img/photos/blue-shore.webp",
@@ -336,7 +367,8 @@
     "h": 900,
     "caption": "Too blue to be true",
     "alt": "Vivid blue water curving along a pale sand shore under thin clouds.",
-    "section": "shore"
+    "section": "shore",
+    "place": "Port Charlotte, Florida"
    },
    {
     "src": "img/photos/palms-twilight.webp",
@@ -344,7 +376,8 @@
     "h": 728,
     "caption": "Palms, standing by",
     "alt": "Small palm trees along the bottom of a wide sky fading from blue to peach.",
-    "section": "shore"
+    "section": "shore",
+    "place": "Near St. Petersburg, Florida"
    },
    {
     "src": "img/photos/palm-storm.webp",
@@ -368,7 +401,8 @@
     "h": 900,
     "caption": "Two rivers, one upside down",
     "alt": "Golden trees mirrored in a dark, still river.",
-    "section": "water"
+    "section": "water",
+    "place": "Scottsville, New York"
    },
    {
     "src": "img/photos/glitter-lake.webp",
@@ -376,7 +410,8 @@
     "h": 1139,
     "caption": "The lake, sparkling back",
     "alt": "Sunlight glittering across a wide blue lake under bright, scattered clouds.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Keuka Park, New York"
    },
    {
     "src": "img/photos/dock-mirror.webp",
@@ -384,7 +419,8 @@
     "h": 1022,
     "caption": "Double dock",
     "alt": "A wooden dock and trees reflected in still, dark blue water at dusk.",
-    "section": "water"
+    "section": "water",
+    "place": "Clearwater, Florida"
    },
    {
     "src": "img/photos/river-trees.webp",
@@ -392,7 +428,8 @@
     "h": 765,
     "caption": "A good place to sit",
     "alt": "A calm brown river seen past a leaning tree and sunlit grass.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Scottsville, New York"
    },
    {
     "src": "img/photos/creek.webp",
@@ -400,7 +437,8 @@
     "h": 1069,
     "caption": "Loud water",
     "alt": "White water rushing past an old stone wall and a wooden fence under bright green trees.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Brighton, New York"
    },
    {
     "src": "img/photos/whitewater.webp",
@@ -408,7 +446,8 @@
     "h": 1067,
     "caption": "White noise",
     "alt": "White water sliding over rocks out of deep shade, with bright leaves at the edge.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Brighton, New York"
    },
    {
     "src": "img/photos/stream-green.webp",
@@ -416,7 +455,8 @@
     "h": 832,
     "caption": "Keep moving",
     "alt": "A shallow stream running over dark rocks in front of a wall of sunlit green trees.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Scottsville, New York"
    },
    {
     "src": "img/photos/creek-bend.webp",
@@ -424,7 +464,8 @@
     "h": 525,
     "caption": "Around the bend",
     "alt": "A sunlit creek curving away between leaning trees.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Scottsville, New York"
    },
    {
     "src": "img/photos/creek-shade.webp",
@@ -432,7 +473,8 @@
     "h": 1067,
     "caption": "Sky in the creek",
     "alt": "Blue sky reflected in the shaded edge of a creek, with fallen branches in the water.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Scottsville, New York"
    },
    {
     "src": "img/photos/creek-woods.webp",
@@ -440,7 +482,8 @@
     "h": 750,
     "caption": "Loud and green",
     "alt": "A fast creek rushing through thick green woods.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Brighton, New York"
    },
    {
     "src": "img/photos/mountain-lake.webp",
@@ -448,7 +491,8 @@
     "h": 554,
     "caption": "Quiet is a place",
     "alt": "A still, dark mountain lake with a pale boulder in the middle, ringed by evergreens and a forested ridge.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Gold Bar, Washington"
    },
    {
     "src": "img/photos/lake-wide.webp",
@@ -456,7 +500,8 @@
     "h": 472,
     "caption": "Room to think",
     "alt": "A wide blue lake glittering in the sun, with low green hills and small white clouds on the far side.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Keuka Park, New York"
    },
    {
     "src": "img/photos/lake-dusk.webp",
@@ -464,7 +509,8 @@
     "h": 900,
     "caption": "One dock, no hurry",
     "alt": "A dock in black outline on a rippling lake at dusk, with an orange glow behind a long dark hill.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Keuka Park, New York"
    },
    {
     "src": "img/photos/rapids-shade.webp",
@@ -472,7 +518,8 @@
     "h": 1067,
     "caption": "Out of the shadows",
     "alt": "White rapids lit by the sun between dark woods, framed by bright green leaves.",
-    "section": "water"
+    "section": "water",
+    "place": "Near Brighton, New York"
    },
    {
     "src": "img/photos/gorge-falls.webp",
@@ -480,7 +527,8 @@
     "h": 1067,
     "caption": "Bridge over the falls",
     "alt": "A waterfall pouring into a green gorge at sunset, with a steel arch bridge high above it and wild plants along a stone wall.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Castile, New York"
    },
    {
     "src": "img/photos/gorge-pool.webp",
@@ -488,7 +536,8 @@
     "h": 1067,
     "caption": "Carved by patience",
     "alt": "A dark green pool in smooth, curving layers of rock, with fallen leaves and a stone path beside it.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Watkins Glen, New York"
    },
    {
     "src": "img/photos/gorge-mirror.webp",
@@ -496,7 +545,8 @@
     "h": 761,
     "caption": "The crack in the world",
     "alt": "Light and yellow leaves reflected in a clear pool at the bottom of a narrow rock gorge.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Watkins Glen, New York"
    },
    {
     "src": "img/photos/gorge-path.webp",
@@ -504,7 +554,8 @@
     "h": 636,
     "caption": "Follow the wall",
     "alt": "A wet stone path beside a low rock wall, leading toward the sun going down behind trees over a river valley.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Castile, New York"
    },
    {
     "src": "img/photos/pink-woods.webp",
@@ -512,7 +563,8 @@
     "h": 675,
     "caption": "Fractured forest",
     "alt": "A woodland stream with the colors flipped: pink and purple trees around bright teal water.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Gainesville, Florida"
    },
    {
     "src": "img/photos/twin-peak.webp",
@@ -520,7 +572,8 @@
     "h": 766,
     "caption": "The final boss",
     "alt": "A jagged gray mountain with two rock towers at the top, rising over evergreen trees.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Gold Bar, Washington"
    },
    {
     "src": "img/photos/moss-tree.webp",
@@ -528,7 +581,8 @@
     "h": 866,
     "caption": "Older than the story",
     "alt": "A mossy tree with many bare arms growing from the top of a split boulder.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Gold Bar, Washington"
    },
    {
     "src": "img/photos/bent-tree.webp",
@@ -536,7 +590,8 @@
     "h": 800,
     "caption": "It bent. It did not break.",
     "alt": "A tree trunk bent flat at a right angle over its own mossy, tangled roots.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Gold Bar, Washington"
    },
    {
     "src": "img/photos/tree-door.webp",
@@ -544,7 +599,8 @@
     "h": 838,
     "caption": "A door, if you knock right",
     "alt": "A tall pointed hollow, shaped like a doorway, in the base of a huge mossy tree.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Gold Bar, Washington"
    },
    {
     "src": "img/photos/green-path.webp",
@@ -552,7 +608,8 @@
     "h": 853,
     "caption": "The path picked me",
     "alt": "A narrow dirt path running uphill through bright green grass and trees.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Webster, New York"
    },
    {
     "src": "img/photos/wood-trail.webp",
@@ -560,7 +617,8 @@
     "h": 906,
     "caption": "Left or right",
     "alt": "A woodland trail curving past stacked logs and a tree covered in dark knots.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Webster, New York"
    },
    {
     "src": "img/photos/sunlit-trees.webp",
@@ -568,7 +626,8 @@
     "h": 792,
     "caption": "Spotlight",
     "alt": "Evening sun on a cluster of tall trunks in a deep green wood.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Brighton, New York"
    },
    {
     "src": "img/photos/leaf-window.webp",
@@ -576,7 +635,8 @@
     "h": 1067,
     "caption": "Skylight",
     "alt": "A bright cloud in a blue sky, seen through a ring of dark leaves.",
-    "section": "gorges"
+    "section": "gorges",
+    "place": "Near Brighton, New York"
    },
    {
     "src": "img/photos/snow-river.webp",
@@ -584,7 +644,8 @@
     "h": 1034,
     "caption": "Cold light",
     "alt": "A low sun flaring over a river between snowy banks, with a small arched bridge in the distance.",
-    "section": "snow"
+    "section": "snow",
+    "place": "Holley, New York"
    },
    {
     "src": "img/photos/snow-creek.webp",
@@ -592,7 +653,8 @@
     "h": 900,
     "caption": "Too loud to freeze",
     "alt": "A creek rushing around bare trees and fallen logs in the snow under a blue sky.",
-    "section": "snow"
+    "section": "snow",
+    "place": "Holley, New York"
    },
    {
     "src": "img/photos/iron-bridge.webp",
@@ -600,7 +662,8 @@
     "h": 868,
     "caption": "Half water, half ice",
     "alt": "A black iron bridge over a waterway that is half open water and half thin ice, with snow on the banks and three ducks swimming.",
-    "section": "snow"
+    "section": "snow",
+    "place": "Holley, New York"
    },
    {
     "src": "img/photos/snow-sunset.webp",
@@ -608,7 +671,8 @@
     "h": 549,
     "caption": "Warm sky, cold ground",
     "alt": "An orange sunset behind bare trees with patches of snow in front.",
-    "section": "snow"
+    "section": "snow",
+    "place": "Near Rochester, New York"
    },
    {
     "src": "img/photos/snow-pond.webp",
@@ -616,7 +680,8 @@
     "h": 1084,
     "caption": "Winter kept the colors",
     "alt": "A pink and orange dusk behind bare trees at the edge of a snow covered pond.",
-    "section": "snow"
+    "section": "snow",
+    "place": "Near Gates, New York"
    },
    {
     "src": "img/photos/moon-ring.webp",
@@ -624,7 +689,8 @@
     "h": 900,
     "caption": "Ring around the moon",
     "alt": "A bright moon inside a huge, faint ring of light, above bare black branches.",
-    "section": "night"
+    "section": "night",
+    "place": "Honeoye Falls, New York"
    },
    {
     "src": "img/photos/thin-moon.webp",
@@ -632,7 +698,8 @@
     "h": 657,
     "caption": "Find the moon",
     "alt": "Dark trees against a pink and blue dusk, with a tiny, thin crescent moon high on the left.",
-    "section": "night"
+    "section": "night",
+    "place": "Auburn, New York"
    },
    {
     "src": "img/photos/moon-alone.webp",
@@ -640,7 +707,8 @@
     "h": 832,
     "caption": "Just you and me",
     "alt": "A full white moon glowing alone in a black sky.",
-    "section": "night"
+    "section": "night",
+    "place": "Near Churchville, New York"
    },
    {
     "src": "img/kairo/campfire.webp",
@@ -656,7 +724,8 @@
     "h": 1009,
     "caption": "Feed it",
     "alt": "Tall orange flames climbing off stacked logs in a fire bowl at night, with fallen leaves around it.",
-    "section": "night"
+    "section": "night",
+    "place": "Irondequoit, New York"
    },
    {
     "src": "img/photos/damselfly.webp",
@@ -664,7 +733,8 @@
     "h": 974,
     "caption": "Small, blue, not in a hurry",
     "alt": "A bright blue damselfly resting on weathered gray wood in the sun.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Near Rochester, New York"
    },
    {
     "src": "img/photos/damselfly-boat.webp",
@@ -672,7 +742,8 @@
     "h": 883,
     "caption": "Catching a ride",
     "alt": "A bright blue damselfly standing on the gray metal edge of a boat, with brown water behind it.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Near Rochester, New York"
    },
    {
     "src": "img/photos/woodpecker.webp",
@@ -680,7 +751,8 @@
     "h": 858,
     "caption": "Find the bird",
     "alt": "A small black and white woodpecker sitting on a thick bare branch, with green leaves behind it.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Irondequoit, New York"
    },
    {
     "src": "img/photos/smiling-log.webp",
@@ -688,7 +760,8 @@
     "h": 1067,
     "caption": "He was happy to see me",
     "alt": "The cut end of a log in the woods, with a smiling face marked in the wood.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Near Brighton, New York"
    },
    {
     "src": "img/photos/poppies.webp",
@@ -696,7 +769,8 @@
     "h": 900,
     "caption": "Red on green",
     "alt": "Red poppies in a green garden, with a lawn, a pond and trees behind them.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Near Naples, New York"
    },
    {
     "src": "img/photos/night-garage.webp",
@@ -704,7 +778,8 @@
     "h": 528,
     "caption": "Two eras, one shelf",
     "alt": "A red vintage car and a yellow race car parked on lifts, lit by deep blue light.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Seattle, Washington"
    },
    {
     "src": "img/photos/rabbit.webp",
@@ -712,7 +787,8 @@
     "h": 736,
     "caption": "Did not see me. Or did.",
     "alt": "A brown rabbit nibbling grass in front of a leafy hedge.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Brighton, New York"
    },
    {
     "src": "img/photos/mushroom.webp",
@@ -720,7 +796,8 @@
     "h": 727,
     "caption": "Small planet",
     "alt": "An orange mushroom with a hollow center on a floor of dry leaves.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Near Honeoye Falls, New York"
    },
    {
     "src": "img/photos/cut-log.webp",
@@ -728,7 +805,8 @@
     "h": 914,
     "caption": "The rings remember",
     "alt": "The cut end of an old log ringed with small white mushrooms, with ferns below.",
-    "section": "finds"
+    "section": "finds",
+    "place": "Near Gold Bar, Washington"
    }
   ]
  },

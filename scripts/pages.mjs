@@ -198,7 +198,7 @@ const shell = (g, picture, inside) => frame({
 
 // The photo pages. One per entry in data/galleries.json: my photography, my pets, Kairo and Queen Maki.
 const pictures = (photos, isTop) => ['  <ul class="gallery">',
-  ...photos.map((f, i) => '    <li><img src="/' + f.src + '" width="' + f.w + '" height="' + f.h + '"' + (isTop && !i ? '' : ' loading="lazy"') + ' alt="' + esc(f.alt) + '"><span>' + esc(f.caption) + '</span></li>'),
+  ...photos.map((f, i) => '    <li><img src="/' + f.src + '" width="' + f.w + '" height="' + f.h + '"' + (isTop && !i ? '' : ' loading="lazy"') + ' alt="' + esc(f.alt) + '"><span>' + esc(f.caption) + (f.place ? '<small>' + esc(f.place) + '</small>' : '') + '</span></li>'),
   '  </ul>'];
 
 // A gallery with `sections` is sorted into them, with a row of links at the top that jump to each one.
