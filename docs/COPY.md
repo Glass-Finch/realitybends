@@ -156,6 +156,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The one who waits in the rain †
 - The one who yelled back †
 - In this one †
+- Status: war paint †
+- Gear: one mushroom cap †
 - Zone: the old forest
 - Emiko, companion acquired
 - Resting at a save point
