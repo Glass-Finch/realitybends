@@ -487,6 +487,14 @@
     "place": "Near Scottsville, New York"
    },
    {
+    "src": "img/photos/cloud-field.webp",
+    "w": 1200,
+    "h": 919,
+    "caption": "The clouds all ran one way",
+    "alt": "Rows of white clouds spreading across a blue sky above a snowy field and a long wooden snow fence.",
+    "section": "skies"
+   },
+   {
     "src": "img/photos/palm-row.webp",
     "w": 1200,
     "h": 919,
@@ -771,6 +779,15 @@
     "alt": "A blue lake half covered in melting ice, seen through bare trees with a few orange leaves, with a long hill behind it.",
     "section": "water",
     "place": "Near Wayland, New York"
+   },
+   {
+    "src": "img/photos/bird-line.webp",
+    "w": 1200,
+    "h": 657,
+    "caption": "Everybody in line",
+    "alt": "A long line of birds floating on a deep blue lake, with a big bare tree in front.",
+    "section": "water",
+    "place": "Near Webster, New York"
    },
    {
     "src": "img/photos/gorge-falls.webp",
@@ -1877,6 +1894,14 @@
     "caption": "Paint tools at the bottom of the level",
     "alt": "A carpeted staircase with a wooden railing between freshly painted blue walls, with paint cans and trays on the floor below.",
     "section": "doing"
+   },
+   {
+    "src": "img/work/big-frame.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Somebody else framed it. I did the soffit and siding",
+    "alt": "Inside a huge house under construction, with bare wood framing, a balcony across the middle and tall windows at the back.",
+    "section": "doing"
    }
   ]
  },
@@ -2207,6 +2232,20 @@
     "h": 726,
     "caption": "Miko, fully recharged",
     "alt": "Miko, a brown tabby cat, stretched out on a cream blanket with his eyes closed and his head against a knee in jeans."
+   },
+   {
+    "src": "img/pets/miko-wash.webp",
+    "w": 968,
+    "h": 585,
+    "caption": "Miko, cleaning his armor",
+    "alt": "Miko, a brown tabby cat, lying in green grass with his eyes closed, licking his back with one paw in the air."
+   },
+   {
+    "src": "img/pets/miko-logs.webp",
+    "w": 1100,
+    "h": 911,
+    "caption": "Miko, balance check",
+    "alt": "Miko, a brown tabby cat, stepping across cut logs in the snow with his dark tail straight up."
    }
   ]
  },
