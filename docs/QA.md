@@ -142,8 +142,8 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] A screen reader reads each line once, whole.
 - [ ] The meter stays in the bottom left corner while scrolling, on the home page, a song page, a photo page and the achievements page, and does not cover the player. Opening a world adds 10 XP; reloading keeps it.
 - [ ] Achievements in the menu and a tap on the meter both open `/achievements`. Locked ones say ???. Earn one: it says what you did and names the song it opened.
-- [ ] The three photo buttons (photography, pets, me and Queen Maki) open their pages, and every picture loads.
-- [ ] On `/photography`, each section link at the top jumps to its section, and "Back to the sections" returns.
+- [ ] The four photo buttons (photography, wild things, pets, me and Queen Maki) open their pages, and every picture loads.
+- [ ] On `/photography` and `/wildlife`, each section link at the top jumps to its section, and "Back to the sections" returns.
 - [ ] Every painting opens full size when tapped.
 
 ### Song pages and short links
