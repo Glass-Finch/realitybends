@@ -301,6 +301,15 @@
     "place": "Middleport, New York"
    },
    {
+    "src": "img/photos/blue-dusk.webp",
+    "w": 1145,
+    "h": 1000,
+    "caption": "The day left a light on",
+    "alt": "Dark rippling water under a deep blue evening sky, with a thin orange glow behind a row of bare trees.",
+    "section": "sunsets",
+    "place": "Near Hamlin, New York"
+   },
+   {
     "src": "img/photos/pink-dusk.webp",
     "w": 1200,
     "h": 810,
@@ -790,6 +799,15 @@
     "place": "Near Webster, New York"
    },
    {
+    "src": "img/photos/april-creek.webp",
+    "w": 851,
+    "h": 726,
+    "caption": "The green comes back first",
+    "alt": "A shallow creek running over stones between bare trees, with new green grass along the bank.",
+    "section": "water",
+    "place": "Near East Rochester, New York"
+   },
+   {
     "src": "img/photos/gorge-falls.webp",
     "w": 800,
     "h": 1067,
@@ -1038,6 +1056,15 @@
     "h": 774,
     "caption": "Walk in like you belong here",
     "alt": "A trail covered in brown leaves leading into a stand of tall green pines.",
+    "section": "gorges",
+    "place": "Near Honeoye Falls, New York"
+   },
+   {
+    "src": "img/photos/pond-stairs.webp",
+    "w": 929,
+    "h": 697,
+    "caption": "Take the stairs down",
+    "alt": "Wooden steps leading down through bare trees and fallen leaves to a bright blue pond.",
     "section": "gorges",
     "place": "Near Honeoye Falls, New York"
    },
