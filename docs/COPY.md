@@ -222,6 +222,7 @@ The words and captions on `/photography`, `/wildlife`, `/fishing`, `/pets` and `
 - Apple Music
 - TikTok
 - Instagram
+- Facebook
 - Store
 
 ## Footer: Continue?

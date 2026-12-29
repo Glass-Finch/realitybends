@@ -91,6 +91,7 @@ const labelled = [...html.matchAll(/<input[^>]*\sid="([^"]+)"[^>]*>/g)].map((m) 
 check('every form field has a label', labelled.every((id) => html.includes('for="' + id + '"')));
 check('the seek bar has an accessible name', /id="seek"[^>]*aria-label=/.test(html));
 check('Instagram is realitybends1221', html.includes('instagram.com/realitybends1221'));
+check('Facebook is RealityBends1221', html.includes('facebook.com/RealityBends1221'));
 
 // 3. The stylesheet
 const css = read('css/site.css');

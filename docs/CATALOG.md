@@ -220,6 +220,7 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 | YouTube | https://youtube.com/@realitybends1221 |
 | TikTok | https://www.tiktok.com/@reality.bends |
 | Instagram | https://www.instagram.com/realitybends1221 |
+| Facebook | https://www.facebook.com/RealityBends1221 |
 
 ## Field guide for `data/catalog.json`
 
