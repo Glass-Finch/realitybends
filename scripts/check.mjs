@@ -137,6 +137,7 @@ check('no alert, confirm or console.log', !/\b(alert|confirm|console\.log)\(/.te
 // 6. Headers and crawlers
 const v = JSON.parse(read('vercel.json'));
 const csp = v.headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
+check('browsers keep pictures and songs for a day', ['/img/(.*)', '/audio/(.*)'].every((src) => v.headers.some((h) => h.source === src && h.headers.some((x) => x.key === 'Cache-Control' && x.value === 'public, max-age=86400'))));
 check('CSP keeps scripts and styles to this site', /script-src 'self';/.test(csp) && /style-src 'self';/.test(csp) && !/unsafe-inline|unsafe-eval/.test(csp));
 check('CSP allows Spotify covers and previews', csp.includes('img-src') && csp.includes('https://i.scdn.co') && csp.includes('https://p.scdn.co'));
 check('CSP allows the sign-up host only', /connect-src 'self' https:\/\/\w+\.supabase\.co;/.test(csp));
