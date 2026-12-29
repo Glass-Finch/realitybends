@@ -1393,6 +1393,133 @@
   ]
  },
  {
+  "slug": "work",
+  "title": "The Grind",
+  "label": "My work",
+  "description": "The jobs behind the music: Kairo Sol of Reality Bends on roofs, up ladders and covered in paint, with the full list of what he has done for a living.",
+  "lines": [
+   "Before the tent, there was the ladder.",
+   "I have painted it, framed it, roofed it, driven it, sold it and delivered it. This is the work that built me."
+  ],
+  "about": [
+   {
+    "title": "Built by hand",
+    "text": [
+     "Painter. Framer. Drywaller. Floorer. Roofer. Interior and exterior remodeling. Siding, gutters, windows and doors. Concrete."
+    ]
+   },
+   {
+    "title": "Behind the wheel",
+    "text": [
+     "I drove dump trucks. I drove lifts for Admar. I drove a taxi, and I drove your dinner and your groceries for DoorDash and Instacart."
+    ]
+   },
+   {
+    "title": "On the clock",
+    "text": [
+     "A battery factory. A fence factory. Gas stations, fast food and retail. House cleaning. Sales rep for Kirby vacuums and for LeafFilter.",
+     "And growing up, I tended horses for my neighbor, on and off for nine years."
+    ]
+   },
+   {
+    "title": "What I build now",
+    "text": [
+     "Music. I write it, I produce it, and I promote it myself, as an independent artist. Now I am getting into coding too."
+    ],
+    "link": [
+     "Hear what I built",
+     "/#worlds"
+    ]
+   }
+  ],
+  "photos": [
+   {
+    "src": "img/work/roof-brush.webp",
+    "w": 776,
+    "h": 1100,
+    "caption": "Painting with a view",
+    "alt": "A selfie of Kairo crouched at the edge of a shingled roof with his tongue out, holding a brush loaded with white paint, a bucket at his knees and a fenced yard far below."
+   },
+   {
+    "src": "img/work/big-roller.webp",
+    "w": 1100,
+    "h": 1071,
+    "caption": "Weapon of choice",
+    "alt": "A selfie of Kairo in a paint-splattered white shirt, smiling and holding up a big fluffy paint roller on a pole."
+   },
+   {
+    "src": "img/work/rooftop-fall.webp",
+    "w": 1034,
+    "h": 1100,
+    "caption": "My office had better windows than yours",
+    "alt": "A selfie of Kairo on a roof in the sun, in a paint-splattered shirt with sunglasses on his head, bright fall trees behind him."
+   },
+   {
+    "src": "img/work/floors.webp",
+    "w": 1100,
+    "h": 825,
+    "caption": "Shine: maxed out",
+    "alt": "A big empty living room with glossy hardwood floors, fresh pale walls, a loft with a wooden railing and a ceiling fan."
+   },
+   {
+    "src": "img/work/rafters.webp",
+    "w": 1100,
+    "h": 660,
+    "caption": "Half stained, half to go",
+    "alt": "New wooden porch rafters seen from below, some stained dark brown and some still bare, above a white gable, with a ladder at the side."
+   },
+   {
+    "src": "img/work/basement.webp",
+    "w": 1100,
+    "h": 764,
+    "caption": "Level loading",
+    "alt": "An unfinished basement room with fresh walls, a bare floor, a blue ladder, and buckets and trays of paint."
+   },
+   {
+    "src": "img/work/shower.webp",
+    "w": 1100,
+    "h": 970,
+    "caption": "Every room starts out like this",
+    "alt": "A bathroom in progress: a new white door, a corner shower lined with cement board, a work light, and capped water pipes in the wall."
+   },
+   {
+    "src": "img/work/flat-roof.webp",
+    "w": 841,
+    "h": 1100,
+    "caption": "Wide open map",
+    "alt": "A wide, flat black roof under heavy clouds, with a saw, a hammer, a shovel and a jobsite radio spread across it."
+   },
+   {
+    "src": "img/work/downspout.webp",
+    "w": 1100,
+    "h": 758,
+    "caption": "Send the rain somewhere else",
+    "alt": "The back of a tan house with white gutters, a white downspout running to the ground, new windows and temporary wooden steps."
+   },
+   {
+    "src": "img/work/old-gutter.webp",
+    "w": 1100,
+    "h": 784,
+    "caption": "Before",
+    "alt": "A close look at an old, stained gutter full of leaves and water under the edge of a worn shingle roof."
+   },
+   {
+    "src": "img/work/cellar-door.webp",
+    "w": 1100,
+    "h": 984,
+    "caption": "The door to the lower level",
+    "alt": "A sloped metal cellar door against a white house, set in fresh concrete, with snow and leaves around it."
+   },
+   {
+    "src": "img/work/salt-rig.webp",
+    "w": 1100,
+    "h": 1056,
+    "caption": "Heavy machinery unlocked",
+    "alt": "A green tractor with an icy cab and a rusty yellow salt spreader on wet pavement."
+   }
+  ]
+ },
+ {
   "slug": "pets",
   "title": "The Rest of the Party",
   "label": "My pets",
