@@ -1443,6 +1443,13 @@
     ]
    },
    {
+    "title": "Out in the storm",
+    "text": [
+     "Snow removal at RIT, on and off from 2012 through 2019. I ran the machines, I shoveled by hand, I salted by hand, and I managed a crew across multiple areas.",
+     "Hours on end, in blizzards and ice storms."
+    ]
+   },
+   {
     "title": "On the clock",
     "text": [
      "A battery factory. A fence factory. Gas stations, fast food and retail. House cleaning. Sales rep for Kirby vacuums and for LeafFilter.",
@@ -1556,14 +1563,6 @@
     "section": "pairs"
    },
    {
-    "src": "img/work/edge-pair.webp",
-    "w": 1100,
-    "h": 609,
-    "caption": "Rotten before, solid after",
-    "alt": "Two photos side by side of the edge of a black roof. Left: a rusted, crumbling old gutter up close. Right: a clean new white gutter running along the same kind of edge.",
-    "section": "pairs"
-   },
-   {
     "src": "img/work/basement-pair.webp",
     "w": 1100,
     "h": 609,
@@ -1665,14 +1664,6 @@
     "h": 1100,
     "caption": "Wide open map",
     "alt": "A wide, flat black roof under heavy clouds, with a saw, a hammer, a shovel and a jobsite radio spread across it.",
-    "section": "doing"
-   },
-   {
-    "src": "img/work/salt-rig.webp",
-    "w": 1100,
-    "h": 1056,
-    "caption": "Heavy machinery unlocked",
-    "alt": "A green tractor with an icy cab and a rusty yellow salt spreader on wet pavement.",
     "section": "doing"
    },
    {
