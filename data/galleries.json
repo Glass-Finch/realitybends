@@ -1200,6 +1200,13 @@
   ],
   "photos": [
    {
+    "src": "img/photos/airport-hug.webp",
+    "w": 865,
+    "h": 1100,
+    "caption": "The day we met in person",
+    "alt": "Kairo in a cosmic mushroom cap and Queen Maki, with long green hair, black glasses and a blue sequin jacket, smiling and hugging outside an airport."
+   },
+   {
     "src": "img/kairo/with-maki.webp",
     "w": 640,
     "h": 853,
