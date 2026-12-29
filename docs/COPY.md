@@ -183,7 +183,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 On this site she is Queen Maki, not King Maki. Kairo's call, December 28th, 2026. The credit on joint songs stays Reality Bends & Maki. Her page with Kairo is real photos only, no cover art.
 
-The words and captions on `/photography`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †, and so are the section names on `/photography` and the line under each. Job photos stay off for now (Kairo's call, December 29th, 2026). Kairo also asked for the city and state on his photography, and only there. They come from the original files; a photo whose file does not say has none, and "Near" means the nearest town. Some say "Near Rochester, New York" in place of a smaller town on purpose, for privacy: keep those wide. Who is who, from Kairo: Miko is the brown tabby, Bella the gray calico with emerald eyes, Emiko the Shiba Inu, Nyx the gray and white cat, Azura the silver tabby.
+The words and captions on `/photography`, `/pets` and `/kairo-and-maki` live in `data/galleries.json`. The captions are †, and so are the section names on `/photography` and the line under each. Job photos stay off for now (Kairo's call, December 29th, 2026). Kairo also asked for the city and state on his photography, and only there. They come from the original files; a photo whose file does not say has none, and "Near" means the nearest town. Some say "Rochester, New York" in place of a smaller town on purpose, for privacy: keep those wide. Who is who, from Kairo: Miko is the brown tabby, Bella the gray calico with emerald eyes, Emiko the Shiba Inu, Nyx the gray and white cat, Azura the silver tabby.
 
 ## Inventory: Wear your reality
 
