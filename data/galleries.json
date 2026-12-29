@@ -3,7 +3,7 @@
   "slug": "photography",
   "title": "Through My Eyes",
   "label": "Photography",
-  "description": "Photography by Kairo Sol of Reality Bends: sunsets, big skies, shorelines, rivers, gorges, snow, the moon, wild things and small finds, captured along the way.",
+  "description": "Photography by Kairo Sol of Reality Bends: sunsets, big skies, shorelines, rivers, gorges, snow, the moon and small finds, captured along the way.",
   "lines": [
    "This is some of my photography, captured along my journey. If you like some nice scenery, stay a while. Pick a door and it takes you straight there."
   ],
@@ -42,11 +42,6 @@
     "id": "night",
     "title": "Moon and fire",
     "line": "After dark."
-   },
-   {
-    "id": "wild",
-    "title": "Wild things",
-    "line": "Other players on the map."
    },
    {
     "id": "finds",
@@ -822,114 +817,6 @@
     "place": "Rochester, New York"
    },
    {
-    "src": "img/photos/deer-river.webp",
-    "w": 1200,
-    "h": 883,
-    "caption": "Family crossing",
-    "alt": "A doe and two fawns standing in a shallow, sunlit river.",
-    "section": "wild",
-    "place": "Scottsville, New York"
-   },
-   {
-    "src": "img/photos/harbor-seal.webp",
-    "w": 800,
-    "h": 904,
-    "caption": "Can I help you?",
-    "alt": "A spotted seal floating in gray green water, looking straight up at the camera.",
-    "section": "wild",
-    "place": "Near Shoreline, Washington"
-   },
-   {
-    "src": "img/photos/oriole.webp",
-    "w": 1200,
-    "h": 702,
-    "caption": "Dressed for the stage",
-    "alt": "A bright orange and black oriole on a pole in front of a wall of green leaves.",
-    "section": "wild",
-    "place": "Near Spencerport, New York"
-   },
-   {
-    "src": "img/photos/oriole-house.webp",
-    "w": 1072,
-    "h": 1040,
-    "caption": "Table for one",
-    "alt": "A yellow orange oriole sitting in the arched window of a wooden bird feeder.",
-    "section": "wild",
-    "place": "Near Spencerport, New York"
-   },
-   {
-    "src": "img/photos/white-squirrel.webp",
-    "w": 1200,
-    "h": 900,
-    "caption": "You saw nothing",
-    "alt": "A pale, nearly white squirrel standing on a concrete patio and staring at the camera.",
-    "section": "wild",
-    "place": "Bergen, New York"
-   },
-   {
-    "src": "img/photos/deer-meadow.webp",
-    "w": 1200,
-    "h": 445,
-    "caption": "Dinner party",
-    "alt": "Five deer grazing in a row across a wide green field.",
-    "section": "wild",
-    "place": "Near Pittsford, New York"
-   },
-   {
-    "src": "img/photos/roof-cats.webp",
-    "w": 1056,
-    "h": 820,
-    "caption": "Rooftop meeting",
-    "alt": "A black and white cat and a black cat sitting side by side on a roof edge, against bare budding branches.",
-    "section": "wild",
-    "place": "Rochester, New York"
-   },
-   {
-    "src": "img/photos/spider.webp",
-    "w": 800,
-    "h": 883,
-    "caption": "Eight legs, no rush",
-    "alt": "A large spider with banded legs spread wide on a gray surface.",
-    "section": "wild",
-    "place": "Rochester, New York"
-   },
-   {
-    "src": "img/photos/damselfly.webp",
-    "w": 1200,
-    "h": 974,
-    "caption": "Small, blue, not in a hurry",
-    "alt": "A bright blue damselfly resting on weathered gray wood in the sun.",
-    "section": "wild",
-    "place": "Rochester, New York"
-   },
-   {
-    "src": "img/photos/damselfly-boat.webp",
-    "w": 1200,
-    "h": 883,
-    "caption": "Catching a ride",
-    "alt": "A bright blue damselfly standing on the gray metal edge of a boat, with brown water behind it.",
-    "section": "wild",
-    "place": "Rochester, New York"
-   },
-   {
-    "src": "img/photos/woodpecker.webp",
-    "w": 800,
-    "h": 858,
-    "caption": "Find the bird",
-    "alt": "A small black and white woodpecker sitting on a thick bare branch, with green leaves behind it.",
-    "section": "wild",
-    "place": "Rochester, New York"
-   },
-   {
-    "src": "img/photos/rabbit.webp",
-    "w": 1200,
-    "h": 736,
-    "caption": "Did not see me. Or did.",
-    "alt": "A brown rabbit nibbling grass in front of a leafy hedge.",
-    "section": "wild",
-    "place": "Brighton, New York"
-   },
-   {
     "src": "img/photos/smiling-log.webp",
     "w": 800,
     "h": 1067,
@@ -974,6 +861,249 @@
     "section": "finds",
     "place": "Near Gold Bar, Washington"
    }
+  ],
+  "more": [
+   "See the wild things",
+   "/wildlife"
+  ]
+ },
+ {
+  "slug": "wildlife",
+  "title": "Wild Things",
+  "label": "Nature and animals",
+  "description": "Wild animals photographed by Kairo Sol of Reality Bends: herons, deer, seals, a sleeping fawn, a mink, and whoever else crossed the map.",
+  "lines": [
+   "Not every character in this world works for me. These are the wild ones I met along the way. Walk soft and look close."
+  ],
+  "sections": [
+   {
+    "id": "birds",
+    "title": "Birds",
+    "line": "They already know how to fly the map."
+   },
+   {
+    "id": "fur",
+    "title": "Fur and whiskers",
+    "line": "They saw me first. They always do."
+   },
+   {
+    "id": "small",
+    "title": "Tiny players",
+    "line": "Blink and you miss them."
+   }
+  ],
+  "photos": [
+   {
+    "src": "img/photos/heron.webp",
+    "w": 999,
+    "h": 1000,
+    "caption": "This is my boardwalk",
+    "alt": "A great blue heron standing tall on a sunlit wooden boardwalk, with its shadow at its feet.",
+    "section": "birds",
+    "place": "Redington Shores, Florida"
+   },
+   {
+    "src": "img/photos/three-ducks.webp",
+    "w": 1200,
+    "h": 400,
+    "caption": "Nobody gets past these three",
+    "alt": "Three black and white Muscovy ducks with red faces, lined up in the grass like guards.",
+    "section": "birds",
+    "place": "Clearwater, Florida"
+   },
+   {
+    "src": "img/photos/oriole.webp",
+    "w": 1200,
+    "h": 702,
+    "caption": "Dressed for the stage",
+    "alt": "A bright orange and black oriole on a pole in front of a wall of green leaves.",
+    "section": "birds",
+    "place": "Near Spencerport, New York"
+   },
+   {
+    "src": "img/photos/frigatebird.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "One life, all sky",
+    "alt": "A long winged black bird gliding alone across a clear blue sky.",
+    "section": "birds",
+    "place": "Near Palm Harbor, Florida"
+   },
+   {
+    "src": "img/photos/pigeons.webp",
+    "w": 1200,
+    "h": 716,
+    "caption": "Waiting on the boat",
+    "alt": "Two pigeons, one gray and one speckled brown, standing on a bright ledge over dark green water.",
+    "section": "birds",
+    "place": "Clearwater, Florida"
+   },
+   {
+    "src": "img/photos/limpkin.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Keeping to the edges",
+    "alt": "A brown wading bird with white speckles walking the edge of rippling water, half behind green leaves.",
+    "section": "birds",
+    "place": "Near Safety Harbor, Florida"
+   },
+   {
+    "src": "img/photos/oriole-house.webp",
+    "w": 1072,
+    "h": 1040,
+    "caption": "Table for one",
+    "alt": "A yellow orange oriole sitting in the arched window of a wooden bird feeder.",
+    "section": "birds",
+    "place": "Near Spencerport, New York"
+   },
+   {
+    "src": "img/photos/gull-lake.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Player two has entered",
+    "alt": "A gull with a dark head flying over a wide blue lake under rows of white clouds.",
+    "section": "birds",
+    "place": "Clearwater, Florida"
+   },
+   {
+    "src": "img/photos/woodpecker.webp",
+    "w": 800,
+    "h": 858,
+    "caption": "Find the bird",
+    "alt": "A small black and white woodpecker sitting on a thick bare branch, with green leaves behind it.",
+    "section": "birds",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/ibises.webp",
+    "w": 1200,
+    "h": 509,
+    "caption": "Search party",
+    "alt": "Seven white ibises picking through golden grass in a loose line.",
+    "section": "birds",
+    "place": "Near Port Charlotte, Florida"
+   },
+   {
+    "src": "img/photos/fawn.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Shhh",
+    "alt": "A spotted fawn curled up asleep on the forest floor, half hidden by long green leaves.",
+    "section": "fur",
+    "place": "Kenmore, New York"
+   },
+   {
+    "src": "img/photos/harbor-seal.webp",
+    "w": 800,
+    "h": 904,
+    "caption": "Can I help you?",
+    "alt": "A spotted seal floating in gray green water, looking straight up at the camera.",
+    "section": "fur",
+    "place": "Near Shoreline, Washington"
+   },
+   {
+    "src": "img/photos/deer-river.webp",
+    "w": 1200,
+    "h": 883,
+    "caption": "Family crossing",
+    "alt": "A doe and two fawns standing in a shallow, sunlit river.",
+    "section": "fur",
+    "place": "Scottsville, New York"
+   },
+   {
+    "src": "img/photos/mink.webp",
+    "w": 1200,
+    "h": 698,
+    "caption": "Caught sneaking",
+    "alt": "A sleek brown mink on the bank of a pond, looking back over dry reeds and branches.",
+    "section": "fur",
+    "place": "Bridgeport, New York"
+   },
+   {
+    "src": "img/photos/white-squirrel.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "You saw nothing",
+    "alt": "A pale, nearly white squirrel standing on a concrete patio and staring at the camera.",
+    "section": "fur",
+    "place": "Bergen, New York"
+   },
+   {
+    "src": "img/photos/seal-smile.webp",
+    "w": 815,
+    "h": 1000,
+    "caption": "Not a care in the world",
+    "alt": "A spotted seal floating upright in gray water with its eyes closed and its whiskers fanned out.",
+    "section": "fur",
+    "place": "Near Shoreline, Washington"
+   },
+   {
+    "src": "img/photos/deer-shade.webp",
+    "w": 1200,
+    "h": 883,
+    "caption": "Checking in with mom",
+    "alt": "A small fawn nose to nose with its mother in a shallow river, with a second deer standing in the shade.",
+    "section": "fur",
+    "place": "Scottsville, New York"
+   },
+   {
+    "src": "img/photos/rabbit.webp",
+    "w": 1200,
+    "h": 736,
+    "caption": "Did not see me. Or did.",
+    "alt": "A brown rabbit nibbling grass in front of a leafy hedge.",
+    "section": "fur",
+    "place": "Brighton, New York"
+   },
+   {
+    "src": "img/photos/roof-cats.webp",
+    "w": 1056,
+    "h": 820,
+    "caption": "Rooftop meeting",
+    "alt": "A black and white cat and a black cat sitting side by side on a roof edge, against bare budding branches.",
+    "section": "fur",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/deer-meadow.webp",
+    "w": 1200,
+    "h": 445,
+    "caption": "Dinner party",
+    "alt": "Five deer grazing in a row across a wide green field.",
+    "section": "fur",
+    "place": "Near Pittsford, New York"
+   },
+   {
+    "src": "img/photos/damselfly.webp",
+    "w": 1200,
+    "h": 974,
+    "caption": "Small, blue, not in a hurry",
+    "alt": "A bright blue damselfly resting on weathered gray wood in the sun.",
+    "section": "small",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/spider.webp",
+    "w": 800,
+    "h": 883,
+    "caption": "Eight legs, no rush",
+    "alt": "A large spider with banded legs spread wide on a gray surface.",
+    "section": "small",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/damselfly-boat.webp",
+    "w": 1200,
+    "h": 883,
+    "caption": "Catching a ride",
+    "alt": "A bright blue damselfly standing on the gray metal edge of a boat, with brown water behind it.",
+    "section": "small",
+    "place": "Rochester, New York"
+   }
+  ],
+  "more": [
+   "See the rest of my photography",
+   "/photography"
   ]
  },
  {

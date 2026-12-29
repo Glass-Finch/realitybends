@@ -62,14 +62,14 @@ check('every image file exists', missing.length === 0, missing.join(', '));
 const photos = readdirSync('img/kairo').filter((f) => f.endsWith('.webp'));
 const unused = photos.filter((f) => !html.includes('img/kairo/' + f));
 check('every photo in img/kairo is on the page', unused.length === 0, unused.join(', '));
-// The photo pages: my photography, my pets, Kairo and Queen Maki.
+// The photo pages: my photography, wild animals, my pets, Kairo and Queen Maki.
 const galleries = JSON.parse(read('data/galleries.json')), shown = galleries.flatMap((g) => g.photos);
 const onPages = ['img/photos/', 'img/pets/'].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.webp')).map((f) => d + f));
 check('every photo in img/photos and img/pets is on a photo page', onPages.every((f) => shown.some((x) => x.src === f)), onPages.filter((f) => !shown.some((x) => x.src === f)).join(', '));
 check('every picture on a photo page exists, is described and has a size', shown.every((x) => existsSync(x.src) && x.alt.length >= 8 && x.caption && x.w > 0 && x.h > 0), shown.filter((x) => !existsSync(x.src)).map((x) => x.src).join(', '));
 check('the home page and the sitemap lead to every photo page', galleries.every((g) => html.includes('href="/' + g.slug + '"') && read('sitemap.xml').includes('/' + g.slug + '</loc>')));
-// Kairo's call: only his photography says where it was taken, and never closer than the city.
-check('only the photography page names places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (g.slug === 'photography' && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
+// Kairo's call: only his photography says where it was taken, and never closer than the city. /wildlife is his photography too.
+check('only the photography and wildlife pages name places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (['photography', 'wildlife'].includes(g.slug) && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
 const sortedPages = galleries.filter((g) => g.sections);
 check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
