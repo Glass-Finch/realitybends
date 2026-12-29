@@ -310,6 +310,15 @@
     "place": "Near Hamlin, New York"
    },
    {
+    "src": "img/photos/mirror-road.webp",
+    "w": 1200,
+    "h": 847,
+    "caption": "The best part was behind me",
+    "alt": "A glowing orange sunset over a winding road, seen in a car side mirror, with a pale blue sky and a field outside.",
+    "section": "sunsets",
+    "place": "Near Honeoye Falls, New York"
+   },
+   {
     "src": "img/photos/pink-dusk.webp",
     "w": 1200,
     "h": 810,
@@ -502,6 +511,15 @@
     "caption": "The clouds all ran one way",
     "alt": "Rows of white clouds spreading across a blue sky above a snowy field and a long wooden snow fence.",
     "section": "skies"
+   },
+   {
+    "src": "img/photos/lone-bird.webp",
+    "w": 968,
+    "h": 776,
+    "caption": "One bird, whole sky to itself",
+    "alt": "A single bird flying across a gray sky, framed by the black branches of bare trees.",
+    "section": "skies",
+    "place": "Near Castile, New York"
    },
    {
     "src": "img/photos/palm-row.webp",
@@ -808,6 +826,15 @@
     "place": "Near East Rochester, New York"
    },
    {
+    "src": "img/photos/lake-between.webp",
+    "w": 968,
+    "h": 566,
+    "caption": "Blue between the lines",
+    "alt": "A bright blue lake seen through a row of tall bare trees lit gold by the low sun.",
+    "section": "water",
+    "place": "Near Honeoye Falls, New York"
+   },
+   {
     "src": "img/photos/gorge-falls.webp",
     "w": 800,
     "h": 1067,
@@ -1067,6 +1094,15 @@
     "alt": "Wooden steps leading down through bare trees and fallen leaves to a bright blue pond.",
     "section": "gorges",
     "place": "Near Honeoye Falls, New York"
+   },
+   {
+    "src": "img/photos/red-path.webp",
+    "w": 849,
+    "h": 792,
+    "caption": "Red path, no map",
+    "alt": "A reddish dirt path curving into bare woods, with bright new green growing along both sides.",
+    "section": "gorges",
+    "place": "Near Brighton, New York"
    },
    {
     "src": "img/photos/snow-river.webp",
