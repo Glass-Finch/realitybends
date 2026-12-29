@@ -3,7 +3,7 @@
   "slug": "photography",
   "title": "Through My Eyes",
   "label": "Photography",
-  "description": "Photography by Kairo Sol of Reality Bends: sunsets, big skies, shorelines, rivers, gorges, snow, the moon and small finds, captured along the way.",
+  "description": "Photography by Kairo Sol of Reality Bends: sunsets, big skies, shorelines, rivers, gorges, snow, the moon, wild things and small finds, captured along the way.",
   "lines": [
    "This is some of my photography, captured along my journey. If you like some nice scenery, stay a while. Pick a door and it takes you straight there."
   ],
@@ -42,6 +42,11 @@
     "id": "night",
     "title": "Moon and fire",
     "line": "After dark."
+   },
+   {
+    "id": "wild",
+    "title": "Wild things",
+    "line": "Other players on the map."
    },
    {
     "id": "finds",
@@ -203,6 +208,23 @@
     "place": "Rochester, New York"
    },
    {
+    "src": "img/photos/sunrise-road.webp",
+    "w": 1200,
+    "h": 414,
+    "caption": "Before anybody else was up",
+    "alt": "A country road running toward a low orange sunrise, with dark trees on both sides and wires overhead.",
+    "section": "sunsets",
+    "place": "Near Bergen, New York"
+   },
+   {
+    "src": "img/photos/night-flight.webp",
+    "w": 1200,
+    "h": 549,
+    "caption": "A line between two worlds",
+    "alt": "A red and orange sunset squeezed between dark clouds and a land full of city lights, seen over an airplane wing.",
+    "section": "sunsets"
+   },
+   {
     "src": "img/photos/pink-dusk.webp",
     "w": 1200,
     "h": 810,
@@ -342,6 +364,24 @@
     "alt": "A smooth dark green hill with a small clump of trees on top, under a lavender blue sky.",
     "section": "skies",
     "place": "Solvay, New York"
+   },
+   {
+    "src": "img/photos/flight-wing.webp",
+    "w": 635,
+    "h": 1100,
+    "caption": "New map loading",
+    "alt": "An airplane wing with a dark blue tip over rugged brown mountains, under a deep blue sky.",
+    "section": "skies",
+    "place": "Near McCall, Idaho"
+   },
+   {
+    "src": "img/photos/runway-light.webp",
+    "w": 1200,
+    "h": 846,
+    "caption": "Departure gate",
+    "alt": "The sun breaking through heavy clouds over a wet, shining runway, with a white airplane parked at the gate.",
+    "section": "skies",
+    "place": "Rochester, New York"
    },
    {
     "src": "img/photos/palm-row.webp",
@@ -639,6 +679,33 @@
     "place": "Near Brighton, New York"
    },
    {
+    "src": "img/photos/gorge-bluff.webp",
+    "w": 1200,
+    "h": 612,
+    "caption": "The long way down",
+    "alt": "A layered gray rock cliff above a river, with a hillside of early spring trees and tall pines on the right.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/long-shadows.webp",
+    "w": 929,
+    "h": 756,
+    "caption": "Everybody brought a shadow",
+    "alt": "Bare tree trunks lit gold by a low sun, throwing long shadows toward the camera across fallen leaves.",
+    "section": "gorges",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/wood-path.webp",
+    "w": 704,
+    "h": 939,
+    "caption": "Follow it anyway",
+    "alt": "A narrow dirt path winding between tall trees with rough bark in early spring.",
+    "section": "gorges",
+    "place": "Brighton, New York"
+   },
+   {
     "src": "img/photos/snow-river.webp",
     "w": 1200,
     "h": 1034,
@@ -728,12 +795,111 @@
     "place": "Rochester, New York"
    },
    {
+    "src": "img/photos/moon-dusk.webp",
+    "w": 1200,
+    "h": 540,
+    "caption": "Early shift",
+    "alt": "A small white full moon in a violet and blue evening sky, with bare branches on the left.",
+    "section": "night",
+    "place": "Near Victor, New York"
+   },
+   {
+    "src": "img/photos/full-moon.webp",
+    "w": 1200,
+    "h": 592,
+    "caption": "Night light",
+    "alt": "A bright full moon and one small drift of lit clouds over a dark, flat horizon.",
+    "section": "night",
+    "place": "Near Bergen, New York"
+   },
+   {
+    "src": "img/photos/river-fire.webp",
+    "w": 800,
+    "h": 903,
+    "caption": "Sparks fly",
+    "alt": "A campfire in a ring of river stones at dusk, throwing sparks into the air.",
+    "section": "night",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/deer-river.webp",
+    "w": 1200,
+    "h": 883,
+    "caption": "Family crossing",
+    "alt": "A doe and two fawns standing in a shallow, sunlit river.",
+    "section": "wild",
+    "place": "Scottsville, New York"
+   },
+   {
+    "src": "img/photos/harbor-seal.webp",
+    "w": 800,
+    "h": 904,
+    "caption": "Can I help you?",
+    "alt": "A spotted seal floating in gray green water, looking straight up at the camera.",
+    "section": "wild",
+    "place": "Near Shoreline, Washington"
+   },
+   {
+    "src": "img/photos/oriole.webp",
+    "w": 1200,
+    "h": 702,
+    "caption": "Dressed for the stage",
+    "alt": "A bright orange and black oriole on a pole in front of a wall of green leaves.",
+    "section": "wild",
+    "place": "Near Spencerport, New York"
+   },
+   {
+    "src": "img/photos/oriole-house.webp",
+    "w": 1072,
+    "h": 1040,
+    "caption": "Table for one",
+    "alt": "A yellow orange oriole sitting in the arched window of a wooden bird feeder.",
+    "section": "wild",
+    "place": "Near Spencerport, New York"
+   },
+   {
+    "src": "img/photos/white-squirrel.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "You saw nothing",
+    "alt": "A pale, nearly white squirrel standing on a concrete patio and staring at the camera.",
+    "section": "wild",
+    "place": "Bergen, New York"
+   },
+   {
+    "src": "img/photos/deer-meadow.webp",
+    "w": 1200,
+    "h": 445,
+    "caption": "Dinner party",
+    "alt": "Five deer grazing in a row across a wide green field.",
+    "section": "wild",
+    "place": "Near Pittsford, New York"
+   },
+   {
+    "src": "img/photos/roof-cats.webp",
+    "w": 1056,
+    "h": 820,
+    "caption": "Rooftop meeting",
+    "alt": "A black and white cat and a black cat sitting side by side on a roof edge, against bare budding branches.",
+    "section": "wild",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/spider.webp",
+    "w": 800,
+    "h": 883,
+    "caption": "Eight legs, no rush",
+    "alt": "A large spider with banded legs spread wide on a gray surface.",
+    "section": "wild",
+    "place": "Rochester, New York"
+   },
+   {
     "src": "img/photos/damselfly.webp",
     "w": 1200,
     "h": 974,
     "caption": "Small, blue, not in a hurry",
     "alt": "A bright blue damselfly resting on weathered gray wood in the sun.",
-    "section": "finds",
+    "section": "wild",
     "place": "Rochester, New York"
    },
    {
@@ -742,7 +908,7 @@
     "h": 883,
     "caption": "Catching a ride",
     "alt": "A bright blue damselfly standing on the gray metal edge of a boat, with brown water behind it.",
-    "section": "finds",
+    "section": "wild",
     "place": "Rochester, New York"
    },
    {
@@ -751,8 +917,17 @@
     "h": 858,
     "caption": "Find the bird",
     "alt": "A small black and white woodpecker sitting on a thick bare branch, with green leaves behind it.",
-    "section": "finds",
+    "section": "wild",
     "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/rabbit.webp",
+    "w": 1200,
+    "h": 736,
+    "caption": "Did not see me. Or did.",
+    "alt": "A brown rabbit nibbling grass in front of a leafy hedge.",
+    "section": "wild",
+    "place": "Brighton, New York"
    },
    {
     "src": "img/photos/smiling-log.webp",
@@ -780,15 +955,6 @@
     "alt": "A red vintage car and a yellow race car parked on lifts, lit by deep blue light.",
     "section": "finds",
     "place": "Seattle, Washington"
-   },
-   {
-    "src": "img/photos/rabbit.webp",
-    "w": 1200,
-    "h": 736,
-    "caption": "Did not see me. Or did.",
-    "alt": "A brown rabbit nibbling grass in front of a leafy hedge.",
-    "section": "finds",
-    "place": "Brighton, New York"
    },
    {
     "src": "img/photos/mushroom.webp",
@@ -930,6 +1096,76 @@
     "h": 922,
     "caption": "Azura, paws on",
     "alt": "Kairo in a cap and a blue shirt with gold knotwork, smiling while Azura rests both striped front paws on his chest."
+   },
+   {
+    "src": "img/pets/wrestle.webp",
+    "w": 1200,
+    "h": 883,
+    "caption": "Emiko and Nyx, round two",
+    "alt": "Emiko, a Shiba Inu puppy in a purple harness, and Nyx, a dark gray kitten, play fighting with mouths open on a fluffy cat tree."
+   },
+   {
+    "src": "img/pets/nyx-husky.webp",
+    "w": 1200,
+    "h": 1039,
+    "caption": "Nyx, making friends",
+    "alt": "Nyx, a dark gray kitten, tucked between pillows beside a husky plush toy in a red bandana."
+   },
+   {
+    "src": "img/pets/bench-lunch.webp",
+    "w": 1200,
+    "h": 641,
+    "caption": "Bella and Miko, lunch break",
+    "alt": "Bella, a gray calico cat, and Miko, a brown tabby, eating treats at opposite ends of a curved stone bench."
+   },
+   {
+    "src": "img/pets/emiko-bed.webp",
+    "w": 800,
+    "h": 935,
+    "caption": "Emiko, on her throne",
+    "alt": "Emiko, a red Shiba Inu puppy, stretched out on a fluffy gray bed and looking away."
+   },
+   {
+    "src": "img/pets/miko-arm.webp",
+    "w": 800,
+    "h": 1039,
+    "caption": "Miko, saving progress",
+    "alt": "A close look at Miko, a brown tabby cat, fast asleep on an arm."
+   },
+   {
+    "src": "img/pets/bella-car.webp",
+    "w": 1200,
+    "h": 779,
+    "caption": "Bella, hood ornament",
+    "alt": "Bella, a gray calico cat in a pink collar, standing on the back of a white car and staring at the camera."
+   },
+   {
+    "src": "img/pets/emiko-walk.webp",
+    "w": 1200,
+    "h": 1125,
+    "caption": "Emiko, side quest",
+    "alt": "Emiko, a red Shiba Inu puppy in a green harness, seen from behind on a walk along a mossy curb."
+   },
+   {
+    "src": "img/pets/nyx-stretch.webp",
+    "w": 800,
+    "h": 1039,
+    "caption": "Nyx, hands up",
+    "alt": "Nyx, a gray cat in a leopard print collar, stretched out asleep with both front paws in the air."
+   },
+   {
+    "src": "img/pets/bella-stretch.webp",
+    "w": 1200,
+    "h": 536,
+    "caption": "Bella, soaking it up",
+    "alt": "Bella, a gray calico cat, stretched out long in a patch of sunlight."
+   },
+   {
+    "src": "img/pets/emiko-blanket.webp",
+    "w": 800,
+    "h": 814,
+    "caption": "Emiko, upside down",
+    "alt": "Emiko, a red Shiba Inu puppy, asleep upside down in a pile of gray and white blankets."
    }
   ]
  },
