@@ -10,7 +10,8 @@ export const SITE = 'https://realitybends.vercel.app/';
 export const SOCIAL = {
   YouTube: 'https://youtube.com/@realitybends1221',
   TikTok: 'https://www.tiktok.com/@reality.bends',
-  Instagram: 'https://www.instagram.com/realitybends1221'
+  Instagram: 'https://www.instagram.com/realitybends1221',
+  Facebook: 'https://www.facebook.com/RealityBends1221'
 };
 // Names a link may not take, because something else lives there.
 export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'pets', 'kairo-and-maki', 'achievements'];
