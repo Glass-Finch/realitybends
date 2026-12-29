@@ -1,10 +1,8 @@
 // Writes the parts of index.html that search engines and link previews read, from data/catalog.json,
 // so a release is typed once. Run `npm run seo` after changing the catalog. `npm test` fails if they drift.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { songs, assign, key } from './pages.mjs';
-
-const SITE = 'https://realitybends.vercel.app/';
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+import { key } from '../js/shared.js';
+import { songs, assign, esc, SITE, SOCIAL } from './pages.mjs';
 
 export function build(html, c, links = {}, videos = { more: [] }) {
   const all = songs(c, assign(c, links));
@@ -25,8 +23,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
         url: SITE, image: SITE + 'img/og.jpg', genre: ['Rap rock', 'Electronic', 'Horrorcore', 'Cinematic'],
         member: { '@type': 'Person', name: 'Kairo Sol' },
         sameAs: ['https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ', 'https://music.apple.com/us/artist/reality-bends/1873613413',
-          'https://youtube.com/@realitybends1221',
-          'https://www.tiktok.com/@reality.bends', 'https://www.instagram.com/realitybends1221'],
+          ...Object.values(SOCIAL)],
         album: [...c.worlds.map((w) => release(w, kind(w))), ...c.singles.map((s) => release(s, 'SingleRelease'))] },
     ],
   };

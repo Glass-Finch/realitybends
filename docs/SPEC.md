@@ -122,7 +122,7 @@ Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short 
 
 ## 9. Performance budget
 
-- Today: no build, no framework, no library. One HTML file, one stylesheet, one script with two optional modules, a few JSON files, six font files. That is a description, not a limit.
+- Today: no build, no framework, no library. One HTML file, one stylesheet, a home page script with a few small modules, a few JSON files, six font files. That is a description, not a limit.
 - No image over 220 KB. The check suite enforces it.
 - Nothing from another host on first load except Spotify cover images, which are lazy below the title screen. Audio loads only after a tap.
 - The first screen works with JavaScript off: title, bio line, portrait and a Spotify link.

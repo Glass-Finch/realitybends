@@ -76,7 +76,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 
 **Defaults. Change them when the work calls for it, and write down what you changed.**
 
-- The site is plain HTML, one stylesheet and one script, with no build step. If Kairo wants something that needs more (a world page per album, a canvas visualizer, a real game), build it. Add pages, add scripts, self-host a library. Keep the checks passing and update the docs.
+- The site is plain HTML, one stylesheet and a few small scripts, with no build step. If Kairo wants something that needs more (a world page per album, a canvas visualizer, a real game), build it. Add pages, add scripts, self-host a library. Keep the checks passing and update the docs.
 - **Do not repeat yourself.** Releases, covers, previews and Glitch pairs live in `data/catalog.json`; render from it instead of typing a title into the HTML. Colors, type and frames are tokens at the top of `css/site.css`; use the token instead of a raw value. If you write the same thing twice, make it one thing.
 - **The catalog writes more than the home page.** After changing `data/catalog.json`, `data/links.json` or anything in `data/songs/`, run `npm run pages`. It writes the structured data and release list in `index.html`, one page per song in `s/`, the sitemap and `docs/LINKS.md`. Never edit those by hand.
 - **A short link is forever.** Each song has a link like `/false-reality`, kept in `data/links.json` and printed in Maki's book. Never rename, reuse or remove one. New songs get one by themselves, and Kairo can choose a link for a new song.

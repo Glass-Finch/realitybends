@@ -4,16 +4,19 @@
 // The short link for a song (realitybends.vercel.app/false-reality) is kept in data/links.json.
 // A link is given once and never changed, because the book prints them.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { key } from '../js/shared.js';
 
 export const SITE = 'https://realitybends.vercel.app/';
+export const SOCIAL = {
+  YouTube: 'https://youtube.com/@realitybends1221',
+  TikTok: 'https://www.tiktok.com/@reality.bends',
+  Instagram: 'https://www.instagram.com/realitybends1221'
+};
 // Names a link may not take, because something else lives there.
 export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'pets', 'kairo-and-maki', 'achievements'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
-// How two spellings of one title are matched. The infinity sign is spelled out, so "Beyond Infinity // \u221e" is not "Beyond Infinity".
-// js/site.js has the same function; the checks fail if the two ever disagree.
-export const key = (s) => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u221e/g, 'infinity').replace(/[^a-z0-9]+/g, ' ').trim();
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const words = (s) => s.toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
 
 // One or two telling words from the title, then whatever was in brackets: "False Reality (Fractured)" -> false-reality-fractured.
@@ -101,7 +104,6 @@ const paras = (t, cls) => t.split(/\n{2,}/).map((p) => '      <p' + (cls ? ' cla
 // Only a real YouTube address counts. A bare word that happens to be eleven letters long does not.
 export const videoId = (v) => (v ? (String(v).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] : undefined);
 
-
 // What the player on the home page needs to know about every song that has a full file in audio/.
 // A twin is listed only when both halves have a file, so Glitch never jumps between a full song and a clip.
 export function playlist(list) {
@@ -140,30 +142,59 @@ function lockOn(s) {
 // The level meter, fixed in the bottom left corner of every page. js/hunt.js fills it in; a tap opens the achievements.
 export const METER = '<a class="xp" href="/achievements"><span class="xp-lv" id="xp-lv">My level</span><span class="xp-track"><span class="xp-fill" id="xp"></span></span></a>';
 
-// The frame around the pages that are not songs.
-function shell(g, picture, inside) {
-  const url = SITE + g.slug, title = g.title + ' / Reality Bends';
-  return ['<!doctype html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
+// The frame around every page this script writes: the head, the meter, the menu and the footer.
+// Everything here is escaped on the way in. What goes in head and main has to be escaped already.
+function frame({ url, title, description, type = 'website', image, imageAlt, skip, isFractured, era, isAchievements, mainClass = '', head = [], main }) {
+  const font = isFractured ? 'jersey-25-latin-400-normal.woff2' : 'cinzel-decorative-latin-700-normal.woff2';
+  return ['<!doctype html>', '<html lang="en"' + (isFractured ? ' class="fractured"' : '') + '>', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-    '<title>' + esc(title) + '</title>', '<meta name="description" content="' + esc(g.description) + '">',
-    '<meta name="robots" content="index, follow, max-image-preview:large">', '<link rel="canonical" href="' + url + '">',
-    '<meta name="theme-color" content="#07040D">', '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Reality Bends">',
-    '<meta property="og:title" content="' + esc(title) + '">', '<meta property="og:description" content="' + esc(g.description) + '">',
-    '<meta property="og:url" content="' + url + '">', '<meta property="og:image" content="' + SITE + picture.src + '">',
-    '<meta property="og:image:alt" content="' + esc(picture.alt) + '">', '<meta name="twitter:card" content="summary_large_image">',
-    '<link rel="preload" href="/fonts/cinzel-decorative-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>',
-    '<link rel="stylesheet" href="/css/site.css">', '</head>', '<body class="song-page">',
-    '<a class="skip" href="#main">Skip to the page</a>', METER,
-    '<header class="top">', '  <nav aria-label="Menu">',
-    '    <a href="/#worlds">Worlds</a>', '    <a href="/#side-quests">Singles</a>', '    <a href="/achievements"' + (g.slug === 'achievements' ? ' aria-current="page"' : '') + '>Achievements</a>', '    <a class="mark" href="/">Reality Bends</a>',
-    '    <a href="/#co-op">Co-op</a>', '    <a href="/#journal">Journal</a>', '    <a href="/#party">Join</a>', '  </nav>', '</header>',
-    '<main id="main" class="wrap">', '  <p class="hud-label">' + esc(g.label) + '</p>', '  <h1 class="song-title">' + esc(g.title) + '</h1>',
-    '  <div class="vn small"><div class="vn-box">', '    <p class="vn-name">Player One</p>', ...g.lines.map((l) => '    <p class="vn-text">' + esc(l) + '</p>'), '  </div></div>',
-    ...inside,
-    '</main>', '<footer class="foot">', '  <div class="wrap">', '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
+    '<title>' + esc(title) + '</title>',
+    '<meta name="description" content="' + esc(description) + '">',
+    '<meta name="robots" content="index, follow, max-image-preview:large">',
+    '<link rel="canonical" href="' + url + '">',
+    '<meta name="theme-color" content="#07040D">',
+    '<meta property="og:type" content="' + type + '">',
+    '<meta property="og:site_name" content="Reality Bends">',
+    '<meta property="og:title" content="' + esc(title) + '">',
+    '<meta property="og:description" content="' + esc(description) + '">',
+    '<meta property="og:url" content="' + url + '">',
+    '<meta property="og:image" content="' + esc(image) + '">',
+    '<meta property="og:image:alt" content="' + esc(imageAlt) + '">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<link rel="preload" href="/fonts/' + font + '" as="font" type="font/woff2" crossorigin>',
+    '<link rel="stylesheet" href="/css/site.css">', ...head, '</head>',
+    '<body class="song-page"' + (era ? ' data-era="' + esc(era) + '"' : '') + '>',
+    '<a class="skip" href="#main">' + skip + '</a>',
+    METER,
+    '<header class="top">',
+    '  <nav aria-label="Menu">',
+    '    <a href="/#worlds">Worlds</a>',
+    '    <a href="/#side-quests">Singles</a>',
+    '    <a href="/achievements"' + (isAchievements ? ' aria-current="page"' : '') + '>Achievements</a>',
+    '    <a class="mark" href="/">Reality Bends</a>',
+    '    <a href="/#co-op">Co-op</a>',
+    '    <a href="/#journal">Journal</a>',
+    '    <a href="/#party">Join</a>',
+    '  </nav>',
+    '</header>',
+    '<main id="main" class="wrap' + mainClass + '">',
+    ...main,
+    '</main>',
+    '<footer class="foot">', '  <div class="wrap">',
+    '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
     '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">Queen Maki Lisk at maki-lisk.vercel.app</a>.</p>',
-    '  </div>', '</footer>', '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
+    '  </div>', '</footer>',
+    '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
 }
+
+// A page that is not a song: a title, a line from Player One, and whatever goes inside.
+const shell = (g, picture, inside) => frame({
+  url: SITE + g.slug, title: g.title + ' / Reality Bends', description: g.description,
+  image: SITE + picture.src, imageAlt: picture.alt, skip: 'Skip to the page', isAchievements: g.slug === 'achievements',
+  main: ['  <p class="hud-label">' + esc(g.label) + '</p>', '  <h1 class="song-title">' + esc(g.title) + '</h1>',
+    '  <div class="vn small"><div class="vn-box">', '    <p class="vn-name">Player One</p>', ...g.lines.map((l) => '    <p class="vn-text">' + esc(l) + '</p>'), '  </div></div>',
+    ...inside]
+});
 
 // The photo pages. One per entry in data/galleries.json: my photography, my pets, Kairo and Queen Maki.
 export const gallery = (g) => shell(g, g.photos[0], ['  <ul class="gallery">',
@@ -203,43 +234,7 @@ export function page(s, notes) {
   const vid = videoId(notes.meta.video);
   const nav = s.on[0];
   const L = [];
-  L.push('<!doctype html>',
-    '<html lang="en"' + (s.fractured ? ' class="fractured"' : '') + '>',
-    '<head>',
-    '<meta charset="utf-8">',
-    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-    '<title>' + esc(title) + '</title>',
-    '<meta name="description" content="' + esc(desc) + '">',
-    '<meta name="robots" content="index, follow, max-image-preview:large">',
-    '<link rel="canonical" href="' + url + '">',
-    '<meta name="theme-color" content="#07040D">',
-    '<meta property="og:type" content="music.song">',
-    '<meta property="og:site_name" content="Reality Bends">',
-    '<meta property="og:title" content="' + esc(title) + '">',
-    '<meta property="og:description" content="' + esc(desc) + '">',
-    '<meta property="og:url" content="' + url + '">',
-    '<meta property="og:image" content="' + esc(image) + '">',
-    '<meta property="og:image:alt" content="Cover art for ' + esc(s.title) + ' by ' + esc(credit) + '.">',
-    '<meta name="twitter:card" content="summary_large_image">',
-    '<link rel="preload" href="/fonts/' + (s.fractured ? 'jersey-25-latin-400-normal.woff2' : 'cinzel-decorative-latin-700-normal.woff2') + '" as="font" type="font/woff2" crossorigin>',
-    '<link rel="stylesheet" href="/css/site.css">',
-    '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>',
-    '</head>',
-    '<body class="song-page"' + (s.era ? ' data-era="' + esc(s.era) + '"' : '') + '>',
-    '<a class="skip" href="#main">Skip to the song</a>',
-    METER,
-    '<header class="top">',
-    '  <nav aria-label="Menu">',
-    '    <a href="/#worlds">Worlds</a>',
-    '    <a href="/#side-quests">Singles</a>',
-    '    <a href="/achievements">Achievements</a>',
-    '    <a class="mark" href="/">Reality Bends</a>',
-    '    <a href="/#co-op">Co-op</a>',
-    '    <a href="/#journal">Journal</a>',
-    '    <a href="/#party">Join</a>',
-    '  </nav>',
-    '</header>',
-    '<main id="main" class="wrap song">',
+  L.push(
     '  <div class="song-top">',
     '    <figure class="plate song-cover">',
     s.cover
@@ -268,9 +263,7 @@ export function page(s, notes) {
   L.push('  <section class="song-part" aria-labelledby="find-h">', '    <h2 id="find-h">Where to hear it</h2>', '    <ul class="links">');
   if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
   if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" rel="noopener">Apple Music</a></li>');
-  L.push('      <li><a href="https://youtube.com/@realitybends1221" rel="noopener">YouTube</a></li>',
-    '      <li><a href="https://www.tiktok.com/@reality.bends" rel="noopener">TikTok</a></li>',
-    '      <li><a href="https://www.instagram.com/realitybends1221" rel="noopener">Instagram</a></li>',
+  L.push(...Object.entries(SOCIAL).map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
     '    </ul>', '  </section>',
     '  <section class="song-part" aria-labelledby="share-h">', '    <h2 id="share-h">Send it to someone</h2>',
     '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
@@ -288,13 +281,12 @@ export function page(s, notes) {
     L.push(nav.next ? '    <a href="' + link(nav.next.title) + '" rel="next"><span>After</span> ' + esc(nav.next.title) + '</a>' : '    <span></span>');
     L.push('  </nav>');
   }
-  L.push('</main>',
-    '<footer class="foot">', '  <div class="wrap">',
-    '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
-    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">Queen Maki Lisk at maki-lisk.vercel.app</a>.</p>',
-    '  </div>', '</footer>',
-    '<script src="/js/song.js" defer></script>', '</body>', '</html>', '');
-  return L.join('\n');
+  return frame({
+    url, title, description: desc, type: 'music.song', image, imageAlt: 'Cover art for ' + s.title + ' by ' + credit + '.',
+    skip: 'Skip to the song', isFractured: s.fractured, era: s.era, mainClass: ' song',
+    head: ['<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>'],
+    main: L
+  });
 }
 
 function withVideo(notes, id) {
@@ -324,7 +316,8 @@ export function buildAll(read, exists) {
   list.forEach((s) => { const { credit } = notesOf(s).meta; if (credit) s.credit = credit; });
   const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };
   list.forEach((s) => { files['s/' + s.slug + '.html'] = page(s, notesOf(s)); });
-  JSON.parse(read('data/galleries.json')).forEach((g) => { files[g.slug + '.html'] = gallery(g); });
+  const galleries = JSON.parse(read('data/galleries.json'));
+  galleries.forEach((g) => { files[g.slug + '.html'] = gallery(g); });
   files['achievements.html'] = achievementsPage();
   files['docs/LINKS.md'] = ['# Short links', '',
     'Every song has a page, and every page has a short link off the main address. The book prints these, so a link is given once and never changed. This file is written by `npm run pages` from `data/links.json`; change that file, not this one.', '',
@@ -338,11 +331,11 @@ export function buildAll(read, exists) {
     '- Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.',
     '- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`, `/feels-home-og` opens `/feels-home-0`, and `/destiny-player-1` opens `/destiny-player`.',
     '- Tell Maki before changing a link that already exists, because her book prints them. New links need no one\'s say but Kairo\'s.', ''].join('\n');
-  return { files, list, links };
+  return { files, list, links, galleries };
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
-  const { files, list } = buildAll((f) => readFileSync(f, 'utf8'), existsSync);
+  const { files, list, galleries } = buildAll((f) => readFileSync(f, 'utf8'), existsSync);
   mkdirSync('s', { recursive: true });
   readdirSync('s').filter((f) => f.endsWith('.html') && !files['s/' + f]).forEach((f) => rmSync('s/' + f));
   Object.entries(files).forEach(([f, text]) => writeFileSync(f, text));
@@ -351,7 +344,6 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const today = new Date().toISOString().slice(0, 10);
   const kept = (old.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || today;
   const art = readdirSync('img/art').filter((f) => f.endsWith('.webp') && f !== 'speaker.webp').sort();
-  const galleries = JSON.parse(readFileSync('data/galleries.json', 'utf8'));
   if (sitemap(list, kept, art, galleries) !== old) writeFileSync('sitemap.xml', sitemap(list, today, art, galleries));
   console.log(list.length + ' song pages written to s/, links kept in data/links.json');
 }

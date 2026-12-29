@@ -72,7 +72,7 @@ Every song has its own page and its own short link, like realitybends.vercel.app
 
 After any change to the catalog, the links or the song notes, run `npm run pages`. It rewrites the song pages, the sitemap, the link list and the part of the home page that search engines read. The checks fail if you forget.
 
-When the site moves to its own domain, the links keep the same ending. Change the one `SITE` address at the top of `scripts/pages.mjs` and `scripts/seo.mjs` and the addresses in `index.html`, run `npm run pages`, and open a `needs-maki` issue asking her to point the old address at the new one so printed links keep working.
+When the site moves to its own domain, the links keep the same ending. Change the one `SITE` address at the top of `scripts/pages.mjs` and the addresses in `index.html`, run `npm run pages`, and open a `needs-maki` issue asking her to point the old address at the new one so printed links keep working.
 
 A new photo or painting. Photos go in `img/kairo/` at 640 pixels wide; paintings go in `img/art/`. Save as WebP with the location data stripped, under 220 KB, and add it to the page in a frame with a real description of what is in it. The checks fail if a picture is in a folder and not on the page.
 
