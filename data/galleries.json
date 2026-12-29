@@ -220,6 +220,15 @@
     "section": "sunsets"
    },
    {
+    "src": "img/photos/pink-palms.webp",
+    "w": 1100,
+    "h": 825,
+    "caption": "The sky, dreaming",
+    "alt": "Soft pink and gold clouds over the black outlines of trees.",
+    "section": "sunsets",
+    "place": "Near North Port, Florida"
+   },
+   {
     "src": "img/photos/pink-dusk.webp",
     "w": 1200,
     "h": 810,
@@ -379,6 +388,15 @@
     "place": "Rochester, New York"
    },
    {
+    "src": "img/photos/light-break.webp",
+    "w": 1100,
+    "h": 559,
+    "caption": "Loading light",
+    "alt": "Sun bursting through heavy gray clouds over a lake, framed by bare branches.",
+    "section": "skies",
+    "place": "Near Keuka Park, New York"
+   },
+   {
     "src": "img/photos/palm-row.webp",
     "w": 1200,
     "h": 919,
@@ -421,6 +439,33 @@
     "caption": "Leaning into it",
     "alt": "A windblown palm tree in silhouette under a wide sky of rippled cloud and pale sun.",
     "section": "shore"
+   },
+   {
+    "src": "img/photos/green-gulf.webp",
+    "w": 1100,
+    "h": 701,
+    "caption": "Three shades of calm",
+    "alt": "Green sea and white foam rolling onto pale sand under a wide blue gray sky.",
+    "section": "shore",
+    "place": "Near Palm Harbor, Florida"
+   },
+   {
+    "src": "img/photos/sand-path.webp",
+    "w": 1100,
+    "h": 825,
+    "caption": "Secret level",
+    "alt": "White sand running between bare branches to still water, with big white clouds behind.",
+    "section": "shore",
+    "place": "Near Palm Harbor, Florida"
+   },
+   {
+    "src": "img/photos/small-wave.webp",
+    "w": 1100,
+    "h": 694,
+    "caption": "One small wave",
+    "alt": "A low wave folding onto a pale beach scattered with leaves, with sun sparkling on the sea.",
+    "section": "shore",
+    "place": "Madeira Beach, Florida"
    },
    {
     "src": "img/kairo/river-dusk.webp",
@@ -539,22 +584,67 @@
     "place": "Near Keuka Park, New York"
    },
    {
-    "src": "img/photos/lake-dusk.webp",
-    "w": 1200,
-    "h": 900,
-    "caption": "One dock, no hurry",
-    "alt": "A dock in black outline on a rippling lake at dusk, with an orange glow behind a long dark hill.",
+    "src": "img/photos/cypress-pond.webp",
+    "w": 1100,
+    "h": 825,
+    "caption": "The trees walked in",
+    "alt": "Tall green cypress trees standing in a dark blue pond dotted with lily pads, lit gold from the side.",
     "section": "water",
-    "place": "Near Keuka Park, New York"
+    "place": "Safety Harbor, Florida"
    },
    {
-    "src": "img/photos/rapids-shade.webp",
-    "w": 800,
-    "h": 1067,
-    "caption": "Out of the shadows",
-    "alt": "White rapids lit by the sun between dark woods, framed by bright green leaves.",
+    "src": "img/photos/moss-tunnel.webp",
+    "w": 1100,
+    "h": 619,
+    "caption": "Go toward the light",
+    "alt": "White sunlight pouring down a narrow channel between trees hung with gray moss.",
     "section": "water",
-    "place": "Near Brighton, New York"
+    "place": "Safety Harbor, Florida"
+   },
+   {
+    "src": "img/photos/blue-hills.webp",
+    "w": 1100,
+    "h": 825,
+    "caption": "Everything went blue",
+    "alt": "A calm lake at dusk between low blue hills, with small waves on a pebble shore.",
+    "section": "water",
+    "place": "Near Holcomb, New York"
+   },
+   {
+    "src": "img/photos/bare-creek.webp",
+    "w": 1100,
+    "h": 825,
+    "caption": "Stepping stones",
+    "alt": "Flat pale rocks reaching into a creek that bends through bare woods.",
+    "section": "water",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/step-falls.webp",
+    "w": 1100,
+    "h": 759,
+    "caption": "Down the stairs",
+    "alt": "Sunlit water dropping over wide rock steps between tall dark pines.",
+    "section": "water",
+    "place": "Near Houghton, New York"
+   },
+   {
+    "src": "img/photos/line-in.webp",
+    "w": 565,
+    "h": 1100,
+    "caption": "Waiting on a signal",
+    "alt": "A fishing rod leaning on a weathered log over a green and gold river.",
+    "section": "water",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/leaning-lake.webp",
+    "w": 1053,
+    "h": 1100,
+    "caption": "Leaning in to listen",
+    "alt": "Bare trees in black outline leaning over a gray lake, with pale light breaking under the clouds.",
+    "section": "water",
+    "place": "Near Keuka Park, New York"
    },
    {
     "src": "img/photos/gorge-falls.webp",
@@ -701,6 +791,69 @@
     "place": "Brighton, New York"
    },
    {
+    "src": "img/photos/lower-falls.webp",
+    "w": 1100,
+    "h": 759,
+    "caption": "Through the curtain",
+    "alt": "A wide white waterfall under layered cliffs, framed by bright green trees.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/stone-tower.webp",
+    "w": 1100,
+    "h": 759,
+    "caption": "The river went around",
+    "alt": "A tower of layered gray rock standing in the bend of a green river, deep in the woods.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/river-bend.webp",
+    "w": 1100,
+    "h": 825,
+    "caption": "Hidden map",
+    "alt": "A shallow river winding over stones between green cliffs, seen through dark branches.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/painted-cliff.webp",
+    "w": 726,
+    "h": 968,
+    "caption": "Painted by water",
+    "alt": "A tall cliff streaked gold and rust, above a floor of white stones.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/stone-shelves.webp",
+    "w": 1100,
+    "h": 784,
+    "caption": "Pages of stone",
+    "alt": "Thin shelves of dark rock stacked beside a rushing green river, with a layered cliff behind.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/over-the-edge.webp",
+    "w": 1100,
+    "h": 825,
+    "caption": "Where does it go",
+    "alt": "A dark stream slipping over an edge and out of sight, into bright green woods.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/fern-falls.webp",
+    "w": 968,
+    "h": 726,
+    "caption": "Smallest waterfall in the game",
+    "alt": "A tiny waterfall trickling between tree roots and ferns under a fallen log.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
     "src": "img/photos/snow-river.webp",
     "w": 1200,
     "h": 1034,
@@ -744,6 +897,15 @@
     "alt": "A pink and orange dusk behind bare trees at the edge of a snow covered pond.",
     "section": "snow",
     "place": "Near Gates, New York"
+   },
+   {
+    "src": "img/photos/snow-steps.webp",
+    "w": 917,
+    "h": 1100,
+    "caption": "Watch your step",
+    "alt": "Block steps dusted with snow, leading down between dark trees to a winding stream.",
+    "section": "snow",
+    "place": "Rochester, New York"
    },
    {
     "src": "img/photos/moon-ring.webp",
