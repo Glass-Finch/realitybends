@@ -169,6 +169,8 @@ function shell(g, picture, inside) {
 export const gallery = (g) => shell(g, g.photos[0], ['  <ul class="gallery">',
   ...g.photos.map((f, i) => '    <li><img src="/' + f.src + '" width="' + f.w + '" height="' + f.h + '"' + (i ? ' loading="lazy"' : '') + ' alt="' + esc(f.alt) + '"><span>' + esc(f.caption) + '</span></li>'),
   '  </ul>',
+  // Optional: short sections under the photos, each with a title, a description and one link.
+  ...(g.about || []).flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), '  <p><a class="btn ghost lime" href="' + a.link[1] + '" rel="noopener">' + esc(a.link[0]) + '</a></p>']),
   '  <p class="start-row">' + (g.more ? '<a class="btn start" href="' + g.more[1] + '">' + esc(g.more[0]) + '</a> ' : '') + '<a class="btn" href="/#journal">Back to the journal</a></p>']);
 
 // The achievements page. js/hunt.js fills the list from the visitor's own save: ??? until one is earned.
