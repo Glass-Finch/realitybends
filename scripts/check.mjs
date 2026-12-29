@@ -68,6 +68,9 @@ const onPages = ['img/photos/', 'img/pets/'].flatMap((d) => readdirSync(d).filte
 check('every photo in img/photos and img/pets is on a photo page', onPages.every((f) => shown.some((x) => x.src === f)), onPages.filter((f) => !shown.some((x) => x.src === f)).join(', '));
 check('every picture on a photo page exists, is described and has a size', shown.every((x) => existsSync(x.src) && x.alt.length >= 8 && x.caption && x.w > 0 && x.h > 0), shown.filter((x) => !existsSync(x.src)).map((x) => x.src).join(', '));
 check('the home page and the sitemap lead to every photo page', galleries.every((g) => html.includes('href="/' + g.slug + '"') && read('sitemap.xml').includes('/' + g.slug + '</loc>')));
+const sortedPages = galleries.filter((g) => g.sections);
+check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
+  && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
 check('a photo page never takes a song link', galleries.every((g) => !JSON.parse(read('data/links.json'))[g.slug]));
 check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && ['achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')].every((f) => read(f).includes('id="xp-lv"')));
 check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', 'achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')].every((f) => !/King Maki/i.test(read(f))));

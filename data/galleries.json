@@ -3,94 +3,463 @@
   "slug": "photography",
   "title": "Through My Eyes",
   "label": "Photography",
-  "description": "Photography by Kairo Sol of Reality Bends: gorges, rivers, skies and fires, captured along the way.",
+  "description": "Photography by Kairo Sol of Reality Bends: sunsets, big skies, shorelines, rivers, gorges, the moon and small finds, captured along the way.",
   "lines": [
-   "This is some of my photography, captured along my journey. If you like some nice scenery, stay a while."
+   "This is some of my photography, captured along my journey. If you like some nice scenery, stay a while. Pick a door and it takes you straight there."
+  ],
+  "sections": [
+   {
+    "id": "sunsets",
+    "title": "Sunsets",
+    "line": "The sky showing off before it logs out."
+   },
+   {
+    "id": "skies",
+    "title": "Big skies",
+    "line": "Look up. It changes when you do."
+   },
+   {
+    "id": "shore",
+    "title": "Palms and shore",
+    "line": "Salt air levels."
+   },
+   {
+    "id": "water",
+    "title": "Rivers and lakes",
+    "line": "Where I go to turn the volume down."
+   },
+   {
+    "id": "gorges",
+    "title": "Gorges and woods",
+    "line": "Hidden levels. Watch your step."
+   },
+   {
+    "id": "night",
+    "title": "Moon and fire",
+    "line": "After dark."
+   },
+   {
+    "id": "finds",
+    "title": "Small finds",
+    "line": "Side quests I almost walked past."
+   }
   ],
   "photos": [
    {
-    "src": "img/photos/gorge-falls.webp",
-    "w": 800,
-    "h": 1067,
-    "caption": "Bridge over the falls",
-    "alt": "A waterfall pouring into a green gorge at sunset, with a steel arch bridge high above it and wild plants along a stone wall."
+    "src": "img/kairo/sunset-mirror.webp",
+    "w": 1000,
+    "h": 750,
+    "caption": "The way back, on fire",
+    "alt": "An orange sunset caught in the side mirror of a car under a darkening blue sky.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/sunset-orange.webp",
+    "w": 1200,
+    "h": 898,
+    "caption": "Same sun, first take",
+    "alt": "A huge orange sun and its reflection in calm water, seen through the dark bars of a railing.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/sunset-purple.webp",
+    "w": 1200,
+    "h": 897,
+    "caption": "Same sun, other reality",
+    "alt": "The same sun over the same water and railing, turned electric blue and violet.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/last-sun.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "One more second",
+    "alt": "The sun touching a dark ridge, throwing red light across a wide field under gold clouds.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/red-horizon.webp",
+    "w": 1200,
+    "h": 720,
+    "caption": "Going down swinging",
+    "alt": "A white-hot sun sinking into an orange and red sky above black hills.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/gold-field.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Gold on the grass",
+    "alt": "A yellow and violet sunset behind a dark line of trees, with tall dry grass in front.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/field-rays.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "The sky threw its arms out",
+    "alt": "Streaks of gold cloud fanning out from a sunset over green farm fields.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/valley-dusk.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Room to breathe",
+    "alt": "A soft peach and blue dusk over green fields, scattered trees and a long blue ridge.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/blue-gold.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Everything at once",
+    "alt": "Layers of blue, cream and orange cloud above a small red sun setting behind trees.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/lake-dock.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "End of the dock",
+    "alt": "A lake at dusk, orange along the far hills, with a small dock in silhouette.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/sunset-clouds.webp",
+    "w": 1200,
+    "h": 720,
+    "caption": "Heavy weather, soft landing",
+    "alt": "A low sun glowing under dark, brushed clouds above a black horizon.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/twilight-line.webp",
+    "w": 1200,
+    "h": 765,
+    "caption": "The last thin line",
+    "alt": "A deep blue sky with one thin line of orange left along a black horizon.",
+    "section": "sunsets"
+   },
+   {
+    "src": "img/photos/pink-dusk.webp",
+    "w": 1200,
+    "h": 810,
+    "caption": "Somebody lit the clouds",
+    "alt": "Red and pink clouds crossed by a vapor trail in a dark blue evening sky, with two trees below.",
+    "section": "skies"
    },
    {
     "src": "img/photos/geese-dusk.webp",
     "w": 1200,
     "h": 554,
     "caption": "Everybody leaving at once",
-    "alt": "Long lines of birds crossing a gold and peach evening sky above a dark ridge of trees."
-   },
-   {
-    "src": "img/photos/gorge-path.webp",
-    "w": 1200,
-    "h": 636,
-    "caption": "Follow the wall",
-    "alt": "A wet stone path beside a low rock wall, leading toward the sun going down behind trees over a river valley."
-   },
-   {
-    "src": "img/photos/damselfly.webp",
-    "w": 1200,
-    "h": 974,
-    "caption": "Small, blue, not in a hurry",
-    "alt": "A bright blue damselfly resting on weathered gray wood in the sun."
-   },
-   {
-    "src": "img/photos/creek.webp",
-    "w": 800,
-    "h": 1069,
-    "caption": "Loud water",
-    "alt": "White water rushing past an old stone wall and a wooden fence under bright green trees."
+    "alt": "Long lines of birds crossing a gold and peach evening sky above a dark ridge of trees.",
+    "section": "skies"
    },
    {
     "src": "img/kairo/violet-sky.webp",
     "w": 1000,
     "h": 750,
     "caption": "A purple sky, wide awake",
-    "alt": "A bright white light burning through violet clouds, framed by the dark shapes of trees."
+    "alt": "A bright white light burning through violet clouds, framed by the dark shapes of trees.",
+    "section": "skies"
    },
    {
-    "src": "img/photos/fire-bowl.webp",
-    "w": 800,
-    "h": 1009,
-    "caption": "Feed it",
-    "alt": "Tall orange flames climbing off stacked logs in a fire bowl at night, with fallen leaves around it."
+    "src": "img/photos/sky-bird.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Cloud with wings",
+    "alt": "A bright white cloud spread like a bird in flight across a deep blue sky.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/cloud-scales.webp",
+    "w": 1200,
+    "h": 760,
+    "caption": "Dragon skin",
+    "alt": "Hundreds of small white clouds packed like scales across a blue sky.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/sunbeams.webp",
+    "w": 1200,
+    "h": 675,
+    "caption": "Signal coming through",
+    "alt": "Sunbeams breaking through layers of blue and gray cloud above a dark line of trees.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/sunburst.webp",
+    "w": 1200,
+    "h": 702,
+    "caption": "Straight through the trees",
+    "alt": "A starburst of white sun over the tops of two dark trees in a deep blue sky.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/sun-halo.webp",
+    "w": 1200,
+    "h": 539,
+    "caption": "Hole in the sky",
+    "alt": "A pale sun glowing through swirling, torn clouds.",
+    "section": "skies"
+   },
+   {
+    "src": "img/photos/palm-row.webp",
+    "w": 1200,
+    "h": 919,
+    "caption": "The whole party",
+    "alt": "A row of palm trees in black silhouette against a hazy sun over glittering water.",
+    "section": "shore"
+   },
+   {
+    "src": "img/photos/open-sea.webp",
+    "w": 1200,
+    "h": 675,
+    "caption": "Path of light",
+    "alt": "A hazy sun over open sea, laying a white path across the waves to the sand.",
+    "section": "shore"
+   },
+   {
+    "src": "img/photos/blue-shore.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Too blue to be true",
+    "alt": "Vivid blue water curving along a pale sand shore under thin clouds.",
+    "section": "shore"
+   },
+   {
+    "src": "img/photos/palms-twilight.webp",
+    "w": 1200,
+    "h": 728,
+    "caption": "Palms, standing by",
+    "alt": "Small palm trees along the bottom of a wide sky fading from blue to peach.",
+    "section": "shore"
+   },
+   {
+    "src": "img/photos/palm-storm.webp",
+    "w": 1200,
+    "h": 600,
+    "caption": "Leaning into it",
+    "alt": "A windblown palm tree in silhouette under a wide sky of rippled cloud and pale sun.",
+    "section": "shore"
    },
    {
     "src": "img/kairo/river-dusk.webp",
     "w": 1000,
     "h": 750,
     "caption": "The river, last light",
-    "alt": "A still river at dusk between dark wooded hills, the sky pink and violet, a fallen branch reaching out of the water."
+    "alt": "A still river at dusk between dark wooded hills, the sky pink and violet, a fallen branch reaching out of the water.",
+    "section": "water"
    },
    {
-    "src": "img/photos/woodpecker.webp",
+    "src": "img/photos/river-gold.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Two rivers, one upside down",
+    "alt": "Golden trees mirrored in a dark, still river.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/glitter-lake.webp",
+    "w": 1200,
+    "h": 1139,
+    "caption": "The lake, sparkling back",
+    "alt": "Sunlight glittering across a wide blue lake under bright, scattered clouds.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/dock-mirror.webp",
+    "w": 1200,
+    "h": 1022,
+    "caption": "Double dock",
+    "alt": "A wooden dock and trees reflected in still, dark blue water at dusk.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/river-trees.webp",
+    "w": 1200,
+    "h": 765,
+    "caption": "A good place to sit",
+    "alt": "A calm brown river seen past a leaning tree and sunlit grass.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/creek.webp",
     "w": 800,
-    "h": 858,
-    "caption": "Find the bird",
-    "alt": "A small black and white woodpecker sitting on a thick bare branch, with green leaves behind it."
+    "h": 1069,
+    "caption": "Loud water",
+    "alt": "White water rushing past an old stone wall and a wooden fence under bright green trees.",
+    "section": "water"
    },
    {
-    "src": "img/kairo/sunset-mirror.webp",
+    "src": "img/photos/whitewater.webp",
+    "w": 800,
+    "h": 1067,
+    "caption": "White noise",
+    "alt": "White water sliding over rocks out of deep shade, with bright leaves at the edge.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/stream-green.webp",
+    "w": 800,
+    "h": 832,
+    "caption": "Keep moving",
+    "alt": "A shallow stream running over dark rocks in front of a wall of sunlit green trees.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/creek-bend.webp",
+    "w": 700,
+    "h": 525,
+    "caption": "Around the bend",
+    "alt": "A sunlit creek curving away between leaning trees.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/creek-shade.webp",
+    "w": 800,
+    "h": 1067,
+    "caption": "Sky in the creek",
+    "alt": "Blue sky reflected in the shaded edge of a creek, with fallen branches in the water.",
+    "section": "water"
+   },
+   {
+    "src": "img/photos/creek-woods.webp",
     "w": 1000,
     "h": 750,
-    "caption": "The way back, on fire",
-    "alt": "An orange sunset caught in the side mirror of a car under a darkening blue sky."
+    "caption": "Loud and green",
+    "alt": "A fast creek rushing through thick green woods.",
+    "section": "water"
    },
    {
-    "src": "img/photos/night-garage.webp",
+    "src": "img/photos/gorge-falls.webp",
+    "w": 800,
+    "h": 1067,
+    "caption": "Bridge over the falls",
+    "alt": "A waterfall pouring into a green gorge at sunset, with a steel arch bridge high above it and wild plants along a stone wall.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/gorge-pool.webp",
+    "w": 800,
+    "h": 1067,
+    "caption": "Carved by patience",
+    "alt": "A dark green pool in smooth, curving layers of rock, with fallen leaves and a stone path beside it.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/gorge-mirror.webp",
     "w": 1200,
-    "h": 528,
-    "caption": "Two eras, one shelf",
-    "alt": "A red vintage car and a yellow race car parked on lifts, lit by deep blue light."
+    "h": 761,
+    "caption": "The crack in the world",
+    "alt": "Light and yellow leaves reflected in a clear pool at the bottom of a narrow rock gorge.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/gorge-path.webp",
+    "w": 1200,
+    "h": 636,
+    "caption": "Follow the wall",
+    "alt": "A wet stone path beside a low rock wall, leading toward the sun going down behind trees over a river valley.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/pink-woods.webp",
+    "w": 900,
+    "h": 675,
+    "caption": "Fractured forest",
+    "alt": "A woodland stream with the colors flipped: pink and purple trees around bright teal water.",
+    "section": "gorges"
+   },
+   {
+    "src": "img/photos/moon-ring.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Ring around the moon",
+    "alt": "A bright moon inside a huge, faint ring of light, above bare black branches.",
+    "section": "night"
+   },
+   {
+    "src": "img/photos/thin-moon.webp",
+    "w": 1200,
+    "h": 657,
+    "caption": "Find the moon",
+    "alt": "Dark trees against a pink and blue dusk, with a tiny, thin crescent moon high on the left.",
+    "section": "night"
+   },
+   {
+    "src": "img/photos/moon-alone.webp",
+    "w": 881,
+    "h": 832,
+    "caption": "Just you and me",
+    "alt": "A full white moon glowing alone in a black sky.",
+    "section": "night"
    },
    {
     "src": "img/kairo/campfire.webp",
     "w": 640,
     "h": 853,
     "caption": "Keep the fire going",
-    "alt": "A tall campfire burning in a pile of branches against a black night."
+    "alt": "A tall campfire burning in a pile of branches against a black night.",
+    "section": "night"
+   },
+   {
+    "src": "img/photos/fire-bowl.webp",
+    "w": 800,
+    "h": 1009,
+    "caption": "Feed it",
+    "alt": "Tall orange flames climbing off stacked logs in a fire bowl at night, with fallen leaves around it.",
+    "section": "night"
+   },
+   {
+    "src": "img/photos/damselfly.webp",
+    "w": 1200,
+    "h": 974,
+    "caption": "Small, blue, not in a hurry",
+    "alt": "A bright blue damselfly resting on weathered gray wood in the sun.",
+    "section": "finds"
+   },
+   {
+    "src": "img/photos/damselfly-boat.webp",
+    "w": 1200,
+    "h": 883,
+    "caption": "Catching a ride",
+    "alt": "A bright blue damselfly standing on the gray metal edge of a boat, with brown water behind it.",
+    "section": "finds"
+   },
+   {
+    "src": "img/photos/woodpecker.webp",
+    "w": 800,
+    "h": 858,
+    "caption": "Find the bird",
+    "alt": "A small black and white woodpecker sitting on a thick bare branch, with green leaves behind it.",
+    "section": "finds"
+   },
+   {
+    "src": "img/photos/smiling-log.webp",
+    "w": 800,
+    "h": 1067,
+    "caption": "He was happy to see me",
+    "alt": "The cut end of a log in the woods, with a smiling face marked in the wood.",
+    "section": "finds"
+   },
+   {
+    "src": "img/photos/poppies.webp",
+    "w": 1200,
+    "h": 900,
+    "caption": "Red on green",
+    "alt": "Red poppies in a green garden, with a lawn, a pond and trees behind them.",
+    "section": "finds"
+   },
+   {
+    "src": "img/photos/night-garage.webp",
+    "w": 1200,
+    "h": 528,
+    "caption": "Two eras, one shelf",
+    "alt": "A red vintage car and a yellow race car parked on lifts, lit by deep blue light.",
+    "section": "finds"
    }
   ]
  },
