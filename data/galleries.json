@@ -247,6 +247,42 @@
     "place": "Near Holcomb, New York"
    },
    {
+    "src": "img/photos/fire-sky.webp",
+    "w": 1200,
+    "h": 600,
+    "caption": "The whole sky caught",
+    "alt": "A wide sunset sky in red, orange and purple ripples above the black shapes of trees.",
+    "section": "sunsets",
+    "place": "Near Middleport, New York"
+   },
+   {
+    "src": "img/photos/lake-ember.webp",
+    "w": 1200,
+    "h": 608,
+    "caption": "Last light touches down",
+    "alt": "An orange sun meeting the horizon over a calm lake, with a dark wooded point on the left and a pebble beach in front.",
+    "section": "sunsets",
+    "place": "Near Hamlin, New York"
+   },
+   {
+    "src": "img/photos/silo-sun.webp",
+    "w": 1200,
+    "h": 789,
+    "caption": "The farm clocks out",
+    "alt": "The sun setting under heavy gray clouds behind three silos and a wide green field.",
+    "section": "sunsets",
+    "place": "Oakfield, New York"
+   },
+   {
+    "src": "img/photos/sky-trail.webp",
+    "w": 1200,
+    "h": 828,
+    "caption": "Somebody left a trail",
+    "alt": "A bright low sun in an orange sky, with a twisting white vapor trail climbing into blue clouds above it.",
+    "section": "sunsets",
+    "place": "Near Pittsford, New York"
+   },
+   {
     "src": "img/photos/pink-dusk.webp",
     "w": 1200,
     "h": 810,
@@ -413,6 +449,15 @@
     "alt": "Sun bursting through heavy gray clouds over a lake, framed by bare branches.",
     "section": "skies",
     "place": "Near Keuka Park, New York"
+   },
+   {
+    "src": "img/photos/evening-branches.webp",
+    "w": 726,
+    "h": 1000,
+    "caption": "Every road at once",
+    "alt": "A tall bare tree in black outline, its branches spreading across a blue evening sky with peach clouds.",
+    "section": "skies",
+    "place": "Middleport, New York"
    },
    {
     "src": "img/photos/palm-row.webp",
@@ -665,6 +710,33 @@
     "place": "Near Keuka Park, New York"
    },
    {
+    "src": "img/photos/still-pond.webp",
+    "w": 1200,
+    "h": 720,
+    "caption": "The pond kept a copy",
+    "alt": "A still pond reflecting a line of tall bare trees and a clear blue sky.",
+    "section": "water",
+    "place": "Near Honeoye Falls, New York"
+   },
+   {
+    "src": "img/photos/spring-lake.webp",
+    "w": 1200,
+    "h": 765,
+    "caption": "First green of the year",
+    "alt": "A deep blue lake under a clear sky, with dry reeds and a branch of new green buds in front.",
+    "section": "water",
+    "place": "Near Honeoye Falls, New York"
+   },
+   {
+    "src": "img/photos/elbow-tree.webp",
+    "w": 1056,
+    "h": 642,
+    "caption": "Reaching across",
+    "alt": "A tree on a creek bank with one bent branch reaching out over the dark moving water, and roots spreading through fallen leaves.",
+    "section": "water",
+    "place": "Near Brighton, New York"
+   },
+   {
     "src": "img/photos/gorge-falls.webp",
     "w": 800,
     "h": 1067,
@@ -872,6 +944,24 @@
     "place": "Near Castile, New York"
    },
    {
+    "src": "img/photos/two-paths.webp",
+    "w": 929,
+    "h": 697,
+    "caption": "Pick a timeline",
+    "alt": "A dirt trail splitting in two through tall bare trees, with long shadows across the leaves.",
+    "section": "gorges",
+    "place": "Near Honeoye Falls, New York"
+   },
+   {
+    "src": "img/photos/boardwalk.webp",
+    "w": 833,
+    "h": 1000,
+    "caption": "Stay on the boards",
+    "alt": "A wooden boardwalk bending through a marsh of dry reeds and trees just starting to bud.",
+    "section": "gorges",
+    "place": "Near Brighton, New York"
+   },
+   {
     "src": "img/photos/snow-river.webp",
     "w": 1200,
     "h": 1034,
@@ -933,6 +1023,24 @@
     "alt": "A frozen creek winding through snowy woods, with low sun shining through the bare trees and sparkling on the ice.",
     "section": "snow",
     "place": "Holley, New York"
+   },
+   {
+    "src": "img/photos/frozen-lake.webp",
+    "w": 1200,
+    "h": 765,
+    "caption": "Walk on water",
+    "alt": "Footprints crossing a frozen, snow covered lake between dark hills, under a pink and blue sky.",
+    "section": "snow",
+    "place": "Near Holcomb, New York"
+   },
+   {
+    "src": "img/photos/winter-gate.webp",
+    "w": 1056,
+    "h": 673,
+    "caption": "The trees made a doorway",
+    "alt": "A gold winter sunset showing through a gap between two walls of bare trees, with snow on the ground.",
+    "section": "snow",
+    "place": "Near Manchester, New York"
    },
    {
     "src": "img/photos/moon-ring.webp",
@@ -1547,6 +1655,14 @@
     "section": "me"
    },
    {
+    "src": "img/work/ladder-thumb.webp",
+    "w": 807,
+    "h": 1000,
+    "caption": "Ladder set, ready to climb",
+    "alt": "Kairo in a dark hoodie and yellow safety harness, smiling with his thumb up beside a tall ladder.",
+    "section": "me"
+   },
+   {
     "src": "img/work/cellar-pair.webp",
     "w": 1100,
     "h": 609,
@@ -1736,6 +1852,14 @@
     "h": 286,
     "caption": "Rare spawn",
     "alt": "A colored pencil drawing of a unicorn trotting past an old tree, with mountains behind it.",
+    "section": "sketchbook"
+   },
+   {
+    "src": "img/quests/bear.webp",
+    "w": 528,
+    "h": 605,
+    "caption": "Hands on hips, zero worries",
+    "alt": "A pencil drawing of Winnie the Pooh smiling with his hands on his hips, in a spiral sketchbook.",
     "section": "sketchbook"
    }
   ]
