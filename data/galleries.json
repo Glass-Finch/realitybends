@@ -337,6 +337,24 @@
     "place": "Near Scottsville, New York"
    },
    {
+    "src": "img/photos/burning-field.webp",
+    "w": 1200,
+    "h": 765,
+    "caption": "Save point",
+    "alt": "The sun touching a dark treeline under a purple cloud, with the sky glowing orange over a field of dry grass.",
+    "section": "sunsets",
+    "place": "Near Honeoye Falls, New York"
+   },
+   {
+    "src": "img/photos/ember-clouds.webp",
+    "w": 1169,
+    "h": 1000,
+    "caption": "Embers up there",
+    "alt": "Clouds lit orange and pink from below, over the bare tops of winter trees.",
+    "section": "sunsets",
+    "place": "Middleport, New York"
+   },
+   {
     "src": "img/photos/pink-dusk.webp",
     "w": 1200,
     "h": 810,
@@ -547,6 +565,15 @@
     "alt": "Heavy dark blue clouds over a straight empty road, with a bright band of light along the horizon.",
     "section": "skies",
     "place": "Near Victor, New York"
+   },
+   {
+    "src": "img/photos/knot-branch.webp",
+    "w": 1200,
+    "h": 628,
+    "caption": "Tied itself in a knot",
+    "alt": "A dark tree trunk with one branch looped like a knot, against a pale gold and blue evening sky.",
+    "section": "skies",
+    "place": "Middleport, New York"
    },
    {
     "src": "img/photos/palm-row.webp",
@@ -889,6 +916,33 @@
     "place": "Rochester, New York"
    },
    {
+    "src": "img/photos/under-bridge.webp",
+    "w": 1200,
+    "h": 762,
+    "caption": "Mist under the bridge",
+    "alt": "A wide waterfall throwing up mist behind an old stone building, seen across a rocky riverbank under a tall steel arch bridge.",
+    "section": "water",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/city-river.webp",
+    "w": 1200,
+    "h": 937,
+    "caption": "The city runs on this",
+    "alt": "A shallow city river rushing over flat rock toward the camera, with a dam and a blue arched bridge behind it.",
+    "section": "water",
+    "place": "Rochester, New York"
+   },
+   {
+    "src": "img/photos/log-falls.webp",
+    "w": 1056,
+    "h": 634,
+    "caption": "Louder than my thoughts",
+    "alt": "A long, low waterfall spilling over rock steps into a creek, with a fallen log across the front.",
+    "section": "water",
+    "place": "Near Brighton, New York"
+   },
+   {
     "src": "img/photos/gorge-falls.webp",
     "w": 800,
     "h": 1067,
@@ -1177,6 +1231,15 @@
     "place": "Near Brighton, New York"
    },
    {
+    "src": "img/photos/branch-gate.webp",
+    "w": 866,
+    "h": 774,
+    "caption": "The trees held the door",
+    "alt": "A long branch arching over a wide dirt trail, with bare woods on both sides.",
+    "section": "gorges",
+    "place": "Near Honeoye Falls, New York"
+   },
+   {
     "src": "img/photos/snow-river.webp",
     "w": 1200,
     "h": 1034,
@@ -1354,6 +1417,15 @@
     "place": "Rochester, New York"
    },
    {
+    "src": "img/photos/moon-beam.webp",
+    "w": 1200,
+    "h": 840,
+    "caption": "The moon turned its headlight on",
+    "alt": "A bright full moon just above black treetops, with a beam of light slanting across the dark sky.",
+    "section": "night",
+    "place": "Near Bergen, New York"
+   },
+   {
     "src": "img/photos/smiling-log.webp",
     "w": 800,
     "h": 1067,
@@ -1397,6 +1469,15 @@
     "alt": "The cut end of an old log ringed with small white mushrooms, with ferns below.",
     "section": "finds",
     "place": "Near Gold Bar, Washington"
+   },
+   {
+    "src": "img/photos/stick-hut.webp",
+    "w": 866,
+    "h": 774,
+    "caption": "Base camp",
+    "alt": "A cone-shaped hut built from long sticks, standing among tall pines on a floor of brown needles.",
+    "section": "finds",
+    "place": "Near Brighton, New York"
    }
   ],
   "more": [
