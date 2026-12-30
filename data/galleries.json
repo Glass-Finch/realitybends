@@ -1891,40 +1891,42 @@
   "description": "The jobs behind the music: Kairo Sol of Reality Bends on roofs, up ladders and covered in paint, with the full list of what he has done for a living.",
   "lines": [
    "Before the tent, there was the ladder.",
-   "I have painted it, framed it, roofed it, driven it, sold it and delivered it. This is the work that built me."
+   "I've painted it, framed it, roofed it, caulked it and hauled it. This is the work that built me."
   ],
   "about": [
    {
     "title": "Built by hand",
     "text": [
-     "Painter. Framer. Finish work. Drywaller, mudder and finisher. Floorer. Roofer. Interior and exterior remodeling, plumbing included. Siding, gutters, windows and doors. Concrete.",
-     "I ran my own construction business too, from 2021 until October 2026."
+     "I've been a painter, framer, drywaller, finish drywall mudder, floorer and window installer. I've done interior and exterior remodeling, roofing, siding, gutters, doors, concrete, finish work and plumbing on remodels.",
+     "I'm a master caulker, filling one gap at a time.",
+     "I ran my own construction business for a few years too, from 2021 until October 2026."
     ]
    },
    {
     "title": "Behind the wheel",
     "text": [
-     "I drove dump trucks. I drove lifts for Admar. I drove a taxi, and I drove your dinner and your groceries for DoorDash and Instacart."
+     "I've driven dump trucks back and forth to landfills and job sites, delivering materials to jobs. I drove lifts for a couple of the construction companies I worked for.",
+     "I've also been a taxi driver, and I drove for DoorDash and Instacart."
     ]
    },
    {
     "title": "Out in the storm",
     "text": [
-     "Snow removal at RIT, on and off from 2012 through 2019. I ran the machines, I shoveled by hand, I salted by hand, and I managed a crew across multiple areas.",
+     "I did snow removal at RIT, on and off from 2012 through 2019. I ran the machines, did a lot of hand shoveling and hand salting, and managed a crew in multiple areas.",
      "Hours on end, in blizzards and ice storms."
     ]
    },
    {
     "title": "On the clock",
     "text": [
-     "A battery factory. A fence factory. Gas stations, fast food and retail. House cleaning. Sales rep for Kirby vacuums and for LeafFilter.",
-     "And growing up, I tended horses for my neighbor, on and off for nine years."
+     "I've worked in a battery factory and a fence factory, at gas stations, in fast food and in retail. I've been a house cleaner, and a sales rep for Kirby vacuums and LeafFilter.",
+     "Growing up, I tended horses for my neighbor, on and off for nine years."
     ]
    },
    {
     "title": "What I build now",
     "text": [
-     "Music. I write it, I produce it, and I promote it myself, as an independent artist. Now I am getting into coding too."
+     "I write music, I produce it, and I advertise and promote it myself. I'm an independent artist, and I'm getting into coding too."
     ],
     "link": [
      "Hear what I built",
@@ -2522,6 +2524,20 @@
     "h": 911,
     "caption": "Miko, balance check",
     "alt": "Miko, a brown tabby cat, stepping across cut logs in the snow with his dark tail straight up."
+   },
+   {
+    "src": "img/pets/miko-leash.webp",
+    "w": 1200,
+    "h": 649,
+    "caption": "Miko, out on patrol",
+    "alt": "Miko, a brown tabby cat with green eyes, in a purple harness and blue leash, standing on mossy ground beside a garden bed."
+   },
+   {
+    "src": "img/pets/miko-box.webp",
+    "w": 1193,
+    "h": 1000,
+    "caption": "Miko, home base",
+    "alt": "Miko, a brown tabby cat, sitting inside a cardboard box with his front paws crossed, staring straight at the camera."
    }
   ]
  },
