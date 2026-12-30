@@ -114,6 +114,9 @@ const earn = (change) => {
 const add = (arr, v) => { if (!arr.includes(v)) arr.push(v); };
 const heard = (slug, title) => { const got = slug && earn((s) => add(s.heard, slug)); if (got) say('You heard it out', title + ', all the way to the end. ' + got); };
 
+// Achievements earned where they could not be awarded, on a song page or before this one existed, are given out here.
+const catchUp = () => { const got = earn(() => {}); if (got) say('Save loaded', got); };
+
 // Away from the home page, the catalog has to be fetched before anything can be awarded.
 const know = () => {
   const json = (f) => fetch('/data/' + f + '.json').then((r) => r.json());
@@ -145,9 +148,8 @@ export function achievements() {
     });
   };
   know().then(() => {
-    const late = earn(() => {});
     paint();
-    if (late) say('Save loaded', late);
+    catchUp();
   }).catch(() => { $('a-count').textContent = 'The achievements did not load. Refresh the page to try again.'; });
 }
 
@@ -291,7 +293,5 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   });
   $('hunt-game').hidden = false;
   allDoors();
-  // Anything a song page could not award shows up here.
-  const late = earn(() => {});
-  if (late) say('Save loaded', late);
+  catchUp();
 }

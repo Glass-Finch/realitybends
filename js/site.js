@@ -3,15 +3,24 @@ import { $, el, key } from './shared.js';
 import { typeLines } from './dialogue.js';
 
 const root = document.documentElement;
+const setEra = (color) => root.style.setProperty('--era', color);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const cover = (src, title, size) => {
   const i = el('img');
   i.src = src; i.alt = 'Cover art for ' + title; i.width = size; i.height = size; i.loading = 'lazy'; i.decoding = 'async';
   return i;
 };
 
+/* ---------- What the page knows about the songs ---------- */
+// Filled in when the data files arrive. Everything is looked up by key(title), except titles, which goes from short link to title.
+const twins = {}, versions = {}, worldByTitle = {}, playableByTitle = {}, full = {}, links = {}, titles = {}, bSides = new Set();
+
+// What the hunt listens for: a song heard to the end, a door opened, the timeline broken.
+const tell = (detail) => document.dispatchEvent(new CustomEvent('rb', { detail }));
+
 /* ---------- Now playing ---------- */
 const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start'), music = $('music');
-let now = null, twins = {}, versions = {}, bSides = new Set(), worldByTitle = {}, playableByTitle = {}, activeWorld = null, firstPair = null, pendingSeek = null, queue = [], wantsMusic = false, catalogFailed = false;
+let now = null, activeWorld = null, firstPair = null, pendingSeek = null, queue = [], wantsMusic = false, catalogFailed = false;
 const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
 const isFrac = (t) => bSides.has(key(t.title));
 
@@ -44,8 +53,9 @@ const others = (t) => versions[key(t.title)] || (twins[key(t.title)] ? [twins[ke
 const hud = $('hud');
 const paintHud = () => {
   hud.classList.remove('trouble');
-  $('hud-side').textContent = /^https:/.test(now.src) ? 'Preview' : isFrac(now) ? 'Fractured' : 'Now playing';
-  hud.classList.toggle('preview', /^https:/.test(now.src));
+  const isPreview = /^https:/.test(now.src);
+  $('hud-side').textContent = isPreview ? 'Preview' : isFrac(now) ? 'Fractured' : 'Now playing';
+  hud.classList.toggle('preview', isPreview);
   $('hud-title').textContent = now.title;
   $('hud-by').textContent = now.credit || 'Reality Bends';
 };
@@ -74,12 +84,12 @@ const load = (track, opts = {}) => {
   const frac = isFrac(track);
   setSide(frac);
   const era = opts.era || (worldByTitle[k] && worldByTitle[k].era);
-  if (era) root.style.setProperty('--era', era);
+  if (era) setEra(era);
   paintHud();
   const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
   // A few singles are on Apple Music and not on Spotify.
   $('full').href = track.spotify || track.apple; $('full').textContent = track.spotify ? 'Spotify' : 'Apple Music';
-  const slug = links[key(track.title)];
+  const slug = links[k];
   $('words').hidden = !slug;
   if (slug) $('words').href = '/' + slug;
   paintFlip(track, frac);
@@ -96,8 +106,6 @@ const load = (track, opts = {}) => {
 const picker = $('versions');
 const closePicker = () => { picker.hidden = true; if (flip.hasAttribute('aria-expanded')) flip.setAttribute('aria-expanded', 'false'); };
 // A paused song stays paused on the other side. One that had just finished starts its twin from the top.
-// What the hunt listens for: a song heard to the end, a door opened, the timeline broken.
-const tell = (detail) => document.dispatchEvent(new CustomEvent('rb', { detail }));
 const swap = (t) => { load(t, { keepTime: true, autoplay: audio.ended }); tell({ glitch: true }); };
 function paintFlip(track, frac) {
   const alt = others(track), many = alt.length > 1, line = $('hud-twin');
@@ -159,12 +167,25 @@ audio.addEventListener('error', () => {
 seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration; });
 
 /* ---------- Worlds ---------- */
+// Each world you open is a door. The count is kept in this browser only, and the page works without it.
+let doors = new Set(), doorCount = 0;
+try { doors = new Set(JSON.parse(localStorage.getItem('rb-doors') || '[]')); } catch { /* private window: start at zero */ }
+const openDoor = (id) => {
+  if (doors.has(id)) return;
+  doors.add(id);
+  try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
+  tell({ door: true });
+};
+
 // The full song when we have it, Spotify's 30-second preview when we do not.
 const asTrack = (r) => full[key(r.title)] || { title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify, apple: r.apple };
 const playAlbum = (w, from) => {
   const line = w.tracks.slice(from).map((t) => full[key(t.title)]).filter(Boolean);
   load(line[0], { autoplay: true, era: w.era, queue: line.slice(1) });
 };
+
+const hasFull = (w) => w.tracks.some((t) => full[key(t.title)]);
+const playWorld = (w) => (hasFull(w) ? playAlbum(w, 0) : load(asTrack(w), { autoplay: true }));
 
 // One song in a list: its number, a button that plays it, and a link to its page.
 const songRow = ({ title, n }, onPlay) => {
@@ -179,7 +200,7 @@ const songRow = ({ title, n }, onPlay) => {
 };
 
 const outLink = (text, href, label) => {
-  const a = el('a', 'btn ghost', text);
+  const a = el('a', 'btn', text);
   a.href = href; a.rel = 'noopener';
   if (label) a.setAttribute('aria-label', label);
   return a;
@@ -192,21 +213,20 @@ const showQuest = (w, scroll) => {
   q.textContent = '';
   q.hidden = false;
   q.style.setProperty('--c', w.era);
-  root.style.setProperty('--era', w.era);
+  setEra(w.era);
   const head = el('div', 'quest-head');
   const left = el('div');
   if (w.saga && w.saga !== w.title) left.append(el('p', 'hud-label', w.saga));
   left.append(el('h3', '', w.title));
   if (w.tagline) left.append(el('p', 'tag', w.tagline));
   const acts = el('div', 'quest-actions');
-  const hasFull = w.tracks.some((t) => full[key(t.title)]);
-  const pb = el('button', 'btn', hasFull ? 'Play the album' : 'Play preview'); pb.type = 'button';
-  pb.addEventListener('click', () => (hasFull ? playAlbum(w, 0) : load(asTrack(w), { autoplay: true })));
+  const pb = el('button', 'btn', hasFull(w) ? 'Play the album' : 'Play preview'); pb.type = 'button';
+  pb.addEventListener('click', () => playWorld(w));
   acts.append(pb, outLink('Open in Spotify', w.spotify));
   if (w.apple) acts.append(outLink('Apple Music', w.apple, 'Apple Music: open ' + w.title));
   if (w.cd) acts.append(outLink('Get the CD', w.cd, 'Get the CD of ' + w.title));
   if (w.shop) acts.append(outLink('Shop this world', w.shop, 'Shop ' + w.title + ' merch'));
-  const all = el('a', 'btn ghost', 'All worlds'); all.href = '#worlds';
+  const all = el('a', 'btn', 'All worlds'); all.href = '#worlds';
   acts.append(all);
   head.append(left, acts);
   q.append(head);
@@ -242,6 +262,8 @@ const indexSongs = (c) => {
   firstPair = c.pairs[0];
 };
 
+const worldAt = (c, hash) => c.worlds.find((w) => '#world-' + w.id === hash);
+
 const drawWorlds = (c) => {
   // Stale door ids from an older catalog do not count.
   doorCount = c.worlds.length;
@@ -257,15 +279,15 @@ const drawWorlds = (c) => {
     cap.append(el('b', '', w.title), el('i', '', w.type + (w.tracks.length ? ' / ' + w.tracks.length + ' tracks' : '')));
     b.append(cover(w.cover, w.title, 300), cap);
     b.addEventListener('click', () => showQuest(w, true));
-    b.addEventListener('pointerenter', () => root.style.setProperty('--era', w.era));
-    b.addEventListener('focus', () => root.style.setProperty('--era', w.era));
+    b.addEventListener('pointerenter', () => setEra(w.era));
+    b.addEventListener('focus', () => setEra(w.era));
     grid.append(b);
   });
 
-  grid.addEventListener('pointerleave', () => { if (activeWorld) root.style.setProperty('--era', activeWorld.era); });
+  grid.addEventListener('pointerleave', () => { if (activeWorld) setEra(activeWorld.era); });
   document.querySelectorAll('a[href^="#world-"]').forEach((a) => {
     a.addEventListener('click', (e) => {
-      const w = c.worlds.find((x) => x.id === a.getAttribute('href').replace('#world-', ''));
+      const w = worldAt(c, a.getAttribute('href'));
       if (w) { e.preventDefault(); history.replaceState(null, '', '#world-' + w.id); showQuest(w, true); }
     });
   });
@@ -293,6 +315,7 @@ const drawSingles = (c) => {
 };
 
 // The hunt and the search are extra. The page works without either.
+const searchOff = () => { $('find-note').textContent = 'Search did not load. Every song is in the list below.'; };
 const loadExtras = (c) => {
   fetch('data/secrets.json').then((r) => r.json()).then((secrets) => import('./hunt.js').then((m) => m.home({
     secrets, titles, doorCount, catalog: c, slugOf: (title) => links[key(title)]
@@ -305,7 +328,7 @@ const loadExtras = (c) => {
       creditOf: (title) => (full[key(title)] || {}).credit,
       play: (title) => { const t = playableByTitle[key(title)]; return t && (() => load(t, { autoplay: true })); },
       openWorld: (w) => showQuest(w, true)
-    }))).catch(() => { $('find-note').textContent = 'Search did not load. Every song is in the list below.'; });
+    }))).catch(searchOff);
 };
 
 let catalog = null;
@@ -316,8 +339,7 @@ const render = (c) => {
   drawSingles(c);
 
   const fromHash = () => {
-    const id = location.hash.replace('#world-', '');
-    const w = location.hash.startsWith('#world-') && c.worlds.find((x) => x.id === id);
+    const w = worldAt(c, location.hash);
     if (w) showQuest(w, true);
   };
   addEventListener('hashchange', fromHash);
@@ -328,12 +350,10 @@ const render = (c) => {
 };
 
 // Every song with a full file, from data/audio.json. Without it the page falls back to previews.
-const full = {};
 const getFull = fetch('data/audio.json').then((r) => (r.ok ? r.json() : [])).catch(() => [])
   .then((list) => list.forEach((s) => { full[key(s.title)] = s; }));
 
 // Song title -> short link, from data/links.json. The page still works if it does not load.
-const links = {}, titles = {};
 const getLinks = fetch('data/links.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
   .then((map) => Object.entries(map).forEach(([slug, title]) => { links[key(title)] = slug; titles[slug] = title; }));
 
@@ -343,25 +363,14 @@ fetch('data/catalog.json')
   .catch(() => {
     catalogFailed = true;
     if (wantsMusic) playFirst();
-    $('find-note').textContent = 'Search did not load. Every song is in the list below.';
+    searchOff();
     $('world-grid').textContent = '';
     $('world-grid').append(el('p', 'note', 'The catalog did not load. Refresh the page, or hear everything on Spotify.'));
   });
 
-/* ---------- Doors opened ---------- */
-// Each world you open is a door. The count is kept in this browser only, and the page works without it.
-let doors = new Set(), doorCount = 0;
-try { doors = new Set(JSON.parse(localStorage.getItem('rb-doors') || '[]')); } catch { /* private window: start at zero */ }
-function openDoor(id) {
-  if (doors.has(id)) return;
-  doors.add(id);
-  try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
-  tell({ door: true });
-}
 /* ---------- The dialogue box ---------- */
 // Player One's lines are in the page already. This only types them out when they scroll into view.
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!still && 'IntersectionObserver' in window) typeLines();
+if (!calm.matches && 'IntersectionObserver' in window) typeLines();
 document.querySelectorAll('[data-act="music"]').forEach((b) => b.addEventListener('click', playFirst));
 
 /* ---------- The entrance ---------- */
@@ -370,9 +379,9 @@ let enter = null;
 fetch('data/entrance.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((data) => import('./entrance.js').then((m) => {
     enter = m.setup({
-      data, still, music: playFirst, isPlaying: () => !audio.paused,
+      data, still: calm.matches, music: playFirst, isPlaying: () => !audio.paused,
       world: (id) => catalog && catalog.worlds.find((w) => w.id === id),
-      openWorld: (w) => { showQuest(w, true); if (w.tracks.some((t) => full[key(t.title)])) playAlbum(w, 0); else load(asTrack(w), { autoplay: true }); },
+      openWorld: (w) => { showQuest(w, true); playWorld(w); },
       focusPlayer: () => (play.disabled ? hud : play).focus({ preventScroll: true })
     });
   })).catch(() => { enter = null; });
@@ -390,7 +399,7 @@ setInterval(() => {
 $('loop').addEventListener('click', () => {
   loops += 1;
   $('loopn').textContent = 'Loop ' + loops;
-  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
   start.focus({ preventScroll: true });
 });
 
@@ -401,7 +410,7 @@ ticket.addEventListener('click', () => {
   room.hidden = !open;
   ticket.setAttribute('aria-expanded', String(open));
   ticket.textContent = open ? 'ADMIT ONE: #117' : 'ADMIT ONE: #017';
-  if (open) root.style.setProperty('--era', '#AD50FF');
+  if (open) setEra('#AD50FF');
 });
 
 /* ---------- Sign-up ---------- */
