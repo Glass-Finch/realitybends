@@ -455,6 +455,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .gallery span{display:block;padding:.6rem .3rem .75rem;font:italic 400 1.15rem/1.25 var(--voice);color:var(--ink)}
 .gallery small{display:block;margin-top:.3rem;font:400 .85rem/1.3 var(--body);color:var(--muted)}
 /* Links that jump to each section of a sorted photo page. */
+.vn + h2{margin-top:28px}
 .jump{display:flex;flex-wrap:wrap;gap:.6rem;max-width:none;margin:var(--gap) 0}
 .jump a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.4rem 1rem;font:700 .95rem/1.1 var(--label);color:var(--ink);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 1px var(--gold-lo)}
 .jump a:hover{background:var(--velvet)}

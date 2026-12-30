@@ -1888,45 +1888,49 @@
   "slug": "work",
   "title": "The Grind",
   "label": "My work",
-  "description": "The jobs behind the music: Kairo Sol of Reality Bends on roofs, up ladders and covered in paint, with the full list of what he has done for a living.",
+  "description": "The jobs behind the music: Kairo Sol of Reality Bends on roofs, up ladders and covered in paint, with the story of the work that built him.",
   "lines": [
    "Before the tent, there was the ladder.",
-   "I've painted it, framed it, roofed it, caulked it and hauled it. This is the work that built me."
+   "I've painted it, framed it, roofed it, caulked it and hauled it. Here is how I got from there to here."
   ],
-  "about": [
+  "story": [
    {
-    "title": "Built by hand",
+    "title": "It started with horses",
     "text": [
-     "I've been a painter, framer, drywaller, finish drywall mudder, floorer and window installer. I've done interior and exterior remodeling, roofing, siding, gutters, doors, concrete, finish work and plumbing on remodels.",
-     "I'm a master caulker, filling one gap at a time.",
-     "I ran my own construction business for a few years too, from 2021 until October 2026."
-    ]
-   },
-   {
-    "title": "Behind the wheel",
-    "text": [
-     "I've driven dump trucks back and forth to landfills and job sites, delivering materials to jobs. I drove lifts for a couple of the construction companies I worked for.",
-     "I've also been a taxi driver, and I drove for DoorDash and Instacart."
+     "Growing up, I tended horses for my neighbor, on and off for nine years.",
+     "I've done a little of everything since. I've worked in a battery factory and a fence factory, at gas stations, in fast food and in retail. I've cleaned houses, driven a taxi, run orders for DoorDash and Instacart, and been a sales rep for Kirby vacuums and LeafFilter."
     ]
    },
    {
     "title": "Out in the storm",
     "text": [
-     "I did snow removal at RIT, on and off from 2012 through 2019. I ran the machines, did a lot of hand shoveling and hand salting, and managed a crew in multiple areas.",
-     "Hours on end, in blizzards and ice storms."
+     "From 2012 through 2019, on and off, I did snow removal at RIT. Blizzards, ice storms, hours on end. I ran the machines, did a lot of the shoveling and salting by hand, and managed a crew in multiple areas."
     ]
    },
    {
-    "title": "On the clock",
+    "title": "Built by hand",
     "text": [
-     "I've worked in a battery factory and a fence factory, at gas stations, in fast food and in retail. I've been a house cleaner, and a sales rep for Kirby vacuums and LeafFilter.",
-     "Growing up, I tended horses for my neighbor, on and off for nine years."
+     "If it's part of a house, there's a good chance I've worked on it. Inside, I've framed walls, hung drywall, mudded it, finished it and painted it. I've laid floors, put in windows and doors, and done the plumbing and finish work on remodels. Outside, it's been roofing, siding, gutters and concrete.",
+     "I'm also a master caulker, filling one gap at a time."
+    ]
+   },
+   {
+    "title": "Behind the wheel",
+    "text": [
+     "All of that has to get there somehow. I've driven dump trucks back and forth to landfills and job sites, delivering materials to jobs, and I drove lifts for a couple of the construction companies I worked for."
+    ]
+   },
+   {
+    "title": "My own boss",
+    "text": [
+     "From 2021 until October 2026, I ran my own construction business."
     ]
    },
    {
     "title": "What I build now",
     "text": [
-     "I write music, I produce it, and I advertise and promote it myself. I'm an independent artist, and I'm getting into coding too."
+     "A lot of my music was written late at night, after my full-time job and the construction jobs I sold myself.",
+     "Now I'm an independent artist. I write it, I produce it, and I advertise and promote it myself. I'm getting into coding too. Same hands, new tools."
     ],
     "link": [
      "Hear what I built",

@@ -210,9 +210,11 @@ const sorted = (g) => ['  <nav class="jump" id="sections" aria-label="Photo sect
     ...pictures(g.photos.filter((f) => f.section === s.id), !i),
     '  <p class="jump"><a href="#sections">Back to the sections</a></p>', '  </section>'])];
 
-export const gallery = (g) => shell(g, g.photos[0], [...(g.sections ? sorted(g) : pictures(g.photos, true)),
-  // Optional: short sections under the photos, each with a title, a description and, if it leads somewhere, one link.
-  ...(g.about || []).flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), ...(a.link ? ['  <p><a class="btn ghost lime" href="' + a.link[1] + '" rel="noopener">' + esc(a.link[0]) + '</a></p>'] : [])]),
+// Short sections of words, each with a title, a description and, if it leads somewhere, one link.
+// `story` sits above the photos, `about` under them. Both are optional.
+const blurbs = (list = []) => list.flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), ...(a.link ? ['  <p><a class="btn ghost lime" href="' + a.link[1] + '" rel="noopener">' + esc(a.link[0]) + '</a></p>'] : [])]);
+
+export const gallery = (g) => shell(g, g.photos[0], [...blurbs(g.story), ...(g.sections ? sorted(g) : pictures(g.photos, true)), ...blurbs(g.about),
   '  <p class="start-row">' + (g.more ? '<a class="btn start" href="' + g.more[1] + '">' + esc(g.more[0]) + '</a> ' : '') + '<a class="btn" href="/#journal">Back to the journal</a></p>']);
 
 // The achievements page. js/hunt.js fills the list from the visitor's own save: ??? until one is earned.
