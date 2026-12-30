@@ -319,6 +319,24 @@
     "place": "Near Honeoye Falls, New York"
    },
    {
+    "src": "img/photos/river-sun.webp",
+    "w": 984,
+    "h": 1000,
+    "caption": "Straight line to the sun",
+    "alt": "A low golden sun over a wide river, its light running down the water past the dark posts of a bridge.",
+    "section": "sunsets",
+    "place": "Elmira, New York"
+   },
+   {
+    "src": "img/photos/low-gold.webp",
+    "w": 1200,
+    "h": 852,
+    "caption": "One more before dark",
+    "alt": "An orange and gold sunset through broken clouds, over a dark field with a line of trees.",
+    "section": "sunsets",
+    "place": "Near Scottsville, New York"
+   },
+   {
     "src": "img/photos/pink-dusk.webp",
     "w": 1200,
     "h": 810,
@@ -520,6 +538,15 @@
     "alt": "A single bird flying across a gray sky, framed by the black branches of bare trees.",
     "section": "skies",
     "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/storm-road.webp",
+    "w": 1200,
+    "h": 730,
+    "caption": "Drive toward the bright part",
+    "alt": "Heavy dark blue clouds over a straight empty road, with a bright band of light along the horizon.",
+    "section": "skies",
+    "place": "Near Victor, New York"
    },
    {
     "src": "img/photos/palm-row.webp",
@@ -835,6 +862,33 @@
     "place": "Near Honeoye Falls, New York"
    },
    {
+    "src": "img/photos/still-dusk.webp",
+    "w": 1200,
+    "h": 720,
+    "caption": "Not a sound out here",
+    "alt": "A dark treeline and a tiny grassy island mirrored in a still pond under a pale blue evening sky.",
+    "section": "water",
+    "place": "Near Bergen, New York"
+   },
+   {
+    "src": "img/photos/low-falls.webp",
+    "w": 1200,
+    "h": 648,
+    "caption": "Down at eye level",
+    "alt": "A small wide waterfall dropping off a mossy rock ledge into a clear brown creek, with fallen trees leaning over it.",
+    "section": "water",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/picnic-lake.webp",
+    "w": 1038,
+    "h": 880,
+    "caption": "Best table in the house",
+    "alt": "An empty picnic table by a lake, with bare trees, big white clouds and a bright sun in a deep blue sky.",
+    "section": "water",
+    "place": "Rochester, New York"
+   },
+   {
     "src": "img/photos/gorge-falls.webp",
     "w": 800,
     "h": 1067,
@@ -1105,6 +1159,24 @@
     "place": "Near Brighton, New York"
    },
    {
+    "src": "img/photos/big-gorge.webp",
+    "w": 1056,
+    "h": 768,
+    "caption": "The river did all this",
+    "alt": "A green river curving between tall layered cliffs, with bright yellow-green spring trees on the near slope.",
+    "section": "gorges",
+    "place": "Near Castile, New York"
+   },
+   {
+    "src": "img/photos/twist-tree.webp",
+    "w": 798,
+    "h": 681,
+    "caption": "It grew the way it wanted",
+    "alt": "A tall tree with a twisting trunk beside a dirt path, bare branches spread against a pale sky.",
+    "section": "gorges",
+    "place": "Near Brighton, New York"
+   },
+   {
     "src": "img/photos/snow-river.webp",
     "w": 1200,
     "h": 1034,
@@ -1201,6 +1273,14 @@
     "alt": "A frozen canal between low walls, its ice reflecting a gold break in dark clouds at sunset.",
     "section": "snow",
     "place": "Middleport, New York"
+   },
+   {
+    "src": "img/photos/snow-fire.webp",
+    "w": 1200,
+    "h": 540,
+    "caption": "Fire behind the trees",
+    "alt": "An orange sun setting behind bare black trees, with a little snow on the ground.",
+    "section": "snow"
    },
    {
     "src": "img/photos/moon-ring.webp",
