@@ -1,5 +1,5 @@
-// Song pages. One page per song, written from data/catalog.json, data/links.json and data/songs/<link>.md.
-// Run `npm run pages` after changing any of those. `npm test` fails if the pages on disk have drifted.
+// Every page but the home page. One per song, from data/catalog.json, data/links.json and data/songs/<link>.md; one per entry
+// in data/galleries.json; and the achievements page. Run `npm run pages` after changing any of those. `npm test` fails if the pages on disk have drifted.
 //
 // The short link for a song (realitybends.vercel.app/false-reality) is kept in data/links.json.
 // A link is given once and never changed, because the book prints them.
@@ -16,6 +16,9 @@ export const SOCIAL = {
 // Names a link may not take, because something else lives there.
 export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
+
+// A cover is either a full address at Spotify or a file on this site. Search engines and link previews need the full address.
+export const absolute = (src) => (src.startsWith('/') ? SITE + src.slice(1) : src);
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const words = (s) => s.toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
@@ -212,7 +215,7 @@ const sorted = (g) => ['  <nav class="jump" id="sections" aria-label="Photo sect
 
 // Short sections of words, each with a title, a description and, if it leads somewhere, one link.
 // `story` sits above the photos, `about` under them. Both are optional.
-const blurbs = (list = []) => list.flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), ...(a.link ? ['  <p><a class="btn ghost lime" href="' + a.link[1] + '" rel="noopener">' + esc(a.link[0]) + '</a></p>'] : [])]);
+const blurbs = (list = []) => list.flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), ...(a.link ? ['  <p><a class="btn lime" href="' + a.link[1] + '" rel="noopener">' + esc(a.link[0]) + '</a></p>'] : [])]);
 
 export const gallery = (g) => shell(g, g.photos[0], [...blurbs(g.story), ...(g.sections ? sorted(g) : pictures(g.photos, true)), ...blurbs(g.about),
   '  <p class="start-row">' + (g.more ? '<a class="btn start" href="' + g.more[1] + '">' + esc(g.more[0]) + '</a> ' : '') + '<a class="btn" href="/#journal">Back to the journal</a></p>']);
@@ -226,26 +229,54 @@ export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achi
   '  <ul id="badges" class="badges"></ul>', '  <noscript><p class="note">Achievements need JavaScript. The music does not.</p></noscript>',
   '  <p class="start-row"><a class="btn start" href="/#hunt">Go hunting</a></p>']);
 
+// Where a song on this site links to another one.
+const linkTo = (s, title) => '/' + s.slugOf[key(title)];
+
+// The buttons under the player: where to hear it, then every other version of it.
+function hearOn(s) {
+  const [name, href] = s.spotify ? ['Spotify', s.spotify] : ['Apple Music', s.apple];
+  const aSide = s.fractured && key(s.versionOf || s.twin);
+  const others = s.versions || (s.twin && s.slugOf[key(s.twin)] ? [s.twin] : []);
+  return [...(href ? ['        <a class="btn start" href="' + esc(href) + '" rel="noopener">Hear it on ' + name + '</a>'] : []),
+    ...others.map((t) => '        <a class="btn glitch-link" href="' + linkTo(s, t) + '">' + (key(t) === aSide ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>')];
+}
+
+function shareRow(url, title) {
+  const share = encodeURIComponent(url), say = encodeURIComponent(title);
+  return ['  <section class="song-part" aria-labelledby="share-h">', '    <h2 id="share-h">Send it to someone</h2>',
+    '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
+    '    <p class="note" id="copy-note" role="status"></p>',
+    '    <ul class="links">',
+    '      <li><a href="https://twitter.com/intent/tweet?url=' + share + '&amp;text=' + say + '" rel="noopener">X</a></li>',
+    '      <li><a href="https://www.facebook.com/sharer/sharer.php?u=' + share + '" rel="noopener">Facebook</a></li>',
+    '      <li><a href="https://www.reddit.com/submit?url=' + share + '&amp;title=' + say + '" rel="noopener">Reddit</a></li>',
+    '      <li><a href="https://wa.me/?text=' + say + '%20' + share + '" rel="noopener">WhatsApp</a></li>',
+    '    </ul>', '  </section>'];
+}
+
+// The song before, the album, and the song after.
+const songNav = (s, { world, prev, next }) => {
+  const step = (t, rel, word) => (t ? '    <a href="' + linkTo(s, t.title) + '" rel="' + rel + '"><span>' + word + '</span> ' + esc(t.title) + '</a>' : '    <span></span>');
+  return ['  <nav class="song-nav" aria-label="More from ' + esc(world.title) + '">', step(prev, 'prev', 'Before'),
+    '    <a href="/#world-' + esc(world.id) + '"><span>The whole world</span> ' + esc(world.title) + '</a>', step(next, 'next', 'After'), '  </nav>'];
+};
+
 export function page(s, notes) {
   const url = SITE + s.slug;
-  const link = (title) => '/' + s.slugOf[key(title)];
   const from = s.on.length
     ? s.on.map((o) => esc(o.world.title) + ', track ' + o.n).join(' / ')
     : 'Single';
-  const credit = notes.meta.credit || 'Reality Bends';
+  const credit = notes.meta.credit || 'Reality Bends', vid = videoId(notes.meta.video), nav = s.on[0];
   const title = s.title + ' by ' + credit;
-  const has = [notes.lyrics && 'lyrics', notes.story && 'the story behind it', videoId(notes.meta.video) && 'the video'].filter(Boolean);
-  const desc = title + (notes.meta.credit ? '' : ' (Kairo Sol)') + (s.on[0] ? ', from ' + s.on[0].world.title : '') + '. '
+  const has = [notes.lyrics && 'lyrics', notes.story && 'the story behind it', vid && 'the video'].filter(Boolean);
+  const desc = title + (notes.meta.credit ? '' : ' (Kairo Sol)') + (nav ? ', from ' + nav.world.title : '') + '. '
     + (has.length ? has.join(', ').replace(/^./, (ch) => ch.toUpperCase()) + ', the artwork' : 'The artwork') + ' and where to hear it.';
-  const image = !s.cover ? SITE + 'img/og.jpg' : s.cover.startsWith('/') ? SITE + s.cover.slice(1) : s.cover;
+  const image = absolute(s.cover || '/img/og.jpg');
   const ld = { '@context': 'https://schema.org', '@type': 'MusicRecording', name: s.title, url, image,
     byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE }, creditText: credit,
-    ...(s.on[0] ? { inAlbum: { '@type': 'MusicAlbum', name: s.on[0].world.title, url: s.on[0].world.spotify } } : {}),
+    ...(nav ? { inAlbum: { '@type': 'MusicAlbum', name: nav.world.title, url: nav.world.spotify } } : {}),
     ...(notes.lyrics ? { recordingOf: { '@type': 'MusicComposition', name: s.title, lyrics: { '@type': 'CreativeWork', text: notes.lyrics } } } : {}),
     sameAs: [s.spotify, s.apple].filter(Boolean) };
-  const share = encodeURIComponent(url), say = encodeURIComponent(title);
-  const vid = videoId(notes.meta.video);
-  const nav = s.on[0];
   const L = [];
   L.push(
     '  <div class="song-top">',
@@ -261,12 +292,7 @@ export function page(s, notes) {
   if (s.file || s.preview) L.push('      <audio class="song-audio" controls controlslist="nodownload" preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
   // The words sit right under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
   if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
-  L.push('      <p class="start-row">');
-  if (s.spotify) L.push('        <a class="btn start" href="' + esc(s.spotify) + '" rel="noopener">Hear it on Spotify</a>');
-  else if (s.apple) L.push('        <a class="btn start" href="' + esc(s.apple) + '" rel="noopener">Hear it on Apple Music</a>');
-  if (s.versions) s.versions.forEach((t) => L.push('        <a class="btn glitch-link" href="' + link(t) + '">' + (key(t) === key(s.versionOf || s.twin) && s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'));
-  else if (s.twin && s.slugOf[key(s.twin)]) L.push('        <a class="btn glitch-link" href="' + link(s.twin) + '">' + (s.fractured ? 'Back to the A-side: ' : 'Glitch: ') + esc(s.twin) + '</a>');
-  L.push('      </p>');
+  L.push('      <p class="start-row">', ...hearOn(s), '      </p>');
   if (s.file && s.lock) L.push(...lockOn(s));
   L.push('    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
@@ -277,23 +303,8 @@ export function page(s, notes) {
   if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
   if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" rel="noopener">Apple Music</a></li>');
   L.push(...Object.entries(SOCIAL).map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
-    '    </ul>', '  </section>',
-    '  <section class="song-part" aria-labelledby="share-h">', '    <h2 id="share-h">Send it to someone</h2>',
-    '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
-    '    <p class="note" id="copy-note" role="status"></p>',
-    '    <ul class="links">',
-    '      <li><a href="https://twitter.com/intent/tweet?url=' + share + '&amp;text=' + say + '" rel="noopener">X</a></li>',
-    '      <li><a href="https://www.facebook.com/sharer/sharer.php?u=' + share + '" rel="noopener">Facebook</a></li>',
-    '      <li><a href="https://www.reddit.com/submit?url=' + share + '&amp;title=' + say + '" rel="noopener">Reddit</a></li>',
-    '      <li><a href="https://wa.me/?text=' + say + '%20' + share + '" rel="noopener">WhatsApp</a></li>',
-    '    </ul>', '  </section>');
-  if (nav) {
-    L.push('  <nav class="song-nav" aria-label="More from ' + esc(nav.world.title) + '">');
-    L.push(nav.prev ? '    <a href="' + link(nav.prev.title) + '" rel="prev"><span>Before</span> ' + esc(nav.prev.title) + '</a>' : '    <span></span>');
-    L.push('    <a href="/#world-' + esc(nav.world.id) + '"><span>The whole world</span> ' + esc(nav.world.title) + '</a>');
-    L.push(nav.next ? '    <a href="' + link(nav.next.title) + '" rel="next"><span>After</span> ' + esc(nav.next.title) + '</a>' : '    <span></span>');
-    L.push('  </nav>');
-  }
+    '    </ul>', '  </section>', ...shareRow(url, title));
+  if (nav) L.push(...songNav(s, nav));
   return frame({
     url, title, description: desc, type: 'music.song', image, imageAlt: 'Cover art for ' + s.title + ' by ' + credit + '.',
     skip: 'Skip to the song', isFractured: s.fractured, era: s.era, mainClass: ' song',
@@ -314,6 +325,19 @@ export function sitemap(list, today, art = [], galleries = []) {
     one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
 }
 
+const linksDoc = (list) => ['# Short links', '',
+  'Every song has a page, and every page has a short link off the main address. The book prints these, so a link is given once and never changed. This file is written by `npm run pages` from `data/links.json`; change that file, not this one.', '',
+  'When the site moves to its own domain, the part after the slash stays the same.', '',
+  '| Song | Link | Side |', '| --- | --- | --- |',
+  ...list.map((s) => '| ' + s.title.replace(/\|/g, '/') + ' | ' + SITE.replace('https://', '') + s.slug + ' | ' + (s.fractured ? 'Fractured' : 'A-side') + ' |'), '',
+  '## The rules for a link', '',
+  '- One or two telling words from the title, lowercase, joined by a hyphen. Small words (the, of, in, you) are dropped.',
+  '- Whatever is in brackets goes on the end: `false-reality-fractured`.',
+  '- A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.',
+  '- Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.',
+  '- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`, `/feels-home-og` opens `/feels-home-0`, and `/destiny-player-1` opens `/destiny-player`.',
+  '- Tell Maki before changing a link that already exists, because her book prints them. New links need no one\'s say but Kairo\'s.', ''].join('\n');
+
 // Everything this script writes, as { path: text }, so the checks can compare it with what is on disk.
 export function buildAll(read, exists) {
   const c = JSON.parse(read('data/catalog.json'));
@@ -332,18 +356,7 @@ export function buildAll(read, exists) {
   const galleries = JSON.parse(read('data/galleries.json'));
   galleries.forEach((g) => { files[g.slug + '.html'] = gallery(g); });
   files['achievements.html'] = achievementsPage();
-  files['docs/LINKS.md'] = ['# Short links', '',
-    'Every song has a page, and every page has a short link off the main address. The book prints these, so a link is given once and never changed. This file is written by `npm run pages` from `data/links.json`; change that file, not this one.', '',
-    'When the site moves to its own domain, the part after the slash stays the same.', '',
-    '| Song | Link | Side |', '| --- | --- | --- |',
-    ...list.map((s) => '| ' + s.title.replace(/\|/g, '/') + ' | ' + SITE.replace('https://', '') + s.slug + ' | ' + (s.fractured ? 'Fractured' : 'A-side') + ' |'), '',
-    '## The rules for a link', '',
-    '- One or two telling words from the title, lowercase, joined by a hyphen. Small words (the, of, in, you) are dropped.',
-    '- Whatever is in brackets goes on the end: `false-reality-fractured`.',
-    '- A new song gets its link the first time `npm run pages` runs after it is added to the catalog. To choose the link yourself, add it to `data/links.json` before running it.',
-    '- Never rename or reuse a link once it has been shared. If a title changes, keep the old link and change only the title beside it in `data/links.json`.',
-    '- If a song leaves the site, its link is not dropped. It is sent to the closest song, under `redirects` in `vercel.json`: `/observer-fractured` opens `/observed`, `/feels-home-og` opens `/feels-home-0`, and `/destiny-player-1` opens `/destiny-player`.',
-    '- Tell Maki before changing a link that already exists, because her book prints them. New links need no one\'s say but Kairo\'s.', ''].join('\n');
+  files['docs/LINKS.md'] = linksDoc(list);
   return { files, list, links, galleries };
 }
 

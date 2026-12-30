@@ -12,6 +12,7 @@ const fails = [];
 const ok = [];
 const check = (name, pass, detail = '') => (pass ? ok : fails).push(name + (pass || !detail ? '' : ': ' + detail));
 const read = (p) => readFileSync(p, 'utf8');
+const json = (p) => JSON.parse(read(p));
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
   if (['.git', 'node_modules'].includes(d.name)) return [];
@@ -39,7 +40,7 @@ check('title is 30 to 65 characters', (() => { const t = (html.match(/<title>([^
 check('description is 120 to 200 characters', (() => { const d = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''; return d.length >= 120 && d.length <= 200; })());
 check('exactly one h1', (html.match(/<h1[ >]/g) || []).length === 1);
 check('share image has size, alt text and a large-card tag', /og:image:width/.test(html) && /og:image:alt/.test(html) && /twitter:image/.test(html));
-check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, JSON.parse(read('data/catalog.json')), JSON.parse(read('data/links.json')), JSON.parse(read('data/videos.json'))) === html; } catch (e) { return false; } })());
+check('structured data and release list match the catalog (run npm run seo)', (() => { try { return build(html, json('data/catalog.json'), json('data/links.json'), json('data/videos.json')) === html; } catch (e) { return false; } })());
 check('has a canonical link', /<link rel="canonical" href="https:\/\/[^"]+"/.test(html));
 check('has a share image', /property="og:image" content="https:\/\/[^"]+"/.test(html));
 check('no inline style attributes (CSP)', !/\sstyle="/.test(html));
@@ -63,19 +64,21 @@ const photos = readdirSync('img/kairo').filter((f) => f.endsWith('.webp'));
 const unused = photos.filter((f) => !html.includes('img/kairo/' + f));
 check('every photo in img/kairo is on the page', unused.length === 0, unused.join(', '));
 // The photo pages: my photography, wild animals, fishing, my work, my adventures, my pets, Kairo and Queen Maki.
-const galleries = JSON.parse(read('data/galleries.json')), shown = galleries.flatMap((g) => g.photos);
+const galleries = json('data/galleries.json'), shown = galleries.flatMap((g) => g.photos);
 const onPages = ['img/photos/', 'img/fishing/', 'img/work/', 'img/quests/', 'img/pets/'].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.webp')).map((f) => d + f));
 check('every photo in img/photos, img/fishing, img/work, img/quests and img/pets is on a photo page', onPages.every((f) => shown.some((x) => x.src === f)), onPages.filter((f) => !shown.some((x) => x.src === f)).join(', '));
 check('every picture on a photo page exists, is described and has a size', shown.every((x) => existsSync(x.src) && x.alt.length >= 8 && x.caption && x.w > 0 && x.h > 0), shown.filter((x) => !existsSync(x.src)).map((x) => x.src).join(', '));
 check('the home page and the sitemap lead to every photo page', galleries.every((g) => html.includes('href="/' + g.slug + '"') && read('sitemap.xml').includes('/' + g.slug + '</loc>')));
 // Kairo's call: only his photography says where it was taken, and never closer than the city. /wildlife is his photography too.
 check('only the photography and wildlife pages name places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (['photography', 'wildlife'].includes(g.slug) && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
+// Every page scripts/pages.mjs writes, as it is on disk.
+const written = ['achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
 const sortedPages = galleries.filter((g) => g.sections);
 check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
-check('a photo page never takes a song link', galleries.every((g) => !JSON.parse(read('data/links.json'))[g.slug]));
-check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && ['achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')].every((f) => read(f).includes('id="xp-lv"')));
-check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', 'achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')].every((f) => !/King Maki/i.test(read(f))));
+check('a photo page never takes a song link', galleries.every((g) => !json('data/links.json')[g.slug]));
+check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && written.every((f) => read(f).includes('id="xp-lv"')));
+check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', ...written].every((f) => !/King Maki/i.test(read(f))));
 check('footer credits Glass Finch Studios and links to Maki', /Built by Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/"'));
 const art = readdirSync('img/art').filter((f) => f.endsWith('.webp'));
 const unusedArt = art.filter((f) => !html.includes('img/art/' + f));
@@ -104,7 +107,7 @@ check('the Glitch label stays on phones', !/max-width:\s*(2[3-9]|[3-9]\d)rem\)\{
 
 // 4. The catalog
 let c = null;
-try { c = JSON.parse(read('data/catalog.json')); } catch { /* reported below */ }
+try { c = json('data/catalog.json'); } catch { /* reported below */ }
 check('catalog parses', !!c);
 if (c) {
   const rel = [...c.worlds, ...c.singles];
@@ -135,7 +138,7 @@ check('sign-up only inserts', (allJs.match(/method:\s*'(\w+)'/g) || []).every((m
 check('no alert, confirm or console.log', !/\b(alert|confirm|console\.log)\(/.test(allJs));
 
 // 6. Headers and crawlers
-const v = JSON.parse(read('vercel.json'));
+const v = json('vercel.json');
 const csp = v.headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
 check('browsers keep pictures and songs for a day', ['/img/(.*)', '/audio/(.*)'].every((src) => v.headers.some((h) => h.source === src && h.headers.some((x) => x.key === 'Cache-Control' && x.value === 'public, max-age=86400'))));
 check('CSP keeps scripts and styles to this site', /script-src 'self';/.test(csp) && /style-src 'self';/.test(csp) && !/unsafe-inline|unsafe-eval/.test(csp));
@@ -163,7 +166,7 @@ const tagsOf = (f) => {
 };
 const badTags = mp3s.map((f) => [f, tagsOf(f)]).filter(([, t]) => !t.includes('TIT2') || !t.includes('TPE1') || t.some((x) => !['TIT2', 'TPE1', 'TALB', 'TRCK'].includes(x))).map(([f, t]) => f + ' (' + t.join(' ') + ')');
 check('song files carry only title, artist, album and track number', badTags.length === 0, badTags.join(', '));
-const vids = JSON.parse(read('data/videos.json'));
+const vids = json('data/videos.json');
 const vidList = [...Object.values(vids.songs), ...vids.more.map((x) => x.id)];
 check('every video is a YouTube id and every video link is a song', vidList.every((id) => /^[\w-]{11}$/.test(id)) && Object.keys(vids.songs).every((k) => made.links[k]), Object.keys(vids.songs).filter((k) => !made.links[k]).join(', '));
 check('no video is listed twice on the home page or shown there and on a song', new Set(vids.more.map((x) => x.id)).size === vids.more.length && vids.more.every((x) => !Object.values(vids.songs).includes(x.id)));
@@ -174,7 +177,7 @@ check('full-song twins point at each other, one on each side', plist.filter((s) 
 check('every full song plays on its page and none is offered as a download', made.list.every((s) => { const h = made.files['s/' + s.slug + '.html']; return !s.file || (h.includes('controlslist="nodownload" preload="none" src="' + s.file + '"') && h.split(s.file).length === 2 && !/ download[=>\s]/.test(h)); }));
 const slugs = Object.keys(made.links);
 // The hunt. Every lock must open with the words on the site, and every secret must have something to tap.
-const locks = JSON.parse(read('data/locks.json')), secrets = JSON.parse(read('data/secrets.json'));
+const locks = json('data/locks.json'), secrets = json('data/secrets.json');
 const wordsOf = (slug) => read('data/songs/' + slug + '.md').split('## Lyrics')[1] || '';
 const stuck = made.list.filter((s) => s.file).filter((s) => {
   const l = locks[s.slug], fit = l && l.line.split('____').length === 2 && s.from ? answers(l.line, wordsOf(l.from)) : [];
@@ -185,13 +188,13 @@ check('every lock is on its page with its clue', made.list.every((s) => !s.file 
 check('twenty-four Easter eggs, each with its own song, clue and place on the page', secrets.length === 24 && html.includes('twenty-four Easter eggs') && new Set(secrets.map((x) => x.id)).size === 24 && new Set(secrets.map((x) => x.song)).size === 24
   && secrets.every((x) => existsSync('audio/' + x.song + '.mp3') && x.clue && x.found && (x.on !== 'tap' || html.includes(((x.at.match(/'([^']+)'/) || [])[1] || x.at.slice(1)) + '"'))));
 // A spoken word must be somewhere a visitor can see it: on the page, in an album's tagline, or in the name tag the fracture swaps in.
-const said = (html.replace(/<[^>]+>/g, ' ') + ' ' + (html.match(/instagram\.com\/\w+/) || [''])[0].replace(/(\d+)/, ' $1 ') + ' ' + JSON.parse(read('data/catalog.json')).worlds.map((w) => w.tagline).join(' ') + ' ' + (js.match(/SPEAKER = \[[^\]]+\]/) || [''])[0]).toLowerCase().match(/[a-z0-9]+/g);
+const said = (html.replace(/<[^>]+>/g, ' ') + ' ' + (html.match(/instagram\.com\/\w+/) || [''])[0].replace(/(\d+)/, ' $1 ') + ' ' + json('data/catalog.json').worlds.map((w) => w.tagline).join(' ') + ' ' + (js.match(/SPEAKER = \[[^\]]+\]/) || [''])[0]).toLowerCase().match(/[a-z0-9]+/g);
 const heardIt = new Set(said.flatMap((w, i) => [w, w + (said[i + 1] || '')]).map((w) => print('word', w)));
 check('every spoken word can be found on the site', secrets.filter((x) => x.on === 'word').length === 7 && secrets.every((x) => x.on !== 'word' || heardIt.has(x.print)));
 const prizes = BADGES.map((b) => b[4]).filter(Boolean);
 check('every achievement but the last opens a real song, and none repeats another achievement or an Easter egg', prizes.length === BADGES.length - 1 && prizes.every((x) => slugs.includes(x) && !secrets.some((y) => y.song === x)) && new Set(prizes).size === prizes.length, prizes.filter((x) => !slugs.includes(x)).join(', '));
 check('the achievements page does not give the locked ones away', BADGES.every((b) => !read('achievements.html').includes(b[1]) && !html.includes(b[2])) && html.includes('href="/achievements"'));
-check('the last level can be reached', level(points({ songs: slugs, secrets: secrets.map((x) => x.id), heard: slugs, badges: BADGES.map((b) => b[0]) }, JSON.parse(read('data/catalog.json')).worlds.length)) === 17 && level(0) === 1);
+check('the last level can be reached', level(points({ songs: slugs, secrets: secrets.map((x) => x.id), heard: slugs, badges: BADGES.map((b) => b[0]) }, json('data/catalog.json').worlds.length)) === 17 && level(0) === 1);
 check('no song page without a song', extra.length === 0, extra.join(', '));
 check('every song has a link', made.list.length > 0 && made.list.every((s) => s.slug));
 check('links are lowercase words and hyphens, and none takes a reserved name', slugs.every((s) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s) && !RESERVED.includes(s) && !existsSync(s)), slugs.filter((s) => RESERVED.includes(s) || existsSync(s)).join(', '));
@@ -201,7 +204,7 @@ check('every song page has one h1, a canonical short link and described images',
 check('song pages carry no inline style and no script from another host', pagesHtml.every(([, t]) => !/ style="/.test(t) && !/<script[^>]+src="https?:/.test(t)));
 check('short links are rewritten to the song pages', (v.rewrites || []).some((r) => r.destination === '/s/:link'));
 check('every song page is linked from the home page', made.list.every((s) => html.includes('<a href="/' + s.slug + '">')), made.list.filter((s) => !html.includes('<a href="/' + s.slug + '">')).map((s) => s.slug).join(', '));
-check('the catalog holds released work only, with no list of locked or coming titles', !('locked' in JSON.parse(readFileSync('data/catalog.json', 'utf8'))));
+check('the catalog holds released work only, with no list of locked or coming titles', !('locked' in json('data/catalog.json')));
 check('a video note must be a real YouTube address', videoId('https://youtu.be/abcdefghijk') === 'abcdefghijk' && videoId('https://www.youtube.com/watch?v=abcdefghijk') === 'abcdefghijk' && !videoId('coming_soon') && !videoId(''));
 check('the pixel face is never asked for bold', /\.fractured :is\([^)]*\)\{font-weight:400\}/.test(css));
 check('typed dialogue reserves its space', /\.untyped\{visibility:hidden\}/.test(css) && read('js/dialogue.js').includes("'untyped'"));
@@ -217,7 +220,7 @@ check('long track rows wrap instead of widening the page', /\.quest li\{[^}]*fle
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
 check('no sign-in: the site script never calls the login service', !/auth\/v1|signInWith|signUp\(|\/rest\/v1\/(?!realitybends_email_list)/.test(allJs));
 // The entrance: every answer leads somewhere real, every path ends at a door, and the way out is always there.
-const ent = JSON.parse(read('data/entrance.json'));
+const ent = json('data/entrance.json');
 const ends = new Set(), lost = [];
 const walkEntrance = (name, seen) => {
   const q = ent.questions[name];
