@@ -232,7 +232,9 @@ walkEntrance(ent.first, []);
 check('every entrance answer ends at a real world, with no loops', lost.length === 0, lost.join(', '));
 check('the entrance has at least two different doors', ends.size >= 2);
 check('Skip to music is on the first screen and in the entrance', /<button[^>]*id="music"[^>]*>Skip to music</.test(html) && /<dialog[\s\S]*id="gate-skip"[^>]*>Skip to music<[\s\S]*<\/dialog>/.test(html));
-check('song page lyrics sit right under the player', readdirSync(new URL('../s/', import.meta.url)).filter((f) => f.endsWith('.html')).every((f) => { const p = read('s/' + f); return !p.includes('id="lyrics"') || /<\/audio>\s*<h2 class="lyrics-h"/.test(p); }));
+// Kairo's call, December 31st, 2026: Glitch comes straight after the player, then the lyrics. Nothing else goes between.
+check('every Glitch button on a song page can change the sound in place', readdirSync(new URL('../s/', import.meta.url)).filter((f) => f.endsWith('.html')).every((f) => (read('s/' + f).match(/<a class="btn glitch-link"[^>]*>/g) || []).every((a) => /href="\/([\w-]+)" data-src="\/audio\/\1\.mp3"/.test(a))));
+check('a song page goes player, Glitch, lyrics', readdirSync(new URL('../s/', import.meta.url)).filter((f) => f.endsWith('.html')).every((f) => { const p = read('s/' + f); return (!p.includes('glitch-link') || /<\/audio>\s*<p class="start-row glitch-row">/.test(p)) && (!p.includes('id="lyrics"') || /<\/audio>\s*(<p class="start-row glitch-row">(?:(?!<\/p>)[\s\S])*<\/p>\s*)?<h2 class="lyrics-h"/.test(p)); }));
 check('the entrance gives the visitor a player number', /\{n\}/.test(ent.player) && read('js/entrance.js').includes("'rb-player'"));
 // Search and versions
 const known = new Set(made.list.map((s) => pageKey(s.title)));
@@ -252,6 +254,12 @@ check('every world has its own CD', c.worlds.every((w) => (w.cd || '').startsWit
 const artifacts = html.match(/<li class="slot[\s\S]*?<\/li>/g) || [];
 check('every artifact opens its own product', artifacts.length > 0 && artifacts.every((t) => t.includes('href="' + door + 'products/')) && shop.includes(door + 'collections/cds') && new Set(shop.filter((u) => u.includes('/products/'))).size === artifacts.length);
 check('every world has a shelf in the store', c.worlds.every((w) => (w.shop || '').startsWith(door + 'collections/')));
+const merch = JSON.parse(read('data/merch.json'));
+check('every thing in data/merch.json belongs to a real song or world, once', merch.length > 0 && new Set(merch.map((m) => m.handle)).size === merch.length && merch.every((m) => /^[a-z0-9-]+$/.test(m.handle) && m.name && (m.songs ? m.songs.length > 0 && m.songs.every((x) => made.links[x]) && !m.world : c.worlds.some((w) => w.id === m.world))));
+check('a song page shows exactly the merch that matches it, and every album song has its CD', made.list.every((s) => {
+  const at = [...read('s/' + s.slug + '.html').matchAll(/<li class="slot"><b><a href="([^"]+)"/g)].map((m) => m[1]);
+  return at.join() === s.merch.map((m) => m.href).join() && at.every((u) => u.startsWith(door + 'products/')) && s.on.every((o) => at.includes(o.world.cd));
+}));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
 

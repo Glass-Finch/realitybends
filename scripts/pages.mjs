@@ -233,13 +233,15 @@ export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achi
 // Where a song on this site links to another one.
 const linkTo = (s, title) => '/' + s.slugOf[key(title)];
 
-// The buttons under the player: where to hear it, then every other version of it.
-function hearOn(s) {
-  const [name, href] = s.spotify ? ['Spotify', s.spotify] : ['Apple Music', s.apple];
+// Every other version of a song. This is the Glitch switch of a song page, so it sits right under the player.
+// data-src lets js/song.js change the sound inside the tap. Without it, the button is a plain link to the other page.
+function glitchRow(s) {
   const aSide = s.fractured && key(s.versionOf || s.twin);
   const others = s.versions || (s.twin && s.slugOf[key(s.twin)] ? [s.twin] : []);
-  return [...(href ? ['        <a class="btn start" href="' + esc(href) + '" rel="noopener">Hear it on ' + name + '</a>'] : []),
-    ...others.map((t) => '        <a class="btn glitch-link" href="' + linkTo(s, t) + '">' + (key(t) === aSide ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>')];
+  if (!others.length) return [];
+  return ['      <p class="start-row glitch-row">',
+    ...others.map((t) => '        <a class="btn glitch-link" href="' + linkTo(s, t) + '"' + (s.fileOf[key(t)] ? ' data-src="' + s.fileOf[key(t)] + '"' : '') + '>' + (key(t) === aSide ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'),
+    '      </p>'];
 }
 
 function shareRow(url, title) {
@@ -252,6 +254,24 @@ function shareRow(url, title) {
     '      <li><a href="https://www.facebook.com/sharer/sharer.php?u=' + share + '" rel="noopener">Facebook</a></li>',
     '      <li><a href="https://www.reddit.com/submit?url=' + share + '&amp;title=' + say + '" rel="noopener">Reddit</a></li>',
     '      <li><a href="https://wa.me/?text=' + say + '%20' + share + '" rel="noopener">WhatsApp</a></li>',
+    '    </ul>', '  </section>'];
+}
+
+const STORE = 'https://n8iw-i8fccq-75.myshopify.com/products/';
+// What the store has for this song: its own things first, then its album's, then the CD. A single with nothing of its own gets no section.
+export function merchFor(s, merch) {
+  const worlds = s.on.map((o) => o.world), ids = worlds.map((w) => w.id);
+  return [
+    ...merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => ({ name: m.name, href: STORE + m.handle, from: s.title })),
+    ...merch.filter((m) => ids.includes(m.world)).map((m) => ({ name: m.name, href: STORE + m.handle, from: worlds.find((w) => w.id === m.world).title })),
+    ...worlds.map((w) => ({ name: w.title + ' CD', href: w.cd, from: 'The whole album' }))
+  ];
+}
+
+function merchRow(items) {
+  if (!items.length) return [];
+  return ['  <section class="song-part" aria-labelledby="wear-h">', '    <h2 id="wear-h">Wear your reality</h2>', '    <ul class="slots">',
+    ...items.map((m) => '      <li class="slot"><b><a href="' + esc(m.href) + '" rel="noopener">' + esc(m.name) + '</a></b><i>' + esc(m.from) + '</i><span class="where" aria-hidden="true">See it in the store</span></li>'),
     '    </ul>', '  </section>'];
 }
 
@@ -291,9 +311,11 @@ export function page(s, notes) {
     '      <h1 class="song-title">' + esc(s.title) + '</h1>',
     '      <p class="song-by">' + esc(credit) + '</p>');
   if (s.file || s.preview) L.push('      <audio class="song-audio" controls controlslist="nodownload" preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
-  // The words sit right under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
+  L.push(...glitchRow(s));
+  // The words sit under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
   if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
-  L.push('      <p class="start-row">', ...hearOn(s), '      </p>');
+  const [store, href] = s.spotify ? ['Spotify', s.spotify] : ['Apple Music', s.apple];
+  if (href) L.push('      <p class="start-row">', '        <a class="btn start" href="' + esc(href) + '" rel="noopener">Hear it on ' + store + '</a>', '      </p>');
   if (s.file && s.lock) L.push(...lockOn(s));
   L.push('    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
@@ -304,7 +326,7 @@ export function page(s, notes) {
   if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
   if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" rel="noopener">Apple Music</a></li>');
   L.push(...Object.entries(SOCIAL).map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
-    '    </ul>', '  </section>', ...shareRow(url, title));
+    '    </ul>', '  </section>', ...merchRow(s.merch), ...shareRow(url, title));
   if (nav) L.push(...songNav(s, nav));
   return frame({
     url, title, description: desc, type: 'music.song', image, imageAlt: 'Cover art for ' + s.title + ' by ' + credit + '.',
@@ -348,8 +370,12 @@ export function buildAll(read, exists) {
   const videos = JSON.parse(read('data/videos.json'));
   // A full song is a file in audio/ named after the song's short link. Nothing else has to be typed.
   list.forEach((s) => { if (exists('audio/' + s.slug + '.mp3')) s.file = '/audio/' + s.slug + '.mp3'; });
+  const fileOf = Object.fromEntries(list.filter((s) => s.file).map((s) => [key(s.title), s.file]));
+  list.forEach((s) => { s.fileOf = fileOf; });
   const locks = JSON.parse(read('data/locks.json'));
   list.forEach((s) => { if (locks[s.slug]) { s.lock = locks[s.slug]; s.from = list.find((x) => x.slug === s.lock.from); } });
+  const merch = JSON.parse(read('data/merch.json'));
+  list.forEach((s) => { s.merch = merchFor(s, merch); });
   const notesOf = (s) => { const f = 'data/songs/' + s.slug + '.md'; return withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]); };
   list.forEach((s) => { const { credit } = notesOf(s).meta; if (credit) s.credit = credit; });
   const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };

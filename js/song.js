@@ -1,60 +1,117 @@
-/* Song pages, photo pages and the achievements page: copy the link, share from the phone, and load the video only after a tap. */
+/* Song pages, photo pages and the achievements page: copy the link, share from the phone, and load the video only after a tap, and flip a song into its other versions without stopping it. */
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const era = document.body.dataset.era;
-  if (era) document.documentElement.style.setProperty('--era', era);
-
-  // The songs are here to be played, not saved, so the player has no right-click menu with "Save audio as".
-  document.querySelectorAll('.song-audio').forEach((a) => a.addEventListener('contextmenu', (e) => e.preventDefault()));
-
+  const root = document.documentElement;
+  const song = document.querySelector('.song-audio');
   // The meter and the lock are extra. If they do not load, the page still works.
-  import('./hunt.js').then((m) => { m.meter(); m.song(); m.achievements(); }).catch(() => {});
-
+  const hunt = import('./hunt.js');
+  hunt.then((m) => { m.meter(); m.achievements(); }).catch(() => {});
   // Count the visit when a song or photo page is where somebody came in.
   import('./signal.js').then((m) => m.arrive()).catch(() => {});
 
-  const copy = $('copy'), note = $('copy-note');
-  if (copy) copy.addEventListener('click', () => {
-    const done = () => { note.textContent = 'Link copied.'; };
-    const pick = () => {
-      // Older browsers and some in-app views refuse the clipboard: select the link so it can be copied by hand.
-      const range = document.createRange();
-      range.selectNodeContents($('share-url'));
-      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-      note.textContent = 'The link is selected. Copy it from here.';
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copy.dataset.url).then(done, pick);
-    else pick();
-  });
+  /* ---------- Glitch ---------- */
+  // The same player carries on into the other version, from the same moment, and the page changes around it.
+  let shown = location.pathname, spot = null, flipping = false;
 
-  const share = $('native-share');
-  if (share && navigator.share) {
-    share.hidden = false;
-    share.addEventListener('click', () => {
-      navigator.share({ title: share.dataset.title, url: share.dataset.url }).catch(() => { /* the visitor closed the sheet */ });
+  if (song) {
+    // The songs are here to be played, not saved, so the player has no right-click menu with "Save audio as".
+    song.addEventListener('contextmenu', (e) => e.preventDefault());
+    song.addEventListener('loadedmetadata', () => {
+      // Versions are not the same length. Past the end of the shorter one, start it from the top.
+      if (spot != null) song.currentTime = spot < song.duration - 1.5 ? spot : 0;
+      spot = null;
     });
   }
 
-  // One sound at a time: opening the video stops the song, and playing the song puts the video away.
-  const song = document.querySelector('.song-audio');
-  document.querySelectorAll('.video[data-yt]').forEach((box) => {
-    const a = box.querySelector('a');
-    if (song) song.addEventListener('play', () => { if (!box.contains(a)) { box.textContent = ''; box.append(a); } });
-    a.addEventListener('auxclick', () => { if (song) song.pause(); });
-    a.addEventListener('click', (e) => {
-      if (song) song.pause();
-      // Opening it in a new tab is the visitor's choice, so leave that alone.
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?autoplay=1';
-      f.title = 'Video: ' + box.dataset.title;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      box.textContent = '';
-      box.append(f);
-      f.focus();
+  async function glitch(e) {
+    // Opening it in a new tab is the visitor's choice, so leave that alone.
+    if (!song || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (flipping) return;
+    flipping = true;
+    const link = e.currentTarget, { pathname } = link, top = link.getBoundingClientRect().top, wasPlaying = !song.paused;
+    const nearEnd = song.ended || (song.duration && song.currentTime >= song.duration - 1.5);
+    spot = nearEnd ? null : spot ?? (song.currentTime || null);
+    // Phones only let a song start during the tap itself, so the sound changes first and the page follows.
+    song.preload = spot != null ? 'metadata' : 'none';
+    song.src = link.dataset.src;
+    const start = () => song.play().catch(() => { /* the player shows it is paused, and one tap starts it */ });
+    if (wasPlaying) start();
+    try {
+      const res = await fetch(pathname);
+      if (!res.ok) throw new Error(res.status);
+      const next = new DOMParser().parseFromString(await res.text(), 'text/html');
+      const old = $('main'), fresh = document.adoptNode(next.getElementById('main')), player = fresh.querySelector('.song-audio');
+      song.setAttribute('aria-label', player.getAttribute('aria-label'));
+      old.after(fresh);
+      player.replaceWith(song);
+      old.remove();
+      if (wasPlaying && song.paused) start();
+      root.className = next.documentElement.className;
+      document.title = next.title;
+      document.body.dataset.era = next.body.dataset.era || '';
+      shown = pathname;
+      history.pushState(null, '', pathname);
+      wire();
+      const back = fresh.querySelector('.glitch-link');
+      back.focus({ preventScroll: true });
+      scrollBy({ top: back.getBoundingClientRect().top - top, behavior: 'instant' });
+    } catch { location.assign(pathname); }
+    flipping = false;
+  }
+  // Back and forward between versions load the page they name. A jump inside the page is not one of those.
+  addEventListener('popstate', () => { if (location.pathname !== shown) location.reload(); });
+
+  /* ---------- Everything inside the page, set up again after each Glitch ---------- */
+  function wire() {
+    const { era } = document.body.dataset;
+    if (era) root.style.setProperty('--era', era); else root.style.removeProperty('--era');
+    hunt.then((m) => m.song()).catch(() => {});
+    document.querySelectorAll('.glitch-link[data-src]').forEach((a) => a.addEventListener('click', glitch));
+
+    const copy = $('copy'), note = $('copy-note');
+    if (copy) copy.addEventListener('click', () => {
+      const done = () => { note.textContent = 'Link copied.'; };
+      const pick = () => {
+        // Older browsers and some in-app views refuse the clipboard: select the link so it can be copied by hand.
+        const range = document.createRange();
+        range.selectNodeContents($('share-url'));
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        note.textContent = 'The link is selected. Copy it from here.';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copy.dataset.url).then(done, pick);
+      else pick();
     });
-  });
+
+    const share = $('native-share');
+    if (share && navigator.share) {
+      share.hidden = false;
+      share.addEventListener('click', () => {
+        navigator.share({ title: share.dataset.title, url: share.dataset.url }).catch(() => { /* the visitor closed the sheet */ });
+      });
+    }
+
+    // One sound at a time: opening the video stops the song, and playing the song puts the video away.
+    document.querySelectorAll('.video[data-yt]').forEach((box) => {
+      const a = box.querySelector('a');
+      if (song) song.addEventListener('play', () => { if (!box.contains(a)) { box.textContent = ''; box.append(a); } });
+      a.addEventListener('auxclick', () => { if (song) song.pause(); });
+      a.addEventListener('click', (e) => {
+        if (song) song.pause();
+        // Opening it in a new tab is the visitor's choice, so leave that alone.
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?autoplay=1';
+        f.title = 'Video: ' + box.dataset.title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        box.textContent = '';
+        box.append(f);
+        f.focus();
+      });
+    });
+  }
+  wire();
 })();

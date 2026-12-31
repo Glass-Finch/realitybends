@@ -454,6 +454,8 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .song-top>*{min-width:0}
 @media (min-width:48rem){.song-top{grid-template-columns:minmax(0,22rem) 1fr}}
 .song-cover{margin:0;max-width:22rem;width:100%;justify-self:center;transform:rotate(-1.2deg)}
+/* On a phone the player and Glitch show without scrolling, clear of the level meter. */
+@media (max-width:47.99rem){.song-cover{max-width:12.5rem}}
 .song-cover img{aspect-ratio:1;object-fit:cover;background:linear-gradient(135deg,var(--era),var(--deep))}
 .fractured .song-cover{transform:rotate(1.2deg) scaleX(-1)}
 .song-title{font-size:clamp(2.2rem,1.3rem + 4.5vw,4.5rem);line-height:1;margin:0 0 .25em;overflow-wrap:anywhere;background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.7))}

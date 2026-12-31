@@ -56,7 +56,8 @@ language sql
 security definer
 set search_path = ''
 as $$
-  update public.realitybends_signal set visits = visits + arrive::int returning visits;
+  -- Supabase refuses an update from the public that has no WHERE, even one on a single row.
+  update public.realitybends_signal set visits = visits + arrive::int where id returning visits;
 $$;
 revoke all on function public.realitybends_visit(boolean) from public;
 grant execute on function public.realitybends_visit(boolean) to anon, authenticated;
