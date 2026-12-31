@@ -73,6 +73,7 @@ All forty-five stories, with where the page serves each and how we know it worke
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
 | `.claude/skills/stats-sync/` | The skill that says how the numbers are read from Vercel and the database and folded into `data/stats.json`. One file, one fold, one pull request. |
+| `scripts/filth.mjs` | The filth rule. Says why a title or commit message is too boring to ship: no real curse word, under twelve words, or a bare changelog line. The reviewer and the checks both read it. |
 | `scripts/gate.mjs`, `scripts/review.mjs` | The two enforcers. The review fails a pull request that closes no real issue, adds a page or script the README does not mention, or breaks a wall. The gate runs on every push to `main` and before every release: a commit that did not come from a merged pull request with an issue gets a red check, no release, and an issue opened about it. |
 | `.github/` | The workflows, the issue forms, the pull request template and the labels. What each one does is in [docs/QA.md](docs/QA.md). |
 | `docs/WISHLIST.md` | Feature ideas for later. The real site comes first: music, lyrics, links, graphics, a phone pass. |
