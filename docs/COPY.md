@@ -110,6 +110,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Singularity
 - Guardian of the Cosmic Eye
 - Reality Breaks
+- Cosmic Eye Encounter
 - One traveler, two loops †
 - Pick a crack, step through †
 - Ticket 17
