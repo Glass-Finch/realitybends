@@ -13,6 +13,16 @@ Instructions for Claude working in this repository. Pulled together from the hou
 - **Other Claude sessions work here too.** A branch or commit signed "Claude" is most likely Kairo's own other chat. Look at the merged pull requests before assuming work is unfinished or belongs to someone else.
 - **Only three things go to Maki**, because they live on her accounts and you cannot reach them: a change inside the Supabase dashboard, a change inside Vercel (a domain, a setting), and anything in another repository. For those, write exactly what is needed in an issue labeled `needs-maki`, tell Kairo in one line, and keep building everything else in the meantime.
 
+## Every session starts with the issues
+
+Maki's order, Thursday, December 31st, 2026. Before anything new:
+
+1. **Read the open issues.** All of them, oldest first, and the audit tracker #227 and the infrastructure tracker #233.
+2. **Work them right away.** An issue you can close today, you close today: branch, fix, test, pull request, merge. Do not wait to be asked, and do not start something new while a bug you can fix is sitting open.
+3. **Ask Kairo for what only he has.** Many issues carry a list headed "Kairo's Claude: ask him". Ask those questions, a few at a time, in plain words. Ask for a file, a screenshot, a ruling, a look on his phone. Write his answer into the issue and into the data file it belongs in, then build.
+4. **Leave no debt.** No "later", no placeholder, no half fix, no new issue opened to push work down the road. If a thing is needed for the job to be whole, it is part of the job.
+5. **Say what is stuck and on whom.** The labels are `needs-kairo`, `needs-maki` and `needs-phone`. One line to Kairo, then keep going on the next one.
+
 ## What comes first
 
 The site is not finished until Kairo's actual music is on it, properly. Before any new feature, get these done, in this order:

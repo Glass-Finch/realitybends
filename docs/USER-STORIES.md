@@ -234,3 +234,52 @@ As anybody reading `/stats` or the digest, I want every number to say who counte
 - Served by: `data/stats.json`, which carries the counter and the time of the reading, and the `stats-sync` skill that rewrites it.
 - Done when: no number is typed into a page; each breakdown adds up to its total; a number that could not be read is left out and named.
 - Status: Built, and held by checks.
+
+### 32. Find my way from anywhere
+As a visitor halfway down the page, I want one place that shows me everything there is and where I am, so I am not scrolling to find out.
+- Served by: the eight words in the top menu, and nothing else yet.
+- Done when: a hub opens from every page by touch and by keyboard, names where I am, reaches every world, side page, the stats, the achievements and the sign-up in one tap, and the sign-up sits within the first two screens.
+- Status: Not built. Issue #268, waiting on Kairo for the shape of the hub and his line above the form.
+
+### 33. Know a link by its picture
+As a visitor, I want the links to his music and his socials to have a picture beside the word, so I find the one I use at a glance.
+- Served by: seven words in a row under the sign-up form.
+- Done when: each link has an icon drawn for this site, in both looks, with the word still beside it and the tap target still full size.
+- Status: Not built. Issue #269.
+
+### 34. Hear it from him
+As a fan, I want to read what each album means to Kairo, what fed it, and his own story in his own words, so I know the person behind Player One.
+- Served by: the bio and the manifesto on the home page, and a tagline on each world.
+- Done when: every world carries its meaning and its influences as he told them, and his story is on the site in the first person.
+- Status: Waiting on Kairo. Issue #270 holds the questions his Claude asks him.
+
+### 35. Walk his road
+As a fan, I want to see his years laid out as a figure I can move through, with his photographs where a year has one, so the work and the music read as one life.
+- Served by: the list of jobs on `/work`.
+- Done when: a timeline drawn from `data/timeline.json` works by touch and keyboard, reads as a list to a screen reader, and holds still with motion off.
+- Status: Not built. Issue #264, waiting on Kairo for the years.
+
+### 36. See how it all connects
+As a fan, I want a map of the themes, the twins facing each other and the character sheet as real stats, so I can see the shape of the whole multiverse.
+- Served by: the world posters and the pairs, one at a time.
+- Done when: the map of the themes, the house of mirrors and the character sheet are drawn from the data files, light, and work without a mouse.
+- Status: Not built. Issue #265, waiting on Kairo to name his themes.
+
+### 37. See the count wherever I am
+As a visitor, I want the site's totals at the bottom of every page, so I do not have to go looking for them.
+- Served by: the "Signal log" link in every footer.
+- Done when: every footer shows the folded total and when it was read, drawn from `data/stats.json`.
+- Status: Not built. Issue #271.
+
+### 38. See what I am buying
+As a fan, I want to see the design before I tap through to the store.
+- Served by: three tiles with a shape and a name.
+- Done when: each tile shows its design, with a size and real alt text.
+- Status: Waiting on Kairo. He chose to leave product photos off on Sunday, December 27th, 2026, and Maki has asked for them. Issue #266.
+
+### 39. Have his pictures be the place
+As a visitor, I want his photographs and paintings to be the scenery of the sections, so the site looks like nobody else's.
+- Served by: thumbnails in lists and the seven photo pages.
+- Done when: the sections named carry a picture of his with the chosen effect, still readable, still there with motion off.
+- Status: Not built. Issue #263, waiting on the ruling about the front page (#250).
+
