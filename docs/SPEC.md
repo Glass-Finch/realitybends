@@ -26,7 +26,7 @@ This section describes the site today. It is meant to be built on. See "Room to 
 
 ## 4. Page structure
 
-One scroll. A level meter is fixed in the bottom left corner of every page, above the player on the home page: level, XP and how far to the next level. A tap on it opens the achievements. Kairo's call, December 28th, 2026.
+One scroll. A level meter is fixed in the bottom left corner of every page, above the player on the home page: level, XP and how far to the next level. A tap on it opens the achievements. Kairo's call, December 28th, 2026, and again on December 31st after it had moved to the header: it stays in that corner, small, on every page.
 
 | Section | What it does |
 | --- | --- |

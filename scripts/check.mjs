@@ -429,7 +429,8 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
   check('the curtains are drawn drapes under a swagged valance, and the files are here', ['drape', 'valance', 'emblem', 'star'].every((n) => existsSync('img/ui/' + n + '.svg') && css.includes('img/ui/' + n + '.svg')) && /5A1FA8/.test(read('img/ui/drape.svg')));
   check('frames are rounded, not cut', /--notch:inset\(0 round/.test(css) && /--ticket:inset\(0 round/.test(css) && !/--(notch|ticket):polygon/.test(css));
   check('the pages in his own voice are in a hand, and the file is here', /--hand:"Caveat"/.test(css) && existsSync('fonts/caveat-latin-500-normal.woff2') && /:is\(#manifesto,#journal\)[^{]*\{font-family:var\(--hand\)/.test(css) && read('BRAND-KIT.md').includes('**Caveat**') && read('docs/CREDITS.md').includes('**Caveat**'));
-  check('the level rides in the header and no longer sits on the player bar', /\.xp\{position:absolute/.test(css) && !/\.xp\{position:fixed/.test(css));
+  // Kairo's call on December 28th and again on December 31st, 2026: bottom left, on every page, while you scroll.
+  check('the level meter is fixed in the bottom left corner, above the player bar', /\.xp\{position:fixed;[^}]*left:max\(4px[^}]*bottom:calc\(var\(--hud-h\)/.test(css) && !/\.xp\{position:absolute/.test(css));
   check('the logo glitches by itself only when motion is allowed', /prefers-reduced-motion:no-preference\)\{\.logo::before\{animation:blip-a/.test(css));
   check('the sky is a nebula of at least five clouds behind the page', (css.match(/body::after\{[\s\S]*?\}/) || [''])[0].split('radial-gradient(').length > 14 && /The nebula:/.test(css));
   check('the stage buttons and status tiles get a menu pointer that holds still when motion is off', /:is\(\.stage \.btn,\.big-counts a\):is\(:hover,:focus-visible\)::before/.test(css) && /prefers-reduced-motion:reduce\)\{:is\(\.stage \.btn,\.big-counts a\)::before\{animation:none\}/.test(css));

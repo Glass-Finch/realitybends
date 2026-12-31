@@ -149,7 +149,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] On a wide monitor the hero text lines up with the sections under it.
 - [ ] When a song with a page is playing, the bar shows Lyrics and it opens that page.
 - [ ] A screen reader reads each line once, whole.
-- [ ] The level pill sits in the top right of the header on the home page, a song page, a photo page and the achievements page, scrolls away with the header, and never covers the player bar.
+- [ ] The level meter stays in the bottom left corner while you scroll on the home page, a song page, a photo page and the achievements page. It never covers the player bar, and at the top of the home page it covers no button.
 - [ ] Achievements in the menu and a tap on the meter both open `/achievements`. Locked ones say ???. Earn one: it says what you did and names the song it opened.
 - [ ] The seven photo buttons (photography, wild things, fishing, work, off the map, pets, me and Queen Maki) open their pages, and every picture loads.
 - [ ] On `/photography` and `/wildlife`, each section link at the top jumps to its section, and "Back to the sections" returns.
