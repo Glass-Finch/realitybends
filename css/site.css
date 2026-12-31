@@ -901,8 +901,8 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 :root.has-twin{--hud-h:88px}
 
 /* Every photograph in a gallery is a door to its full size. */
-.shots a.shot{display:block;min-height:48px;cursor:zoom-in}
-.shots a.shot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shots a.full{display:block;min-height:48px;cursor:zoom-in}
+.shots a.full:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* The signal dial: one glowing ring for each source, the total in the middle, and a legend in the same colors. */
 .dish.ringed{background:radial-gradient(circle,var(--deep) 30%,transparent 72%);box-shadow:none}
