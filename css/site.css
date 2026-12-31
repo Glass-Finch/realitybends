@@ -80,11 +80,12 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 .skip:focus{left:8px;top:8px}
 
 /* The level meter: fixed in the bottom left corner of every page, above the player where there is one. A tap opens the achievements. */
-.xp{position:absolute;z-index:35;top:calc(1rem + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:grid;gap:.3rem;padding:.5rem .95rem .55rem;background:linear-gradient(180deg,var(--raise),var(--deep));border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 0 0 4px var(--deep),inset 0 0 0 5px var(--gold-lo);color:var(--ink);text-decoration:none}
+.xp{position:fixed;z-index:35;left:max(4px,env(safe-area-inset-left,0px));bottom:calc(var(--hud-h) + 8px + env(safe-area-inset-bottom,0px));display:grid;align-content:center;gap:.3rem;min-height:48px;padding:.3rem .5rem;background:linear-gradient(180deg,var(--raise),var(--deep));border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--ink);text-decoration:none}
+.song-page .xp{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 .xp:hover{background:var(--velvet)}
-.xp-lv{display:flex;justify-content:space-between;gap:.8rem;font:600 .95rem/1.1 var(--label);font-variant-numeric:tabular-nums}
+.xp-lv{display:grid;font:600 .8rem/1.15 var(--label);font-variant-numeric:tabular-nums}
 .xp-lv b{color:var(--gold-hi)}
-.xp-track{display:block;height:8px;background:var(--deep);box-shadow:inset 0 0 0 1px var(--gold-lo)}
+.xp-track{display:block;height:5px;background:var(--deep);box-shadow:inset 0 0 0 1px var(--gold-lo)}
 .xp-fill{display:block;height:100%;width:0;background:var(--gilt);transition:width .6s}
 .song-page .foot{padding-bottom:5.5rem}
 @media (prefers-reduced-motion:reduce){.xp-fill{transition:none}}
@@ -667,7 +668,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .stage-copy .sys{justify-content:center}
 /* The header: the emblem and the name on the left, the level on the right, the menu in one row under them with a star between the words. */
 .top{position:relative;padding-top:calc(1rem + env(safe-area-inset-top,0px))}
-.top .mark{display:inline-flex;align-items:center;min-height:48px;max-width:calc(100% - 9.5rem);padding-left:3.4rem;background:url("../img/ui/emblem.svg") left center/2.9rem no-repeat;font:700 clamp(.95rem,4.2vw,1.2rem)/1.1 var(--label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--gold-hi)}
+.top .mark{display:inline-flex;align-items:center;min-height:48px;padding-left:3.4rem;background:url("../img/ui/emblem.svg") left center/2.9rem no-repeat;font:700 clamp(.95rem,4.2vw,1.2rem)/1.1 var(--label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--gold-hi)}
 .top nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-top:.5rem;padding-inline:.2rem;border-block:1px solid var(--gold-lo);box-shadow:0 -3px 0 -2px var(--gold-lo),0 3px 0 -2px var(--gold-lo)}
 .top nav::-webkit-scrollbar{display:none}
 .top nav a{flex:none}
