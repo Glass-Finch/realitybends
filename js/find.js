@@ -1,5 +1,5 @@
 /* Find a song: search over the same catalog the worlds are drawn from. Loaded by site.js once the catalog is in. */
-import { $, el, key, away } from './shared.js';
+import { $, el, key } from './shared.js';
 
 const NUMBERS = new Map(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].map((w, n) => [String(n), w]));
 
@@ -71,8 +71,10 @@ export function setup({ c, links, videos, songRow, isFrac, creditOf, play, openW
       return li;
     }
     if (e.kind === 'video') {
-      const li = el('li'), a = el('a', 't', e.title); a.href = 'https://youtu.be/' + e.v.id; away(a);
-      li.append(a, el('span', 'where', 'Video only' + (e.v.credit ? ', ' + e.v.credit : '') + ', opens on YouTube'));
+      // A found video plays on the screen in the Transmission Room, the same as a tap there.
+      const li = el('li'), a = el('a', 't', e.title); a.href = '#videos';
+      a.addEventListener('click', () => { const tile = document.querySelector('#videos a[data-yt="' + e.v.id + '"]'); if (tile) tile.click(); });
+      li.append(a, el('span', 'where', 'Video only' + (e.v.credit ? ', ' + e.v.credit : '') + ', plays in the Transmission Room'));
       return li;
     }
     const at = e.s.on.find((o) => o.w.id === world.value) || e.s.on[0];

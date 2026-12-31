@@ -287,7 +287,7 @@ check('the stats lists run biggest first, days oldest first, with no day or name
   && stats.days.every((d, i) => i === 0 || stats.days[i - 1].day < d.day)
   && [stats.top_pages.map((r) => r.path), stats.countries.map((r) => r.code), stats.sites.map((r) => r.host), stats.robots.map((r) => r.name)].every((names) => new Set(names).size === names.length));
 check('the stats file holds counts only, nothing about a visitor', stats.countries.every((r) => /^[A-Z]{2}$/.test(r.code)) && !/\b\d{1,3}(\.\d{1,3}){3}\b|"(ip|agent|visitor|user|email)[^"]*"\s*:/i.test(read('data/stats.json')) && stats.sites.every((r) => /^[a-z0-9.-]+$/.test(r.host)) && stats.top_pages.every((r) => /^\/[a-z0-9-]*$/.test(r.path)));
-check('every counter is folded into one number at the top of the stats page', /s\.total \+ visits/.test(read('js/stats.js')) && statsPageText.includes('id="st-fold"') && (!stats.signal || (Number.isInteger(stats.signal.visits) && stats.signal.visits >= 0)) && (statsPageText.match(/<dl /g) || []).length === 1);
+check('every counter is folded into one number at the top of the stats page', /reach\(s, live\)/.test(read('js/stats.js')) && statsPageText.includes('id="st-fold"') && (!stats.signal || (Number.isInteger(stats.signal.visits) && stats.signal.visits >= 0)) && (statsPageText.match(/<dl /g) || []).length === 1);
 check('sign-ups are counted by day as numbers only', !stats.signups || (Number.isInteger(stats.signups.total) && stats.signups.days.reduce((n, d) => n + d.joined, 0) === stats.signups.total && stats.signups.days.every((d) => /^\d{4}-\d\d-\d\d$/.test(d.day) && Object.keys(d).sort().join() === 'day,joined')));
 check('the stats sync skill names every part of the stats file', existsSync('.claude/skills/stats-sync/SKILL.md') && Object.keys(stats).every((k) => read('.claude/skills/stats-sync/SKILL.md').includes('`' + k) || read('.claude/skills/stats-sync/SKILL.md').includes(k + '`') || ['since', 'total'].includes(k)));
 check('requests are never called visits or people on the stats page', !/\bvisits\b|\bvisitors\b|\blisteners\b|\bfans\b/i.test(shownText(statsPageText)) && statsPageText.includes('not people'));
@@ -365,6 +365,16 @@ check('leaving the worlds by keyboard puts the sky back', siteJs.includes("grid.
 // An album stays on the side the listener chose (issue #281).
 check('the next song follows a flip', siteJs.includes('const line = queue.map(') && siteJs.includes('autoplay: audio.ended, queue: line'));
 check('no lock line has a quote that never closes', Object.values(locks).every((l) => (l.line.match(/"/g) || []).length % 2 === 0), Object.keys(locks).filter((s) => (locks[s].line.match(/"/g) || []).length % 2).join(', '));
+// Gemini Frank's third read (issue #289): one sum for both pages, no name written through the counter, found videos play here.
+check('the home page and the stats page add reach with the same function', /reach\(log, live\)/.test(read('js/site.js')) && /reach\(s, live\)/.test(read('js/stats.js')) && !/live\.plays\.reduce/.test(read('js/site.js') + read('js/stats.js')));
+check('the counts strip falls back to the last reading when the database is quiet', read('js/site.js').includes('if (!live && !log) return;'));
+check('a play is only shown for a song with a short link', read('js/plays.js').includes('Object.hasOwn(links, p.slug)'));
+{
+  const sql = read('supabase/schema.sql');
+  const unseeded = Object.keys(json('data/links.json')).filter((k) => !sql.includes("('" + k + "')"));
+  check('the database lists every song, and a play can only add to a listed one', unseeded.length === 0 && /update public\.realitybends_plays set plays = plays \+ 1 where slug = song/.test(sql) && !/insert into public\.realitybends_plays \(slug, plays\)/.test(sql), unseeded.join(', '));
+}
+check('a found video plays on the site, not on YouTube', !/opens on YouTube/.test(read('js/find.js')) && !/youtu\.be/.test(read('js/find.js')));
 // The documents count nothing by hand (issue #282).
 {
   const readme = read('README.md');
@@ -386,7 +396,7 @@ check('an album page counts plays like every other player', read('js/album.js').
 
 // Ways out, wrong doors and store pictures (issues #266 and #280).
 const waysOut = everyPage.flatMap((t) => t.match(/<a [^>]*href="https?:\/\/[^>]*>/g) || []);
-check('every link off the site opens in a new tab and says so', waysOut.length > 500 && waysOut.every((a) => a.includes('target="_blank"') && /rel="noopener[" ]/.test(a) && a.includes('aria-describedby="nt"')) && everyPage.every((t) => t.split('id="nt"').length === 2) && siteJs.includes('away(a)') && read('js/find.js').includes('away(a)'));
+check('every link off the site opens in a new tab and says so', waysOut.length > 500 && waysOut.every((a) => a.includes('target="_blank"') && /rel="noopener[" ]/.test(a) && a.includes('aria-describedby="nt"')) && everyPage.every((t) => t.split('id="nt"').length === 2) && siteJs.includes('away(a)') && !/https?:\/\//.test(read('js/find.js')));
 check('a retired link says it moved for good', v.redirects.every((r) => r.permanent === true));
 check('a wrong address has a page of its own that leads back to the music', read('404.html').includes('href="/#worlds"') && !read('sitemap.xml').includes('404'));
 const forSale = everyPage.flatMap((t) => (t.match(/<li class="slot[\s\S]*?<\/li>/g) || []).map((li) => [(li.match(/products\/([\w-]+)"/) || [])[1], (li.match(/src="\/?img\/merch\/([\w-]+)\.webp" width="480" height="480" loading="lazy" alt="[^"]{15,}"/) || [])[1]]));

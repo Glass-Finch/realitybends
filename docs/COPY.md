@@ -346,7 +346,7 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 
 - Signal log / How Far It Got
 - I count requests, not people. No cookies, no trackers, nothing kept about you. / These are the numbers my host hands me, robots and all.
-- All of it / Everything counted / Songs played here / Joined the party / Of the requests, pages / Countries / From another website / (number) from my host's log, plus (number) counted by the signal on the page.
+- All of it / Everything counted / Songs played here / Joined the party / Of the requests, pages / Countries / From another website / (number) from my host's log, plus (number) counted by the signal on the page, plus (number) songs played here.
 - Most played here / Nothing counted here yet. / Day by day / Pages that got opened / Where in the world / How they got here / The websites that sent someone / Robots that signed the guest book / What my host answered
 - Typed in, tapped from an app, or a robot / From one page of mine to another / From another website
 - Here you go / A piece of a song / You already have it / Sent to the right door / Sent to the right door for good / Nothing there

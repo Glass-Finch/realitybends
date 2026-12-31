@@ -2,7 +2,7 @@
 import { $, el, key, away } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
-import { listen, fill, counts } from './plays.js';
+import { listen, fill, counts, played, reach } from './plays.js';
 import { wireShare } from './share.js';
 
 const root = document.documentElement;
@@ -445,13 +445,14 @@ listen(audio);
 wireShare();
 
 /* ---------- The numbers at the top ---------- */
-// Visits and plays are read live. The host's log comes from the last daily reading. Nothing shows until both have answered.
+// Visits and plays are read live. The host's log comes from the last daily reading. Nothing shows until one of them has answered.
 Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([live, log]) => {
-  if (!live) return;
-  const n = (x) => x.toLocaleString('en-US'), played = live.plays.reduce((sum, p) => sum + p.plays, 0);
-  $('c-visits').textContent = n(live.visits);
-  $('c-plays').textContent = n(played);
-  $('c-reach').textContent = n((log ? log.total : 0) + live.visits + played);
+  if (!live && !log) return;
+  // If the database does not answer, the last daily reading stands in.
+  const n = (x) => x.toLocaleString('en-US');
+  $('c-visits').textContent = n(live ? live.visits : (log.signal && log.signal.visits) || 0);
+  $('c-plays').textContent = n(played(live));
+  $('c-reach').textContent = n(reach(log, live));
   $('counts').hidden = false;
 });
 
