@@ -266,7 +266,7 @@ export function shareRow(url, title, cls = 'song-part') {
     ['Pinterest', 'https://www.pinterest.com/pin/create/button/?url=' + share + '&amp;description=' + say], ['Tumblr', 'https://www.tumblr.com/widgets/share/tool?canonicalUrl=' + share + '&amp;title=' + say],
     ['WhatsApp', 'https://wa.me/?text=' + say + '%20' + share], ['Telegram', 'https://t.me/share/url?url=' + share + '&amp;text=' + say],
     ['Email', 'mailto:?subject=' + say + '&amp;body=' + share], ['Text message', 'sms:?&amp;body=' + say + '%20' + share]];
-  return ['  <section class="' + cls + '" id="share" aria-labelledby="share-h">', '    <h2 id="share-h">Send it to someone</h2>',
+  return ['  <section id="share" class="' + cls + '" aria-labelledby="share-h">', '    <h2 id="share-h">Send it to someone</h2>',
     '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
     '    <p class="note" id="copy-note" role="status"></p>',
     '    <ul class="links share-to">',

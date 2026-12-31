@@ -828,3 +828,26 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 @media (min-width:60rem){.talk .vn{width:auto;margin:0 0 0 -3rem}}
 /* On the other side, the frame picks up the fracture. */
 .fractured .talk .figure{box-shadow:0 0 28px color-mix(in srgb,var(--fracture) 42%,transparent)}
+
+/* ---------- A photograph of his behind every section ---------- */
+/* Maki, Thursday, December 31st, 2026: every section gets a different photograph he took, the way the journal has one. No photograph appears twice on the page. */
+#counts.scene{--shot:url("../img/photos/cloud-quilt.webp");--tint:var(--sapphire)}
+#talk.scene{--shot:url("../img/photos/cotton-fire.webp");--tint:var(--orchid)}
+#find.scene{--shot:url("../img/photos/boardwalk.webp");--tint:var(--lagoon)}
+#hunt.scene{--shot:url("../img/photos/closed-gate.webp");--tint:var(--topaz)}
+#map.scene{--shot:url("../img/photos/country-road.webp");--tint:var(--sapphire)}
+#co-op.scene{--shot:url("../img/photos/blue-gold.webp");--tint:var(--garnet)}
+#inventory.scene{--shot:url("../img/photos/burning-field.webp");--tint:var(--ruby)}
+#signal.scene{--shot:url("../img/photos/moon-alone.webp");--tint:var(--sapphire)}
+#share.scene{--shot:url("../img/photos/bird-line.webp");--tint:var(--lagoon)}
+#every-song.scene{--shot:url("../img/photos/cloud-scales.webp");--tint:var(--amethyst)}
+/* ---------- The play button answers ---------- */
+.hud-hint{margin:0;max-width:none;font:400 .8rem/1.2 var(--body);color:var(--signal)}
+.hud.loading .hud-play{box-shadow:0 0 0 2px var(--wine),0 0 0 4px var(--signal)}
+:root.playing .hud-play{box-shadow:0 0 0 2px var(--wine),0 0 0 3px var(--gold-hi),0 0 18px 2px var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  .hud.loading .hud-play{animation:tuning 1s ease-in-out infinite}
+  :root.playing .hud:not(.loading) .hud-play{animation:beat 1.6s ease-in-out infinite}
+}
+@keyframes tuning{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes beat{0%,100%{scale:1}50%{scale:1.06}}
