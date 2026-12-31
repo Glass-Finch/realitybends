@@ -73,7 +73,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 
 - **The security header stays strict.** `script-src 'self'` and `style-src 'self'`, no `unsafe-inline`. No inline `<script>` (the structured data block is the one exception), no `style=""` attributes, no injected `<style>`. Setting a custom property from script with `el.style.setProperty` is fine. You can still use any library you like: download it into the repository and load it from there.
 - **No trackers, no analytics, no remote fonts.** Nothing loads from another host on page load except Spotify covers. Audio and video load only after a tap.
-- **No accounts, no sign-in, no visitor data.** Nobody wants another account. Nothing on this site sits behind a login, and the site stores nothing about a visitor on a server except an email address they chose to give the list. Player numbers, progress, doors opened and anything like them live in the visitor's own browser and nowhere else. Do not add sign-in, passwords, profiles or new database tables. Maki ruled this on Saturday, December 26th, 2026; the database is hers.
+- **No accounts, no sign-in, no visitor data.** Nobody wants another account. Nothing on this site sits behind a login, and the site stores nothing about a visitor on a server except an email address they chose to give the list. Player numbers, progress, doors opened and anything like them live in the visitor's own browser and nowhere else. Do not add sign-in, passwords, profiles or new database tables. Maki ruled this on Saturday, December 26th, 2026; the database is hers. She has allowed one thing since, on Thursday, December 31st, 2026: `realitybends_signal`, a table with one row and one number, the visit count, which holds nothing about who visited. Anything further is hers to allow, one table at a time.
 - **No secret keys in the repository.** The sign-up form only inserts, with the public key already in `js/site.js`.
 - **Accessible, always.** Every image has real alt text and a width and height. Every control works by keyboard with a visible focus ring and has a name a screen reader can say. Text that animates is also available all at once. Motion respects `prefers-reduced-motion`. Gilded or gradient text has a `forced-colors` fallback. Sound never starts before a tap.
 - **Works everywhere.** Phone first: 48px tap targets, 16px minimum text, no sideways scroll, safe-area insets respected, the Glitch label visible. New CSS features go behind `@supports` so older browsers get a plain version that still works. Hover effects never hide something a touch screen needs.
@@ -99,6 +99,26 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 - Do not describe the music or art as AI-made in public copy unless Kairo asks.
 - Kairo's former name, birth details, home town, health and relationships stay out of the site and out of this repository unless he supplies them for the site.
 - Joint songs are credited to Reality Bends & Maki, exactly. Kairo's ruling, Saturday, December 26th, 2026.
+
+## What went wrong on Maki's site, so it does not happen here
+
+Maki keeps a list of everything her Claude got wrong on maki-lisk.vercel.app. It passed six hundred entries in two weeks. These are the ones that kept coming back. Each is a rule here.
+
+- **A number lives in one place.** Every time a count was typed into two pages, the pages disagreed within a day. Put it in one data file and draw it everywhere else.
+- **One of each.** Two charts of the same thing, two lists for two counters, two sections for one idea: all of it had to be folded back together. Fold first. See the `stats-sync` skill.
+- **Recount after every merge.** A stale number left standing is a wrong number with a date missing. Say when it was read, or read it again.
+- **Do the whole job.** No half fix, no "later", no placeholder handed back as done. If it changes on one page, it changes on every page that says it, in the same pull request, with a check that fails if they ever disagree again.
+- **Look before you write.** Read the repository before describing it. An issue that says a thing is missing when it is sitting in `docs/` is a wrong issue.
+- **Never say a thing is done until you have watched it work.** Not "should be", not "is now". If you could not check it, say that, in those words.
+- **Fix the page, never the test.** A test that fails is telling the truth until proven otherwise.
+- **When you quote somebody, the test compares the quote with the source.** Ending their sentence early with a full stop is changing their words.
+- **Do not decide what is not yours to decide.** Ask one question, once, then build. Do not ask again, and do not ask what the files already answer.
+- **Do not trim, soften or hedge the owner's words.** Fix a typo and keep the rest.
+- **Do not overwrite.** Updates go into the document that exists. A second copy is a second thing to keep true.
+- **Do not fake anything.** No invented number, no made-up name, no stand-in presented as real.
+- **Log it.** Every bug gets an issue before it gets a fix, so the fix can be found again.
+- **Explanations go at the bottom.** A paragraph of method in the middle of a page is a footnote that got lost.
+- **Be careful with the undo.** One careless `git checkout` of a file throws away every edit in it, not only the last one.
 
 ## Testing
 

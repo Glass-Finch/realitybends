@@ -9,6 +9,7 @@ Everything this site depends on outside the repository, who holds it today, and 
 | **GitHub repository** `Glass-Finch/realitybends` | The site's files, issues, checks and history | Glass Finch. Kairo has access |
 | **Vercel project** `realitybends` | Publishes the site. Watches this repository and deploys every merge to `main` | Maki's Vercel team |
 | **Supabase table** `realitybends_email_list` | Stores email sign-ups from the Join the party form | Maki's Supabase project |
+| **Supabase table** `realitybends_signal` | One row with one number: the visit count. Nothing about who visited. The page can only call `realitybends_visit`, which adds one and answers with the total. Set up Thursday, December 31st, 2026; the page starts calling it when pull request #215 merges | Maki's Supabase project |
 | **Spotify** | Serves the covers and 30-second previews. No account or key is involved; they are public addresses in `data/catalog.json` | Spotify |
 
 ## Keys
@@ -22,7 +23,7 @@ There is exactly one key, and it is not a secret.
 
 ## The schema
 
-The whole database is one table. Its exact definition is in [`supabase/schema.sql`](../supabase/schema.sql): the columns (`email`, optional `name`, `source`, `created_at`), a format check on the email, one sign-up per address, row level security on, and a single rule that lets the public insert and nothing else.
+The whole database is two tables: the sign-up list and the one-number visit count. The sign-up list first. Its exact definition is in [`supabase/schema.sql`](../supabase/schema.sql): the columns (`email`, optional `name`, `source`, `created_at`), a format check on the email, one sign-up per address, row level security on, and a single rule that lets the public insert and nothing else.
 
 The weekly health check asks for the list with the public key and raises an issue if anything comes back.
 

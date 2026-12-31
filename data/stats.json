@@ -3,6 +3,8 @@
   "since": "2026-12-26",
   "read": "2026-12-31T09:10:00Z",
   "total": 51674,
+  "signal": { "visits": 0 },
+  "signups": { "total": 0, "days": [] },
   "pages": 15048,
   "days": [
     { "day": "2026-12-26", "requests": 2809 },
