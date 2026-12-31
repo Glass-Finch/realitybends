@@ -2,7 +2,8 @@
 import { $, el, key } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
-import { listen, fill } from './plays.js';
+import { listen, fill, counts } from './plays.js';
+import { wireShare } from './share.js';
 
 const root = document.documentElement;
 const setEra = (color) => root.style.setProperty('--era', color);
@@ -427,6 +428,18 @@ ticket.addEventListener('click', () => {
 /* ---------- The signal ---------- */
 arrive();
 listen(audio);
+wireShare();
+
+/* ---------- The numbers at the top ---------- */
+// Visits and plays are read live. The host's log comes from the last daily reading. Nothing shows until both have answered.
+Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([live, log]) => {
+  if (!live) return;
+  const n = (x) => x.toLocaleString('en-US'), played = live.plays.reduce((sum, p) => sum + p.plays, 0);
+  $('c-visits').textContent = n(live.visits);
+  $('c-plays').textContent = n(played);
+  $('c-reach').textContent = n((log ? log.total : 0) + live.visits + played);
+  $('counts').hidden = false;
+});
 
 /* ---------- The screen in the Transmission Room ---------- */
 // Every video plays here, in the page, after a tap. Nothing loads from YouTube before that.

@@ -470,6 +470,12 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .lyrics p{font:400 clamp(1.1rem,1.05rem + .3vw,1.25rem)/1.6 var(--voice);max-width:none;margin:0 0 1.1rem}
 .lyrics p:last-child{margin-bottom:0}
 .video{position:relative;max-width:56rem;aspect-ratio:16/9;display:grid;place-items:center;background:var(--deep);box-shadow:var(--frame)}
+.big-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0 0;padding:0;list-style:none}
+.big-counts a{display:flex;flex-direction:column;justify-content:space-between;gap:.3rem;height:100%;min-height:48px;padding:.7rem .6rem;background:var(--deep);box-shadow:var(--frame);text-decoration:none}
+.big-counts span{font:700 .72rem/1.25 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.big-counts b{font:400 clamp(1.5rem,7.5vw,3.6rem)/1 var(--pixel);color:var(--signal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (forced-colors:active){.big-counts b{color:CanvasText}}
+.share-to{margin-top:1rem}
 #tv{margin:1.5rem 0 .5rem}
 #videos a[aria-current]{color:var(--signal)}
 .t-plays{font-size:var(--s-1);color:var(--muted);margin-left:.6rem;white-space:nowrap}
