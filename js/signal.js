@@ -42,7 +42,7 @@ function isNew() {
 export const parts = (log, live, plays = 0) => {
   const seen = visits(log, live), total = (log && log.total) || 0, pages = Math.min((log && log.pages) || 0, total);
   return [['Visits', seen], ['Everything else my host served', total - pages],
-    ...((log && log.plays_elsewhere) || []).map((r) => ['Plays on ' + r.service, r.plays]), ['Plays on this site', plays]].filter(([, n]) => n > 0);
+    ...((log && log.plays_elsewhere) || []).map((r) => ['Plays on ' + r.service, r.plays]), ['Plays on this site', plays]].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
 };
 export const far = (log, live, plays = 0) => parts(log, live, plays).reduce((n, [, x]) => n + x, 0);
 const NS = 'http://www.w3.org/2000/svg';

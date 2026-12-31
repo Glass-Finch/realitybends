@@ -38,7 +38,7 @@ function tiles(s, live) {
   const counted = live ? live.visits : (s.signal && s.signal.visits) || 0;
   const joined = live ? live.signups : (s.signups && s.signups.total) || 0;
   const outside = (s.roads.find((r) => r.road === 'outside') || { requests: 0 }).requests;
-  $('st-fold').textContent = count.format(s.total) + ' from my host’s log, plus ' + count.format(counted) + ' counted by the signal on the page, plus ' + count.format(played(s, live)) + ' songs played, here and everywhere else.';
+  $('st-fold').textContent = count.format(s.total) + ' from my host’s log, plus ' + count.format(Math.max(0, counted - ((s.signal && s.signal.visits) || 0))) + ' counted by the signal on the page since that log was read, plus ' + count.format(played(s, live)) + ' songs played, here and everywhere else.';
   $('st-totals').replaceChildren(pair('Everything counted', reach(s, live)), pair('Visits', visits(s, live)), pair('Songs played', played(s, live)), pair('Joined the party', joined), pair('Of the requests, pages', s.pages),
     pair('Countries', s.countries.length), pair('From another website', outside));
 }

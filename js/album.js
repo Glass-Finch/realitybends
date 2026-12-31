@@ -27,11 +27,13 @@ function show() {
 
 function play(i) {
   if (i !== at || audio.ended) { at = i; audio.src = songs[i].dataset.src; }
+  // A song that failed gets a fresh try when it is tapped again.
+  else if (audio.error) audio.load();
   const title = titleOf(songs[i]);
   now.textContent = (i + 1) + ' of ' + songs.length + ': ' + title;
   note.textContent = '';
   // What the lock screen of a phone shows.
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title, artist: 'Reality Bends', album: audio.dataset.album, artwork: [{ src: audio.dataset.cover, sizes: '640x640' }] });
+  if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title, artist: 'Reality Bends', album: audio.dataset.album, artwork: [{ src: audio.dataset.cover, sizes: '640x640' }] });
   audio.play().catch(() => { /* the player shows it is paused, and one tap starts it */ });
 }
 

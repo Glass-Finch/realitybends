@@ -79,7 +79,7 @@ export function setup({ data, still, music, isPlaying, world, focusPlayer }) {
     setEraColor(w.era);
     const pic = el('img', 'gate-cover'); pic.src = w.cover; pic.alt = 'Cover art for ' + w.title; pic.width = 300; pic.height = 300;
     show(w.title, el('p', 'hud-label', 'Your door'), pic, ...(w.tagline ? [el('p', 'vn-text', w.tagline)] : []),
-      choices([['Open the door', () => { location.href = '/album/' + w.id; }], all]));
+      choices([['Open the door', () => { leave(); location.href = '/album/' + w.id; }], all]));
   };
   const ask = (name) => {
     const q = data.questions[name];
