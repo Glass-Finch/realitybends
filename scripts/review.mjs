@@ -4,7 +4,9 @@
 import { execSync } from 'node:child_process';
 
 const sh = (cmd) => execSync(cmd, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-const { PR_NUMBER, PR_BODY = '', PR_AUTHOR = '', BASE_SHA, HEAD_SHA, GITHUB_REPOSITORY } = process.env;
+const { PR_NUMBER, PR_BODY = '', PR_TITLE = '', PR_AUTHOR = '', BASE_SHA, HEAD_SHA, GITHUB_REPOSITORY } = process.env;
+// Maki's rule for this repository: a title with no curse word in it is a failed title.
+export const FILTHY = /fuck|shit|damn|\bass(hole|hat|es)?\b|bitch|bastard|\bhell\b|crap|piss|dick|bollocks|bugger|twat|wank/i;
 const isBot = /\[bot\]$/.test(PR_AUTHOR);
 
 const files = sh(`git diff --name-only ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter(Boolean);
@@ -19,6 +21,7 @@ const blockers = [];
 const notes = [];
 
 if (!isBot && !/\b(closes|fixes|resolves)\s+#\d+/i.test(PR_BODY)) blockers.push('The description has no "Closes #N" line. Every change is tied to an issue.');
+if (!isBot && !FILTHY.test(PR_TITLE)) blockers.push('The title is clean. Titles and commit messages here are filthy, funny and true: say what changed, then curse about it. See Shipping in `CLAUDE.md`.');
 // The issue a pull request closes has to be a real one, and not another pull request.
 const closes = [...PR_BODY.matchAll(/\b(?:closes|fixes|resolves)\s+#(\d+)/gi)].map((m) => m[1]);
 for (const n of isBot ? [] : closes) {

@@ -1,4 +1,4 @@
-<!-- One change per pull request. The checks will fail if there is no "Closes #N" line. -->
+<!-- One change per pull request. The checks will fail if there is no "Closes #N" line, or if the title is clean. Curse in the title. -->
 
 Closes #
 
