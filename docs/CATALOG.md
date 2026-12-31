@@ -13,6 +13,7 @@ What is on the site, where it came from, and how to add to it. The site renders 
 - **Ten singles are on Apple Music and not on Spotify.** Kairo asked for them on Monday, December 28th, 2026. Each song file was compared with Apple's clip by sound and length.
 - **Thirteen more singles** from January to August 2026 went in the same way on Wednesday, December 30th, 2026, on Kairo's yes. Free Me is on Spotify too; the other twelve are only on Apple Music. Unknown (Alternative Version) is its own release and not the Fractured twin of Unknown.
 - **The albums run in story order**, not release order: Luminous Paradox, Unknown, Resonance Saga, Fractured Destinies, Parallax (with Parallax : Fractured beside it), The Fractured Carnival. The order comes from the `worlds` list. The first one is open when the page loads. For a new album, ask Kairo where it falls. Kairo's ruling, Monday, December 28th, 2026.
+- **The whispered name in Static Gods stays.** It is in the recording on purpose, so the lyric sheet, the song page and the search data keep it as sung. Kairo's ruling, relayed by Maki, Thursday, December 31st, 2026 (issue #248).
 - **Joint songs** are credited to Reality Bends & Maki, written exactly that way (Kairo's ruling, Saturday, December 26th, 2026), and carry their full bracketed titles.
 
 ## Worlds
