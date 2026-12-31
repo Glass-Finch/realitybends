@@ -303,8 +303,8 @@ As a visitor, I want the visits, the plays and the total reach at the top of the
 
 ### 43. Share any page anywhere
 As a fan, I want to send any page to any app I use, so I can pass a song on without hunting for a button.
-- Served by: "Send it to someone" at the foot of every page.
-- Done when: every page has the copy button, the phone's share button where the phone has one, and a link for X, Facebook, Threads, Bluesky, Reddit, LinkedIn, Pinterest, Tumblr, WhatsApp, Telegram, email and text message; nothing loads from any of them before a tap.
+- Served by: the one share button, at the end of the Find me row on the home page and under "Send it to someone" on a song or album page.
+- Done when: every page has one share button; on a phone it opens the phone's share sheet; elsewhere, and with scripts off, it opens a menu with Copy link and a named link for X, Facebook, Threads, Bluesky, Reddit, LinkedIn, Pinterest, Tumblr, WhatsApp, Telegram, email and text message; nothing loads from any of them before a tap.
 - Status: Built Thursday, December 31st, 2026. Not yet tapped on a real phone.
 
 ### 44. Walk into one album and stay there
