@@ -24,6 +24,19 @@ Most musician websites are a press kit wearing a trench coat: a giant photo, a p
 
 It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. The repo is wired to Vercel, so every merge to `main` goes out by itself and gets read back, as [CLAUDE.md](CLAUDE.md) says. There is nothing to build. It is plain pages, one stylesheet, a handful of small scripts, a catalog, and folders of pictures.
 
+
+## What it looks like
+
+Phone width, taken Thursday, December 31st, 2026 from a local copy of the page. The player bar is cropped off because the machine that took these cannot reach the cover art.
+
+| The straight side: the wolf | | |
+|---|---|---|
+| ![The top of the page: purple curtains, the name Reality Bends in gold and the start buttons.](docs/screens/top.webp) | ![The signal dial: eight soft rings, one for each source, with the total in the middle and the subtotals under it.](docs/screens/dial.webp) | ![The Journal: Player One's dialogue box and his own handwriting.](docs/screens/journal.webp) |
+
+| The fractured side: the dragon | | |
+|---|---|---|
+| ![The Journal on the fractured side: the box is signed with question marks and the shadow speaks.](docs/screens/journal-shadow.webp) | ![The shadow's creed, headed No Final Authority.](docs/screens/creed-shadow.webp) | ![Merchandise on the fractured side, in a dark vignette with blood on two corners.](docs/screens/merch-shadow.webp) |
+
 ## Who this is for
 
 - **Somebody who just scrolled past a TikTok** and has ten seconds and a phone. They get sound in one tap.
