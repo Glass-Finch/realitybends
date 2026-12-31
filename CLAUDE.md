@@ -88,7 +88,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 - **Accessible, always.** Every image has real alt text and a width and height. Every control works by keyboard with a visible focus ring and has a name a screen reader can say. Text that animates is also available all at once. Motion respects `prefers-reduced-motion`. Gilded or gradient text has a `forced-colors` fallback. Sound never starts before a tap.
 - **Works everywhere.** Phone first: 48px tap targets, 16px minimum text, no sideways scroll, safe-area insets respected, the Glitch label visible. New CSS features go behind `@supports` so older browsers get a plain version that still works. Hover effects never hide something a touch screen needs.
 
-- **Icons, not words.** Controls are icons that explain themselves. No written explanation inside the player or any control, no help paragraphs, no captions that narrate what a button will do. If a control needs a sentence, the icon is wrong. Every icon still has a spoken name for screen readers and a 48 pixel target. Maki's order, Thursday, December 31st, 2026.
+- **Icons, not words.** Controls are icons that explain themselves. No written explanation inside the player or any control, no help paragraphs, no captions that narrate what a button will do. If a control needs a sentence, the icon is wrong. The one word that stays is Glitch: Kairo wants his own switch, with its name on it and the square that turns to a diamond. Every icon still has a spoken name for screen readers and a 48 pixel target. Maki's order, Thursday, December 31st, 2026.
 
 **Defaults. Change them when the work calls for it, and write down what you changed.**
 

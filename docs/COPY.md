@@ -75,7 +75,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Player One
 - The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
 - Taglines Kairo approved December 28th, 2026: The Fractured Carnival, "Every ride remembers your name." Resonance Saga, "Follow the heartbeat under the static." Fractured Destinies, "Every choice leaves another me behind."
-- Album pages: buttons "Go inside" (home page), "Play the album" / "Pause"; headings "About this album", "The songs"; "Up first:" before the first tap; "That was the whole album." at the end.
+- Album pages: buttons "Play the album" / "Pause", "Spotify", "Apple Music", "Shop this world"; headings "About this album", "The songs"; "Up first:" before the first tap; "That was the whole album." at the end.
 - Luminous Paradox, album bio (approved by Kairo, December 31st, 2026): This is the first album I ever put out. I made my first song on January 12, 2026. Nineteen days later these ten were in the world, and Reality Bends was barely a name yet. / The very first songs were me talking straight: Free Me, My Way, Be Someone, Change. Then the plain talk ran out and the dreams took over. Clocks melt in here. Compasses spin. / I came to music from construction, painting and roofing. I wanted to build something nobody could put a ladder against. / Hologram Heart is the one to start with. Two souls find each other through a simulated reality. I think we may be living in one layer of something like that, so I never wrote it as science fiction. I wrote it as a love song.
 - Unknown, album bio (approved by Kairo, December 31st, 2026): Long before I made songs, I was posting about dreams, the soul and what is real. Unknown is where those thoughts got loud. / I do not have the answers, and I do not trust anybody who says they do. What I have is sixteen songs about waking up, pushing back, and finding out you had a choice the whole time. / Red Pill asks who picks what shows up on your screen. That question includes me the second I show up there. Keep Moving is for the nights when getting through the day is the whole win. / Two of them, Unknown and Fractured Timeline, come with a dark mirror. That is what Fractured means in my world: the same song, told by whoever is behind the glass.
 - Resonance Saga, album bio (approved by Kairo, December 31st, 2026): To me, resonance is recognizing somebody when there is no way you should be able to. A stranger, another timeline, another version of you. Something in the chest just knows. / There are three songs here, and each one exists in two realities. A seventh, The Fracture That Feels Like Home 0, closes the circle. / What if we are not discovering each other at all? What if we are remembering? I have carried that question for years, and this is the closest I have come to saying it out loud. / I draw resonance as two unfinished circles with a light between them. If you have ever felt at home in something broken, that light is for you.
@@ -236,7 +236,7 @@ The words and captions on `/photography`, `/wildlife`, `/fishing`, `/work`, `/of
 - Admit One: Eternity Pin
 - The Fractured Carnival
 - See it in the store (on each)
-- Shop this world / Get the CD (on each world)
+- Shop this world (on each album page)
 - Open the store
 - Get the CDs
 - On a song page: Wear your reality, the thing's name, the song or album it belongs to (or The whole album, for a CD), See it in the store
@@ -313,7 +313,7 @@ The official links, near the foot of the page:
 - ▶
 - Idle / Ready
 - Parallax (the first song, already in the bar before any tap)
-- The bar prints no words but the song and who made it. Its icons are named for screen readers only: Lyrics / Hear it on Spotify or Apple Music / When the song ends: play through, repeat this song, play once and stop / Shuffle / Glitch
+- The bar prints no words but the song, who made it and Glitch. Its icons are named for screen readers only: Lyrics / Hear it on Spotify or Apple Music / When the song ends: play through, repeat this song, play once and stop / Shuffle / Glitch
 - Tuning in / Playing / Playing. No sound? Check that your phone is not on silent.
 - Read the manifesto (under Player One's choices)
 - Reality Bends (or the joint credit)
@@ -343,7 +343,6 @@ The official links, near the foot of the page:
 - That did not start. Tap play to try again, or hear it on Spotify.
 - The songs did not load. Refresh the page, or hear them on Spotify.
 - Finding the first song
-- Play the album (the button on an album; it says Play preview if we have no full songs for it)
 - That email does not look right. Check it and send again.
 - Sending.
 - Signal received. You are in the party.

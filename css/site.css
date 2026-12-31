@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1;margin:0 0 .4e
 h2{font-size:var(--s2);background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
 .fractured h2{letter-spacing:.02em}
 /* The pixel face has one weight. Asking for bold makes the browser smear it. */
-.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.quest .n,.stats dd,.ticket,.xp-lv b,.hunt summary,.toast b,.badges b){font-weight:400}
+.fractured :is(h1,h2,h3,.hud-label,.top nav a,.btn,.vn-name,.world b,.plate span,.tile span,.slot b,.links a,.hud-title strong,.hud-side,.name,.song-nav a,.made,.stats dd,.ticket,.xp-lv b,.hunt summary,.toast b,.badges b){font-weight:400}
 .fractured .top nav a{font-size:1.2rem;letter-spacing:.04em}
 p{margin:0 0 1em;max-width:62ch}
 .wrap{max-width:74rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -197,13 +197,13 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 /* Worlds: covers hung like posters */
 .world-grid{display:grid;gap:var(--gap);grid-template-columns:repeat(2,1fr);margin:1.5rem 0}
 @media (min-width:48rem){.world-grid{grid-template-columns:repeat(4,1fr)}}
-.world{--c:var(--accent);position:relative;display:block;width:100%;padding:8px 8px 0;border:0;background:linear-gradient(180deg,var(--raise),var(--surface));color:var(--ink);cursor:pointer;text-align:left;font:inherit;outline-offset:4px;box-shadow:inset 0 0 0 2px var(--gold-lo),0 14px 30px -18px #000;transition:transform .2s}
+.world{--c:var(--accent);text-decoration:none;position:relative;display:block;width:100%;padding:8px 8px 0;border:0;background:linear-gradient(180deg,var(--raise),var(--surface));color:var(--ink);cursor:pointer;text-align:left;font:inherit;outline-offset:4px;box-shadow:inset 0 0 0 2px var(--gold-lo),0 14px 30px -18px #000;transition:transform .2s}
 .world:nth-child(odd){transform:rotate(-1.2deg)}
 .world:nth-child(even){transform:rotate(1deg)}
-.world:hover,.world[aria-pressed=true]{transform:rotate(0) translateY(-5px)}
+.world:hover{transform:rotate(0) translateY(-5px)}
 .world img,.tile img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:linear-gradient(135deg,var(--c),var(--deep))}
 .world::after{content:"";position:absolute;inset:0;border:2px solid transparent;pointer-events:none;transition:box-shadow .2s,border-color .2s}
-.world[aria-pressed=true]::after{border-color:var(--c);box-shadow:0 0 44px -6px var(--c)}
+.world:is(:hover,:focus-visible)::after{border-color:var(--c);box-shadow:0 0 44px -6px var(--c)}
 /* A light sweep across the cover on hover, like tilting a foil card. */
 .world::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,color-mix(in srgb,var(--c) 55%,transparent) 48%,rgba(255,255,255,.35) 50%,transparent 62%);background-size:260% 100%;background-position:120% 0;mix-blend-mode:screen;transition:background-position .7s}
 .world:hover::before,.world:focus-visible::before{background-position:-40% 0}
@@ -211,19 +211,12 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 .world b{display:block;font:700 1rem/1.1 var(--label);letter-spacing:.03em}
 .fractured .world b{font-size:1.4rem}
 .world i{display:block;font-style:normal;font-size:.8rem;color:var(--c);margin-top:.3rem}
-.quest{--c:var(--accent);margin-top:.5rem}
-.quest-head{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:flex-end;justify-content:space-between;margin-bottom:1.2rem}
-.quest h3{font-size:var(--s2);margin:0;color:var(--c);text-shadow:0 2px 0 rgba(0,0,0,.6)}
-.quest .tag{font:italic 400 1.2rem/1.3 var(--voice);color:var(--ink);margin:.5rem 0 0}
-.quest-actions{display:flex;flex-wrap:wrap;gap:.7rem}
-.quest ol{margin:0;padding:0;list-style:none;columns:19rem;column-gap:2.5rem}
-.rows li,.quest li{display:flex;flex-wrap:wrap;gap:0 .75rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
-.rows li::before,.quest li::before{content:"\25C6";color:var(--c);font-size:.6rem}
-.rows .n,.quest .n{font:600 .9rem/1 var(--label);color:var(--muted);min-width:1.6em;font-variant-numeric:tabular-nums}
-.quest .twin{margin-left:auto;font-size:.75rem;color:var(--magenta);padding-left:.75rem;min-width:0;overflow-wrap:anywhere}
-:is(.quest,.rows) .t-play,.joint .link-play{font:inherit;font-weight:inherit;background:none;border:0;padding:.2rem 0;min-height:48px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.2em}
-:is(.quest,.rows) .t-play{color:var(--ink)}
-:is(.quest,.rows) .t-play:hover{color:var(--c)}
+.rows li{display:flex;flex-wrap:wrap;gap:0 .75rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.rows li::before{content:"\25C6";color:var(--c);font-size:.6rem}
+.rows .n{font:600 .9rem/1 var(--label);color:var(--muted);min-width:1.6em;font-variant-numeric:tabular-nums}
+.rows .t-play,.joint .link-play{font:inherit;font-weight:inherit;background:none;border:0;padding:.2rem 0;min-height:48px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.2em}
+.rows .t-play{color:var(--ink)}
+.rows .t-play:hover{color:var(--c)}
 .joint .link-play{color:var(--lime)}
 
 /* Find a song */
@@ -677,7 +670,6 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 /* The counts: a plaque, then three rounded status windows with the numbers in the middle. */
 .big-counts a{align-items:center;text-align:center}
 .big-counts b{font:700 clamp(1.5rem,7vw,3rem)/1 var(--label);text-shadow:0 0 14px color-mix(in srgb,var(--signal) 55%,transparent)}
-.glitch-switch{border-radius:999px;border-color:color-mix(in srgb,var(--amethyst) 70%,#fff);box-shadow:0 0 16px -6px var(--amethyst)}
 .fractured .glitch-switch{border-color:var(--signal);box-shadow:0 0 16px -6px var(--signal)}
 /* Kairo's own hand: the Manifesto and the Journal are him talking, so they are written, not typeset. */
 :is(#manifesto,#journal) :is(p,li):not(.hud-label,.vn-name,.vn-text,.note){font-family:var(--hand);font-size:1.45rem;line-height:1.48}
@@ -725,12 +717,6 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .vn-choices :is(a,button)::after{content:"\203A";position:absolute;right:.9rem;top:50%;translate:-6px -54%;font:400 1.5rem/1 var(--label);font-style:normal;color:var(--gold-hi);opacity:0;transition:opacity .2s,translate .2s}
 .vn-choices :is(a,button):is(:hover,:focus-visible){padding-left:1rem;translate:0 -2px;border-color:var(--gold-hi);background-position:-80% 0,0 0;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--void) 70%,transparent),inset 0 0 0 4px var(--gold-lo),0 6px 22px -8px var(--gold)}
 .vn-choices :is(a,button):is(:hover,:focus-visible)::after{opacity:1;translate:0 -54%}
-/* The Glitch switch: three bars instead of a grey block. */
-.glitch-switch{gap:.45rem;padding:0 .85rem;border:1px solid var(--amethyst);border-radius:999px;background:color-mix(in srgb,var(--amethyst) 28%,var(--void));color:var(--ink);font:700 .78rem/1 var(--label);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 14px -4px var(--amethyst)}
-.glitch-switch .knob{width:14px;height:14px;background:currentColor;clip-path:polygon(0 45%,22% 45%,22% 100%,0 100%,0 45%,39% 100%,39% 0,61% 0,61% 100%,39% 100%,78% 100%,78% 30%,100% 30%,100% 100%,78% 100%);transform:none}
-.glitch-switch[aria-checked=true]{background:var(--signal);color:var(--void);border-color:var(--signal)}
-.glitch-switch[aria-checked=true] .knob{background:currentColor;transform:none}
-.glitch-switch:disabled{opacity:.55;border-color:color-mix(in srgb,var(--amethyst) 60%,transparent);box-shadow:none}
 
 /* ---------- Gemini pass three: the portrait, the plaque and the dock ---------- */
 /* The stage is one centred column at every width now; the painting hangs in the next act, in a double gold frame with a star in each corner. */
@@ -851,7 +837,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* ---------- Straight frames ---------- */
 /* Maki, Thursday, December 31st, 2026: nothing is tilted just to look edgy. Photographs, world cards and covers hang level. A card still lifts under a pointer. */
 .shots li:nth-child(odd),.shots li:nth-child(even),.world:nth-child(odd),.world:nth-child(even),.song-cover{transform:none}
-.world:hover,.world[aria-pressed=true]{transform:translateY(-5px)}
+.world:hover{transform:translateY(-5px)}
 .fractured .song-cover{transform:scaleX(-1)}
 
 /* One heading everywhere: a small gold label, then the gilded title under it. No section dresses its own. */
@@ -893,9 +879,6 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .hud-chip:hover,.hud-chip[aria-pressed="true"],.hud-chip[data-mode="one"],.hud-chip[data-mode="once"]{color:var(--gold)}
 #hud-repeat g{display:none}
 #hud-repeat[data-mode="through"] .m-through,#hud-repeat[data-mode="one"] .m-one,#hud-repeat[data-mode="once"] .m-once{display:inline}
-.hud .glitch-switch,.hud .glitch-switch[aria-checked=true]{min-width:40px;padding:0;justify-content:center;gap:0;border:0;background:none;box-shadow:none;color:var(--orchid)}
-.hud .glitch-switch[aria-checked=true]{color:var(--signal)}
-.hud .glitch-switch .knob{width:20px;height:20px}
 :root.has-twin{--hud-h:88px}
 
 /* Every photograph in a gallery is a door to its full size. */
@@ -919,11 +902,6 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .signal-key b{font:400 1.2rem/1 var(--pixel);color:var(--c)}
 @media (prefers-reduced-motion:no-preference){.ring.arc{animation:ringin 1.4s ease-out both}@keyframes ringin{from{stroke-dashoffset:60;opacity:0}to{stroke-dashoffset:0;opacity:1}}}
 
-/* The Glitch floats on its own: a seed of life over the corner of the page, turning slowly. Tap it and the whole place goes to the carnival. */
-.glitch-switch.glitch-float,.glitch-switch.glitch-float[aria-checked=true]{position:fixed;z-index:41;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--hud-h) + env(safe-area-inset-bottom,0px) + 14px);width:58px;height:58px;min-height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:radial-gradient(circle,rgba(8,4,16,.72) 40%,rgba(8,4,16,0) 72%);box-shadow:none;color:var(--orchid);cursor:pointer}
-.glitch-float svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.1;filter:drop-shadow(0 0 5px currentColor)}
-.glitch-switch.glitch-float[aria-checked=true],.glitch-switch.glitch-float[aria-expanded=true]{color:var(--signal)}
-@media (prefers-reduced-motion:no-preference){.glitch-float svg{animation:seed 24s linear infinite}:root.fractured .glitch-float svg{animation-duration:5s;animation-direction:reverse}@keyframes seed{to{transform:rotate(360deg)}}}
 .hud-acts{gap:.9rem}
 .hud-mid{flex-wrap:wrap}.hud-mid .hud-title{flex:0 1 auto;min-width:0;max-width:62%}.hud-mid .hud-meta{flex:1 1 0;min-width:0}
 
@@ -955,5 +933,13 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .hud-chip{min-width:48px}
 .hud-acts{gap:.35rem;margin-block:-.2rem -.45rem}
 :root,:root.has-twin{--hud-h:92px}
-/* The foot clears the level meter on the left and the floating Glitch on the right. */
+/* The foot clears the level meter on the left. */
 .foot{padding-bottom:calc(3rem + 72px)}
+
+/* The Glitch switch is Kairo's own: a blue box with a square in it that turns to a diamond on the other side. It keeps its name and a column to itself in the player. */
+.hud{grid-template-columns:52px minmax(0,1fr) auto}
+.hud .glitch-switch{grid-column:3;grid-row:1 / 3}
+.hud .versions,.hud .hud-hint:not(.sr){grid-column:1 / -1}
+@media (max-width:30rem){.hud-acts{gap:0}}
+/* The narrowest phones: four icons, the song and Glitch share the row, so the icons give up a little width and keep their height. */
+@media (max-width:25rem){.hud-chip{min-width:40px}}

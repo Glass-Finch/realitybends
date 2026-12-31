@@ -109,7 +109,7 @@ Taken from Gemini's animated mockup. All of it is CSS in the last block of `css/
 | Counting numbers | The signal so far | Each tile counts up once to the number already written (`js/site.js`) |
 | Lift and glow | Stage buttons, quest slips | Two pixels up, gold glow, and on quest slips an arrow slides in with a sheen |
 | Act break | Between sections | A gold hairline with one star. The harlequin band is gone |
-| Glitch switch | Player dock | Amethyst pill, three bars, no grey block |
+| Glitch switch | Player dock | A blue box with the word Glitch and a square that turns to a diamond on the other side. Kairo's own |
 
 ## The portrait, the plaque and the dock (Thursday, December 31st, 2026)
 
@@ -118,7 +118,7 @@ From Gemini's second mockup. The rules are the last block of `css/site.css`.
 - **The stage is one centred column at every width.** The painting no longer hangs inside it.
 - **The portrait** hangs in the next act in a double gold frame with `img/ui/star.svg` in each corner and a fade to the void at its foot.
 - **The plaque** laps 34 pixels over the foot of the painting, with a centred gold nameplate reading Player One · Kairo Sol. No second face and no row of bulbs. One painting, one frame.
-- **The dock** waits on "A-side standby". The scrubber is a gold waveform cut with `img/ui/wave.svg`, the play button is a 48 pixel gold orb, the Glitch switch is an amethyst pill with three bars.
+- **The dock** waits on "A-side standby". The scrubber is a gold waveform cut with `img/ui/wave.svg`, the play button is a 48 pixel gold orb.
 - The Easter egg that lived on the small face now lives on the painting.
 
 ## Two skies over the stage (Thursday, December 31st, 2026)
@@ -167,7 +167,7 @@ Every section opens the same way: a small gold label (`.hud-label`), then the gi
 
 ## The player keeps one face
 
-At rest the bar already holds the first song: cover, title, links and scrubber, the same as when it plays. Only the play glyph and the moving meter change. The bar is about 84 pixels and never more than 12 percent of a phone screen. The cover sits at the left and is the play button. Beside it, five icons ride a little above with nothing written on them and no plate behind them: a page for lyrics, headphones for the full song, one chip that turns through play through, repeat one and play once, crossed arrows for shuffle, and the three bars of the Glitch. Under them: the song, who made it and the scrubber. Status words and the line naming where Glitch leads are spoken to screen readers and not printed. There is no tray and no help text.
+At rest the bar already holds the first song: cover, title, links and scrubber, the same as when it plays. Only the play glyph and the moving meter change. The bar is about 84 pixels and never more than 12 percent of a phone screen. The cover sits at the left and is the play button. Beside it, four icons ride a little above with nothing written on them and no plate behind them: a page for lyrics, headphones for the full song, one chip that turns through play through, repeat one and play once and crossed arrows for shuffle. At the right, in a column of its own, is the Glitch switch. Under them: the song, who made it and the scrubber. Status words and the line naming where Glitch leads are spoken to screen readers and not printed. There is no tray and no help text.
 
 ## Icons, not words
 
@@ -181,9 +181,9 @@ Every photograph in a gallery (`.shots`) is a link to its own full file. The riv
 
 The number in the middle is Total reach, the same sum as the tile on the scoreboard. Around it, one glowing ring for each source, widest share outermost, each in its own jewel color: visits, everything else the host served, plays on each outside service, plays on this site. A legend under the dial repeats each color with its name and number. The parts always add up to the middle; `npm test` fails if they do not.
 
-## The Glitch floats, and the other side talks back
+## The Glitch is his switch, and the other side talks back
 
-The Glitch is no longer in the player. It floats over the bottom right corner as a seed of life, seven circles in a ring, turning slowly; on the fractured side it spins the other way, faster. It has no words on it and a spoken name.
+The Glitch is the switch Kairo chose first: a black box with a blue edge, the word Glitch in pixel type and a square. On the fractured side the box fills blue and the square turns to a diamond. It was redrawn twice on Thursday, December 31st, 2026, as three bars and as a floating seed of life, and he asked for the original back the same day. It sits in the player and does not change without his say.
 
 When the page fractures, the words fracture too. Headings, labels and lines swap for their twins in `data/carnival.json`: the straight version is the ringmaster sober, the twin is the same man at 3 AM with the keys to the funhouse. Riddles, dares, bad faith and jokes. A twin never explains itself. Add a pair to the file and the page picks it up.
 
