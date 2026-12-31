@@ -82,6 +82,7 @@ check('a sorted photo page has every photo in a section, no empty section, and a
 check('a photo page never takes a song link', galleries.every((g) => !json('data/links.json')[g.slug]));
 check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && written.every((f) => read(f).includes('id="xp-lv"')));
 check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', ...written].every((f) => !/King Maki/i.test(read(f))));
+check('every page ends with all of my Queen Maki\'s links, from data/site.json', json('data/site.json').makiLinks.length > 5 && ['index.html', ...readdirSync('s').map((f) => 's/' + f), ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('.').filter((f) => f.endsWith('.html'))].every((f) => { const foot = read(f).split('<footer')[1] || ''; return json('data/site.json').makiLinks.every((l) => foot.includes('href="' + l.url + '" target="_blank"')); }));
 check('footer credits Glass Finch Studios and links to Maki', /Built by Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/?from=realitybends"'));
 // Every door to Maki's site says where it came from, so both logs can see who flips between us (issue #296).
 {
@@ -302,7 +303,7 @@ check('sign-ups are counted by day as numbers only', !stats.signups || (Number.i
 check('the stats sync skill names every part of the stats file', existsSync('.claude/skills/stats-sync/SKILL.md') && Object.keys(stats).every((k) => read('.claude/skills/stats-sync/SKILL.md').includes('`' + k) || read('.claude/skills/stats-sync/SKILL.md').includes(k + '`') || ['since', 'total'].includes(k)));
 check('requests are never called visits or people on the stats page', !/\bvisits\b|\bvisitors\b|\blisteners\b|\bfans\b/i.test(shownText(statsPageText)) && statsPageText.includes('not people'));
 check('the stats page has one list for each thing counted and a place for every list the script fills', [...read('js/stats.js').matchAll(/(?:bars|\$)\('(st-[a-z]+)'/g)].every((m) => statsPageText.split('id="' + m[1] + '"').length === 2) && new Set([...statsPageText.matchAll(/<h2 id="[^"]+">([^<]+)</g)].map((m) => m[1])).size === (statsPageText.match(/<h2 /g) || []).length);
-check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText.replace(/<section id="share" class="song-part"[\s\S]*?<\/section>/, '')) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
+check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText.replace(/<ul class="maki-links">[\s\S]*?<\/ul>/, '').replace(/<section id="share" class="song-part"[\s\S]*?<\/section>/, '')) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
 
 // Album pages: a world with a `bio` in the catalog has one.
 const albums = json('data/catalog.json').worlds.filter((w) => w.bio);

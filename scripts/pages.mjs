@@ -155,6 +155,9 @@ export const METER = '<a class="xp" href="/achievements"><span class="xp-lv" id=
 // The frame around every page this script writes: the head, the meter, the menu and the footer.
 // Every way off this site opens in a new tab, so the music never stops. Kairo's call, December 31st, 2026.
 export const OUT = 'target="_blank" aria-describedby="nt" rel="noopener"';
+const SITE_FILE = JSON.parse(readFileSync('data/site.json', 'utf8'));
+// My Queen Maki's own links, at the foot of every page. The list is hers, in data/site.json.
+export const MAKI_LINKS = '<ul class="maki-links">' + SITE_FILE.makiLinks.map((l) => '<li><a href="' + esc(l.url) + '" ' + OUT + '>' + (/^https:\/\/maki-lisk/.test(l.url) ? '' : '<span class="sr">Maki on </span>') + esc(l.label) + '</a></li>').join('') + '</ul>';
 
 // Everything here is escaped on the way in. What goes in head and main has to be escaped already.
 function frame({ url, title, description, type = 'website', image, imageAlt, skip, isFractured, era, isAchievements, mainClass = '', head = [], main }) {
@@ -198,6 +201,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '<footer class="foot">', '  <div class="wrap">',
     '    <p class="fine">Kairo Sol / Player One / Reality Bends. <a href="/stats">Signal log</a></p>',
     '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/?from=realitybends" ' + OUT + '>my Queen Maki at maki-lisk.vercel.app</a>.</p>',
+    '    ' + MAKI_LINKS,
     '  </div>', '</footer>',
     '<p class="sr" id="nt" hidden>Opens in a new tab.</p>',
     '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
@@ -279,7 +283,7 @@ export function shareRow(url, title, cls = 'song-part') {
     '    </ul>', '  </section>'];
 }
 
-const STORE = JSON.parse(readFileSync('data/site.json', 'utf8')).storeUrl + '/products/';
+const STORE = SITE_FILE.storeUrl + '/products/';
 const forSale = (m, from) => ({ name: m.name, href: STORE + m.handle, alt: m.alt, from });
 const disc = (w, from) => ({ name: w.title + ' CD', href: w.cd, alt: 'The front cover of the ' + w.title + ' CD.', from });
 // What the store has for this song: its own things first, then its album's, then the CD. A single with nothing of its own gets no section.
