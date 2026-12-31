@@ -486,6 +486,7 @@ check('play always answers: never locked, starts the first song, and the bar say
   const sections = [...html.matchAll(/<section[^>]*>/g)].map((m) => m[0]).filter((t) => !/class="stage"/.test(t));
   check('every section of the home page has a photograph of his behind it, and no photograph is used twice', sections.every((t) => /\bscene\b/.test(t) && last[(t.match(/id="([^"]+)"/) || [])[1]]) && new Set(files).size === files.length && files.every((f) => existsSync(f) && !html.includes(f)), sections.filter((t) => !/\bscene\b/.test(t) || !last[(t.match(/id="([^"]+)"/) || [])[1]]).join(' '));
 }
+check('photographs, world cards and covers hang level', /\.shots li:nth-child\(odd\),\.shots li:nth-child\(even\),\.world:nth-child\(odd\),\.world:nth-child\(even\),\.song-cover\{transform:none\}/.test(read('css/site.css').split('Straight frames')[1] || ''));
 check('the Glitch switch is never locked, in the page or in the script', !/id="flip"[^>]*disabled/.test(html) && !/flip\.disabled = !/.test(read('js/site.js')) && /if \(!alt\.length\) \{ const on = !root\.classList\.contains\('fractured'\); setSide\(on\)/.test(read('js/site.js')));
 
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.

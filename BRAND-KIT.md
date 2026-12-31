@@ -156,3 +156,7 @@ Built from Gemini Frank's guide. No animated picture file: every border, star an
 
 The plaque is narrower than the frame and laps 54 pixels over it, so the frame's lower stars show past its shoulders. The nameplate is brass with cut corners and a sheen. Under the choices: Read the manifesto. On the fractured side the frame glows. The hotspots are placed by eye on this painting, not at Gemini's coordinates, which were measured on its own crop.
 
+## Straight frames (Thursday, December 31st, 2026)
+
+Maki: do not offset things just to look edgy. Photographs, world cards and song covers hang level. Movement comes from light and from the Glitch, not from tilting boxes. Every section of the home page has one of his photographs behind it, sixteen in all, none used twice on a page.
+
