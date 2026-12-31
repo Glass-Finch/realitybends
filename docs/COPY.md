@@ -216,6 +216,7 @@ The words and captions on `/photography`, `/wildlife`, `/fishing`, `/work`, `/of
 - Shop this world / Get the CD (on each world)
 - Open the store
 - Get the CDs
+- On a song page: Wear your reality, the thing's name, the song or album it belongs to (or The whole album, for a CD), See it in the store
 - What is on the shelf changes, so look inside for what you can get today. †
 
 ## Join the party

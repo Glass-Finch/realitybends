@@ -12,7 +12,8 @@ const targets = rel.flatMap((r) => [
   ...(r.apple ? [{ what: 'apple', title: r.title, url: r.apple }] : [])
 ]);
 
-const shelves = [...(readFileSync('index.html', 'utf8').match(/https:\/\/[^"]*myshopify\.com\/[^"]*/g) || []), ...c.worlds.flatMap((w) => [w.shop, w.cd])];
+const shelves = [...(readFileSync('index.html', 'utf8').match(/https:\/\/[^"]*myshopify\.com\/[^"]*/g) || []), ...c.worlds.flatMap((w) => [w.shop, w.cd]),
+  ...JSON.parse(readFileSync('data/merch.json', 'utf8')).map((m) => 'https://n8iw-i8fccq-75.myshopify.com/products/' + m.handle)];
 new Set(shelves).forEach((url) => targets.push({ what: 'store', title: 'the merch store', url }));
 
 const probe = async ({ url, what }) => {
