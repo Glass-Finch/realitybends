@@ -792,13 +792,13 @@
   {
    "a": {
     "title": "Parallax",
-    "src": "https://p.scdn.co/mp3-preview/bf52daa07d8336fc644a43c61539a95e8a4015e2",
+    "src": "/audio/parallax.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
     "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"
    },
    "b": {
     "title": "Parallax : Fractured",
-    "src": "https://p.scdn.co/mp3-preview/a94c32200d020c6fcd8b80122fc1ef1fa50c784f",
+    "src": "/audio/parallax-fractured.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
     "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI"
    }
@@ -806,13 +806,13 @@
   {
    "a": {
     "title": "False Reality",
-    "src": "https://p.scdn.co/mp3-preview/a9ac9b1e51cdca5fb5ef0c196eef53756fe4d957",
+    "src": "/audio/false-reality.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e02163094e3bd5f362833bc783b",
     "spotify": "https://open.spotify.com/album/1TUWY2tJcB2Uote8OV0MkY"
    },
    "b": {
     "title": "False Reality (Fractured)",
-    "src": "https://p.scdn.co/mp3-preview/4a81965ab139590ed86e1da07242ac812d3f1bac",
+    "src": "/audio/false-reality-fractured.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e02eed21287ac262ba153d0e4a8",
     "spotify": "https://open.spotify.com/album/2SjBekN0Hz0sUnDL99Jjlh"
    }
@@ -820,13 +820,13 @@
   {
    "a": {
     "title": "The Timeline Remembers",
-    "src": "https://p.scdn.co/mp3-preview/d2f18dd431d005869a121963ad860d43c74cc5db",
+    "src": "/audio/timeline-remembers.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e021e1a233dcf53ae4166ba0019",
     "spotify": "https://open.spotify.com/album/6uFA5gO67KFFrzjs03fFIf"
    },
    "b": {
     "title": "The Timeline Remembers (Fractured)",
-    "src": "https://p.scdn.co/mp3-preview/d9e5cb69e6c2174d1df53ea4dd111958722f03fa",
+    "src": "/audio/timeline-remembers-fractured.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e02ed5605ee1f215ade2c47c897",
     "spotify": "https://open.spotify.com/album/4JqPZOIpgwR3x6VBUe6kSv"
    }
@@ -834,13 +834,13 @@
   {
    "a": {
     "title": "The Fracture That Feels Like Home",
-    "src": "https://p.scdn.co/mp3-preview/f0596aae8c6dfa5383ed40e65b2bcea36fe8cba8",
+    "src": "/audio/feels-home.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e02f883e8f00725417bb1676369",
     "spotify": "https://open.spotify.com/album/5Om6iCNDzw48D5LpKMvpN2"
    },
    "b": {
     "title": "The Fracture That Feels Like Home (Fractured)",
-    "src": "https://p.scdn.co/mp3-preview/c269287017102c113b38f619f907d9ce0fbb4d23",
+    "src": "/audio/feels-home-fractured.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e02a86b4af803628b9b56a0effb",
     "spotify": "https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr"
    }

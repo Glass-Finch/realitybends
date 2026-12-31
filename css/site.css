@@ -542,10 +542,25 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .t-page{font-size:.8rem;white-space:nowrap;color:var(--muted);padding:.2rem 0 .2rem .6rem}
 .t-page:hover{color:var(--accent)}
 
+/* A song page mid-flip: the old words dim until the new ones land. */
+.song-page main[aria-busy="true"]{opacity:.55}
+
+/* The signal log at /stats: totals as tiles, then one bar list per thing counted. The bar length is set from script as --w. */
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--gap);margin:0}
+.st-tiles dt{font:600 var(--s-1)/1.2 var(--label);letter-spacing:.1em;color:var(--muted)}
+.st-tiles dd{margin:.2rem 0 0;font:700 var(--s2)/1.05 var(--display);color:var(--accent);overflow-wrap:anywhere}
+.st-bars{list-style:none;margin:0 0 var(--gap);padding:0;display:grid;gap:.7rem}
+.st-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .8rem;align-items:baseline}
+.st-name{overflow-wrap:anywhere}
+.st-n{font-variant-numeric:tabular-nums;color:var(--accent)}
+.st-bar{grid-column:1/-1;height:.5rem;width:max(2px,var(--w,0%));background:var(--accent);border-radius:.25rem}
+.st-notes{color:var(--muted);font-size:var(--s-1);padding-left:1.4rem;display:grid;gap:.4rem}
+
 /* Windows high contrast and other forced-color modes: gilded text falls back to plain text so it never disappears. */
 @media (forced-colors:active){
   h2,.logo,.song-title{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText;filter:none}
   .btn,.ticket,.vn-name{clip-path:none;border:1px solid ButtonText}
+  .st-bar{background:CanvasText}
   .stage::before,.stage::after,.valance,.diamonds{display:none}
 }
 

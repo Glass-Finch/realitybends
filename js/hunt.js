@@ -118,9 +118,12 @@ const heard = (slug, title) => { const got = slug && earn((s) => add(s.heard, sl
 const catchUp = () => { const got = earn(() => {}); if (got) say('Save loaded', got); };
 
 // Away from the home page, the catalog has to be fetched before anything can be awarded.
+let known = null;
 const know = () => {
+  // Asked once a page. A flip of the song asks again and gets the same answer.
+  if (known) return known;
   const json = (f) => fetch('/data/' + f + '.json').then((r) => r.json());
-  return Promise.all([json('catalog'), json('links'), json('secrets')]).then(([catalog, links, secrets]) => {
+  return known = Promise.all([json('catalog'), json('links'), json('secrets')]).then(([catalog, links, secrets]) => {
     const ids = Object.fromEntries(Object.entries(links).map(([s, t]) => [key(t), s]));
     ctx = context(catalog, (t) => ids[key(t)], Object.keys(links).length, secrets.length, links);
   });
@@ -289,6 +292,9 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     if (!sure) { sure = true; reset.textContent = 'Erase my XP and songs? Tap again'; return; }
     sure = false; reset.textContent = 'Start over';
     put({ songs: [], secrets: [], heard: [], badges: [] });
+    // The doors are part of the save. Empty them in storage and tell the page to forget them.
+    try { localStorage.removeItem('rb-doors'); } catch { /* nothing to clear */ }
+    dispatchEvent(new Event('rb-reset'));
     paint();
     $('hunt-h').focus();
   });

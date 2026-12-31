@@ -13,6 +13,16 @@ Instructions for Claude working in this repository. Pulled together from the hou
 - **Other Claude sessions work here too.** A branch or commit signed "Claude" is most likely Kairo's own other chat. Look at the merged pull requests before assuming work is unfinished or belongs to someone else.
 - **Only three things go to Maki**, because they live on her accounts and you cannot reach them: a change inside the Supabase dashboard, a change inside Vercel (a domain, a setting), and anything in another repository. For those, write exactly what is needed in an issue labeled `needs-maki`, tell Kairo in one line, and keep building everything else in the meantime.
 
+## Every session starts with the issues
+
+Maki's order, Thursday, December 31st, 2026. Before anything new:
+
+1. **Read the open issues.** All of them, oldest first, and the audit tracker #227 and the infrastructure tracker #233.
+2. **Work them right away.** An issue you can close today, you close today: branch, fix, test, pull request, merge. Do not wait to be asked, and do not start something new while a bug you can fix is sitting open.
+3. **Ask Kairo for what only he has.** Many issues carry a list headed "Kairo's Claude: ask him". Ask those questions, a few at a time, in plain words. Ask for a file, a screenshot, a ruling, a look on his phone. Write his answer into the issue and into the data file it belongs in, then build.
+4. **Leave no debt.** No "later", no placeholder, no half fix, no new issue opened to push work down the road. If a thing is needed for the job to be whole, it is part of the job.
+5. **Say what is stuck and on whom.** The labels are `needs-kairo`, `needs-maki` and `needs-phone`. One line to Kairo, then keep going on the next one.
+
 ## What comes first
 
 The site is not finished until Kairo's actual music is on it, properly. Before any new feature, get these done, in this order:
@@ -36,7 +46,11 @@ New feature ideas are welcome. Write them in `docs/WISHLIST.md` and keep going. 
 
 ## Shipping
 
-- Work on a branch. Never push straight to `main`.
+- Work on a branch. Never push straight to `main`. **This is a wall.** Maki ruled it on Thursday, December 31st, 2026. Hold it yourself whether or not GitHub stops you: no direct push, and no merge until **Page checks** and **Automatic review** are green. Branch protection on `main` is Maki's to switch on in the repository settings (issue #240); once it is on, do not look for a way around it and do not ask for it to be turned off.
+- **No issue, no pull request. No pull request, no change.** That goes for a one word fix, a document, a data file and a hotfix at midnight. If the work is already done and has no issue, write the issue first, then open the pull request that closes it.
+- **Commit messages and pull request titles are filthy, and that binds everybody: Kairo, his Claude, Maki's Claude and Maki.** Brutal, ruthless, funny, sarcastic, full of weird insults, non sequiturs and curse words, with an Easter egg tucked in for whoever reads the log later: a song title, a lyric, a door number, 12:21, ticket #017. And still true: say what changed first, then go feral. "Fix player" is a failed commit. "Stop the player screaming undefined at Apple Music people, you absolute walnut, admit one" is a commit. The Automatic review fails a pull request whose title has no curse word in it. A clean commit message is a bug. Maki's order, Thursday, December 31st, 2026.
+- **The machines check.** The Automatic review fails a pull request whose issue does not exist, is itself a pull request, or has no "Tests" list, and one that adds a page or script the README does not mention. After every push to `main`, "Came through a pull request" checks the commit; a change that skipped the rules gets a red check, no release tag, and an issue opened about it, labeled `needs-maki`.
+- **The README and `docs/USER-STORIES.md` move in the same pull request as the change.** A new page, feature or script gets its row in the README and its numbered story before the merge. `npm test` fails if the README's count of stories is wrong.
 - Every pull request references an issue ("Closes #N"). Open or find the issue before the pull request. Search open and closed issues first; update an existing one instead of opening a duplicate.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the pull request.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
@@ -69,7 +83,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 
 - **The security header stays strict.** `script-src 'self'` and `style-src 'self'`, no `unsafe-inline`. No inline `<script>` (the structured data block is the one exception), no `style=""` attributes, no injected `<style>`. Setting a custom property from script with `el.style.setProperty` is fine. You can still use any library you like: download it into the repository and load it from there.
 - **No trackers, no analytics, no remote fonts.** Nothing loads from another host on page load except Spotify covers. Audio and video load only after a tap.
-- **No accounts, no sign-in, no visitor data.** Nobody wants another account. Nothing on this site sits behind a login, and the site stores nothing about a visitor on a server except an email address they chose to give the list. Player numbers, progress, doors opened and anything like them live in the visitor's own browser and nowhere else. Do not add sign-in, passwords, profiles or new database tables. Maki ruled this on Saturday, December 26th, 2026; the database is hers.
+- **No accounts, no sign-in, no visitor data.** Nobody wants another account. Nothing on this site sits behind a login, and the site stores nothing about a visitor on a server except an email address they chose to give the list. Player numbers, progress, doors opened and anything like them live in the visitor's own browser and nowhere else. Do not add sign-in, passwords, profiles or new database tables. Maki ruled this on Saturday, December 26th, 2026; the database is hers. She has allowed one thing since, on Thursday, December 31st, 2026: `realitybends_signal`, a table with one row and one number, the visit count, which holds nothing about who visited. Anything further is hers to allow, one table at a time.
 - **No secret keys in the repository.** The sign-up form only inserts, with the public key already in `js/signal.js`.
 - **Accessible, always.** Every image has real alt text and a width and height. Every control works by keyboard with a visible focus ring and has a name a screen reader can say. Text that animates is also available all at once. Motion respects `prefers-reduced-motion`. Gilded or gradient text has a `forced-colors` fallback. Sound never starts before a tap.
 - **Works everywhere.** Phone first: 48px tap targets, 16px minimum text, no sideways scroll, safe-area insets respected, the Glitch label visible. New CSS features go behind `@supports` so older browsers get a plain version that still works. Hover effects never hide something a touch screen needs.
@@ -79,6 +93,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 - The site is plain HTML, one stylesheet and a few small scripts, with no build step. If Kairo wants something that needs more (a world page per album, a canvas visualizer, a real game), build it. Add pages, add scripts, self-host a library. Keep the checks passing and update the docs.
 - **Do not repeat yourself.** Releases, covers, previews and Glitch pairs live in `data/catalog.json`; render from it instead of typing a title into the HTML. Colors, type and frames are tokens at the top of `css/site.css`; use the token instead of a raw value. If you write the same thing twice, make it one thing.
 - **The catalog writes more than the home page.** After changing `data/catalog.json`, `data/links.json` or anything in `data/songs/`, run `npm run pages`. It writes the structured data and release list in `index.html`, one page per song in `s/`, the sitemap and `docs/LINKS.md`. Never edit those by hand.
+- **The stats page types no number.** `/stats` draws every number from `data/stats.json`, which holds what Vercel's host log counted and when it was read. Change the file, never the page. They are requests, not visits, and the file holds nothing about a visitor. `npm test` fails if a breakdown stops adding up to the total.
 - **A short link is forever.** Each song has a link like `/false-reality`, kept in `data/links.json` and printed in Maki's book. Never rename, reuse or remove one. New songs get one by themselves, and Kairo can choose a link for a new song.
 - **Fractured mode is decided by the catalog**: the `pairs` list, or `"fractured": true` on a track. Never by whether a title contains the word "Fractured". Two A-side releases have that word in their names.
 - The look is described in `BRAND-KIT.md` and the thinking behind it in `docs/DESIGN-NOTES.md`. They describe today. Making the site stranger, deeper and more immersive is the point; extend the kit when you do.
@@ -94,6 +109,26 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 - Do not describe the music or art as AI-made in public copy unless Kairo asks.
 - Kairo's former name, birth details, home town, health and relationships stay out of the site and out of this repository unless he supplies them for the site.
 - Joint songs are credited to Reality Bends & Maki, exactly. Kairo's ruling, Saturday, December 26th, 2026.
+
+## What went wrong on Maki's site, so it does not happen here
+
+Maki keeps a list of everything her Claude got wrong on maki-lisk.vercel.app. It passed six hundred entries in two weeks. These are the ones that kept coming back. Each is a rule here.
+
+- **A number lives in one place.** Every time a count was typed into two pages, the pages disagreed within a day. Put it in one data file and draw it everywhere else.
+- **One of each.** Two charts of the same thing, two lists for two counters, two sections for one idea: all of it had to be folded back together. Fold first. See the `stats-sync` skill.
+- **Recount after every merge.** A stale number left standing is a wrong number with a date missing. Say when it was read, or read it again.
+- **Do the whole job.** No half fix, no "later", no placeholder handed back as done. If it changes on one page, it changes on every page that says it, in the same pull request, with a check that fails if they ever disagree again.
+- **Look before you write.** Read the repository before describing it. An issue that says a thing is missing when it is sitting in `docs/` is a wrong issue.
+- **Never say a thing is done until you have watched it work.** Not "should be", not "is now". If you could not check it, say that, in those words.
+- **Fix the page, never the test.** A test that fails is telling the truth until proven otherwise.
+- **When you quote somebody, the test compares the quote with the source.** Ending their sentence early with a full stop is changing their words.
+- **Do not decide what is not yours to decide.** Ask one question, once, then build. Do not ask again, and do not ask what the files already answer.
+- **Do not trim, soften or hedge the owner's words.** Fix a typo and keep the rest.
+- **Do not overwrite.** Updates go into the document that exists. A second copy is a second thing to keep true.
+- **Do not fake anything.** No invented number, no made-up name, no stand-in presented as real.
+- **Log it.** Every bug gets an issue before it gets a fix, so the fix can be found again.
+- **Explanations go at the bottom.** A paragraph of method in the middle of a page is a footnote that got lost.
+- **Be careful with the undo.** One careless `git checkout` of a file throws away every edit in it, not only the last one.
 
 ## Testing
 

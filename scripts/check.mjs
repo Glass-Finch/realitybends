@@ -3,10 +3,11 @@
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
 import { key as pageKey } from '../js/shared.js';
-import { buildAll, playlist, RESERVED, videoId } from './pages.mjs';
+import { buildAll, playlist, RESERVED, STAT_NOTES, videoId } from './pages.mjs';
 import { answers, print } from './hunt.mjs';
 import { BADGES, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
+import { verdict } from './gate.mjs';
 
 const fails = [];
 const ok = [];
@@ -72,7 +73,7 @@ check('the home page and the sitemap lead to every photo page', galleries.every(
 // Kairo's call: only his photography says where it was taken, and never closer than the city. /wildlife is his photography too.
 check('only the photography and wildlife pages name places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (['photography', 'wildlife'].includes(g.slug) && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
 // Every page scripts/pages.mjs writes, as it is on disk.
-const written = ['achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
+const written = ['achievements.html', 'stats.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
 const sortedPages = galleries.filter((g) => g.sections);
 check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
@@ -262,6 +263,60 @@ check('a song page shows exactly the merch that matches it, and every album song
 }));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
+
+// The signal log. One file holds the numbers; the page and its script hold none, so they cannot disagree.
+const stats = json('data/stats.json');
+const statsPageText = read('stats.html');
+const sum = (rows) => rows.reduce((n, r) => n + r.requests, 0);
+const falling = (rows) => rows.every((r, i) => i === 0 || rows[i - 1].requests >= r.requests);
+const shownText = (h) => h.replace(/<head>[\s\S]*<\/head>/, '').replace(/<[^>]+>/g, ' ');
+check('the stats page types no number of its own', !/\d/.test(shownText(statsPageText)) && STAT_NOTES.every((n) => !/\d/.test(n)), (shownText(statsPageText).match(/\S*\d\S*/) || [''])[0]);
+check('the stats script types no count of its own', !/\d{4,}/.test(read('js/stats.js').replace(/\b(200|206|304|307|308|404)\b/g, '')) && read('js/stats.js').includes("fetch('/data/stats.json')"));
+check('the stats file says who counted, since when and when it was read', typeof stats.counter === 'string' && /^\d{4}-\d\d-\d\d$/.test(stats.since) && !Number.isNaN(Date.parse(stats.read)) && stats.days[0].day === stats.since && Date.parse(stats.read) >= Date.parse(stats.days[stats.days.length - 1].day));
+check('every breakdown in the stats file adds up to the same total', [stats.days, stats.countries, stats.roads, stats.answers].every((rows) => sum(rows) === stats.total), [stats.days, stats.countries, stats.roads, stats.answers].map(sum).join(' / ') + ' against ' + stats.total);
+check('the smaller stats lists stay inside their totals', stats.pages <= stats.total && sum(stats.top_pages) <= stats.pages && sum(stats.robots) <= stats.total && sum(stats.sites) === stats.roads.find((r) => r.road === 'outside').requests);
+check('the stats lists run biggest first, days oldest first, with no day or name twice', [stats.top_pages, stats.countries, stats.roads, stats.sites, stats.robots, stats.answers].every(falling)
+  && stats.days.every((d, i) => i === 0 || stats.days[i - 1].day < d.day)
+  && [stats.top_pages.map((r) => r.path), stats.countries.map((r) => r.code), stats.sites.map((r) => r.host), stats.robots.map((r) => r.name)].every((names) => new Set(names).size === names.length));
+check('the stats file holds counts only, nothing about a visitor', stats.countries.every((r) => /^[A-Z]{2}$/.test(r.code)) && !/\b\d{1,3}(\.\d{1,3}){3}\b|"(ip|agent|visitor|user|email)[^"]*"\s*:/i.test(read('data/stats.json')) && stats.sites.every((r) => /^[a-z0-9.-]+$/.test(r.host)) && stats.top_pages.every((r) => /^\/[a-z0-9-]*$/.test(r.path)));
+check('every counter is folded into one number at the top of the stats page', /s\.total \+ visits/.test(read('js/stats.js')) && statsPageText.includes('id="st-fold"') && Number.isInteger(stats.signal.visits) && stats.signal.visits >= 0 && (statsPageText.match(/<dl /g) || []).length === 1);
+check('sign-ups are counted by day as numbers only', Number.isInteger(stats.signups.total) && stats.signups.days.reduce((n, d) => n + d.joined, 0) === stats.signups.total && stats.signups.days.every((d) => /^\d{4}-\d\d-\d\d$/.test(d.day) && Object.keys(d).sort().join() === 'day,joined'));
+check('the stats sync skill names every part of the stats file', existsSync('.claude/skills/stats-sync/SKILL.md') && Object.keys(stats).every((k) => read('.claude/skills/stats-sync/SKILL.md').includes('`' + k) || read('.claude/skills/stats-sync/SKILL.md').includes(k + '`') || ['since', 'total'].includes(k)));
+check('requests are never called visits or people on the stats page', !/\bvisits\b|\bvisitors\b|\blisteners\b|\bfans\b/i.test(shownText(statsPageText)) && statsPageText.includes('not people'));
+check('the stats page has one list for each thing counted and a place for every list the script fills', [...read('js/stats.js').matchAll(/(?:bars|\$)\('(st-[a-z]+)'/g)].every((m) => statsPageText.split('id="' + m[1] + '"').length === 2) && new Set([...statsPageText.matchAll(/<h2 id="[^"]+">([^<]+)</g)].map((m) => m[1])).size === (statsPageText.match(/<h2 /g) || []).length);
+check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
+
+// Four bugs Gemini found on Thursday, December 31st, 2026, and the checks that keep them dead.
+{
+  const cat = json('data/catalog.json'), lk = json('data/links.json'), site = read('js/site.js'), huntJs = read('js/hunt.js'), songJs = read('js/song.js');
+  const worldsOf = {};
+  cat.worlds.forEach((w) => w.tracks.forEach((t) => { (worldsOf[pageKey(t.title)] ??= new Set()).add(w.id); }));
+  check('every album track knows its world, so the sky follows the song', site.includes('w.tracks.forEach((t) => { worldByTitle[key(t.title)] = w; })') && Object.values(worldsOf).every((v) => v.size === 1) && cat.worlds.every((w) => !worldsOf[pageKey(w.title)] || worldsOf[pageKey(w.title)].has(w.id)));
+  check('starting over empties the doors too, and loading the page opens none', huntJs.includes("localStorage.removeItem('rb-doors')") && huntJs.includes("new Event('rb-reset')") && site.includes("addEventListener('rb-reset'") && site.includes('showQuest(c.worlds[0], false, true)') && site.includes('if (!quiet) openDoor(w.id)'));
+  check('a song page asks for the catalog once and keeps one set of listeners through a flip', /if \(known\) return known;/.test(huntJs) && songJs.includes('if (wired) wired.abort()') && songJs.includes('{ signal: wired.signal }') && songJs.includes("setAttribute('aria-busy', 'true')"));
+  const slugOf = Object.fromEntries(Object.entries(lk).map(([sl, t]) => [pageKey(t), sl]));
+  const sides = cat.pairs.flatMap((p) => [p.a, p.b]);
+  check('no song reaches the player without an address, and every pair plays the full song when there is one', site.includes('if (!track.src)') && sides.every((x) => x.src && (!existsSync('audio/' + slugOf[pageKey(x.title)] + '.mp3') || x.src === '/audio/' + slugOf[pageKey(x.title)] + '.mp3')), sides.filter((x) => !x.src || !x.src.startsWith('/audio/')).map((x) => x.title).join(', '));
+}
+
+// The house rules that keep the documents and the pull requests honest.
+const FILTHY_TITLE = new RegExp(read('scripts/review.mjs').match(/export const FILTHY = \/(.+)\/i;/)[1], 'i');
+const gate = ({ merged, body }) => verdict([{ number: 1, merged_at: merged ? '2026-12-31T00:00:00Z' : null, base: { ref: 'main' }, body, user: { login: 'someone' } }]);
+const gateNone = verdict([]);
+const gateBot = verdict([], 'dependabot[bot]');
+const storyNumbers = [...read('docs/USER-STORIES.md').matchAll(/^### (\d+)\. /gm)].map((m) => Number(m[1])).sort((a, b) => a - b);
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const spell = (n) => (n < 20 ? WORDS[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + WORDS[n % 10] : ''));
+check('the user stories are numbered once each with no gap', storyNumbers.length > 0 && storyNumbers.every((n, i) => n === i + 1), storyNumbers.join(' '));
+check('the README counts the user stories right', read('README.md').toLowerCase().includes('all ' + spell(storyNumbers.length) + ' stories'), 'there are ' + storyNumbers.length);
+check('every user story says who it serves, when it is done and where it stands', read('docs/USER-STORIES.md').split(/^### \d+\. /m).slice(1).every((s) => ['- Served by:', '- Done when:', '- Status:'].every((k) => s.includes(k))));
+check('main is gated: CI and the release both refuse a change that skipped the pull request', /name: Came through a pull request[\s\S]*node scripts\/gate\.mjs/.test(read('.github/workflows/ci.yml')) && read('.github/workflows/release.yml').indexOf('node scripts/gate.mjs') > 0 && read('.github/workflows/release.yml').indexOf('node scripts/gate.mjs') < read('.github/workflows/release.yml').indexOf('gh release create'));
+check('the gate lets a merged pull request with an issue through and stops everything else', gate({ merged: true, body: 'Closes #1' }) === '' && gate({ merged: true, body: 'tidy' }).includes('closes no issue') && gate({ merged: false, body: 'Closes #1' }).includes('merged pull request') && gateNone.includes('merged pull request') && gateBot === '');
+check('a clean pull request title still fails the review', read('scripts/review.mjs').includes('FILTHY.test(PR_TITLE)') && read('.github/workflows/ci.yml').includes('PR_TITLE: ${{ github.event.pull_request.title }}') && read('CLAUDE.md').includes('A clean commit message is a bug') && ['Fix player', 'Update the README'].every((t) => !FILTHY_TITLE.test(t)) && ['Stop the damn player lying', 'Unfuck the sky'].every((t) => FILTHY_TITLE.test(t)));
+check('the guide and the README both say the issues are worked first, with no debt, asking Kairo for what only he has', read('CLAUDE.md').includes('## Every session starts with the issues') && read('CLAUDE.md').includes('Leave no debt') && read('CLAUDE.md').includes('Ask Kairo for what only he has') && /open issues are the to-do list/.test(read('README.md')) && read('README.md').includes('asks him'));
+check('every row on the wish list that names an issue names it by number', read('docs/WISHLIST.md').split('\n').filter((l) => l.startsWith('|') && /\(issues? /.test(l)).every((l) => /#\d+/.test(l)));
+check('a pull request still has to close an issue', read('.github/pull_request_template.md').includes('Closes #') && /closes\|fixes\|resolves/.test(read('scripts/review.mjs')) && read('scripts/review.mjs').includes('blockers.push') && /Closes #N/.test(read('CLAUDE.md')) && read('CLAUDE.md').includes('No issue, no pull request'));
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {

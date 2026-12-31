@@ -1,5 +1,5 @@
 -- The whole database for this site: the email sign-up list, and one number that counts visits.
--- The sign-up list runs today on Maki's Supabase project. The visit count runs there once she has said yes and run it.
+-- Both run on Maki's Supabase project. She allowed the visit count on Thursday, December 31st, 2026.
 -- To set the list up on a different Supabase project, paste this file into that project's SQL editor and run it once.
 -- It is safe to run twice.
 

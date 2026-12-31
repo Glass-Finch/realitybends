@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22'
       - name: Syntax check
-        run: node --check js/site.js && node --check scripts/check.mjs && node --check scripts/smoke.mjs && node --check scripts/links.mjs && node --check scripts/review.mjs
+        run: node --check js/site.js && node --check scripts/check.mjs && node --check scripts/smoke.mjs && node --check scripts/links.mjs && node --check scripts/review.mjs && node --check scripts/gate.mjs
       - name: Page, catalog and header checks
         run: npm test
 
@@ -33,6 +33,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+      issues: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,7 +48,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/review.mjs
+
+  gate:
+    name: Came through a pull request
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check that this commit came from a merged pull request that closes an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/gate.mjs

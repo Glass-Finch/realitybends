@@ -37,6 +37,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Open the door and play / Show me all the worlds
 - Heartbeat: off / Heartbeat: on
 - Skip to music (Back to the music if a song is already on)
+- That one is not on the site yet. Hear it on Spotify. (or: Apple Music, whichever has it) †
 - The door is stuck. That world did not load. The music and the other doors still work. / Try the door again
 
 | Question | Answer | Goes to |
@@ -323,3 +324,17 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 - Level 1, 0 XP (the meter in the bottom left corner of every page)
 - ADMIT ONE: #117 (the ticket, once it is torn)
 - Loop 2, Loop 3 and so on (each time someone runs the loop again)
+
+## The signal log (`/stats`)
+
+† Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting for his read. The words are in `statsPage` in `scripts/pages.mjs`; the numbers are in `data/stats.json` and nowhere else.
+
+- Signal log / How Far It Got
+- I count requests, not people. No cookies, no trackers, nothing kept about you. / These are the numbers my host hands me, robots and all.
+- All of it / Everything counted / Joined the party / Of the requests, pages / Countries / From another website / (number) from my host's log, plus (number) counted by the signal on the page.
+- Day by day / Pages that got opened / Where in the world / How they got here / The websites that sent someone / Robots that signed the guest book / What my host answered
+- Typed in, tapped from an app, or a robot / From one page of mine to another / From another website
+- Here you go / A piece of a song / You already have it / Sent to the right door / Sent to the right door for good / Nothing there
+- Notes: A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people. / My host counts robots too. Link checkers and crawlers are most of this. / The country comes from my host's own log. This site never sees an address and keeps nothing about you. / The numbers are read once a day. The time of the last reading is at the top.
+- Loading the numbers. / The numbers did not load. Refresh the page to try again. The music still works. / The numbers need JavaScript. The music does not. / Back to the music
+- In every footer: Signal log

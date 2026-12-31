@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Far It Got / Reality Bends</title>
+<meta name="description" content="How far the Reality Bends signal has travelled: requests by day, page, country and road, counted by the host with no trackers and nothing kept about a visitor.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://realitybends.vercel.app/stats">
+<meta name="theme-color" content="#07040D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reality Bends">
+<meta property="og:title" content="How Far It Got / Reality Bends">
+<meta property="og:description" content="How far the Reality Bends signal has travelled: requests by day, page, country and road, counted by the host with no trackers and nothing kept about a visitor.">
+<meta property="og:url" content="https://realitybends.vercel.app/stats">
+<meta property="og:image" content="https://realitybends.vercel.app/img/og.jpg">
+<meta property="og:image:alt" content="Poster art for The First Reality by Reality Bends.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/cinzel-decorative-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="module" src="/js/stats.js"></script>
+</head>
+<body class="song-page">
+<a class="skip" href="#main">Skip to the page</a>
+<a class="xp" href="/achievements"><span class="xp-lv" id="xp-lv">My level</span><span class="xp-track"><span class="xp-fill" id="xp"></span></span></a>
+<header class="top">
+  <nav aria-label="Menu">
+    <a href="/#worlds">Worlds</a>
+    <a href="/#side-quests">Singles</a>
+    <a href="/achievements">Achievements</a>
+    <a class="mark" href="/">Reality Bends</a>
+    <a href="/#manifesto">Manifesto</a>
+    <a href="/#co-op">Co-op</a>
+    <a href="/#journal">Journal</a>
+    <a href="/#party">Join</a>
+  </nav>
+</header>
+<main id="main" class="wrap">
+  <p class="hud-label">Signal log</p>
+  <h1 class="song-title">How Far It Got</h1>
+  <div class="vn small"><div class="vn-box">
+    <p class="vn-name">Player One</p>
+    <p class="vn-text">I count requests, not people. No cookies, no trackers, nothing kept about you.</p>
+    <p class="vn-text">These are the numbers my host hands me, robots and all.</p>
+  </div></div>
+  <p id="st-read" class="note" role="status">Loading the numbers.</p>
+  <section class="panel" aria-labelledby="st-all">
+    <h2 id="st-all">All of it</h2>
+    <dl id="st-totals" class="st-tiles"></dl>
+    <p id="st-fold" class="note"></p>
+  </section>
+  <section aria-labelledby="st-days-h">
+    <h2 id="st-days-h">Day by day</h2>
+    <ol id="st-days" class="st-bars"></ol>
+  </section>
+  <section aria-labelledby="st-pages-h">
+    <h2 id="st-pages-h">Pages that got opened</h2>
+    <ol id="st-pages" class="st-bars"></ol>
+  </section>
+  <section aria-labelledby="st-places-h">
+    <h2 id="st-places-h">Where in the world</h2>
+    <ol id="st-places" class="st-bars"></ol>
+  </section>
+  <section aria-labelledby="st-roads-h">
+    <h2 id="st-roads-h">How they got here</h2>
+    <ol id="st-roads" class="st-bars"></ol>
+  </section>
+  <section aria-labelledby="st-sites-h">
+    <h2 id="st-sites-h">The websites that sent someone</h2>
+    <ol id="st-sites" class="st-bars"></ol>
+  </section>
+  <section aria-labelledby="st-robots-h">
+    <h2 id="st-robots-h">Robots that signed the guest book</h2>
+    <ol id="st-robots" class="st-bars"></ol>
+  </section>
+  <section aria-labelledby="st-answers-h">
+    <h2 id="st-answers-h">What my host answered</h2>
+    <ol id="st-answers" class="st-bars"></ol>
+  </section>
+  <section aria-labelledby="st-notes-h">
+    <h2 id="st-notes-h">Notes</h2>
+    <ol class="st-notes">
+      <li>A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people.</li>
+      <li>My host counts robots too. Link checkers and crawlers are most of this.</li>
+      <li>The country comes from my host's own log. This site never sees an address and keeps nothing about you.</li>
+      <li>The numbers are read once a day. The time of the last reading is at the top.</li>
+    </ol>
+  </section>
+  <noscript><p class="note">The numbers need JavaScript. The music does not.</p></noscript>
+  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a></p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="fine">Kairo Sol / Player One / Reality Bends. <a href="/stats">Signal log</a></p>
+    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">my Queen Maki at maki-lisk.vercel.app</a>.</p>
+  </div>
+</footer>
+<script src="/js/song.js" defer></script>
+</body>
+</html>

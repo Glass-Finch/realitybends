@@ -1,0 +1,76 @@
+{
+  "counter": "Vercel host log, production",
+  "since": "2026-12-26",
+  "read": "2026-12-31T09:10:00Z",
+  "total": 51674,
+  "signal": { "visits": 0 },
+  "signups": { "total": 0, "days": [] },
+  "pages": 15048,
+  "days": [
+    { "day": "2026-12-26", "requests": 2809 },
+    { "day": "2026-12-27", "requests": 4476 },
+    { "day": "2026-12-28", "requests": 21562 },
+    { "day": "2026-12-29", "requests": 14607 },
+    { "day": "2026-12-30", "requests": 6191 },
+    { "day": "2026-12-31", "requests": 2029 }
+  ],
+  "top_pages": [
+    { "path": "/", "requests": 748 },
+    { "path": "/observed", "requests": 273 },
+    { "path": "/feels-home-0", "requests": 231 },
+    { "path": "/destiny-player", "requests": 228 },
+    { "path": "/photography", "requests": 176 },
+    { "path": "/parallax", "requests": 169 },
+    { "path": "/static-gods", "requests": 154 },
+    { "path": "/kairo-and-maki", "requests": 152 },
+    { "path": "/observer", "requests": 150 },
+    { "path": "/admit-one", "requests": 149 },
+    { "path": "/false-reality", "requests": 149 },
+    { "path": "/feels-home", "requests": 149 }
+  ],
+  "countries": [
+    { "code": "US", "requests": 51208 },
+    { "code": "CA", "requests": 302 },
+    { "code": "BE", "requests": 69 },
+    { "code": "GB", "requests": 25 },
+    { "code": "MX", "requests": 25 },
+    { "code": "BD", "requests": 21 },
+    { "code": "IN", "requests": 12 },
+    { "code": "DK", "requests": 4 },
+    { "code": "DE", "requests": 2 },
+    { "code": "SG", "requests": 2 },
+    { "code": "FR", "requests": 1 },
+    { "code": "IE", "requests": 1 },
+    { "code": "JP", "requests": 1 },
+    { "code": "KR", "requests": 1 }
+  ],
+  "roads": [
+    { "road": "direct", "requests": 44645 },
+    { "road": "inside", "requests": 7020 },
+    { "road": "outside", "requests": 9 }
+  ],
+  "sites": [
+    { "host": "facebook.com", "requests": 7 },
+    { "host": "github.com", "requests": 1 },
+    { "host": "instagram.com", "requests": 1 }
+  ],
+  "robots": [
+    { "name": "facebookexternalhit", "requests": 188 },
+    { "name": "meta-externalagent", "requests": 179 },
+    { "name": "google-safety", "requests": 40 },
+    { "name": "google-read-aloud", "requests": 23 },
+    { "name": "googlebot", "requests": 23 },
+    { "name": "oai-searchbot", "requests": 7 },
+    { "name": "meta-webindexer", "requests": 5 },
+    { "name": "meta-externalads", "requests": 3 },
+    { "name": "chatgpt-user", "requests": 1 }
+  ],
+  "answers": [
+    { "status": 200, "requests": 37153 },
+    { "status": 206, "requests": 12385 },
+    { "status": 304, "requests": 1527 },
+    { "status": 307, "requests": 305 },
+    { "status": 404, "requests": 302 },
+    { "status": 308, "requests": 2 }
+  ]
+}
