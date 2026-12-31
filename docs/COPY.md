@@ -65,7 +65,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 ## Send it to someone (every page)
 
-- Pass it on (label) / Send it to someone / Copy the link / Share / Link copied. / The link is selected. Copy it from here.
+- Pass it on (label) / Send it to someone (song and album pages only; the home page has the share button in the Find me row) / Share / Copy link / Link copied. / The link is selected. Copy it from here.
 - X / Facebook / Threads / Bluesky / Reddit / LinkedIn / Pinterest / Tumblr / WhatsApp / Telegram / Email / Text message
 
 ## World select
@@ -430,8 +430,6 @@ Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting
 - Signal reach / How far the laugh carried
 - How far my signal got / How far the scream got
 - Every visit and every play pushes my signal one light-year deeper into space. Yours too. / Every visit and every play shoves my signal one light-year further off the map. You pushed too. Admit it.
-- Pass it on / Infect a friend
-- Send it to someone / Hand somebody the ticket
 - The index / The full roster
 - Every song, with its own page / Every song, in its own padded room
 - What if the life you are standing in is only the A‑side? / What if you were the B‑side all along, and somebody flipped the record?

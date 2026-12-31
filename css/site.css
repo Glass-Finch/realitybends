@@ -479,7 +479,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .big-counts span{font:700 .72rem/1.25 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .big-counts b{font:400 clamp(1.5rem,7.5vw,3.6rem)/1 var(--pixel);color:var(--signal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media (forced-colors:active){.big-counts b{color:CanvasText}}
-.share-to{margin-top:1rem}
+
 #tv{margin:1.5rem 0 .5rem}
 #videos a[aria-current]{color:var(--signal)}
 .t-plays{font-size:var(--s-1);color:var(--muted);margin-left:.6rem;white-space:nowrap}
@@ -822,7 +822,6 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 #co-op.scene{--shot:url("../img/photos/blue-gold.webp");--tint:var(--garnet)}
 #inventory.scene{--shot:url("../img/photos/burning-field.webp");--tint:var(--ruby)}
 #signal.scene{--shot:url("../img/photos/moon-alone.webp");--tint:var(--sapphire)}
-#share.scene{--shot:url("../img/photos/bird-line.webp");--tint:var(--lagoon)}
 #every-song.scene{--shot:url("../img/photos/cloud-scales.webp");--tint:var(--amethyst)}
 /* ---------- The play button answers ---------- */
 .hud-hint{margin:0;max-width:none;font:400 .8rem/1.2 var(--body);color:var(--signal)}
@@ -923,7 +922,6 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 :root.fractured #journal.scene{--shot:url("../img/photos/creek-bend.webp")}
 :root.fractured #inventory.scene{--shot:url("../img/photos/deer-meadow.webp")}
 :root.fractured #signal.scene{--shot:url("../img/photos/elbow-tree.webp")}
-:root.fractured #share.scene{--shot:url("../img/photos/city-river.webp")}
 :root.fractured #every-song.scene{--shot:url("../img/photos/cut-log.webp")}
 /* Photographs behind sections load as you get near them, so the first screen stays light. */
 .lazy-scenes .scene:not(.near)::before{background-image:none}
@@ -993,7 +991,22 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .chip .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .chip:hover,.chip:focus-visible{background:color-mix(in srgb,currentColor 14%,transparent)}
 .chip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.links.share-to,.links.mine{gap:.6rem .7rem}
+.links.mine{gap:.6rem .7rem}
 .links a.chip{display:inline-grid;place-items:center;justify-content:center}.links.mine .chip{color:var(--gold-hi);border:1.5px solid var(--gold);border-radius:50%;box-shadow:0 0 14px -6px var(--gold)}
-.share-link .chip{flex:none}
+
 @media (forced-colors:active){.chip{border-color:ButtonText}}
+
+/* The share button and its menu: one icon beside Kairo's own links, a list of named places behind it. */
+.share-host{position:relative}
+.share-menu>summary{list-style:none}
+.share-menu>summary::-webkit-details-marker{display:none}
+.links.mine .share-menu>summary{color:var(--signal);border:1.5px dashed color-mix(in srgb,var(--signal) 70%,transparent);border-radius:12px;box-shadow:none}
+.share-panel{position:absolute;z-index:36;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));margin-top:.6rem;max-width:26rem;padding:.9rem 1rem;background:var(--deep);border:1px solid var(--gold-lo);border-radius:16px;box-shadow:0 18px 40px -12px #000}
+.song-part .share-panel{position:static}
+body:has(.share-menu[open]) .xp{visibility:hidden}
+.share-panel .share-link{margin:0 0 .5rem;font-size:1.05rem}
+.share-to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem;margin:0;padding:0;list-style:none}
+.share-to :is(a,button){display:flex;align-items:center;gap:.7rem;width:100%;min-height:48px;padding:0;border:0;background:none;color:var(--ink);font:400 1rem/1.2 var(--body);text-align:left;text-decoration:none;cursor:pointer}
+.share-to .ico{flex:none;width:24px;height:24px;fill:none;stroke:var(--signal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.share-to :is(a,button):is(:hover,:focus-visible) span{color:var(--gold-hi);text-decoration:underline}
+.share-to :is(a,button):focus-visible{outline:2px solid var(--gold);outline-offset:2px}

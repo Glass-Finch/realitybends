@@ -268,11 +268,10 @@ function glitchRow(s) {
     '      </p>'];
 }
 
-// The share row at the foot of every page. Plain links to each site's own share page: nothing loads from them until a tap.
 // Drawn icons for the two sets of links: where a visitor can send the page, and where Kairo is. None is a company's logo.
 export const ICONS = JSON.parse(readFileSync(new URL('../data/icons.json', import.meta.url), 'utf8'));
 export const ico = (n) => '<svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + ICONS[n] + '</svg>';
-export function shareRow(url, title, cls = 'song-part') {
+export function shareMenu(url, title) {
   const share = encodeURIComponent(url), say = encodeURIComponent(title);
   const to = [['X', 'https://twitter.com/intent/tweet?url=' + share + '&amp;text=' + say], ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + share],
     ['Threads', 'https://www.threads.net/intent/post?text=' + say + '%20' + share], ['Bluesky', 'https://bsky.app/intent/compose?text=' + say + '%20' + share],
@@ -280,12 +279,24 @@ export function shareRow(url, title, cls = 'song-part') {
     ['Pinterest', 'https://www.pinterest.com/pin/create/button/?url=' + share + '&amp;description=' + say], ['Tumblr', 'https://www.tumblr.com/widgets/share/tool?canonicalUrl=' + share + '&amp;title=' + say],
     ['WhatsApp', 'https://wa.me/?text=' + say + '%20' + share], ['Telegram', 'https://t.me/share/url?url=' + share + '&amp;text=' + say],
     ['Email', 'mailto:?subject=' + say + '&amp;body=' + share], ['Text message', 'sms:?&amp;body=' + say + '%20' + share]];
-  return ['  <section id="share" class="' + cls + '" aria-labelledby="share-h">', '    <p class="hud-label">Pass it on</p>', '    <h2 id="share-h">Send it to someone</h2>',
-    '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="chip" type="button" id="copy" data-url="' + url + '" aria-label="Copy the link" title="Copy the link">' + ico('copy') + '</button> <button class="chip" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" aria-label="Share" title="Share" hidden>' + ico('share') + '</button></p>',
-    '    <p class="note" id="copy-note" role="status"></p>',
-    '    <ul class="links share-to">',
-    ...to.map(([name, href]) => '      <li><a href="' + href + '" ' + (href.startsWith('http') ? OUT : 'rel="noopener"') + ' class="chip" aria-label="Share: ' + name + '" title="' + name + '">' + ico(name) + '</a></li>'),
-    '    </ul>', '  </section>'];
+  // One button. A phone opens its own share sheet; anywhere else, and with the script missing, the button folds out this menu of plain links.
+  return ['<details class="share-menu" id="share-menu" data-url="' + url + '" data-title="' + esc(title) + '">',
+    '      <summary class="chip" aria-label="Share" title="Share">' + ico('share') + '</summary>',
+    '      <div class="share-panel">',
+    '        <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span></p>',
+    '        <ul class="share-to">',
+    '          <li><button type="button" id="copy" data-url="' + url + '">' + ico('copy') + '<span>Copy link</span></button></li>',
+    ...to.map(([name, href]) => '          <li><a href="' + href + '" ' + (href.startsWith('http') ? OUT : 'rel="noopener"') + ' aria-label="Share: ' + name + '">' + ico(name) + '<span>' + name + '</span></a></li>'),
+    '        </ul>',
+    '        <p class="note" id="copy-note" role="status"></p>',
+    '      </div>',
+    '    </details>'];
+}
+// The share button at the foot of a song or album page. The home page puts the same button at the end of the Find me row.
+export function shareRow(url, title, cls = 'song-part') {
+  const [first, ...rest] = shareMenu(url, title);
+  return ['  <section id="share" class="' + cls + ' share-host" aria-labelledby="share-h">', '    <p class="hud-label">Pass it on</p>', '    <h2 id="share-h">Send it to someone</h2>',
+    '    ' + first, ...rest, '  </section>'];
 }
 
 const STORE = SITE_FILE.storeUrl + '/products/';

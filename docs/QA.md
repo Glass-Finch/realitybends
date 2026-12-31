@@ -165,7 +165,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Say a word: a wrong word says nothing moved, a right one opens a song. The log and the achievements both count it.
 - [ ] Start over asks twice, then empties the save.
 - [ ] Glitch is right under the player. Play the song, tap Glitch: the twin carries on from the same moment, the page does not jump, and the button goes back. Paused stays paused. The phone's Back button returns to the version before. Fractured pages are neon; A-side pages are gold.
-- [ ] Copy the link works, and on a phone the Share button opens the share sheet.
+- [ ] The share button at the end of Find me opens the share sheet on a phone. On a computer it opens the menu, Copy link works, Escape and a click outside close it.
 - [ ] Play the video loads the video only after the tap.
 - [ ] Before and After walk the album in order.
 
