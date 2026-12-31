@@ -106,6 +106,13 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The music videos. Some play right here on their song page. The rest open on YouTube.
 - The titles come from `data/videos.json`. The First Reality songs are listed under the heading First Reality.
 
+## The manifesto
+
+- What I believe
+- The Infinite Within the Infinite
+- Menu: Manifesto
+- The full text is in `index.html`. Kairo approved it word for word on December 30th, 2026, long dashes included. Do not change it without him.
+
 ## Co-op mode
 
 - Elephant in the Mainframe

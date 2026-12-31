@@ -176,6 +176,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '    <a href="/#side-quests">Singles</a>',
     '    <a href="/achievements"' + (isAchievements ? ' aria-current="page"' : '') + '>Achievements</a>',
     '    <a class="mark" href="/">Reality Bends</a>',
+    '    <a href="/#manifesto">Manifesto</a>',
     '    <a href="/#co-op">Co-op</a>',
     '    <a href="/#journal">Journal</a>',
     '    <a href="/#party">Join</a>',
