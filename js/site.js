@@ -68,6 +68,13 @@ const reflect = (frac) => {
     if (!b) return;
     if (!sayLine(e, frac ? b : a)) e.textContent = frac ? b : a;
   });
+  // His creed is never rewritten. On the other side the shadow recites its own over it, and the first flip back puts every word and line break where it was.
+  document.querySelectorAll('#manifesto .manifesto > p').forEach((e, i) => {
+    const b = (mirror.manifesto || [])[i];
+    if (!b) return;
+    if (!straight.has(e)) straight.set(e, [...e.childNodes]);
+    if (frac) e.textContent = b; else e.replaceChildren(...straight.get(e));
+  });
   turn('.vn-text', mirror.lines); turn('#journal .prose p', mirror.journal); turn('.shots span, .plate span, .posters span', mirror.captions);
 };
 const speak = (frac) => {

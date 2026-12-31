@@ -977,9 +977,11 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 
 /* ---------- Two sets of pictures, and the frame the other side puts on them ---------- */
 /* Maki's orders, Thursday, December 31st, 2026, 5:49 and 5:50 AM Pacific. No color is laid over a photograph or a product, on either side: you see the thing as it is.
-   The straight side shows the lighter pictures. The fractured side shows the darker ones, and frames each in a vignette with blood on two corners. */
+   The straight side shows the lighter pictures. The fractured side shows the darker ones, and frames each in a dark vignette. Only the merchandise gets blood on two corners. */
 :root:not(.fractured) li[data-side=dark],:root.fractured li[data-side=light]{display:none}
 .shots a.full,.posters a.plate{position:relative}
-.fractured :is(.shot,.shots a.full)::after,.fractured .posters a.plate::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("../img/ui/blood.svg") center/100% 100% no-repeat,radial-gradient(ellipse at center,transparent 46%,rgba(8,0,0,.55) 78%,rgba(4,0,0,.9) 100%)}
+.fractured :is(.shot,.shots a.full)::after,.fractured .posters a.plate::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,rgba(8,0,0,.55) 78%,rgba(4,0,0,.9) 100%)}
+/* The blood is on the merchandise only. Maki, 5:59 AM Pacific. */
+.fractured .shot::after{background:url("../img/ui/blood.svg") center/100% 100% no-repeat,radial-gradient(ellipse at center,transparent 46%,rgba(8,0,0,.55) 78%,rgba(4,0,0,.9) 100%)}
 .fractured .posters a.plate::before{bottom:2.2rem}
 @media (forced-colors:active){.fractured :is(.shot,.shots a.full)::after,.fractured .posters a.plate::before{display:none}}
