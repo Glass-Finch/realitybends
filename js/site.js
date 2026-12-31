@@ -400,7 +400,7 @@ let enter = null;
 fetch('data/entrance.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((data) => import('./entrance.js').then((m) => {
     enter = m.setup({
-      data, still: calm.matches, music: playFirst, isPlaying: () => !audio.paused,
+      data, still: calm.matches, music: playFirst, isPlaying: () => !audio.paused || !$('tv').hidden,
       world: (id) => catalog && catalog.worlds.find((w) => w.id === id),
       openWorld: (w) => { showQuest(w, true); playWorld(w); },
       focusPlayer: () => (play.disabled ? hud : play).focus({ preventScroll: true })

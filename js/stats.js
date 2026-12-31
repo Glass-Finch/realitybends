@@ -54,7 +54,9 @@ async function draw() {
     const [live, titles] = await Promise.all([counts(), fetch('/data/links.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
     tiles(s, live);
     bars('st-plays', live ? live.plays.map((p) => ({ requests: p.plays, slug: p.slug })) : [], (r) => titles[r.slug] || r.slug);
-    bars('st-days', s.days, (r) => day(noon(r.day)) + (r.day === s.days[s.days.length - 1].day ? ', so far' : ''));
+    // One time section: the day's requests are the bar, and anyone who joined the party that day is named on the same row.
+    const joinedOn = Object.fromEntries((live ? live.signup_days : (s.signups && s.signups.days) || []).map((d) => [d.day, d.joined]));
+    bars('st-days', s.days, (r) => day(noon(r.day)) + (r.day === s.days[s.days.length - 1].day ? ', so far' : '') + (joinedOn[r.day] ? ', ' + count.format(joinedOn[r.day]) + ' joined the party' : ''));
     bars('st-pages', s.top_pages, (r) => r.path);
     bars('st-places', s.countries, (r) => place.of(r.code) || r.code);
     bars('st-roads', s.roads, (r) => ROADS[r.road] || r.road);

@@ -10,7 +10,8 @@ const post = (name, body) => fetch(HOST + name, { method: 'POST', headers: HEADE
 let asked = null;
 const songs = () => fetch('/data/links.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
 export const counts = () => asked || (asked = Promise.all([post('rpc/realitybends_counts', {}), songs()])
-  .then(([c, links]) => ({ ...c, plays: c.plays.filter((p) => p.plays > 0 && Object.hasOwn(links, p.slug)) }))
+  // The database says { day, n }; the daily file says { day, joined }. One shape from here on.
+  .then(([c, links]) => ({ ...c, signup_days: (c.signup_days || []).map((d) => ({ day: d.day, joined: d.joined ?? d.n })), plays: c.plays.filter((p) => p.plays > 0 && Object.hasOwn(links, p.slug)) }))
   .catch(() => { asked = null; return null; }));
 // One sum, used by the home page and the stats page, so the two can never disagree.
 export const played = (live) => (live ? live.plays.reduce((n, p) => n + p.plays, 0) : 0);

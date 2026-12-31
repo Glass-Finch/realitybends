@@ -179,7 +179,8 @@ export function song() {
   };
   lock.hidden = false;
   show();
-  know().catch(() => {});
+  // The prizes are checked once the lists have landed, so a lock opened early still earns its achievement.
+  know().then(catchUp).catch(() => {});
   let misses = 0;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

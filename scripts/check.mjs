@@ -397,6 +397,10 @@ check('a flip takes the head with it, so a share sends the song that is showing'
   check('every joint video is a row in Co-op that plays it', ours.length > 0 && ours.every((v) => sees.includes(v.id)) && sees.every((id) => html.includes('data-yt="' + id + '"')) && siteJs.includes('a[data-see]'), ours.filter((v) => !sees.includes(v.id)).map((v) => v.title).join(', '));
 }
 check('every inside page has Find in its menu', written.every((f) => /<nav aria-label="Menu">[\s\S]*?href="\/#find"/.test(read(f))));
+// The bug batch of December 31st: early prizes, the entrance over a video, and sign-ups by day.
+check('a lock opened before the lists land still earns its prize', /know\(\)\.then\(catchUp\)/.test(read('js/hunt.js')));
+check('the entrance keeps its heartbeat out when a video is on the screen', siteJs.includes("!audio.paused || !$('tv').hidden"));
+check('sign-ups by day have one shape and are drawn in the one time section', read('js/plays.js').includes('joined: d.joined ?? d.n') && /joinedOn\[r\.day\]/.test(read('js/stats.js')) && read('.claude/skills/stats-sync/SKILL.md').includes('as joined') && !/st-joined/.test(read('scripts/pages.mjs')));
 // The documents count nothing by hand (issue #282).
 {
   const readme = read('README.md');
