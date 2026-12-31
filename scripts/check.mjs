@@ -401,6 +401,17 @@ check('every inside page has Find in its menu', written.every((f) => /<nav aria-
 check('a lock opened before the lists land still earns its prize', /know\(\)\.then\(catchUp\)/.test(read('js/hunt.js')));
 check('the entrance keeps its heartbeat out when a video is on the screen', siteJs.includes("!audio.paused || !$('tv').hidden"));
 check('sign-ups by day have one shape and are drawn in the one time section', read('js/plays.js').includes('joined: d.joined ?? d.n') && /joinedOn\[r\.day\]/.test(read('js/stats.js')) && read('.claude/skills/stats-sync/SKILL.md').includes('as joined') && !/st-joined/.test(read('scripts/pages.mjs')));
+// The documents agree with the database and the page (issue #256).
+{
+  const sql = read('supabase/schema.sql'), backend = read('docs/BACKEND.md');
+  const things = [...sql.matchAll(/create table (?:if not exists )?public\.(\w+)/g), ...sql.matchAll(/create or replace function public\.(\w+)/g)].map((m) => m[1]);
+  const unsaid = [...new Set(things)].filter((t) => !backend.includes(t));
+  check('the backend page names every table and function in the schema', things.length > 0 && unsaid.length === 0, unsaid.join(', '));
+  const docs = ['README.md', 'CLAUDE.md', ...readdirSync('docs').filter((f) => f.endsWith('.md')).map((f) => 'docs/' + f)];
+  const stale = docs.filter((f) => /three-file|It is three files|one sign-up table|is two tables|There is no store link|needs a rebase|key in `js\/site\.js`/i.test(read(f)));
+  check('no document repeats a line the site outgrew', stale.length === 0, stale.join(', '));
+  check('no story counts the paintings by hand', !/\b(seventeen|eighteen|\d+) paintings\b/i.test(read('docs/USER-STORIES.md')));
+}
 // The documents count nothing by hand (issue #282).
 {
   const readme = read('README.md');

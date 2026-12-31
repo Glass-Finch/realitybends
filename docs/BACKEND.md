@@ -25,7 +25,7 @@ There is exactly one key, and it is not a secret.
 
 ## The schema
 
-The whole database is two tables: the sign-up list and the one-number visit count. The sign-up list first. Its exact definition is in [`supabase/schema.sql`](../supabase/schema.sql): the columns (`email`, optional `name`, `source`, `created_at`), a format check on the email, one sign-up per address, row level security on, and a single rule that lets the public insert and nothing else.
+The whole database is the tables and functions in `supabase/schema.sql`: the sign-up list, the one-number visit count, the plays by song, and the functions the page may call. `npm test` checks this page names every one of them. The sign-up list first. Its exact definition is in [`supabase/schema.sql`](../supabase/schema.sql): the columns (`email`, optional `name`, `source`, `created_at`), a format check on the email, one sign-up per address, row level security on, and a single rule that lets the public insert and nothing else.
 
 The weekly health check asks for the list with the public key and raises an issue if anything comes back.
 
