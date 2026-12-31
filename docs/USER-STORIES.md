@@ -107,7 +107,7 @@ As the Booker, I want the artist name, the links and the catalog without asking 
 As the Buyer, I want to own the artifact from my favorite album.
 - Served by: Inventory.
 - Done when: each artifact links to its store page.
-- Status: The store opens from four places on the page. Each artifact opens its product and each world opens its collection. The CDs are linked too. Kairo chose to leave product photos off, Sunday, December 27th, 2026.
+- Status: The store opens from four places on the page. Each artifact opens its product and each world opens its collection. The CDs are linked too. Every one shows its picture: Kairo said yes to them on Thursday, December 31st, 2026, after leaving them off on Sunday, December 27th.
 
 ### 11. Stay in the party
 As a new fan, I want to hear about the next release without following five accounts.
@@ -312,3 +312,9 @@ As a fan, I want a page for the album I love that plays it front to back and tel
 - Served by: `/album/fractured-carnival`, and "Go inside" on that album in the worlds.
 - Done when: every album has a page with its bio, one player that runs from the first song to the last, a link to every song's page, and its own merch.
 - Status: Built for The Fractured Carnival. The other six wait on Kairo's yes to their bios. Not yet heard on a real phone.
+
+### 45. Leave without stopping the music
+As a listener, I want the store and Spotify to open beside the site, and a wrong address to lead me back, so the song never cuts off and I never hit a dead end.
+- Served by: every link off the site, and the Wrong Door page.
+- Done when: every link off the site opens in a new tab and a screen reader is told; a wrong address still answers 404 and offers the music; a retired short link says it moved for good.
+- Status: Built Thursday, December 31st, 2026. Kairo chose always, not only while a song plays. Not yet tapped on a real phone.

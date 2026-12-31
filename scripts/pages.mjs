@@ -148,6 +148,9 @@ function lockOn(s) {
 export const METER = '<a class="xp" href="/achievements"><span class="xp-lv" id="xp-lv">My level</span><span class="xp-track"><span class="xp-fill" id="xp"></span></span></a>';
 
 // The frame around every page this script writes: the head, the meter, the menu and the footer.
+// Every way off this site opens in a new tab, so the music never stops. Kairo's call, December 31st, 2026.
+export const OUT = 'target="_blank" aria-describedby="nt" rel="noopener"';
+
 // Everything here is escaped on the way in. What goes in head and main has to be escaped already.
 function frame({ url, title, description, type = 'website', image, imageAlt, skip, isFractured, era, isAchievements, mainClass = '', head = [], main }) {
   const font = isFractured ? 'jersey-25-latin-400-normal.woff2' : 'cinzel-decorative-latin-700-normal.woff2';
@@ -188,8 +191,9 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '</main>',
     '<footer class="foot">', '  <div class="wrap">',
     '    <p class="fine">Kairo Sol / Player One / Reality Bends. <a href="/stats">Signal log</a></p>',
-    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">my Queen Maki at maki-lisk.vercel.app</a>.</p>',
+    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" ' + OUT + '>my Queen Maki at maki-lisk.vercel.app</a>.</p>',
     '  </div>', '</footer>',
+    '<p class="sr" id="nt" hidden>Opens in a new tab.</p>',
     '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
 }
 
@@ -217,10 +221,17 @@ const sorted = (g) => ['  <nav class="jump" id="sections" aria-label="Photo sect
 
 // Short sections of words, each with a title, a description and, if it leads somewhere, one link.
 // `story` sits above the photos, `about` under them. Both are optional.
-const blurbs = (list = []) => list.flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), ...(a.link ? ['  <p><a class="btn lime" href="' + a.link[1] + '" rel="noopener">' + esc(a.link[0]) + '</a></p>'] : [])]);
+const blurbs = (list = []) => list.flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), ...(a.link ? ['  <p><a class="btn lime" href="' + a.link[1] + '" ' + OUT + '>' + esc(a.link[0]) + '</a></p>'] : [])]);
 
 export const gallery = (g) => shell(g, g.photos[0], [...blurbs(g.story), ...(g.sections ? sorted(g) : pictures(g.photos, true)), ...blurbs(g.about),
   '  <p class="start-row">' + (g.more ? '<a class="btn start" href="' + g.more[1] + '">' + esc(g.more[0]) + '</a> ' : '') + '<a class="btn" href="/#journal">Back to the journal</a></p>']);
+
+// What a wrong address gets. Vercel serves 404.html by itself and still answers 404.
+export const lostPage = () => shell({ slug: '404', title: 'Wrong Door', label: 'Signal lost',
+  description: 'There is nothing at this address in the world of Reality Bends. The music is one tap away.',
+  lines: ['You tried a door that is not on any of my maps. I respect that.', 'Whatever was here moved, or it never happened. The music is back this way.'] },
+{ src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
+['  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a> <a class="btn" href="/#find">Find a song</a></p>']);
 
 // The achievements page. js/hunt.js fills the list from the visitor's own save: ??? until one is earned.
 export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achievements', label: 'Save file',
@@ -258,25 +269,29 @@ export function shareRow(url, title, cls = 'song-part') {
     '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
     '    <p class="note" id="copy-note" role="status"></p>',
     '    <ul class="links share-to">',
-    ...to.map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
+    ...to.map(([name, href]) => '      <li><a href="' + href + '" ' + (href.startsWith('http') ? OUT : 'rel="noopener"') + '>' + name + '</a></li>'),
     '    </ul>', '  </section>'];
 }
 
 const STORE = 'https://n8iw-i8fccq-75.myshopify.com/products/';
+const forSale = (m, from) => ({ name: m.name, href: STORE + m.handle, alt: m.alt, from });
+const disc = (w, from) => ({ name: w.title + ' CD', href: w.cd, alt: 'The front cover of the ' + w.title + ' CD.', from });
 // What the store has for this song: its own things first, then its album's, then the CD. A single with nothing of its own gets no section.
 export function merchFor(s, merch) {
   const worlds = s.on.map((o) => o.world), ids = worlds.map((w) => w.id);
   return [
-    ...merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => ({ name: m.name, href: STORE + m.handle, from: s.title })),
-    ...merch.filter((m) => ids.includes(m.world)).map((m) => ({ name: m.name, href: STORE + m.handle, from: worlds.find((w) => w.id === m.world).title })),
-    ...worlds.map((w) => ({ name: w.title + ' CD', href: w.cd, from: 'The whole album' }))
+    ...merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => forSale(m, s.title)),
+    ...merch.filter((m) => ids.includes(m.world)).map((m) => forSale(m, worlds.find((w) => w.id === m.world).title)),
+    ...worlds.map((w) => disc(w, 'The whole album'))
   ];
 }
 
+// The picture is a copy of the store's own, kept in img/merch under the product's name. The store shoots on white; the page tints that.
+const shot = (m) => { const f = m.href.split('/').pop(); return '<span class="shot' + (f.endsWith('-cd') ? ' cd' : '') + '"><img src="/img/merch/' + f + '.webp" width="480" height="480" loading="lazy" alt="' + esc(m.alt) + '"></span>'; };
 function merchRow(items) {
   if (!items.length) return [];
   return ['  <section class="song-part" aria-labelledby="wear-h">', '    <h2 id="wear-h">Wear your reality</h2>', '    <ul class="slots">',
-    ...items.map((m) => '      <li class="slot"><b><a href="' + esc(m.href) + '" rel="noopener">' + esc(m.name) + '</a></b><i>' + esc(m.from) + '</i><span class="where" aria-hidden="true">See it in the store</span></li>'),
+    ...items.map((m) => '      <li class="slot"><b><a href="' + esc(m.href) + '" ' + OUT + '>' + esc(m.name) + '</a></b><i>' + esc(m.from) + '</i>' + shot(m) + '<span class="where" aria-hidden="true">See it in the store</span></li>'),
     '    </ul>', '  </section>'];
 }
 
@@ -290,9 +305,9 @@ export function albumPage(w, tracks, merch) {
     byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE },
     track: tracks.map((s) => ({ '@type': 'MusicRecording', name: s.title, url: SITE + s.slug })), sameAs: [w.spotify, w.apple] };
   // Things made for the album first, then for one of its songs, then the CD.
-  const goods = [...merch.filter((m) => m.world === w.id).map((m) => ({ name: m.name, href: STORE + m.handle, from: w.title })),
-    ...tracks.flatMap((s) => merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => ({ name: m.name, href: STORE + m.handle, from: s.title }))),
-    { name: w.title + ' CD', href: w.cd, from: 'All ' + tracks.length + ' songs' }];
+  const goods = [...merch.filter((m) => m.world === w.id).map((m) => forSale(m, w.title)),
+    ...tracks.flatMap((s) => merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => forSale(m, s.title))),
+    disc(w, 'All ' + tracks.length + ' songs')];
   return frame({
     url, title, description: title + ' (Kairo Sol). ' + w.tagline + ' Play all ' + tracks.length + ' songs from the first to the last.', type: 'music.album',
     image: big, imageAlt: 'Cover art for ' + title + '.', skip: 'Skip to the album', era: w.era, mainClass: ' album album-' + w.id,
@@ -302,7 +317,7 @@ export function albumPage(w, tracks, merch) {
       '      <div class="song-head">', ...(w.saga ? ['        <p class="hud-label">' + esc(w.saga) + '</p>'] : []),
       '        <h1 class="song-title">' + esc(w.title) + '</h1>', '        <p class="song-by">' + esc(w.tagline) + '</p>',
       '        <p class="note">' + w.type + ' / ' + tracks.length + ' songs / ' + LONG_DATE.format(new Date(w.released)) + '</p>',
-      '        <p class="start-row"><button class="btn start" type="button" id="album-play">Play the album</button> <a class="btn" href="' + esc(w.spotify) + '" rel="noopener">Spotify</a> <a class="btn" href="' + esc(w.apple) + '" rel="noopener">Apple Music</a></p>',
+      '        <p class="start-row"><button class="btn start" type="button" id="album-play">Play the album</button> <a class="btn" href="' + esc(w.spotify) + '" ' + OUT + '>Spotify</a> <a class="btn" href="' + esc(w.apple) + '" ' + OUT + '>Apple Music</a></p>',
       '      </div>', '    </div>', '  </div>',
       '  <section class="album-bar" aria-label="Album player">', '    <p id="album-now">Up first: ' + esc(tracks[0].title) + '</p>',
       '    <audio id="album-audio" data-album="' + esc(w.title) + '" data-cover="' + esc(big) + '" controls controlslist="nodownload" preload="none" src="' + tracks[0].file + '" aria-label="Album player"></audio>',
@@ -356,17 +371,17 @@ export function page(s, notes) {
   // The words sit under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
   if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
   const [store, href] = s.spotify ? ['Spotify', s.spotify] : ['Apple Music', s.apple];
-  if (href) L.push('      <p class="start-row">', '        <a class="btn start" href="' + esc(href) + '" rel="noopener">Hear it on ' + store + '</a>', '      </p>');
+  if (href) L.push('      <p class="start-row">', '        <a class="btn start" href="' + esc(href) + '" ' + OUT + '>Hear it on ' + store + '</a>', '      </p>');
   if (s.file && s.lock) L.push(...lockOn(s));
   L.push('    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
     '    <div class="video" data-yt="' + vid + '" data-title="' + esc(s.title) + '">',
-    '      <a class="btn" href="https://youtu.be/' + vid + '" rel="noopener">Play the video</a>', '    </div>', '  </section>');
+    '      <a class="btn" href="https://youtu.be/' + vid + '" ' + OUT + '>Play the video</a>', '    </div>', '  </section>');
   if (notes.story) L.push('  <section class="song-part prose" aria-labelledby="story-h">', '    <h2 id="story-h">Behind the music</h2>', paras(notes.story), '  </section>');
   L.push('  <section class="song-part" aria-labelledby="find-h">', '    <h2 id="find-h">Where to hear it</h2>', '    <ul class="links">');
-  if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
-  if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" rel="noopener">Apple Music</a></li>');
-  L.push(...Object.entries(SOCIAL).map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
+  if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" ' + OUT + '>Spotify</a></li>');
+  if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" ' + OUT + '>Apple Music</a></li>');
+  L.push(...Object.entries(SOCIAL).map(([name, href]) => '      <li><a href="' + href + '" ' + OUT + '>' + name + '</a></li>'),
     '    </ul>', '  </section>', ...merchRow(s.merch), ...shareRow(url, title));
   if (nav) L.push(...songNav(s, nav));
   return frame({
@@ -447,6 +462,7 @@ export function buildAll(read, exists) {
   albums.forEach((w) => { files['album/' + w.id + '.html'] = albumPage(w, list.filter((s) => s.on.some((o) => o.world.id === w.id)).sort((a, b) => a.on[0].n - b.on[0].n), merch); });
   files['achievements.html'] = achievementsPage();
   files['stats.html'] = statsPage();
+  files['404.html'] = lostPage();
   files['docs/LINKS.md'] = linksDoc(list);
   return { files, list, links, galleries, albums };
 }

@@ -74,7 +74,7 @@ check('the home page and the sitemap lead to every photo page', galleries.every(
 // Kairo's call: only his photography says where it was taken, and never closer than the city. /wildlife is his photography too.
 check('only the photography and wildlife pages name places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (['photography', 'wildlife'].includes(g.slug) && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
 // Every page scripts/pages.mjs writes, as it is on disk.
-const written = ['achievements.html', 'stats.html', ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
+const written = ['404.html', 'achievements.html', 'stats.html', ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
 const sortedPages = galleries.filter((g) => g.sections);
 check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
@@ -383,6 +383,14 @@ check('no lock line has a quote that never closes', Object.values(locks).every((
 }
 
 check('an album page counts plays like every other player', read('js/album.js').includes('m.listen(audio)') && written.filter((f) => f.startsWith('album/')).every((f) => read(f).includes('data-plays=')));
+
+// Ways out, wrong doors and store pictures (issues #266 and #280).
+const waysOut = everyPage.flatMap((t) => t.match(/<a [^>]*href="https?:\/\/[^>]*>/g) || []);
+check('every link off the site opens in a new tab and says so', waysOut.length > 500 && waysOut.every((a) => a.includes('target="_blank"') && /rel="noopener[" ]/.test(a) && a.includes('aria-describedby="nt"')) && everyPage.every((t) => t.split('id="nt"').length === 2) && siteJs.includes('away(a)') && read('js/find.js').includes('away(a)'));
+check('a retired link says it moved for good', v.redirects.every((r) => r.permanent === true));
+check('a wrong address has a page of its own that leads back to the music', read('404.html').includes('href="/#worlds"') && !read('sitemap.xml').includes('404'));
+const forSale = everyPage.flatMap((t) => (t.match(/<li class="slot[\s\S]*?<\/li>/g) || []).map((li) => [(li.match(/products\/([\w-]+)"/) || [])[1], (li.match(/src="\/?img\/merch\/([\w-]+)\.webp" width="480" height="480" loading="lazy" alt="[^"]{15,}"/) || [])[1]]));
+check('everything for sale shows its own picture', forSale.length > 100 && forSale.every(([a, b]) => a === b && existsSync('img/merch/' + a + '.webp')) && readdirSync('img/merch').every((f) => forSale.some(([a]) => a + '.webp' === f)));
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {

@@ -4,17 +4,17 @@
     {
       "source": "/observer-fractured",
       "destination": "/observed",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/feels-home-og",
       "destination": "/feels-home-0",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/destiny-player-1",
       "destination": "/destiny-player",
-      "permanent": false
+      "permanent": true
     }
   ],
   "rewrites": [
