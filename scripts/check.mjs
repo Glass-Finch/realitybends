@@ -333,7 +333,8 @@ check('no album bio repeats another one or the home page', new Set(bios).size ==
 }
 
 // The house rules that keep the documents and the pull requests honest.
-const FILTHY_TITLE = new RegExp(read('scripts/review.mjs').match(/export const FILTHY = \/(.+)\/i;/)[1], 'i');
+// The review's list and the commit rule's list are one list now, kept in scripts/filth.mjs.
+const FILTHY_TITLE = new RegExp(read('scripts/filth.mjs').match(/export const STRONG = \/(.+)\/i;/)[1], 'i');
 const gate = ({ merged, body }) => verdict([{ number: 1, merged_at: merged ? '2026-12-31T00:00:00Z' : null, base: { ref: 'main' }, body, user: { login: 'someone' } }]);
 const gateNone = verdict([]);
 const gateBot = verdict([], 'dependabot[bot]');
@@ -369,7 +370,7 @@ check('the smoke test opens the signal log and its numbers', read('scripts/smoke
   check('the example title in the guide is filthy enough to ship', boring((read('CLAUDE.md').match(/"Stop the player[^"]+"/) || [''])[0]) === '');
   check('the review fails a boring title and every boring commit on the branch', /boring\(PR_TITLE\)/.test(read('scripts/review.mjs')) && /git log --no-merges --format=%s/.test(read('scripts/review.mjs')));
 }
-check('a clean pull request title still fails the review', read('scripts/review.mjs').includes('FILTHY.test(PR_TITLE)') && read('.github/workflows/ci.yml').includes('PR_TITLE: ${{ github.event.pull_request.title }}') && read('CLAUDE.md').includes('A clean commit message is a bug') && ['Fix player', 'Update the README'].every((t) => !FILTHY_TITLE.test(t)) && ['Stop the damn player lying', 'Unfuck the sky'].every((t) => FILTHY_TITLE.test(t)));
+check('a clean pull request title still fails the review', read('scripts/review.mjs').includes('FILTHY.test(PR_TITLE)') && read('.github/workflows/ci.yml').includes('PR_TITLE: ${{ github.event.pull_request.title }}') && read('CLAUDE.md').includes('A clean commit message is a bug') && ['Fix player', 'Update the README'].every((t) => !FILTHY_TITLE.test(t)) && ['Stop the goddamn player lying', 'Unfuck the sky'].every((t) => FILTHY_TITLE.test(t)));
 check('the guide and the README both say the issues are worked first, with no debt, asking Kairo for what only he has', read('CLAUDE.md').includes('## Every session starts with the issues') && read('CLAUDE.md').includes('Leave no debt') && read('CLAUDE.md').includes('Ask Kairo for what only he has') && /open issues are the to-do list/.test(read('README.md')) && read('README.md').includes('asks him'));
 check('every row on the wish list that names an issue names it by number', read('docs/WISHLIST.md').split('\n').filter((l) => l.startsWith('|') && /\(issues? /.test(l)).every((l) => /#\d+/.test(l)));
 check('a pull request still has to close an issue', read('.github/pull_request_template.md').includes('Closes #') && /closes\|fixes\|resolves/.test(read('scripts/review.mjs')) && read('scripts/review.mjs').includes('blockers.push') && /Closes #N/.test(read('CLAUDE.md')) && read('CLAUDE.md').includes('No issue, no pull request'));
