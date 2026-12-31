@@ -2,7 +2,7 @@
 import { setEraColor } from './styles.js';
 import { $, el, key, away } from './shared.js';
 import { typeLines, say as sayLine } from './dialogue.js';
-import { HOST, HEADERS, arrive } from './signal.js';
+import { HOST, HEADERS, arrive, shade } from './signal.js';
 import { listen, fill, counts, played, reach, visits, here } from './plays.js';
 import { draw as drawSignal, parts } from './signal.js';
 import { wireShare } from './share.js';
@@ -75,6 +75,7 @@ const reflect = (frac) => {
     if (!straight.has(e)) straight.set(e, [...e.childNodes]);
     if (frac) e.textContent = b; else e.replaceChildren(...straight.get(e));
   });
+  shade(frac ? mirror.route : null);
   turn('.vn-text', mirror.lines); turn('#journal .prose p', mirror.journal); turn('.shots span, .plate span, .posters span', mirror.captions);
 };
 const speak = (frac) => {
