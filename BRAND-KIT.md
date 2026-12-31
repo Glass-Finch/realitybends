@@ -186,3 +186,7 @@ The number in the middle is Total reach, the same sum as the tile on the scorebo
 The Glitch is no longer in the player. It floats over the bottom right corner as a seed of life, seven circles in a ring, turning slowly; on the fractured side it spins the other way, faster. It has no words on it and a spoken name.
 
 When the page fractures, the words fracture too. Headings, labels and lines swap for their twins in `data/carnival.json`: the straight version is the ringmaster sober, the twin is the same man at 3 AM with the keys to the funhouse. Riddles, dares, bad faith and jokes. A twin never explains itself. Add a pair to the file and the page picks it up.
+
+## Two sets of photographs
+
+Every section has two photographs of his: one for the straight side, one for the fractured side. Flipping the Glitch swaps the picture itself. Nothing is hue-rotated to pretend to be another picture, and Kairo's painting and portrait keep their own colors on both sides. A photograph is used once across both sets.

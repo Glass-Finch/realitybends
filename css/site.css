@@ -166,7 +166,7 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 .sys b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
 .figure{margin:0;align-self:end;justify-self:center;max-width:30rem;width:100%}
 .hero-art{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 12%;-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 44%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 44%,#000 62%,transparent 100%);transition:transform .5s,filter .5s}
-.fractured .hero-art{transform:scaleX(-1);filter:hue-rotate(150deg) saturate(1.35) contrast(1.1)}
+.fractured .hero-art{transform:scaleX(-1);filter:saturate(1.2) contrast(1.06)}
 
 /* The dialogue box: Player One talks, you choose */
 section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
@@ -319,7 +319,7 @@ html:has(.gate[open]){overflow:hidden}
 /* Character sheet */
 .sheet{padding:0;max-width:24rem;justify-self:center;width:100%}
 .portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;transition:transform .5s,filter .5s}
-.fractured .portrait{transform:scaleX(-1);filter:saturate(1.35) hue-rotate(-28deg) contrast(1.15)}
+.fractured .portrait{transform:scaleX(-1);filter:saturate(1.25) contrast(1.1)}
 .sheet-body{padding:1.1rem 1.25rem 1.5rem}
 .name{font:400 1.9rem/1 var(--display);margin:0 0 .8rem;color:var(--gold-hi)}
 .stats{margin:0;display:grid;gap:.55rem}
@@ -644,7 +644,6 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.scene::before{animation:scene-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}}
 @keyframes scene-drift{from{background-position:center,center 15%;opacity:.45}12%{opacity:1}88%{opacity:1}to{background-position:center,center 85%;opacity:.45}}
 .scene :is(h2,.hud-label){filter:drop-shadow(0 2px 5px rgba(0,0,0,.95))}.scene>p,.scene>div>p{text-shadow:0 1px 3px rgba(0,0,0,.85)}
-.fractured .scene::before{filter:hue-rotate(160deg) saturate(1.3)}
 @media (forced-colors:active){.scene::before{display:none}}
 #worlds.scene{--shot:url("../img/photos/sunset-purple.webp");--tint:var(--sapphire)}
 #side-quests.scene{--shot:url("../img/photos/pink-dusk.webp");--tint:var(--ruby)}
@@ -681,7 +680,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .glitch-switch{border-radius:999px;border-color:color-mix(in srgb,var(--amethyst) 70%,#fff);box-shadow:0 0 16px -6px var(--amethyst)}
 .fractured .glitch-switch{border-color:var(--signal);box-shadow:0 0 16px -6px var(--signal)}
 /* Kairo's own hand: the Manifesto and the Journal are him talking, so they are written, not typeset. */
-:is(#manifesto,#journal) :is(p,li):not(.hud-label,.vn-name,.vn-line,.note){font-family:var(--hand);font-size:1.45rem;line-height:1.35}
+:is(#manifesto,#journal) :is(p,li):not(.hud-label,.vn-name,.vn-text,.note){font-family:var(--hand);font-size:1.45rem;line-height:1.48}
 /* A signal that will not hold still: every nine seconds the name tears for a blink, cyan one way and red the other. Hover and the fracture still take over. */
 @media (prefers-reduced-motion:no-preference){.logo::before{animation:blip-a 9s steps(1,end) infinite}.logo::after{animation:blip-b 9s steps(1,end) infinite}}
 @keyframes blip-a{0%,91%,96%,100%{opacity:0}92%{opacity:.85;clip-path:inset(10% 0 62% 0)}94%{opacity:.85;clip-path:inset(56% 0 16% 0)}}
@@ -766,7 +765,8 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* His river at last light hangs faint behind the title. Flip the Glitch and it fades out while his violet sky fades in. Both dissolve at the edges. */
 .stage-copy::before,.stage-copy::after{content:"";position:absolute;inset:-1.5rem -2rem -.5rem;z-index:0;pointer-events:none;background:center 40%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 78% 70% at 50% 48%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 78% 70% at 50% 48%,#000 30%,transparent 78%);mix-blend-mode:screen;transition:opacity 1.2s ease,filter 1.2s ease}
 .stage-copy::before{background-image:url("../img/kairo/river-dusk.webp");opacity:.5}
-.stage-copy::after{background-image:url("../img/kairo/violet-sky.webp");opacity:0;filter:hue-rotate(80deg) saturate(1.4)}
+.stage-copy::after{opacity:0}
+:root.fractured .stage-copy::after{background-image:url("../img/kairo/violet-sky.webp")}
 .fractured .stage-copy::before{opacity:0;filter:blur(6px)}
 .fractured .stage-copy::after{opacity:.55}
 @media (prefers-reduced-motion:no-preference){.stage-copy::before{animation:breathe 14s ease-in-out infinite alternate}}
@@ -779,8 +779,6 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
   --sapphire:#D8702A;--amethyst:#C9342F;--orchid:#E0457A;--lagoon:#E8892B;--violet:#FF6A3D;--era:#FF6A3D}
 .fractured .stage::before,.fractured .stage::after{background-image:url("../img/ui/drape-ember.svg");filter:drop-shadow(4px 0 8px rgba(0,0,0,.6))}
 .fractured .valance{background-image:url("../img/ui/valance-ember.svg");filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
-.fractured .scene::before{filter:hue-rotate(80deg) saturate(1.35)}
-.fractured .hero-art{filter:hue-rotate(80deg) saturate(1.3) contrast(1.08)}
 .fractured .diamonds{filter:none}
 
 /* ---------- The living portrait: Gemini Frank's guide ---------- */
@@ -928,3 +926,34 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 @media (prefers-reduced-motion:no-preference){.glitch-float svg{animation:seed 24s linear infinite}:root.fractured .glitch-float svg{animation-duration:5s;animation-direction:reverse}@keyframes seed{to{transform:rotate(360deg)}}}
 .hud-acts{gap:.9rem}
 .hud-mid{flex-wrap:wrap}.hud-mid .hud-title{flex:0 1 auto;min-width:0;max-width:62%}.hud-mid .hud-meta{flex:1 1 0;min-width:0}
+
+/* The other side hangs different pictures. Every section swaps its photograph when the page fractures; nothing is tinted to fake it. */
+:root.fractured #counts.scene{--shot:url("../img/photos/ember-clouds.webp")}
+:root.fractured #party.scene{--shot:url("../img/photos/electric-sky.webp")}
+:root.fractured #talk.scene{--shot:url("../img/photos/corn-sunset.webp")}
+:root.fractured #worlds.scene{--shot:url("../img/photos/evening-branches.webp")}
+:root.fractured #find.scene{--shot:url("../img/photos/cypress-pond.webp")}
+:root.fractured #hunt.scene{--shot:url("../img/photos/dock-mirror.webp")}
+:root.fractured #map.scene{--shot:url("../img/photos/bent-tree.webp")}
+:root.fractured #side-quests.scene{--shot:url("../img/photos/big-gorge.webp")}
+:root.fractured #videos.scene{--shot:url("../img/photos/blue-dusk.webp")}
+:root.fractured #manifesto.scene{--shot:url("../img/photos/branch-gate.webp")}
+:root.fractured #co-op.scene{--shot:url("../img/photos/cloud-sweep.webp")}
+:root.fractured #journal.scene{--shot:url("../img/photos/creek-bend.webp")}
+:root.fractured #inventory.scene{--shot:url("../img/photos/deer-meadow.webp")}
+:root.fractured #signal.scene{--shot:url("../img/photos/elbow-tree.webp")}
+:root.fractured #share.scene{--shot:url("../img/photos/city-river.webp")}
+:root.fractured #every-song.scene{--shot:url("../img/photos/cut-log.webp")}
+/* Photographs behind sections load as you get near them, so the first screen stays light. */
+.lazy-scenes .scene:not(.near)::before{background-image:none}
+/* Drawn play and pause, so no phone swaps in its own emoji. */
+#play-ico{display:grid;place-items:center}
+#play-ico svg{fill:currentColor;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 8px #000)}
+.ico-pause,:root.playing .ico-play{display:none}
+:root.playing .ico-pause{display:block}
+/* Every icon in the bar is a full 48 by 48, and the song sits clear under them. */
+.hud-chip{min-width:48px}
+.hud-acts{gap:.35rem;margin-block:-.2rem -.45rem}
+:root,:root.has-twin{--hud-h:92px}
+/* The foot clears the level meter on the left and the floating Glitch on the right. */
+.foot{padding-bottom:calc(3rem + 72px)}
