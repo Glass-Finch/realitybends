@@ -35,7 +35,7 @@ One scroll. A level meter is fixed in the bottom left corner of every page, abov
 | **World select** | Covers hung like posters. Each is a link to its album's own page: every song, the story, Spotify, Apple Music, its shelf in the store and its merch. |
 | **Signal reach** | The visit count, drawn as how far the signal has travelled past real places in space. One visit is one light-year. Hidden until the count answers. |
 | **The hunt** | The visitor's save file: level, XP, clues, the Easter egg log, achievements and the songs they have opened. |
-| **The map** | The painted RB Multiverse map, the posters for The First Reality, and three paintings of the worlds. |
+| **The map** | The painted RB Multiverse map, one poster for The First Reality, art for Singularity, Reality Breaks and The Observer, the Guardian of the Cosmic Eye, and three paintings of the worlds. No picture shows twice. |
 | **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
 | **Manifesto** | The Infinite Within the Infinite, Kairo's full manifesto. Manifesto in the top menu of every page leads straight to it. His call, December 30th, 2026. |
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
