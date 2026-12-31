@@ -253,6 +253,12 @@ check('every world has its own CD', c.worlds.every((w) => (w.cd || '').startsWit
 const artifacts = html.match(/<li class="slot[\s\S]*?<\/li>/g) || [];
 check('every artifact opens its own product', artifacts.length > 0 && artifacts.every((t) => t.includes('href="' + door + 'products/')) && shop.includes(door + 'collections/cds') && new Set(shop.filter((u) => u.includes('/products/'))).size === artifacts.length);
 check('every world has a shelf in the store', c.worlds.every((w) => (w.shop || '').startsWith(door + 'collections/')));
+const merch = JSON.parse(read('data/merch.json'));
+check('every thing in data/merch.json belongs to a real song or world, once', merch.length > 0 && new Set(merch.map((m) => m.handle)).size === merch.length && merch.every((m) => /^[a-z0-9-]+$/.test(m.handle) && m.name && (m.songs ? m.songs.length > 0 && m.songs.every((x) => made.links[x]) && !m.world : c.worlds.some((w) => w.id === m.world))));
+check('a song page shows exactly the merch that matches it, and every album song has its CD', made.list.every((s) => {
+  const at = [...read('s/' + s.slug + '.html').matchAll(/<li class="slot"><b><a href="([^"]+)"/g)].map((m) => m[1]);
+  return at.join() === s.merch.map((m) => m.href).join() && at.every((u) => u.startsWith(door + 'products/')) && s.on.every((o) => at.includes(o.world.cd));
+}));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
 

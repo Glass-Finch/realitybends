@@ -1,0 +1,17 @@
+[
+ {"handle": "reality-bends-hologram-heart-tee", "name": "Hologram Heart Tee", "songs": ["hologram-heart"]},
+ {"handle": "reality-bends-hologram-heart-phone-case", "name": "Hologram Heart Phone Case", "songs": ["hologram-heart"]},
+ {"handle": "reality-bends-neon-souls-tee", "name": "Neon Souls Tee", "songs": ["neon-souls"]},
+ {"handle": "reality-bends-destiny-player-one-hoodie", "name": "Destiny Player One Hoodie", "songs": ["destiny", "destiny-player", "destiny-player-fractured", "destiny-player-fractured-2", "destiny-player-fractured-3"]},
+ {"handle": "reality-bends-reality-breaks-playing-cards", "name": "Reality Breaks Playing Cards", "songs": ["reality-breaks"]},
+ {"handle": "reality-bends-the-observer-oversized-hoodie", "name": "The Observer Oversized Hoodie", "songs": ["observer", "observed"]},
+ {"handle": "reality-bends-the-observer-enamel-pin", "name": "The Observer Enamel Pin", "songs": ["observer", "observed"]},
+ {"handle": "reality-bends-admit-one-eternity-pin", "name": "Admit One: Eternity Pin", "songs": ["admit-one"]},
+ {"handle": "reality-bends-ticket-17-tee", "name": "Ticket 17 Tee", "songs": ["admit-one"]},
+ {"handle": "reality-bends-luminous-paradox-tee", "name": "Luminous Paradox Tee", "world": "luminous-paradox"},
+ {"handle": "reality-bends-resonance-matching-hoodie", "name": "Resonance Matching Hoodie", "world": "resonance"},
+ {"handle": "reality-bends-fractured-destinies-embroidered-joggers", "name": "Fractured Destinies Joggers", "world": "fractured-destinies"},
+ {"handle": "reality-bends-parallax-tee", "name": "Parallax Tee", "world": "parallax"},
+ {"handle": "reality-bends-parallax-cosmic-tapestry", "name": "Parallax Cosmic Tapestry", "world": "parallax"},
+ {"handle": "reality-bends-fractured-carnival-tee", "name": "Fractured Carnival Tee", "world": "fractured-carnival"}
+]

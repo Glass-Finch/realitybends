@@ -257,6 +257,24 @@ function shareRow(url, title) {
     '    </ul>', '  </section>'];
 }
 
+const STORE = 'https://n8iw-i8fccq-75.myshopify.com/products/';
+// What the store has for this song: its own things first, then its album's, then the CD. A single with nothing of its own gets no section.
+export function merchFor(s, merch) {
+  const worlds = s.on.map((o) => o.world), ids = worlds.map((w) => w.id);
+  return [
+    ...merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => ({ name: m.name, href: STORE + m.handle, from: s.title })),
+    ...merch.filter((m) => ids.includes(m.world)).map((m) => ({ name: m.name, href: STORE + m.handle, from: worlds.find((w) => w.id === m.world).title })),
+    ...worlds.map((w) => ({ name: w.title + ' CD', href: w.cd, from: 'The whole album' }))
+  ];
+}
+
+function merchRow(items) {
+  if (!items.length) return [];
+  return ['  <section class="song-part" aria-labelledby="wear-h">', '    <h2 id="wear-h">Wear your reality</h2>', '    <ul class="slots">',
+    ...items.map((m) => '      <li class="slot"><b><a href="' + esc(m.href) + '" rel="noopener">' + esc(m.name) + '</a></b><i>' + esc(m.from) + '</i><span class="where" aria-hidden="true">See it in the store</span></li>'),
+    '    </ul>', '  </section>'];
+}
+
 // The song before, the album, and the song after.
 const songNav = (s, { world, prev, next }) => {
   const step = (t, rel, word) => (t ? '    <a href="' + linkTo(s, t.title) + '" rel="' + rel + '"><span>' + word + '</span> ' + esc(t.title) + '</a>' : '    <span></span>');
@@ -308,7 +326,7 @@ export function page(s, notes) {
   if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
   if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" rel="noopener">Apple Music</a></li>');
   L.push(...Object.entries(SOCIAL).map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
-    '    </ul>', '  </section>', ...shareRow(url, title));
+    '    </ul>', '  </section>', ...merchRow(s.merch), ...shareRow(url, title));
   if (nav) L.push(...songNav(s, nav));
   return frame({
     url, title, description: desc, type: 'music.song', image, imageAlt: 'Cover art for ' + s.title + ' by ' + credit + '.',
@@ -356,6 +374,8 @@ export function buildAll(read, exists) {
   list.forEach((s) => { s.fileOf = fileOf; });
   const locks = JSON.parse(read('data/locks.json'));
   list.forEach((s) => { if (locks[s.slug]) { s.lock = locks[s.slug]; s.from = list.find((x) => x.slug === s.lock.from); } });
+  const merch = JSON.parse(read('data/merch.json'));
+  list.forEach((s) => { s.merch = merchFor(s, merch); });
   const notesOf = (s) => { const f = 'data/songs/' + s.slug + '.md'; return withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]); };
   list.forEach((s) => { const { credit } = notesOf(s).meta; if (credit) s.credit = credit; });
   const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };

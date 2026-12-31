@@ -103,6 +103,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Seventeen photos (three in Co-op, thirteen in the Journal, one on the character sheet) and seventeen paintings, none stretched.
 - [ ] "I Found You in the Static" in the Co-op list plays.
 - [ ] The Hotel Deadland button opens the hotel.
+- [ ] A song page's merch (try `/hologram-heart`) opens the right thing in the store. A single with nothing of its own shows none.
 - [ ] Shop the merch, Open the store, Store and the footer button all open the store, with no password page.
 - [ ] Each of the three artifacts opens its own product. Shop this world on two worlds opens the right collection, and Get the CD opens that album's CD.
 
