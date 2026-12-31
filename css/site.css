@@ -13,7 +13,7 @@
   --void:#07040D; --deep:#0E0718; --surface:#160C26; --raise:#21123A;
   --ink:#F6EEDF; --muted:#B9ABCB;
   --gold:#E8B95A; --gold-hi:#FFF0BF; --gold-lo:#8E621C;
-  --velvet:#5E0A1C; --blood:#A3122E; --wine:#3A0611;
+  --velvet:#3B0F6E; --blood:#5A1FA8; --wine:#1A0533;
   --violet:#8B3DFF; --magenta:#FF3D9A; --lime:#B6F24A; --kelp:#3FD6A6;
   --signal:#36F5FF; --fracture:#FF304F;
   --accent:var(--gold);
@@ -46,7 +46,9 @@ body::before{content:"";position:fixed;inset:-90px 0 0 0;pointer-events:none;z-i
 @keyframes roll{to{transform:translate3d(0,90px,0)}}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
   radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1px 1px at 78% 9%,rgba(255,255,255,.6),transparent 60%),radial-gradient(1.5px 1.5px at 36% 62%,rgba(255,240,191,.6),transparent 60%),radial-gradient(1px 1px at 91% 55%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 58% 84%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1.5px 1.5px at 6% 78%,rgba(255,61,154,.6),transparent 60%),
-  radial-gradient(90% 55% at 85% 0%,color-mix(in srgb,var(--era) 34%,transparent),transparent 70%),radial-gradient(70% 45% at 0% 100%,color-mix(in srgb,var(--magenta) 16%,transparent),transparent 70%);transition:background .6s}
+  radial-gradient(1px 1px at 24% 41%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1.5px 1.5px at 67% 33%,rgba(54,245,255,.6),transparent 60%),radial-gradient(1px 1px at 46% 8%,rgba(255,255,255,.6),transparent 60%),radial-gradient(1px 1px at 83% 79%,rgba(255,240,191,.55),transparent 60%),
+  /* The nebula: one cloud in the world's color, then violet, magenta, teal and a deep indigo floor. */
+  radial-gradient(90% 55% at 85% 0%,color-mix(in srgb,var(--era) 38%,transparent),transparent 70%),radial-gradient(75% 50% at 8% 12%,rgba(139,61,255,.30),transparent 68%),radial-gradient(60% 40% at 96% 48%,rgba(255,61,154,.20),transparent 70%),radial-gradient(80% 45% at 30% 72%,rgba(54,245,255,.12),transparent 70%),radial-gradient(70% 45% at 0% 100%,color-mix(in srgb,var(--magenta) 20%,transparent),transparent 70%),linear-gradient(180deg,rgba(29,10,61,.55),transparent 35%,rgba(14,7,60,.5));transition:background .6s}
 header,main,footer,.diamonds,.pulse{position:relative;z-index:2}
 img{max-width:100%;display:block}
 a{color:var(--accent);text-underline-offset:.2em}
@@ -104,6 +106,12 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 .fractured .btn{font-size:1.4rem;letter-spacing:.04em;color:var(--ink);background:var(--void);box-shadow:inset 0 0 0 2px var(--signal)}
 .fractured .btn.start{color:var(--void);background:var(--gilt)}
 /* A torn strip across the button on hover. Technique after Jhey Tompkins's Cyberpunk 2077 buttons; this code is ours. */
+/* The role-playing layer: on the stage and in the status windows, the thing you are about to pick gets a pointer, the way a menu in a fantasy game does. */
+:is(.stage .btn,.big-counts a){position:relative}
+:is(.stage .btn,.big-counts a):is(:hover,:focus-visible)::before{content:"";position:absolute;left:-.95rem;top:50%;width:0;height:0;border-block:.42rem solid transparent;border-left:.7rem solid var(--gold-hi);filter:drop-shadow(0 0 4px var(--gold));translate:0 -50%;animation:point 1s ease-in-out infinite}
+.big-counts a:is(:hover,:focus-visible)::before{left:.1rem;top:.55rem;translate:0 0}
+@keyframes point{50%{transform:translateX(.25rem)}}
+@media (prefers-reduced-motion:reduce){:is(.stage .btn,.big-counts a)::before{animation:none}}
 .btn::after{content:"";position:absolute;inset:0;background:var(--magenta);mix-blend-mode:screen;pointer-events:none;clip-path:inset(0 0 100% 0)}
 @media (hover:hover){.btn:hover::after{animation:tear .9s steps(1,end) infinite}}
 .btn:focus-visible::after{animation:tear .9s steps(1,end) infinite}
@@ -116,10 +124,10 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 
 /* The stage: velvet curtains, a valance, and Player One in the spotlight */
 .stage{position:relative;overflow:hidden;padding-block:clamp(2.5rem,1.5rem + 4vw,5rem) 0;isolation:isolate}
-.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:clamp(26px,7vw,120px);z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,var(--wine) 0 8px,var(--blood) 8px 18px,var(--velvet) 18px 30px,#2a040c 30px 36px);box-shadow:inset 0 -80px 60px -30px rgba(0,0,0,.75);transition:filter .6s}
+.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:clamp(26px,7vw,120px);z-index:3;pointer-events:none;/* Royal purple velvet: a fine thread texture, soft folds that catch the light, and a fall from lit to dark. */background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(255,240,191,.10),transparent 30%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#12052a 0,var(--wine) 5px,var(--velvet) 13px,var(--blood) 19px,var(--velvet) 25px,var(--wine) 32px,#12052a 38px);box-shadow:inset 0 -80px 60px -30px rgba(0,0,0,.75);transition:filter .6s}
 .stage::before{left:0;border-right:2px solid var(--gold-lo);border-bottom-right-radius:60% 8%}
 .stage::after{right:0;border-left:2px solid var(--gold-lo);border-bottom-left-radius:60% 8%}
-.valance{position:absolute;inset:0 0 auto 0;height:34px;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 0,var(--blood) 0 21px,var(--gold-lo) 21px 23px,transparent 24px) 0 0/46px 34px repeat-x,linear-gradient(var(--velvet),var(--velvet)) 0 0/100% 8px no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transition:filter .6s}
+.valance{position:absolute;inset:0 0 auto 0;height:34px;z-index:4;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px) 0 0/100% 22px no-repeat,radial-gradient(circle at 50% 0,var(--blood) 0,var(--velvet) 12px,var(--wine) 21px,var(--gold-lo) 21px 23px,transparent 24px) 0 0/46px 34px repeat-x,linear-gradient(var(--velvet),var(--wine)) 0 0/100% 8px no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transition:filter .6s}
 .fractured .stage::before,.fractured .stage::after,.fractured .valance{filter:hue-rotate(190deg) saturate(1.6) brightness(1.1)}
 /* Clear the curtains on small screens; on wide ones the centered column already clears them, so stay on its rail. */
 .stage>.wrap{position:relative;z-index:2;padding-inline:max(16px,env(safe-area-inset-left,0px),calc(clamp(26px,7vw,120px) + 14px - max(0px,(100vw - 74rem) / 2)))}
@@ -473,7 +481,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .lyrics p:last-child{margin-bottom:0}
 .video{position:relative;max-width:56rem;aspect-ratio:16/9;display:grid;place-items:center;background:var(--deep);box-shadow:var(--frame)}
 .big-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0 0;padding:0;list-style:none}
-.big-counts a{display:flex;flex-direction:column;justify-content:space-between;gap:.3rem;height:100%;min-height:48px;padding:.7rem .6rem;background:var(--deep);box-shadow:var(--frame);text-decoration:none}
+.big-counts a{display:flex;flex-direction:column;justify-content:space-between;gap:.3rem;height:100%;min-height:48px;padding:.7rem .6rem;background:linear-gradient(160deg,color-mix(in srgb,var(--violet) 26%,var(--deep)),var(--deep) 70%);box-shadow:var(--frame);text-decoration:none}
 .big-counts span{font:700 .72rem/1.25 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .big-counts b{font:400 clamp(1.5rem,7.5vw,3.6rem)/1 var(--pixel);color:var(--signal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media (forced-colors:active){.big-counts b{color:CanvasText}}
@@ -575,7 +583,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .album-fractured-carnival .album-stage{padding-inline:calc(clamp(20px,6vw,90px) + clamp(.6rem,.2rem + 2vw,2rem))}
 .album-fractured-carnival .album-stage>.song-top{position:relative;z-index:2}
 .album-fractured-carnival .album-stage{background:linear-gradient(rgba(7,4,13,.35),rgba(7,4,13,.82)),url("../img/art/ticket-17.webp") 60% 30%/cover}
-.album-fractured-carnival .album-stage::before,.album-fractured-carnival .album-stage::after{content:"";position:absolute;top:0;bottom:0;width:clamp(20px,6vw,90px);z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,var(--wine) 0 8px,var(--blood) 8px 18px,var(--velvet) 18px 30px,#2a040c 30px 36px);box-shadow:inset 0 -80px 60px -30px rgba(0,0,0,.75)}
+.album-fractured-carnival .album-stage::before,.album-fractured-carnival .album-stage::after{content:"";position:absolute;top:0;bottom:0;width:clamp(20px,6vw,90px);z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,var(--wine) 0 8px,var(--blood) 8px 18px,var(--velvet) 18px 30px,#12052a 30px 36px);box-shadow:inset 0 -80px 60px -30px rgba(0,0,0,.75)}
 .album-fractured-carnival .album-stage::before{left:0;border-right:2px solid var(--gold-lo);border-bottom-right-radius:60% 8%}
 .album-fractured-carnival .album-stage::after{right:0;border-left:2px solid var(--gold-lo);border-bottom-left-radius:60% 8%}
 /* The player follows you down the page, at the top so it never covers the level meter. */
