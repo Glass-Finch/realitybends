@@ -2,12 +2,13 @@
 // that says what it looked at and what a person still has to look at. It fails the pull request
 // only for the house rules that are never negotiable.
 import { execSync } from 'node:child_process';
-import { boring, stale } from './filth.mjs';
+import { boring, stale, STRONG } from './filth.mjs';
 
 const sh = (cmd) => execSync(cmd, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const { PR_NUMBER, PR_BODY = '', PR_TITLE = '', PR_AUTHOR = '', BASE_SHA, HEAD_SHA, GITHUB_REPOSITORY } = process.env;
 // Maki's rule for this repository: a title with no curse word in it is a failed title.
-export const FILTHY = /fuck|shit|damn|\bass(hole|hat|es)?\b|bitch|bastard|\bhell\b|crap|piss|dick|bollocks|bugger|twat|wank/i;
+// One list of curse words, kept in scripts/filth.mjs, so the two rules can never disagree about what counts.
+export const FILTHY = STRONG;
 const isBot = /\[bot\]$/.test(PR_AUTHOR);
 
 const files = sh(`git diff --name-only ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter(Boolean);
