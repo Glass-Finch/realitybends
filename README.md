@@ -18,24 +18,18 @@
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ad50ff?style=flat-square">
 </p>
 
+<p align="center"><img src="docs/screens/desktop-straight.webp" alt="The straight side on a computer: purple velvet curtains, the name Reality Bends in gold over a river at dusk, and a gold Press start button." width="100%"></p>
+<p align="center"><em>The straight side: the wolf.</em></p>
+
+<p align="center"><img src="docs/screens/desktop-fractured.webp" alt="The fractured side of the same screen: red curtains, the name in split cyan and red pixels, and a button that says Pull the lever." width="100%"></p>
+<p align="center"><em>The fractured side, one tap later: the dragon.</em></p>
+
 ---
 
 Most musician websites are a press kit wearing a trench coat: a giant photo, a paragraph in the third person, and a row of logos begging you to leave. Kairo writes concept albums where every song has an evil twin, so his site got a stage with velvet curtains, a dialogue box where Player One talks to you and offers you doors, his paintings in gilded frames, and a switch on the bottom bar that flips the song you are hearing into its Fractured version and lets the neon through the tent wall. If the site explained that to you in a paragraph, it would have failed. It makes you do it instead.
 
 It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. The repo is wired to Vercel, so every merge to `main` goes out by itself and gets read back, as [CLAUDE.md](CLAUDE.md) says. There is nothing to build. It is plain pages, one stylesheet, a handful of small scripts, a catalog, and folders of pictures.
 
-
-## What it looks like
-
-Phone width, taken Thursday, December 31st, 2026 from a local copy of the page. The player bar is cropped off because the machine that took these cannot reach the cover art.
-
-| The straight side: the wolf | | |
-|---|---|---|
-| ![The top of the page: purple curtains, the name Reality Bends in gold and the start buttons.](docs/screens/top.webp) | ![The signal dial: eight soft rings, one for each source, with the total in the middle and the subtotals under it.](docs/screens/dial.webp) | ![The Journal: Player One's dialogue box and his own handwriting.](docs/screens/journal.webp) |
-
-| The fractured side: the dragon | | |
-|---|---|---|
-| ![The Journal on the fractured side: the box is signed with question marks and the shadow speaks.](docs/screens/journal-shadow.webp) | ![The shadow's creed, headed No Final Authority.](docs/screens/creed-shadow.webp) | ![Merchandise on the fractured side, in a dark vignette with blood on two corners.](docs/screens/merch-shadow.webp) |
 
 ## Who this is for
 
@@ -59,6 +53,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `js/site.js` | The home page script: the player and its Glitch switch, the album cards, the ticket, the sign-up. |
 | `js/signal.js` | The visit count and how far the signal got, and the one public database key. Used by every page. |
 | `js/plays.js` | Play counts. A song counts once thirty seconds of the full file have been heard, once a sitting. Fills in the count on every song page, every row and the stats page. The database keeps one number per song. |
+| `js/tally.js` | The site's total at the foot of every page: the same sum as the top of `/stats`, with the day it was read. |
 | `js/share.js` | The one share button: the phone's own share sheet where there is one, otherwise a menu with Copy link and plain links to twelve places by name. |
 | `js/shared.js`, `js/dialogue.js` | What every script shares (title matching, making an element), and the typing in the dialogue box. |
 | `js/portrait.js` | The sparks rising from Player One's open hand, on a canvas over the painting. Rests off screen, never runs under reduced motion. |
@@ -130,7 +125,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 
 ## Where the decisions are written down
 
-Every change rides a pull request that closes an issue, and the issue carries the acceptance criteria. What is still open is tracked in [#227](https://github.com/Glass-Finch/realitybends/issues/227).
+Every change rides a pull request that closes an issue, and the issue carries the acceptance criteria. What is still open is tracked in [#227](https://github.com/Glass-Finch/realitybends/issues/227). What we are waiting on, and from whom, is in [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md).
 
 ## Changing it
 

@@ -199,12 +199,13 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     ...main,
     '</main>',
     '<footer class="foot">', '  <div class="wrap">',
+    '    <p class="fine tally" id="tally" hidden><b id="tally-n"></b> total reach / <span id="tally-more"></span></p>',
     '    <p class="fine">Kairo Sol / Player One / Reality Bends. <a href="/stats">Signal log</a></p>',
     '    <p class="made">Built by Reality Bends and Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/?from=realitybends" ' + OUT + '>my Queen Maki at maki-lisk.vercel.app</a>.</p>',
     '    ' + MAKI_LINKS,
     '  </div>', '</footer>',
     '<p class="sr" id="nt" hidden>Opens in a new tab.</p>',
-    '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
+    '<script src="/js/song.js" defer></script>', '<script type="module" src="/js/tally.js"></script>', '</body>', '</html>', ''].join('\n');
 }
 
 // A page that is not a song: a title, a line from Player One, and whatever goes inside.

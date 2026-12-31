@@ -141,7 +141,6 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 @keyframes drive{to{background-position:0 64px,0 64px}}
 .stage-grid{position:relative;display:grid;gap:clamp(1rem,.5rem + 2vw,2.5rem);align-items:end}
 .stage-grid>*{min-width:0}
-@media (min-width:56rem){.stage-grid{grid-template-columns:1.15fr .85fr}}
 .stage-copy{padding-bottom:clamp(1.5rem,1rem + 3vw,4rem);align-self:center}
 .logo{font-size:var(--s3);line-height:.92;margin:0 0 .3em;position:relative;background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(232,185,90,.35))}
 .fractured .logo{text-transform:uppercase;line-height:.8;animation:glitch .45s steps(2,end) 1;filter:drop-shadow(.05em 0 0 var(--fracture)) drop-shadow(-.05em 0 0 var(--signal))}
@@ -228,7 +227,7 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 .rows .t-page,.rows .t{min-height:48px;display:inline-flex;align-items:center}
 .where{font-size:var(--s-1);color:var(--muted)}
 .rows .where{order:1;flex:0 0 100%}/* The facts sit under the title. */
-.links .where{margin-left:.6rem;font-family:var(--body);font-weight:400;letter-spacing:0}
+
 .to-list{display:inline-flex;align-items:center;min-height:48px}
 
 /* The entrance: a boot, a transmission, a few questions, a door */
@@ -286,8 +285,9 @@ html:has(.gate[open]){overflow:hidden}
 .coop-grid>*{min-width:0}
 @media (min-width:58rem){.coop-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
 .joint{padding:0;margin:0 0 1.4rem;list-style:none}
-.joint li{padding:.35rem 0;min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .45rem;border-bottom:1px solid var(--line);font-weight:600}
-.joint span{color:var(--kelp);font-weight:400}
+.joint li{min-height:48px;display:flex;align-items:center;gap:.6rem;border-bottom:1px solid var(--line);font-weight:600}
+.joint .link-play{padding:0}
+.joint span{margin-left:auto;text-align:right;color:var(--kelp);font-size:var(--s-1);font-weight:400}
 
 /* Photos from this timeline */
 .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;padding:0;margin:0;list-style:none}
@@ -349,7 +349,16 @@ input[type=email],input[type=text],select{font:inherit;color:var(--ink);backgrou
 input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--gold)}
 .join .btn{justify-self:start;margin-top:.9rem;animation:none}
 .from{font-size:1.5rem;margin:2.25rem 0 0}
-.from+.links{margin-top:.75rem}
+.from+.vids{margin-top:.75rem}
+/* The Transmission Room: one line to a video. The play mark is drawn, the credit is a chip. */
+.vids{padding:0;margin:1rem 0 0;list-style:none}
+.vids li{border-bottom:1px solid var(--line)}
+.vids a{display:flex;align-items:center;gap:.8rem;min-height:48px;color:var(--ink);font-weight:600;text-decoration:none}
+.vids a::before{content:"";flex:none;width:.7rem;height:.8rem;background:var(--accent);clip-path:polygon(0 0,100% 50%,0 100%)}
+.vids a>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vids a:hover>span:first-child,.vids a:focus-visible>span:first-child{text-decoration:underline;text-underline-offset:.2em}
+.vids .where{flex:none;margin-left:auto;padding:.15rem .6rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.8rem;font-weight:400}
+@media (forced-colors:active){.vids a::before{background:LinkText;forced-color-adjust:none}}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding:0;margin:2rem 0 0;list-style:none}
 .links a{display:inline-flex;align-items:center;min-height:48px;font:700 1.15rem/1 var(--label);letter-spacing:.08em}
 
@@ -392,6 +401,9 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .room{margin:1.2rem 0;padding:1.2rem;border-left:4px solid var(--violet);background:var(--void)}
 .foot .room p{color:var(--ink)}
 .fine{font-size:var(--s-1);margin-top:2rem}
+.foot .tally{color:var(--ink);font-size:1rem}
+.foot .tally b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.foot .tally+.fine{margin-top:.5rem}
 .foot .made{font:600 .95rem/1.5 var(--label);letter-spacing:.06em;color:var(--ink);border-top:1px solid var(--line);padding-top:1rem;max-width:none}
 .made a{display:inline-block;padding-block:.75rem}
 .maki-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.2rem}
@@ -655,7 +667,8 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .counts{margin-top:1.6rem}
 /* Behind the words: the faint rings of an astrolabe, the kind of chart a quest starts from. */
 .stage-copy{text-align:center;background:repeating-radial-gradient(circle at 50% 42%,transparent 0 62px,rgba(232,185,90,.06) 62px 63px),linear-gradient(90deg,transparent calc(50% - .5px),rgba(232,185,90,.05) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
-.stage-copy .lede{margin-inline:auto}
+:is(.stage-copy .lede,.stage-copy .hud-label){margin-inline:auto}
+@media (min-width:56rem){.stage .logo{font-size:clamp(var(--s3),8.7vw,7rem)}}
 .start-row{flex-direction:column;align-items:center}
 .start-row .btn{width:min(100%,21rem)}
 .stage-copy .sys{justify-content:center}
@@ -749,7 +762,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 
 /* ---------- Two skies over the stage ---------- */
 /* His river at last light hangs faint behind the title. Flip the Glitch and it fades out while his violet sky fades in. Both dissolve at the edges. */
-.stage-copy::before,.stage-copy::after{content:"";position:absolute;inset:-1.5rem -2rem -.5rem;z-index:0;pointer-events:none;background:center 40%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 78% 70% at 50% 48%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 78% 70% at 50% 48%,#000 30%,transparent 78%);mix-blend-mode:screen;transition:opacity 1.2s ease,filter 1.2s ease}
+.stage-copy::before,.stage-copy::after{content:"";position:absolute;inset:-1.5rem -2rem -.5rem;z-index:0;pointer-events:none;background:center 40%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mix-blend-mode:screen;transition:opacity 1.2s ease,filter 1.2s ease}
 .stage-copy::before{background-image:url("../img/kairo/river-dusk.webp");opacity:.5}
 .stage-copy::after{opacity:0}
 :root.fractured .stage-copy::after{background-image:url("../img/kairo/violet-sky.webp")}

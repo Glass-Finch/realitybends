@@ -20,8 +20,7 @@ Got a butcher's grin and a candy-striped knife
 Selling sweet little pieces of somebody's life!
 One bite, two bites, memories gone
 Three bites, four bites, keep smiling along!
-Little Johnny bought a bag, now he don't know
-Mom
+Little Johnny bought a bag, now he don't know Mom
 She screams his name while he hums that song!
 Got a freezer full of faces and a bucket of tears
 Been feeding this machine for a thousand years!

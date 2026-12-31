@@ -21,8 +21,8 @@ Walked through the gate with a ticket to hell
 Now the clown says
 "You know me too well!"
 Got a funhouse mirror with a face that ain't mine
-Says I died last
-Tuesday in a different timeline
+Says I died last Tuesday
+in a different timeline
 I laughed so hard that the glass turned red
 Then a voice from above said
 "You're already dead!"

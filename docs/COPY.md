@@ -127,7 +127,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 ## Videos
 
 - Videos
-- The Transmission Room
+- The Transmission Room, with five videos showing and a drawer: All 26 videos
 - The music videos. Tap one and it plays right here. †
 - Now showing: {title}. †
 - The titles come from `data/videos.json`. The First Reality songs are listed under the heading First Reality.
@@ -372,7 +372,7 @@ The official links, near the foot of the page:
 - Notes: A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people. / My host counts robots too. Link checkers and crawlers are most of this. / The country comes from my host's own log. This site never sees an address and keeps nothing about you. / The numbers are read once a day. The time of the last reading is at the top. / A play is thirty seconds of a full song heard on this site. Those, the signal and sign-ups are counted live, as numbers and nothing else. / Plays anywhere else are the number that service showed on the day it was read. YouTube, TikTok, Instagram and Facebook count views, and the last two are reels only. A service that is not on the list has not been read yet, so the real number is bigger.
 - On a song page: Played once on this site. / Played (number) times on this site. On a row: (number) play / (number) plays
 - Loading the numbers. / The numbers did not load. Refresh the page to try again. The music still works. / The numbers need JavaScript. The music does not. / Back to the music
-- In every footer: Signal log
+- In every footer: the total reach, countries, who joined and the day it was read, all from the data / Signal log
 
 ## Wrong Door (404) †
 

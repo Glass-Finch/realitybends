@@ -41,15 +41,17 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   if (!/<!-- releases:start[\s\S]*?<!-- releases:end -->/.test(html)) throw new Error('releases markers not found');
   // Every video plays on the screen above the list after a tap. Without the script, the link still goes where the video is.
   const where = (v) => (v.credit ? '<span class="where">' + esc(v.credit) + '</span>' : '');
-  const tube = (v) => '    <li><a href="https://youtu.be/' + v.id + '" target="_blank" aria-describedby="nt" rel="noopener" data-yt="' + v.id + '" data-title="' + esc(v.title) + '">' + esc(v.title) + where(v) + '</a></li>';
-  const own = ([slug, id]) => '    <li><a href="/' + slug + '#video-h" data-yt="' + id + '" data-title="' + esc(links[slug]) + '">' + esc(links[slug]) + '</a></li>';
+  const tube = (v) => '    <li><a href="https://youtu.be/' + v.id + '" target="_blank" aria-describedby="nt" rel="noopener" data-yt="' + v.id + '" data-title="' + esc(v.title) + '"><span>' + esc(v.title) + '</span>' + where(v) + '</a></li>';
+  const own = ([slug, id]) => '    <li><a href="/' + slug + '#video-h" data-yt="' + id + '" data-title="' + esc(links[slug]) + '"><span>' + esc(links[slug]) + '</span></a></li>';
+  const rows = [...Object.entries(videos.songs || {}).filter(([, id], i, a) => a.findIndex((x) => x[1] === id) === i).map(own), ...videos.more.filter((v) => !v.from).map(tube)];
+  const from = [...new Set(videos.more.map((v) => v.from).filter(Boolean))];
+  // Five in the open and one drawer for the rest. Videos marked with the record they are from sit under its name.
   const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->',
-    '  <div class="video" id="tv" hidden></div>', '  <p id="tv-now" class="note" role="status"></p>', '  <ul class="links">',
-    ...Object.entries(videos.songs || {}).filter(([, id], i, a) => a.findIndex((x) => x[1] === id) === i).map(own),
-    ...videos.more.filter((v) => !v.from).map(tube), '  </ul>',
-    // Videos marked with the record they are from are grouped under its name.
-    ...[...new Set(videos.more.map((v) => v.from).filter(Boolean))].flatMap((name) => ['  <h3 class="from" id="from-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">' + esc(name) + '</h3>',
-      '  <ul class="links">', ...videos.more.filter((v) => v.from === name).map(tube), '  </ul>']),
+    '  <div class="video" id="tv" hidden></div>', '  <p id="tv-now" class="note" role="status"></p>', '  <ul class="vids">', ...rows.slice(0, 5), '  </ul>',
+    '  <details class="index">', '    <summary>All ' + (rows.length + videos.more.filter((v) => v.from).length) + ' videos</summary>', '  <ul class="vids">', ...rows.slice(5), '  </ul>',
+    ...from.flatMap((name) => ['  <h3 class="from" id="from-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">' + esc(name) + '</h3>',
+      '  <ul class="vids">', ...videos.more.filter((v) => v.from === name).map(tube), '  </ul>']),
+    '  </details>',
     '  <!-- videos:end -->'].join('\n');
   if (!/<!-- videos:start[\s\S]*?<!-- videos:end -->/.test(html)) throw new Error('videos markers not found');
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
