@@ -259,10 +259,13 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 
 - Join the party
 - Keep the signal alive
-- New songs, new fractures, new doors. One email when something drops.
+- Leave me an address and I will send up a signal when a new door opens. (Kairo said yes, December 31st, 2026)
 - Email
 - Name optional
 - Send me the signal
+
+The official links, near the foot of the page:
+
 - Spotify
 - YouTube
 - Apple Music

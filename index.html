@@ -79,6 +79,24 @@
   </ul>
 </section>
 
+<section id="party" class="wrap scene" aria-labelledby="party-h">
+  <div class="panel party">
+    <div>
+      <p class="hud-label">Join the party</p>
+      <h2 id="party-h">Keep the signal alive</h2>
+      <p class="sub">Leave me an address and I will send up a signal when a new door opens.</p>
+    </div>
+    <form id="join" class="join" novalidate>
+      <label for="join-email">Email</label>
+      <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@yourtimeline.com">
+      <label for="join-name">Name <span class="opt">optional</span></label>
+      <input id="join-name" name="name" type="text" autocomplete="given-name" maxlength="120">
+      <button type="submit" id="join-go" class="btn start">Send me the signal</button>
+      <p class="note" id="join-out" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <section class="wrap talk" aria-label="Player One speaks">
   <figure class="figure">
     <img class="hero-art" src="img/art/player-one-signal.webp" width="900" height="1200" alt="Player One, drawn: a man with dark curls, a third eye painted on his forehead and violet light in the cracks of his skin, reaching an open hand toward you. A golden star chart turns behind him." fetchpriority="high">
@@ -506,22 +524,7 @@
   </section>
 <!-- share:end -->
 
-<section id="party" class="wrap scene" aria-labelledby="party-h">
-  <div class="panel party">
-    <div>
-      <p class="hud-label">Join the party</p>
-      <h2 id="party-h">Keep the signal alive</h2>
-      <p class="sub">New songs, new fractures, new doors. One email when something drops.</p>
-    </div>
-    <form id="join" class="join" novalidate>
-      <label for="join-email">Email</label>
-      <input id="join-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@yourtimeline.com">
-      <label for="join-name">Name <span class="opt">optional</span></label>
-      <input id="join-name" name="name" type="text" autocomplete="given-name" maxlength="120">
-      <button type="submit" id="join-go" class="btn start">Send me the signal</button>
-      <p class="note" id="join-out" role="status" aria-live="polite"></p>
-    </form>
-  </div>
+<nav class="wrap" aria-label="Reality Bends elsewhere">
   <ul class="links">
     <li><a href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ" target="_blank" aria-describedby="nt" rel="noopener me">Spotify</a></li>
     <li><a href="https://music.apple.com/us/artist/reality-bends/1873613413" target="_blank" aria-describedby="nt" rel="noopener me">Apple Music</a></li>
@@ -531,7 +534,7 @@
     <li><a href="https://www.facebook.com/RealityBends1221" target="_blank" aria-describedby="nt" rel="noopener me">Facebook</a></li>
     <li><a href="https://n8iw-i8fccq-75.myshopify.com/" target="_blank" aria-describedby="nt" rel="noopener">Store</a></li>
   </ul>
-</section>
+</nav>
 
 <!-- releases:start (written by scripts/seo.mjs) -->
 <section id="every-song" class="wrap" aria-labelledby="index-h">
