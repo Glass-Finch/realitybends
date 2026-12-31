@@ -920,3 +920,11 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .signal-key span{flex:1}
 .signal-key b{font:400 1.2rem/1 var(--pixel);color:var(--c)}
 @media (prefers-reduced-motion:no-preference){.ring.arc{animation:ringin 1.4s ease-out both}@keyframes ringin{from{stroke-dashoffset:60;opacity:0}to{stroke-dashoffset:0;opacity:1}}}
+
+/* The Glitch floats on its own: a seed of life over the corner of the page, turning slowly. Tap it and the whole place goes to the carnival. */
+.glitch-switch.glitch-float,.glitch-switch.glitch-float[aria-checked=true]{position:fixed;z-index:41;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--hud-h) + env(safe-area-inset-bottom,0px) + 14px);width:58px;height:58px;min-height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:radial-gradient(circle,rgba(8,4,16,.72) 40%,rgba(8,4,16,0) 72%);box-shadow:none;color:var(--orchid);cursor:pointer}
+.glitch-float svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.1;filter:drop-shadow(0 0 5px currentColor)}
+.glitch-switch.glitch-float[aria-checked=true],.glitch-switch.glitch-float[aria-expanded=true]{color:var(--signal)}
+@media (prefers-reduced-motion:no-preference){.glitch-float svg{animation:seed 24s linear infinite}:root.fractured .glitch-float svg{animation-duration:5s;animation-direction:reverse}@keyframes seed{to{transform:rotate(360deg)}}}
+.hud-acts{gap:.9rem}
+.hud-mid{flex-wrap:wrap}.hud-mid .hud-title{flex:0 1 auto;min-width:0;max-width:62%}.hud-mid .hud-meta{flex:1 1 0;min-width:0}
