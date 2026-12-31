@@ -31,7 +31,10 @@ function bars(id, rows, name) {
 
 function tiles(s) {
   const pair = (label, n) => { const d = el('div'); d.append(el('dt', '', label), el('dd', '', count.format(n))); return d; };
-  $('st-totals').replaceChildren(pair('Requests', s.total), pair('Of those, pages', s.pages),
+  // The fold: every counter added into one number, and the small type says what each one gave.
+  const visits = (s.signal && s.signal.visits) || 0;
+  $('st-fold').textContent = count.format(s.total) + ' from my host’s log, plus ' + count.format(visits) + ' counted by the signal on the page.';
+  $('st-totals').replaceChildren(pair('Everything counted', s.total + visits), pair('Joined the party', (s.signups && s.signups.total) || 0), pair('Of the requests, pages', s.pages),
     pair('Countries', s.countries.length), pair('From another website', s.roads.find((r) => r.road === 'outside').requests));
 }
 

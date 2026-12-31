@@ -8,17 +8,19 @@ The rule for all of them: sound is one tap away from anywhere, because the botto
 
 The site is not finished until Kairo's actual music is on it, properly. These five come before any new feature, in this order. The rule is in `CLAUDE.md` under "What comes first".
 
-| # | What | Where it stands on Saturday, December 26th, 2026 |
+| # | What | Where it stands on Thursday, December 31st, 2026 |
 | --- | --- | --- |
 | 1 | **His music, in full** | 111 songs play in full on the site. |
-| 2 | **His lyrics** | No song has lyrics yet. Each one is a file in `data/songs/`. Waiting on Kairo. |
-| 3 | **The right links** | Spotify, YouTube, TikTok and Instagram are in. The store is linked. Apple Music is waiting on Kairo. |
-| 4 | **His graphics** | Seventeen paintings and seventeen photos are on the page. Anything custom he wants made is his to ask for. |
+| 2 | **His lyrics** | 111 songs have a words file in `data/songs/`. Nineteen Fractured sheets match their A-sides word for word and several have transcript typos; Kairo rules on those in issue #254. |
+| 3 | **The right links** | Spotify, Apple Music, YouTube, TikTok and Instagram are in, and the store is linked. The store's address still looks like a burner (issue #253). |
+| 4 | **His graphics** | Eighteen paintings and 288 of his photos across seven photo pages. There is no tab icon yet (issue #253). Anything custom he wants made is his to ask for. |
 | 5 | **A pass on a real phone** | Not done. Steps are in [QA.md](QA.md). |
 
-New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no for now.
+New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no until she says yes; she has said yes once, to the one-number visit count.
 
-Status is as of Saturday, December 26th, 2026. **Built** means it is on the live page. **Needs a phone** means it is built and has not been tapped through on a real device yet. **Waiting** names what it is waiting on.
+A full audit of the code, the copy and the design is open as issue #227, with Gemini's fifteen findings filed under it as #244 to #258. A story below that an open finding touches says so in its status.
+
+Status is as of Thursday, December 31st, 2026. **Built** means it is on the live page. **Needs a phone** means it is built and has not been tapped through on a real device yet. **Waiting** names what it is waiting on.
 
 ## The people
 
@@ -57,7 +59,7 @@ As the Scroller, I want sound right away, so I can decide whether to stay.
 As the Scroller or the Listener, I want to flip a song into its Fractured twin, so I can feel what "Reality Bends" means without reading about it.
 - Served by: the Glitch switch on the bottom bar; the hint under Press start.
 - Done when: the word Glitch is visible on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
-- Status: Built. Needs a phone.
+- Status: Built. Needs a phone. The sky does not always follow the song (issue #244).
 
 ### 3. Know which songs have a twin
 As the Listener, I want to see which songs can be flipped before I tap them.
@@ -69,7 +71,7 @@ As the Listener, I want to see which songs can be flipped before I tap them.
 As the Listener, I want the full song or album in the app I already use.
 - Served by: Open in Spotify in each quest log; the Spotify link on the bottom bar, which follows the song that is playing.
 - Done when: each link opens that exact release, not a search.
-- Status: Built for Spotify. Waiting on Kairo for Apple Music and YouTube album links.
+- Status: Built for Spotify and Apple Music. A single with no file and no preview hands the player an empty address (issue #247).
 
 ### 5. Find the saga a song belongs to
 As the Listener, I want the albums laid out as worlds, so I can see what else is in the story.
@@ -93,7 +95,7 @@ As the Hotel Guest, I want to get from Hotel Deadland to Kairo and back.
 As anyone who liked what they heard, I want to know who made it, in his own words.
 - Served by: the character sheet; the Journal.
 - Done when: the bio is first person and reads like him; there are real photos with alt text; nothing private is on the page.
-- Status: Built. Waiting on Kairo's read of the copy.
+- Status: Built. Waiting on Kairo's read of the copy. The length of the home page is issue #250.
 
 ### 9. Get the facts fast
 As the Booker, I want the artist name, the links and the catalog without asking for a PDF.
@@ -141,7 +143,7 @@ As a fan, I want the art, big.
 As a reader of Maki's book, or anyone sent a link, I want to land on that one song.
 - Served by: the song pages in `s/` and the short links in `data/links.json`.
 - Done when: every song has a link of one or two words; the page shows art, a preview, where to hear it, its twin and share links; lyrics, story and video appear when Kairo adds them; a link never changes.
-- Status: Built. Lyrics, stories and videos are waiting on Kairo.
+- Status: Built, with words on 111 songs and videos on seven. Stories are waiting on Kairo. Glitch on a song page fetches too much and can talk over itself on a slow connection (issue #246).
 
 ### 20. Hear the whole song
 As a fan, I want the full song, not a clip.
@@ -159,7 +161,7 @@ As anyone, I want to listen, read and wander without signing up for anything.
 As Kairo, I want somewhere to put every wild idea so it is not lost while the real site gets finished.
 - Served by: [WISHLIST.md](WISHLIST.md).
 - Done when: every idea raised has a row saying what it would need; nothing on it is built ahead of the five things above.
-- Status: Built. Six ideas on it.
+- Status: Built. Fourteen ideas on it.
 
 ### 23. Choose the story or the music
 As a first-time visitor, I want to enter the story or go straight to a song, so I can explore at my own pace.
@@ -177,7 +179,7 @@ As a returning fan, I want to find one song, version or video from the bit I rem
 As someone on a keyboard, a screen reader or with motion turned off, I want everything the page does.
 - Served by: semantic headings, real buttons, the skip link, live regions, the focus ring, the reduced-motion rule.
 - Done when: every control is reachable and named; the switch reports its state; with reduced motion on, nothing animates and the colors still change.
-- Status: Built. Needs a screen reader pass.
+- Status: Built. Needs a screen reader pass. Open findings: #251 and #252.
 
 ### 15. Share it
 As a fan, I want the link to look right when I paste it.
@@ -195,10 +197,40 @@ As anyone, I want the page to leave me alone.
 As a fan, I want to earn each song by finding clues in the music and on the page, so keeping one means something.
 - Served by: the lock on each song page, the twenty-four Easter eggs, the log, the achievements and the save file on the home page.
 - Done when: every lock opens with a word from the lyrics; every secret opens a song; XP and levels survive a reload; it all works by keyboard and with motion off.
-- Status: Built. The lines Player One says need Kairo's read, and it needs a real phone.
+- Status: Built. The lines Player One says need Kairo's read, and it needs a real phone. Start over leaves points behind and found pictures stay buttons (issues #245 and #252).
 
 ### 26. See how far it got
 As a visitor or as Kairo, I want the real numbers for this site, so I know how far the signal travelled without anyone being tracked to find out.
 - Served by: `/stats`, linked as "Signal log" in every footer. Requests by day, page, country and road, each with who counted it and when it was read.
 - Done when: every number on the page comes from `data/stats.json`; each breakdown adds up to the total; requests are never called visits; the page read back from the live address shows the same total as the file.
-- Status: Built on Thursday, December 31st, 2026. The words need Kairo's read, the daily reading is issue #239, and it needs a real phone.
+- Status: Built on Thursday, December 31st, 2026. Every counter is folded into one number at the top. The words need Kairo's read, the daily reading is issue #239, and it needs a real phone.
+
+### 27. Count the party every day
+As Kairo, I want to know each morning how many people joined and how far the signal got, so I am not guessing and I am not asking Maki.
+- Served by: the sign-up count for each day in `data/stats.json`, shown on `/stats` as "Joined the party", and the daily digest.
+- Done when: sign-ups are counted by day as numbers only, with no address or name anywhere; the digest arrives once a day from the same file the page draws from.
+- Status: The count is on `/stats` and is zero. The daily reading is issue #239 and the digest is issue #231, which is waiting on Maki for where to send it.
+
+### 28. Know which road brought them
+As Kairo, I want to see which link, which of my socials and which of Maki's pages sent somebody, and whether they flipped the player or tapped out to Spotify, so I know what is working.
+- Served by: nothing yet beyond the websites my host's log names on `/stats`.
+- Done when: links I hand out carry a tag; roads in, player flips and taps out are counted; all of it shows on `/stats` under the same folded number.
+- Status: Waiting on Maki in issue #236 for how it is kept: counts only, or a row for each visit like her own site.
+
+### 29. See the visit count on the page
+As a visitor, I want to see how far the signal has travelled, counted honestly, so the number means something.
+- Served by: the one-number visit count on Maki's database, and the signal section of the home page.
+- Done when: the home page shows the real count; one sitting counts once; the count is added into the folded number on `/stats`.
+- Status: The database part is live and at zero (issue #214). The page part is pull request #215, which needs a rebase.
+
+### 30. Change the site without breaking the house
+As Kairo, as his Claude, or as anybody Maki sends, I want the rules to be the same for everyone and held by the machine, so nobody's change slips in sideways.
+- Served by: `CLAUDE.md`, the Automatic review on every pull request, and the gate that runs on every push to `main` and before every release.
+- Done when: a change with no real issue, a clean title, a new page the README does not mention, or a push that skipped the pull request is stopped or flagged without a person having to notice.
+- Status: Built on Thursday, December 31st, 2026, and held by checks. Branch protection, which would refuse the push outright, is Maki's switch (issue #240).
+
+### 31. Trust that the numbers were not made up
+As anybody reading `/stats` or the digest, I want every number to say who counted it and when, so I can tell a fresh number from a stale one.
+- Served by: `data/stats.json`, which carries the counter and the time of the reading, and the `stats-sync` skill that rewrites it.
+- Done when: no number is typed into a page; each breakdown adds up to its total; a number that could not be read is left out and named.
+- Status: Built, and held by checks.

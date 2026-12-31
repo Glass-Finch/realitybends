@@ -354,7 +354,7 @@ export const statsPage = () => shell({ slug: 'stats', title: 'How Far It Got', l
   head: ['<script type="module" src="/js/stats.js"></script>'] },
 { src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
 ['  <p id="st-read" class="note" role="status">Loading the numbers.</p>',
-  '  <section class="panel" aria-labelledby="st-all">', '    <h2 id="st-all">All of it</h2>', '    <dl id="st-totals" class="st-tiles"></dl>', '  </section>',
+  '  <section class="panel" aria-labelledby="st-all">', '    <h2 id="st-all">All of it</h2>', '    <dl id="st-totals" class="st-tiles"></dl>', '    <p id="st-fold" class="note"></p>', '  </section>',
   ...STAT_LISTS.flatMap(([id, title]) => ['  <section aria-labelledby="' + id + '-h">', '    <h2 id="' + id + '-h">' + esc(title) + '</h2>', '    <ol id="' + id + '" class="st-bars"></ol>', '  </section>']),
   '  <section aria-labelledby="st-notes-h">', '    <h2 id="st-notes-h">Notes</h2>', '    <ol class="st-notes">', ...STAT_NOTES.map((n) => '      <li>' + esc(n) + '</li>'), '    </ol>', '  </section>',
   '  <noscript><p class="note">The numbers need JavaScript. The music does not.</p></noscript>',
