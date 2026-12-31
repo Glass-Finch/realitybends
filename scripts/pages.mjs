@@ -1,4 +1,5 @@
-// Every page but the home page. One per song, from data/catalog.json, data/links.json and data/songs/<link>.md; one per entry
+// Every page but the home page. One per song, from data/catalog.json, data/links.json and data/songs/<link>.md; one per album
+// that has a `bio` in the catalog; one per entry
 // in data/galleries.json; and the achievements page. Run `npm run pages` after changing any of those. `npm test` fails if the pages on disk have drifted.
 //
 // The short link for a song (realitybends.vercel.app/false-reality) is kept in data/links.json.
@@ -14,7 +15,7 @@ export const SOCIAL = {
   Facebook: 'https://www.facebook.com/RealityBends1221'
 };
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 // A cover is either a full address at Spotify or a file on this site. Search engines and link previews need the full address.
@@ -147,6 +148,9 @@ function lockOn(s) {
 export const METER = '<a class="xp" href="/achievements"><span class="xp-lv" id="xp-lv">My level</span><span class="xp-track"><span class="xp-fill" id="xp"></span></span></a>';
 
 // The frame around every page this script writes: the head, the meter, the menu and the footer.
+// Every way off this site opens in a new tab, so the music never stops. Kairo's call, December 31st, 2026.
+export const OUT = 'target="_blank" aria-describedby="nt" rel="noopener"';
+
 // Everything here is escaped on the way in. What goes in head and main has to be escaped already.
 function frame({ url, title, description, type = 'website', image, imageAlt, skip, isFractured, era, isAchievements, mainClass = '', head = [], main }) {
   const font = isFractured ? 'jersey-25-latin-400-normal.woff2' : 'cinzel-decorative-latin-700-normal.woff2';
@@ -187,8 +191,9 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '</main>',
     '<footer class="foot">', '  <div class="wrap">',
     '    <p class="fine">Kairo Sol / Player One / Reality Bends. <a href="/stats">Signal log</a></p>',
-    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">my Queen Maki at maki-lisk.vercel.app</a>.</p>',
+    '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" ' + OUT + '>my Queen Maki at maki-lisk.vercel.app</a>.</p>',
     '  </div>', '</footer>',
+    '<p class="sr" id="nt" hidden>Opens in a new tab.</p>',
     '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
 }
 
@@ -216,10 +221,17 @@ const sorted = (g) => ['  <nav class="jump" id="sections" aria-label="Photo sect
 
 // Short sections of words, each with a title, a description and, if it leads somewhere, one link.
 // `story` sits above the photos, `about` under them. Both are optional.
-const blurbs = (list = []) => list.flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), ...(a.link ? ['  <p><a class="btn lime" href="' + a.link[1] + '" rel="noopener">' + esc(a.link[0]) + '</a></p>'] : [])]);
+const blurbs = (list = []) => list.flatMap((a) => ['  <h2>' + esc(a.title) + '</h2>', ...a.text.map((t) => '  <p>' + esc(t) + '</p>'), ...(a.link ? ['  <p><a class="btn lime" href="' + a.link[1] + '" ' + OUT + '>' + esc(a.link[0]) + '</a></p>'] : [])]);
 
 export const gallery = (g) => shell(g, g.photos[0], [...blurbs(g.story), ...(g.sections ? sorted(g) : pictures(g.photos, true)), ...blurbs(g.about),
   '  <p class="start-row">' + (g.more ? '<a class="btn start" href="' + g.more[1] + '">' + esc(g.more[0]) + '</a> ' : '') + '<a class="btn" href="/#journal">Back to the journal</a></p>']);
+
+// What a wrong address gets. Vercel serves 404.html by itself and still answers 404.
+export const lostPage = () => shell({ slug: '404', title: 'Wrong Door', label: 'Signal lost',
+  description: 'There is nothing at this address in the world of Reality Bends. The music is one tap away.',
+  lines: ['You tried a door that is not on any of my maps. I respect that.', 'Whatever was here moved, or it never happened. The music is back this way.'] },
+{ src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
+['  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a> <a class="btn" href="/#find">Find a song</a></p>']);
 
 // The achievements page. js/hunt.js fills the list from the visitor's own save: ??? until one is earned.
 export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achievements', label: 'Save file',
@@ -257,33 +269,72 @@ export function shareRow(url, title, cls = 'song-part') {
     '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
     '    <p class="note" id="copy-note" role="status"></p>',
     '    <ul class="links share-to">',
-    ...to.map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
+    ...to.map(([name, href]) => '      <li><a href="' + href + '" ' + (href.startsWith('http') ? OUT : 'rel="noopener"') + '>' + name + '</a></li>'),
     '    </ul>', '  </section>'];
 }
 
 const STORE = 'https://n8iw-i8fccq-75.myshopify.com/products/';
+const forSale = (m, from) => ({ name: m.name, href: STORE + m.handle, alt: m.alt, from });
+const disc = (w, from) => ({ name: w.title + ' CD', href: w.cd, alt: 'The front cover of the ' + w.title + ' CD.', from });
 // What the store has for this song: its own things first, then its album's, then the CD. A single with nothing of its own gets no section.
 export function merchFor(s, merch) {
   const worlds = s.on.map((o) => o.world), ids = worlds.map((w) => w.id);
   return [
-    ...merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => ({ name: m.name, href: STORE + m.handle, from: s.title })),
-    ...merch.filter((m) => ids.includes(m.world)).map((m) => ({ name: m.name, href: STORE + m.handle, from: worlds.find((w) => w.id === m.world).title })),
-    ...worlds.map((w) => ({ name: w.title + ' CD', href: w.cd, from: 'The whole album' }))
+    ...merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => forSale(m, s.title)),
+    ...merch.filter((m) => ids.includes(m.world)).map((m) => forSale(m, worlds.find((w) => w.id === m.world).title)),
+    ...worlds.map((w) => disc(w, 'The whole album'))
   ];
 }
 
+// The picture is a copy of the store's own, kept in img/merch under the product's name. The store shoots on white; the page tints that.
+const shot = (m) => { const f = m.href.split('/').pop(); return '<span class="shot' + (f.endsWith('-cd') ? ' cd' : '') + '"><img src="/img/merch/' + f + '.webp" width="480" height="480" loading="lazy" alt="' + esc(m.alt) + '"></span>'; };
 function merchRow(items) {
   if (!items.length) return [];
   return ['  <section class="song-part" aria-labelledby="wear-h">', '    <h2 id="wear-h">Wear your reality</h2>', '    <ul class="slots">',
-    ...items.map((m) => '      <li class="slot"><b><a href="' + esc(m.href) + '" rel="noopener">' + esc(m.name) + '</a></b><i>' + esc(m.from) + '</i><span class="where" aria-hidden="true">See it in the store</span></li>'),
+    ...items.map((m) => '      <li class="slot"><b><a href="' + esc(m.href) + '" ' + OUT + '>' + esc(m.name) + '</a></b><i>' + esc(m.from) + '</i>' + shot(m) + '<span class="where" aria-hidden="true">See it in the store</span></li>'),
     '    </ul>', '  </section>'];
+}
+
+// An album's own page. It sits under /album/ because some albums share a name with a song, and the song has the short link.
+export const albumLink = (w) => '/album/' + w.id;
+const LONG_DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
+export function albumPage(w, tracks, merch) {
+  const url = absolute(albumLink(w)), title = w.title + ' by Reality Bends', big = w.cover.replace('00001e02', '0000b273');
+  const ld = { '@context': 'https://schema.org', '@type': 'MusicAlbum', name: w.title, url, image: big, datePublished: w.released, numTracks: tracks.length,
+    byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE },
+    track: tracks.map((s) => ({ '@type': 'MusicRecording', name: s.title, url: SITE + s.slug })), sameAs: [w.spotify, w.apple] };
+  // Things made for the album first, then for one of its songs, then the CD.
+  const goods = [...merch.filter((m) => m.world === w.id).map((m) => forSale(m, w.title)),
+    ...tracks.flatMap((s) => merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => forSale(m, s.title))),
+    disc(w, 'All ' + tracks.length + ' songs')];
+  return frame({
+    url, title, description: title + ' (Kairo Sol). ' + w.tagline + ' Play all ' + tracks.length + ' songs from the first to the last.', type: 'music.album',
+    image: big, imageAlt: 'Cover art for ' + title + '.', skip: 'Skip to the album', era: w.era, mainClass: ' album album-' + w.id,
+    head: ['<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>', '<script type="module" src="/js/album.js"></script>'],
+    main: ['  <div class="album-stage">', '    <div class="valance"></div>', '    <div class="song-top">',
+      '      <figure class="plate song-cover"><img src="' + esc(big) + '" width="640" height="640" alt="Cover art for ' + esc(w.title) + '."></figure>',
+      '      <div class="song-head">', ...(w.saga ? ['        <p class="hud-label">' + esc(w.saga) + '</p>'] : []),
+      '        <h1 class="song-title">' + esc(w.title) + '</h1>', '        <p class="song-by">' + esc(w.tagline) + '</p>',
+      '        <p class="note">' + w.type + ' / ' + tracks.length + ' songs / ' + LONG_DATE.format(new Date(w.released)) + '</p>',
+      '        <p class="start-row"><button class="btn start" type="button" id="album-play">Play the album</button> <a class="btn" href="' + esc(w.spotify) + '" ' + OUT + '>Spotify</a> <a class="btn" href="' + esc(w.apple) + '" ' + OUT + '>Apple Music</a></p>',
+      '      </div>', '    </div>', '  </div>',
+      '  <section class="album-bar" aria-label="Album player">', '    <p id="album-now">Up first: ' + esc(tracks[0].title) + '</p>',
+      '    <audio id="album-audio" data-album="' + esc(w.title) + '" data-cover="' + esc(big) + '" controls controlslist="nodownload" preload="none" src="' + tracks[0].file + '" aria-label="Album player"></audio>',
+      '    <p class="note" id="album-note" role="status"></p>', '  </section>',
+      '  <section class="song-part prose" aria-labelledby="bio-h">', '    <h2 id="bio-h">About this album</h2>', ...w.bio.map((t) => '    <p>' + esc(t) + '</p>'), '  </section>',
+      '  <section class="song-part" aria-labelledby="tracks-h">', '    <h2 id="tracks-h">The songs</h2>', '    <ol class="admits">',
+      ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><b>' + esc(s.title) + '</b><span class="t-plays" data-plays="' + s.slug + '" hidden></span></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">Lyrics</a></li>'),
+      '    </ol>', '  </section>', ...merchRow(goods), ...shareRow(url, title),
+      '  <p class="start-row"><a class="btn" href="/#worlds">All worlds</a></p>']
+  });
 }
 
 // The song before, the album, and the song after.
 const songNav = (s, { world, prev, next }) => {
   const step = (t, rel, word) => (t ? '    <a href="' + linkTo(s, t.title) + '" rel="' + rel + '"><span>' + word + '</span> ' + esc(t.title) + '</a>' : '    <span></span>');
   return ['  <nav class="song-nav" aria-label="More from ' + esc(world.title) + '">', step(prev, 'prev', 'Before'),
-    '    <a href="/#world-' + esc(world.id) + '"><span>The whole world</span> ' + esc(world.title) + '</a>', step(next, 'next', 'After'), '  </nav>'];
+    '    <a href="' + (world.bio ? albumLink(world) : '/#world-' + esc(world.id)) + '"><span>The whole world</span> ' + esc(world.title) + '</a>', step(next, 'next', 'After'), '  </nav>'];
 };
 
 export function page(s, notes) {
@@ -320,17 +371,17 @@ export function page(s, notes) {
   // The words sit under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
   if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
   const [store, href] = s.spotify ? ['Spotify', s.spotify] : ['Apple Music', s.apple];
-  if (href) L.push('      <p class="start-row">', '        <a class="btn start" href="' + esc(href) + '" rel="noopener">Hear it on ' + store + '</a>', '      </p>');
+  if (href) L.push('      <p class="start-row">', '        <a class="btn start" href="' + esc(href) + '" ' + OUT + '>Hear it on ' + store + '</a>', '      </p>');
   if (s.file && s.lock) L.push(...lockOn(s));
   L.push('    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
     '    <div class="video" data-yt="' + vid + '" data-title="' + esc(s.title) + '">',
-    '      <a class="btn" href="https://youtu.be/' + vid + '" rel="noopener">Play the video</a>', '    </div>', '  </section>');
+    '      <a class="btn" href="https://youtu.be/' + vid + '" ' + OUT + '>Play the video</a>', '    </div>', '  </section>');
   if (notes.story) L.push('  <section class="song-part prose" aria-labelledby="story-h">', '    <h2 id="story-h">Behind the music</h2>', paras(notes.story), '  </section>');
   L.push('  <section class="song-part" aria-labelledby="find-h">', '    <h2 id="find-h">Where to hear it</h2>', '    <ul class="links">');
-  if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" rel="noopener">Spotify</a></li>');
-  if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" rel="noopener">Apple Music</a></li>');
-  L.push(...Object.entries(SOCIAL).map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
+  if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" ' + OUT + '>Spotify</a></li>');
+  if (s.apple) L.push('      <li><a href="' + esc(s.apple) + '" ' + OUT + '>Apple Music</a></li>');
+  L.push(...Object.entries(SOCIAL).map(([name, href]) => '      <li><a href="' + href + '" ' + OUT + '>' + name + '</a></li>'),
     '    </ul>', '  </section>', ...merchRow(s.merch), ...shareRow(url, title));
   if (nav) L.push(...songNav(s, nav));
   return frame({
@@ -366,11 +417,11 @@ export const statsPage = () => shell({ slug: 'stats', title: 'How Far It Got', l
   '  <noscript><p class="note">The numbers need JavaScript. The music does not.</p></noscript>',
   '  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a></p>']);
 
-export function sitemap(list, today, art = [], galleries = []) {
+export function sitemap(list, today, art = [], galleries = [], albums = []) {
   const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
   const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'stats'), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
+    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'stats'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
 }
 
 const linksDoc = (list) => ['# Short links', '',
@@ -407,15 +458,19 @@ export function buildAll(read, exists) {
   list.forEach((s) => { files['s/' + s.slug + '.html'] = page(s, notesOf(s)); });
   const galleries = JSON.parse(read('data/galleries.json'));
   galleries.forEach((g) => { files[g.slug + '.html'] = gallery(g); });
+  const albums = c.worlds.filter((w) => w.bio);
+  albums.forEach((w) => { files['album/' + w.id + '.html'] = albumPage(w, list.filter((s) => s.on.some((o) => o.world.id === w.id)).sort((a, b) => a.on[0].n - b.on[0].n), merch); });
   files['achievements.html'] = achievementsPage();
   files['stats.html'] = statsPage();
+  files['404.html'] = lostPage();
   files['docs/LINKS.md'] = linksDoc(list);
-  return { files, list, links, galleries };
+  return { files, list, links, galleries, albums };
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
-  const { files, list, galleries } = buildAll((f) => readFileSync(f, 'utf8'), existsSync);
+  const { files, list, galleries, albums } = buildAll((f) => readFileSync(f, 'utf8'), existsSync);
   mkdirSync('s', { recursive: true });
+  mkdirSync('album', { recursive: true });
   readdirSync('s').filter((f) => f.endsWith('.html') && !files['s/' + f]).forEach((f) => rmSync('s/' + f));
   Object.entries(files).forEach(([f, text]) => writeFileSync(f, text));
   // The date in the sitemap only moves when the list of pages does.
@@ -423,6 +478,6 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const today = new Date().toISOString().slice(0, 10);
   const kept = (old.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || today;
   const art = readdirSync('img/art').filter((f) => f.endsWith('.webp') && f !== 'speaker.webp').sort();
-  if (sitemap(list, kept, art, galleries) !== old) writeFileSync('sitemap.xml', sitemap(list, today, art, galleries));
+  if (sitemap(list, kept, art, galleries, albums) !== old) writeFileSync('sitemap.xml', sitemap(list, today, art, galleries, albums));
   console.log(list.length + ' song pages written to s/, links kept in data/links.json');
 }

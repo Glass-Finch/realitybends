@@ -33,7 +33,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All forty-three stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All forty-five stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 **How the work gets done here.** The open issues are the to-do list. Kairo's Claude reads them at the start of every session and works them right away, oldest first, before anything new. When an issue needs something only Kairo has (a file, a screenshot, a ruling, a look on his phone) it asks him, in plain words, and writes down what he said. Nothing is left half done and nothing is pushed down the road. Every change is a pull request that closes an issue, with a title that swears. The rules are in [CLAUDE.md](CLAUDE.md).
 
@@ -59,12 +59,14 @@ All forty-three stories, with where the page serves each and how we know it work
 | `img/covers/` | Covers for the singles that are not on Spotify |
 | `audio/` | The full songs, 111 MP3s, named after each song's short link. They play on the site and are not offered as downloads. |
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
+| `album/`, `js/album.js` | A page per album at `/album/fractured-carnival`: its bio, the whole album in one player from first song to last, every song's page, its merch. An album gets one when it has a `bio` in the catalog. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
 | `data/audio.json`, `data/entrance.json` | Which songs have a full file to play, and the lines the entrance boots with. |
 | `data/locks.json`, `data/secrets.json` | The lock on every song page and the Easter eggs on the home page: clues, answers and what each one opens. |
 | `data/merch.json` | What is live in the store, matched to a song or an album. |
 | `data/galleries.json` | The words, captions and order of every photo page. |
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |
+| `img/merch/` | One picture of each thing for sale, copied from the store and named after its product. The words for each are in `data/merch.json`. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
 | `scripts/check.mjs` (the tests) | The checks that run before every merge. No dependencies. Each one can fail. |

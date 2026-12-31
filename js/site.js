@@ -1,5 +1,5 @@
 /* Reality Bends: the carnival at the edge of the multiverse. No libraries. */
-import { $, el, key } from './shared.js';
+import { $, el, key, away } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
 import { listen, fill, counts, played, reach } from './plays.js';
@@ -216,7 +216,7 @@ const songRow = ({ title, n }, onPlay) => {
 
 const outLink = (text, href, label) => {
   const a = el('a', 'btn', text);
-  a.href = href; a.rel = 'noopener';
+  a.href = href; away(a);
   if (label) a.setAttribute('aria-label', label);
   return a;
 };
@@ -242,6 +242,7 @@ const showQuest = (w, scroll, quiet) => {
   if (w.apple) acts.append(outLink('Apple Music', w.apple, 'Apple Music: open ' + w.title));
   if (w.cd) acts.append(outLink('Get the CD', w.cd, 'Get the CD of ' + w.title));
   if (w.shop) acts.append(outLink('Shop this world', w.shop, 'Shop ' + w.title + ' merch'));
+  if (w.bio) { const own = el('a', 'btn', 'Go inside'); own.href = '/album/' + w.id; own.setAttribute('aria-label', 'Go inside ' + w.title); acts.append(own); }
   const all = el('a', 'btn', 'All worlds'); all.href = '#worlds';
   acts.append(all);
   head.append(left, acts);

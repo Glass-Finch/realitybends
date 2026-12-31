@@ -41,7 +41,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   if (!/<!-- releases:start[\s\S]*?<!-- releases:end -->/.test(html)) throw new Error('releases markers not found');
   // Every video plays on the screen above the list after a tap. Without the script, the link still goes where the video is.
   const where = (v) => (v.credit ? '<span class="where">' + esc(v.credit) + '</span>' : '');
-  const tube = (v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener" data-yt="' + v.id + '" data-title="' + esc(v.title) + '">' + esc(v.title) + where(v) + '</a></li>';
+  const tube = (v) => '    <li><a href="https://youtu.be/' + v.id + '" target="_blank" aria-describedby="nt" rel="noopener" data-yt="' + v.id + '" data-title="' + esc(v.title) + '">' + esc(v.title) + where(v) + '</a></li>';
   const own = ([slug, id]) => '    <li><a href="/' + slug + '#video-h" data-yt="' + id + '" data-title="' + esc(links[slug]) + '">' + esc(links[slug]) + '</a></li>';
   const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->',
     '  <div class="video" id="tv" hidden></div>', '  <p id="tv-now" class="note" role="status"></p>', '  <ul class="links">',
