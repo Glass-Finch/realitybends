@@ -77,8 +77,7 @@ export function setup({ c, links, videos, songRow, isFrac, creditOf, play }) {
     }
     const at = e.s.on.find((o) => o.w.id === world.value) || e.s.on[0];
     // The track number only leads the row when the rows are one album in order.
-    const li = songRow({ title: e.title, n: world.value && at && at.n }, play(e.title));
-    li.append(el('span', 'where', at ? at.w.title + ', track ' + at.n : 'Single'));
+    const li = songRow({ title: e.title, n: world.value && at && at.n, where: at ? at.w.title + ', track ' + at.n : 'Single' }, play(e.title));
     if (e.video) { const v = el('a', 't-page', 'video'); v.href = '/' + links[key(e.title)] + '#video-h'; v.setAttribute('aria-label', e.title + ': the video'); li.append(v); }
     return li;
   };

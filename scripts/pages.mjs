@@ -109,6 +109,11 @@ const paras = (t, cls) => t.split(/\n{2,}/).map((p) => '      <p' + (cls ? ' cla
 // Only a real YouTube address counts. A bare word that happens to be eleven letters long does not.
 export const videoId = (v) => (v ? (String(v).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] : undefined);
 
+// 284 seconds is 4:44.
+const clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+// The page of lyrics, the same drawing as the one on the player.
+const LYRICS = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14.5h7M9 18h4"/></svg>';
+
 // What the player on the home page needs to know about every song that has a full file in audio/.
 // A twin is listed only when both halves have a file, so Glitch never jumps between a full song and a clip.
 export function playlist(list) {
@@ -116,7 +121,7 @@ export function playlist(list) {
   const by = new Map(full.map((s) => [key(s.title), s]));
   return full.map((s) => {
     const twin = s.twin && by.get(key(s.twin));
-    return { title: s.title, src: s.file, cover: s.cover, ...(s.spotify ? { spotify: s.spotify } : { apple: s.apple }),
+    return { title: s.title, src: s.file, length: clock(s.seconds), cover: s.cover, ...(s.spotify ? { spotify: s.spotify } : { apple: s.apple }),
       ...(s.fractured ? { fractured: true } : {}),
       ...(twin && !!twin.fractured !== !!s.fractured ? { twin: twin.title } : {}),
       ...(s.versions ? { versions: s.versions.filter((t) => by.has(key(t))) } : {}),
@@ -159,7 +164,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '<title>' + esc(title) + '</title>',
     '<meta name="description" content="' + esc(description) + '">',
     '<meta name="robots" content="index, follow, max-image-preview:large">',
-    '<link rel="canonical" href="' + url + '">', '<link rel="icon" href="/img/ui/favicon.svg" type="image/svg+xml">',
+    '<link rel="canonical" href="' + url + '">', '<link rel="icon" href="/img/ui/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/img/ui/touch-icon.png">',
     '<meta name="theme-color" content="#07040D">',
     '<meta property="og:type" content="' + type + '">',
     '<meta property="og:site_name" content="Reality Bends">',
@@ -325,7 +330,7 @@ export function albumPage(w, tracks, merch) {
       '    <p class="note" id="album-note" role="status"></p>', '  </section>',
       '  <section class="song-part prose" aria-labelledby="bio-h">', '    <h2 id="bio-h">About this album</h2>', ...w.bio.map((t) => '    <p>' + esc(t) + '</p>'), '  </section>',
       '  <section class="song-part" aria-labelledby="tracks-h">', '    <h2 id="tracks-h">The songs</h2>', '    <ol class="admits">',
-      ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><b>' + esc(s.title) + '</b><span class="t-plays" data-plays="' + s.slug + '" hidden></span></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">Lyrics</a></li>'),
+      ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="admit-name"><b>' + esc(s.title) + '</b><span class="admit-facts">' + clock(s.seconds) + (s.fractured ? ' / Fractured' : '') + '</span></span><span class="t-plays" data-plays="' + s.slug + '" hidden></span></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">' + LYRICS + '</a></li>'),
       '    </ol>', '  </section>', ...merchRow(goods), ...shareRow(url, title),
       '  <p class="start-row"><a class="btn" href="/#worlds">All worlds</a></p>']
   });
@@ -477,7 +482,8 @@ export function buildAll(read, exists) {
   // Videos are typed once, in data/videos.json. A video line in a song's own notes wins.
   const videos = JSON.parse(read('data/videos.json'));
   // A full song is a file in audio/ named after the song's short link. Nothing else has to be typed.
-  list.forEach((s) => { if (exists('audio/' + s.slug + '.mp3')) s.file = '/audio/' + s.slug + '.mp3'; });
+  const lengths = JSON.parse(read('data/lengths.json'));
+  list.forEach((s) => { if (exists('audio/' + s.slug + '.mp3')) { s.file = '/audio/' + s.slug + '.mp3'; s.seconds = lengths[s.slug]; } });
   const fileOf = Object.fromEntries(list.filter((s) => s.file).map((s) => [key(s.title), s.file]));
   list.forEach((s) => { s.fileOf = fileOf; });
   const locks = JSON.parse(read('data/locks.json'));

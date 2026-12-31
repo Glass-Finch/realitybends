@@ -55,7 +55,7 @@ All forty-nine stories, with where the page serves each and how we know it worke
 | `data/carnival.json` | The fractured side's own words: each straight heading, label and line paired with its madhouse twin. The Glitch swaps them on the home page. A line with no twin stays as it is. |
 | `data/site.json`, `scripts/store.mjs` | The store's address, the site's own address, Kairo's links and Maki's links, in one file. `npm run pages` writes the store address into every data file and page, so a move to a new store is one line. |
 | `js/styles.js` | One stylesheet object for rules written at run time, such as the color of the world that is playing. |
-| `img/ui/favicon.svg` | The tab icon, on every page. |
+| `img/ui/favicon.svg`, `img/ui/touch-icon.png` | The tab icon, and the one a phone shows when somebody saves the site to the home screen. On every page. |
 | `data/timeline.json` | His own stops on [The Road So Far](https://realitybends.vercel.app/timeline). The albums come from the catalog. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 38 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
@@ -63,6 +63,7 @@ All forty-nine stories, with where the page serves each and how we know it worke
 | `img/kairo/` | Photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
+| `scripts/lengths.mjs`, `data/lengths.json` | How long every song is. Run `npm run lengths`, then `npm run pages`, after adding or swapping a song file. It needs `ffprobe`. |
 | `img/covers/` | Covers for the singles that are not on Spotify |
 | `audio/` | The full songs, 111 MP3s, named after each song's short link. They play on the site and are not offered as downloads. |
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
