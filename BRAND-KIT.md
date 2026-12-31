@@ -172,3 +172,7 @@ At rest the bar already holds the first song: cover, title, links and scrubber, 
 ## Icons, not words
 
 Maki's rule, Thursday, December 31st, 2026: controls are icons that explain themselves. No written explanation goes inside the player or any other control. If a control needs a sentence to be understood, the icon is wrong; fix the icon. Every icon keeps a spoken name (`aria-label`) and a 48 pixel target, and no plate behind it that blots out what is under it.
+
+## Gallery photographs open
+
+Every photograph in a gallery (`.shots`) is a link to its own full file. The river at dusk and the violet sky hang in the Journal gallery as well as behind the title, because behind the title they are too faint to be seen properly. Maki's order, Thursday, December 31st, 2026.
