@@ -279,9 +279,9 @@ As a fan, I want to see the design before I tap through to the store.
 
 ### 39. Have his pictures be the place
 As a visitor, I want his photographs and paintings to be the scenery of the sections, so the site looks like nobody else's.
-- Served by: thumbnails in lists and the seven photo pages.
+- Served by: six of his photographs behind Worlds, Singles, the videos, the Manifesto, the Journal and Join (`.scene` in `css/site.css`), plus the thumbnails and the photo pages.
 - Done when: the sections named carry a picture of his with the chosen effect, still readable, still there with motion off.
-- Status: Not built. Issue #263, waiting on the ruling about the front page (#250).
+- Status: Built. Maki chose the pictures to be picked from his own on Thursday, December 31st, 2026. Needs a phone.
 
 ### 40. See how many times a song has been played
 As a fan, I want to see the play count on every song, so I know what other people are listening to.
