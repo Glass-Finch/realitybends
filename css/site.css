@@ -470,6 +470,10 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .lyrics p{font:400 clamp(1.1rem,1.05rem + .3vw,1.25rem)/1.6 var(--voice);max-width:none;margin:0 0 1.1rem}
 .lyrics p:last-child{margin-bottom:0}
 .video{position:relative;max-width:56rem;aspect-ratio:16/9;display:grid;place-items:center;background:var(--deep);box-shadow:var(--frame)}
+#tv{margin:1.5rem 0 .5rem}
+#videos a[aria-current]{color:var(--signal)}
+.t-plays{font-size:var(--s-1);color:var(--muted);margin-left:.6rem;white-space:nowrap}
+.st-none{color:var(--muted)}
 .video iframe{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);border:0}
 .share-link{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;max-width:none;font:400 1.3rem/1.2 var(--pixel);overflow-wrap:anywhere}
 /* Photo pages: every picture at its own shape, in columns. */

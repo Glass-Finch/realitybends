@@ -104,7 +104,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 - Videos
 - The Transmission Room
-- The music videos. Some play right here on their song page. The rest open on YouTube.
+- The music videos. Tap one and it plays right here. †
+- Now showing: {title}. †
 - The titles come from `data/videos.json`. The First Reality songs are listed under the heading First Reality.
 
 ## The manifesto
@@ -331,10 +332,11 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 
 - Signal log / How Far It Got
 - I count requests, not people. No cookies, no trackers, nothing kept about you. / These are the numbers my host hands me, robots and all.
-- All of it / Everything counted / Joined the party / Of the requests, pages / Countries / From another website / (number) from my host's log, plus (number) counted by the signal on the page.
-- Day by day / Pages that got opened / Where in the world / How they got here / The websites that sent someone / Robots that signed the guest book / What my host answered
+- All of it / Everything counted / Songs played here / Joined the party / Of the requests, pages / Countries / From another website / (number) from my host's log, plus (number) counted by the signal on the page.
+- Most played here / Nothing counted here yet. / Day by day / Pages that got opened / Where in the world / How they got here / The websites that sent someone / Robots that signed the guest book / What my host answered
 - Typed in, tapped from an app, or a robot / From one page of mine to another / From another website
 - Here you go / A piece of a song / You already have it / Sent to the right door / Sent to the right door for good / Nothing there
-- Notes: A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people. / My host counts robots too. Link checkers and crawlers are most of this. / The country comes from my host's own log. This site never sees an address and keeps nothing about you. / The numbers are read once a day. The time of the last reading is at the top.
+- Notes: A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people. / My host counts robots too. Link checkers and crawlers are most of this. / The country comes from my host's own log. This site never sees an address and keeps nothing about you. / The numbers are read once a day. The time of the last reading is at the top. / A play is thirty seconds of a full song heard on this site. Plays, the signal and sign-ups are counted live, as numbers and nothing else. Plays on Spotify, Apple Music and YouTube are not in here.
+- On a song page: Played once on this site. / Played (number) times on this site. On a row: (number) play / (number) plays
 - Loading the numbers. / The numbers did not load. Refresh the page to try again. The music still works. / The numbers need JavaScript. The music does not. / Back to the music
 - In every footer: Signal log

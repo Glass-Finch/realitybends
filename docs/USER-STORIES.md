@@ -283,3 +283,14 @@ As a visitor, I want his photographs and paintings to be the scenery of the sect
 - Done when: the sections named carry a picture of his with the chosen effect, still readable, still there with motion off.
 - Status: Not built. Issue #263, waiting on the ruling about the front page (#250).
 
+### 40. See how many times a song has been played
+As a fan, I want to see the play count on every song, so I know what other people are listening to.
+- Served by: a line under the title on every song page, a count on every row in a track list and in search, and "Most played here" on the signal log.
+- Done when: thirty seconds of a full song heard on this site adds one play to that song, once a sitting; a preview copy of the site adds nothing; the count shows wherever the song is named; the database keeps one number per song and nothing about the listener.
+- Status: Built Thursday, December 31st, 2026. Counting starts from zero that day. Plays on Spotify, Apple Music and YouTube are not in the count: none of them hands the numbers over without Kairo signing in. Not yet heard counting on a real phone.
+
+### 41. Watch every video without leaving
+As a visitor, I want every music video to play on the page, so I do not lose the site to watch one.
+- Served by: the screen at the top of The Transmission Room, and the video section of a song page.
+- Done when: tapping any title in The Transmission Room plays it on the screen in the page; nothing loads from YouTube before the tap; the music stops when a video starts and the video goes away when the music starts; with scripts off the link still goes to the video.
+- Status: Built Thursday, December 31st, 2026. Not yet watched on a real phone.
