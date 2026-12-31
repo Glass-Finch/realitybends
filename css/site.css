@@ -647,7 +647,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 #worlds.scene{--shot:url("../img/photos/sunset-purple.webp");--tint:var(--sapphire)}
 #side-quests.scene{--shot:url("../img/photos/pink-dusk.webp");--tint:var(--ruby)}
 #videos.scene{--shot:url("../img/photos/moon-dusk.webp");--tint:var(--amethyst)}
-#manifesto.scene{--shot:url("../img/kairo/violet-sky.webp");--tint:var(--amethyst)}
+#manifesto.scene{--shot:url("../img/photos/moon-road.webp");--tint:var(--amethyst)}
 #journal.scene{--shot:url("../img/photos/pink-woods.webp");--tint:var(--orchid)}
 #party.scene{--shot:url("../img/photos/moon-ring.webp");--tint:var(--sapphire)}
 /* ---------- The deco pass: Maki's pick of Thursday, December 31st, 2026 ---------- */
@@ -767,9 +767,19 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* His river at last light hangs faint behind the title. Flip the Glitch and it fades out while his violet sky fades in. Both dissolve at the edges. */
 .stage-copy::before,.stage-copy::after{content:"";position:absolute;inset:-1.5rem -2rem -.5rem;z-index:0;pointer-events:none;background:center 40%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 78% 70% at 50% 48%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 78% 70% at 50% 48%,#000 30%,transparent 78%);mix-blend-mode:screen;transition:opacity 1.2s ease,filter 1.2s ease}
 .stage-copy::before{background-image:url("../img/kairo/river-dusk.webp");opacity:.5}
-.stage-copy::after{background-image:url("../img/kairo/violet-sky.webp");opacity:0;filter:hue-rotate(40deg) saturate(1.3)}
+.stage-copy::after{background-image:url("../img/kairo/violet-sky.webp");opacity:0;filter:hue-rotate(80deg) saturate(1.4)}
 .fractured .stage-copy::before{opacity:0;filter:blur(6px)}
-.fractured .stage-copy::after{opacity:.5;filter:none}
+.fractured .stage-copy::after{opacity:.55}
 @media (prefers-reduced-motion:no-preference){.stage-copy::before{animation:breathe 14s ease-in-out infinite alternate}}
 @keyframes breathe{from{scale:1}to{scale:1.06}}
 @media (forced-colors:active){.stage-copy::before,.stage-copy::after{display:none}}
+
+/* ---------- The other side of the wheel ---------- */
+/* The A side is cool: royal violet and teal. The fractured side is its opposite: ember red, orange and hot pink, with the cyan signal left as the one cold spark against it. Same gradients, same drapes, other half of the color wheel. */
+:root.fractured{--velvet:#7A1020;--blood:#C23A1E;--wine:#2A0608;--deep:#160706;--surface:#22100C;--raise:#3A1810;--muted:#D9B8A6;
+  --sapphire:#D8702A;--amethyst:#C9342F;--orchid:#E0457A;--lagoon:#E8892B;--violet:#FF6A3D;--era:#FF6A3D}
+.fractured .stage::before,.fractured .stage::after{background-image:url("../img/ui/drape-ember.svg");filter:drop-shadow(4px 0 8px rgba(0,0,0,.6))}
+.fractured .valance{background-image:url("../img/ui/valance-ember.svg");filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+.fractured .scene::before{filter:hue-rotate(80deg) saturate(1.35)}
+.fractured .hero-art{filter:hue-rotate(80deg) saturate(1.3) contrast(1.08)}
+.fractured .diamonds{filter:none}

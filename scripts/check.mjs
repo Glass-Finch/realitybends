@@ -63,8 +63,9 @@ const srcs = staticImgs.map((t) => t.match(/\ssrc="([^"]+)"/)[1]);
 const missing = srcs.filter((s) => !existsSync(s));
 check('every image file exists', missing.length === 0, missing.join(', '));
 const photos = readdirSync('img/kairo').filter((f) => f.endsWith('.webp'));
-const unused = photos.filter((f) => !html.includes('img/kairo/' + f));
-check('every photo in img/kairo is on the page', unused.length === 0, unused.join(', '));
+// A photograph hung behind a section by the stylesheet counts as on the page.
+const unused = photos.filter((f) => !(html + read('css/site.css')).includes('img/kairo/' + f));
+check('every photo in img/kairo is on the page or behind it', unused.length === 0, unused.join(', '));
 // The photo pages: my photography, wild animals, fishing, my work, my adventures, my pets, Kairo and Queen Maki.
 const galleries = json('data/galleries.json'), shown = galleries.flatMap((g) => g.photos);
 const onPages = ['img/photos/', 'img/fishing/', 'img/work/', 'img/quests/', 'img/pets/'].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.webp')).map((f) => d + f));
@@ -472,6 +473,8 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
 check('the stage effects respect reduced motion and say nothing to a screen reader', /<div class="sparks" aria-hidden="true">/.test(html) && /<div class="eq" aria-hidden="true">/.test(html) && !/^\.(sparks|eq) i\{[^}]*animation:/m.test(read('css/site.css')) && /prefers-reduced-motion: reduce\)'\)\.matches\) return;/.test(read('js/site.js')) && !/class="diamonds"[^>]*>[^<]/.test(html));
 
 check('two of his skies hang behind the title, one for each side of the Glitch, and both are his own files', /\.stage-copy::before\{background-image:url\("\.\.\/img\/kairo\/river-dusk\.webp"\)/.test(read('css/site.css')) && /\.stage-copy::after\{background-image:url\("\.\.\/img\/kairo\/violet-sky\.webp"\)/.test(read('css/site.css')) && /\.fractured \.stage-copy::before\{opacity:0/.test(read('css/site.css')) && existsSync('img/kairo/river-dusk.webp') && existsSync('img/kairo/violet-sky.webp'));
+check('the fractured side is the warm half of the wheel, with drapes of its own', /:root\.fractured\{--velvet:#7A1020;--blood:#C23A1E/.test(read('css/site.css')) && existsSync('img/ui/drape-ember.svg') && existsSync('img/ui/valance-ember.svg') && !/#(5A1FA8|3B0F6E|4A1689)/i.test(read('img/ui/drape-ember.svg') + read('img/ui/valance-ember.svg')));
+check('the two skies behind the title are not shown a second time on the home page', !/river-dusk|violet-sky/.test(html) && !/#manifesto\.scene\{--shot:url\("\.\.\/img\/kairo\/violet-sky/.test(read('css/site.css')));
 check('the Glitch switch is never locked, in the page or in the script', !/id="flip"[^>]*disabled/.test(html) && !/flip\.disabled = !/.test(read('js/site.js')) && /if \(!alt\.length\) \{ const on = !root\.classList\.contains\('fractured'\); setSide\(on\)/.test(read('js/site.js')));
 
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.

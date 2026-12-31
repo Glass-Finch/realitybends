@@ -125,3 +125,19 @@ From Gemini's second mockup. The rules are the last block of `css/site.css`.
 
 Maki chose them. Behind the title, faint and dissolving at the edges: `img/kairo/river-dusk.webp` on the A side, `img/kairo/violet-sky.webp` on the fractured side. Flipping the Glitch cross-fades one into the other over 1.2 seconds. The river breathes slowly unless motion is turned down.
 
+## The other side of the wheel (Thursday, December 31st, 2026)
+
+Maki: the fractured side is totally inverted. The A side is cool, royal violet and teal with gold. The fractured side is the warm half of the wheel.
+
+| Token | A side | Fractured side |
+|---|---|---|
+| `--velvet` | `#3B0F6E` | `#7A1020` |
+| `--blood` | `#5A1FA8` | `#C23A1E` |
+| `--wine` | `#1A0533` | `#2A0608` |
+| `--sapphire` | `#473AD8` | `#D8702A` |
+| `--amethyst` | `#6E31B9` | `#C9342F` |
+| `--orchid` | `#A334A8` | `#E0457A` |
+| `--lagoon` | `#1D9FB5` | `#E8892B` |
+
+The cyan `--signal` stays as the one cold spark, because cyan is the complement of red-orange. The drapes have ember copies (`img/ui/drape-ember.svg`, `img/ui/valance-ember.svg`). Photographs and the painting turn 80 degrees round the wheel, violet to red and pink to orange. The two skies behind the title are not shown again further down the home page; the manifesto sits over `img/photos/moon-road.webp`.
+
