@@ -154,7 +154,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Follow three clues from the save file. Each opens a song and adds XP. Reload: the level is still there.
 - [ ] Say a word: a wrong word says nothing moved, a right one opens a song. The log and the achievements both count it.
 - [ ] Start over asks twice, then empties the save.
-- [ ] Glitch jumps to the twin and back. Fractured pages are neon; A-side pages are gold.
+- [ ] Glitch is right under the player. It jumps to the twin and back. Fractured pages are neon; A-side pages are gold.
 - [ ] Copy the link works, and on a phone the Share button opens the share sheet.
 - [ ] Play the video loads the video only after the tap.
 - [ ] Before and After walk the album in order.
