@@ -121,3 +121,7 @@ From Gemini's second mockup. The rules are the last block of `css/site.css`.
 - **The dock** waits on "A-side standby". The scrubber is a gold waveform cut with `img/ui/wave.svg`, the play button is a 48 pixel gold orb, the Glitch switch is an amethyst pill with three bars.
 - The Easter egg that lived on the small face now lives on the painting.
 
+## Two skies over the stage (Thursday, December 31st, 2026)
+
+Maki chose them. Behind the title, faint and dissolving at the edges: `img/kairo/river-dusk.webp` on the A side, `img/kairo/violet-sky.webp` on the fractured side. Flipping the Glitch cross-fades one into the other over 1.2 seconds. The river breathes slowly unless motion is turned down.
+

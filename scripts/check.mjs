@@ -471,6 +471,7 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
 // What moves on the stage stands still for anyone who asked for less motion, and is hidden from screen readers.
 check('the stage effects respect reduced motion and say nothing to a screen reader', /<div class="sparks" aria-hidden="true">/.test(html) && /<div class="eq" aria-hidden="true">/.test(html) && !/^\.(sparks|eq) i\{[^}]*animation:/m.test(read('css/site.css')) && /prefers-reduced-motion: reduce\)'\)\.matches\) return;/.test(read('js/site.js')) && !/class="diamonds"[^>]*>[^<]/.test(html));
 
+check('two of his skies hang behind the title, one for each side of the Glitch, and both are his own files', /\.stage-copy::before\{background-image:url\("\.\.\/img\/kairo\/river-dusk\.webp"\)/.test(read('css/site.css')) && /\.stage-copy::after\{background-image:url\("\.\.\/img\/kairo\/violet-sky\.webp"\)/.test(read('css/site.css')) && /\.fractured \.stage-copy::before\{opacity:0/.test(read('css/site.css')) && existsSync('img/kairo/river-dusk.webp') && existsSync('img/kairo/violet-sky.webp'));
 check('the Glitch switch is never locked, in the page or in the script', !/id="flip"[^>]*disabled/.test(html) && !/flip\.disabled = !/.test(read('js/site.js')) && /if \(!alt\.length\) \{ const on = !root\.classList\.contains\('fractured'\); setSide\(on\)/.test(read('js/site.js')));
 
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.
