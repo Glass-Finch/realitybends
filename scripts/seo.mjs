@@ -2,7 +2,7 @@
 // so a release is typed once. Run `npm run seo` after changing the catalog. `npm test` fails if they drift.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { key } from '../js/shared.js';
-import { songs, assign, absolute, esc, SITE, SOCIAL } from './pages.mjs';
+import { songs, assign, absolute, esc, SITE, SOCIAL, shareRow } from './pages.mjs';
 
 export function build(html, c, links = {}, videos = { more: [] }) {
   const all = songs(c, assign(c, links));
@@ -39,10 +39,13 @@ export function build(html, c, links = {}, videos = { more: [] }) {
     '    </div>', '  </details>', '</section>', '<!-- releases:end -->'].join('\n');
   if (!/<script type="application\/ld\+json">[\s\S]*?<\/script>/.test(html)) throw new Error('structured data block not found');
   if (!/<!-- releases:start[\s\S]*?<!-- releases:end -->/.test(html)) throw new Error('releases markers not found');
-  const tube = (v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener">' + esc(v.title) + '<span class="where">' + (v.credit ? esc(v.credit) + ', ' : '') + 'opens on YouTube</span></a></li>';
-  const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->', '  <ul class="links">',
-    // A video whose song is here opens the song page. The rest open on YouTube.
-    ...Object.entries(videos.songs || {}).filter(([, id], i, a) => a.findIndex((x) => x[1] === id) === i).map(([slug]) => '    <li><a href="/' + slug + '#video-h">' + esc(links[slug]) + '</a></li>'),
+  // Every video plays on the screen above the list after a tap. Without the script, the link still goes where the video is.
+  const where = (v) => (v.credit ? '<span class="where">' + esc(v.credit) + '</span>' : '');
+  const tube = (v) => '    <li><a href="https://youtu.be/' + v.id + '" rel="noopener" data-yt="' + v.id + '" data-title="' + esc(v.title) + '">' + esc(v.title) + where(v) + '</a></li>';
+  const own = ([slug, id]) => '    <li><a href="/' + slug + '#video-h" data-yt="' + id + '" data-title="' + esc(links[slug]) + '">' + esc(links[slug]) + '</a></li>';
+  const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->',
+    '  <div class="video" id="tv" hidden></div>', '  <p id="tv-now" class="note" role="status"></p>', '  <ul class="links">',
+    ...Object.entries(videos.songs || {}).filter(([, id], i, a) => a.findIndex((x) => x[1] === id) === i).map(own),
     ...videos.more.filter((v) => !v.from).map(tube), '  </ul>',
     // Videos marked with the record they are from are grouped under its name.
     ...[...new Set(videos.more.map((v) => v.from).filter(Boolean))].flatMap((name) => ['  <h3 class="from" id="from-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">' + esc(name) + '</h3>',
@@ -51,7 +54,8 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   if (!/<!-- videos:start[\s\S]*?<!-- videos:end -->/.test(html)) throw new Error('videos markers not found');
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
     .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list)
-    .replace(/<!-- videos:start[\s\S]*?<!-- videos:end -->/, () => vids);
+    .replace(/<!-- videos:start[\s\S]*?<!-- videos:end -->/, () => vids)
+    .replace(/<!-- share:start[\s\S]*?<!-- share:end -->/, () => ['<!-- share:start (written by scripts/seo.mjs) -->', ...shareRow(SITE, 'Reality Bends, the music of Kairo Sol', 'wrap'), '<!-- share:end -->'].join('\n'));
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {

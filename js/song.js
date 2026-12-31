@@ -9,6 +9,9 @@
   hunt.then((m) => { m.meter(); m.achievements(); }).catch(() => {});
   // Count the visit when a song or photo page is where somebody came in.
   import('./signal.js').then((m) => m.arrive()).catch(() => {});
+  // Play counts are extra too.
+  const plays = import('./plays.js');
+  plays.then((m) => { if (song) m.listen(song); }).catch(() => {});
 
   /* ---------- Glitch ---------- */
   // The same player carries on into the other version, from the same moment, and the page changes around it.
@@ -24,20 +27,19 @@
     });
   }
 
-  async function glitch(e) {
-    // Opening it in a new tab is the visitor's choice, so leave that alone.
-    if (!song || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
+  // push: a tap on Glitch writes a new entry in the history. Back and forward only follow the one already there.
+  async function flipTo(pathname, src, top, push) {
     if (flipping) return;
     flipping = true;
     // The sound changes first; until the words catch up, the page says it is on its way.
     $('main').setAttribute('aria-busy', 'true');
-    const link = e.currentTarget, { pathname } = link, top = link.getBoundingClientRect().top, wasPlaying = !song.paused;
+    // A song that ran to its end is paused as far as the browser knows. The other side still starts, from the top.
+    const wasPlaying = !song.paused || song.ended;
     const nearEnd = song.ended || (song.duration && song.currentTime >= song.duration - 1.5);
     spot = nearEnd ? null : spot ?? (song.currentTime || null);
     // Phones only let a song start during the tap itself, so the sound changes first and the page follows.
     song.preload = spot != null ? 'metadata' : 'none';
-    song.src = link.dataset.src;
+    song.src = src;
     const start = () => song.play().catch(() => { /* the player shows it is paused, and one tap starts it */ });
     if (wasPlaying) start();
     try {
@@ -54,16 +56,27 @@
       document.title = next.title;
       document.body.dataset.era = next.body.dataset.era || '';
       shown = pathname;
-      history.pushState(null, '', pathname);
+      if (push) history.pushState(null, '', pathname);
       wire();
       const back = fresh.querySelector('.glitch-link');
       back.focus({ preventScroll: true });
-      scrollBy({ top: back.getBoundingClientRect().top - top, behavior: 'instant' });
+      if (top != null) scrollBy({ top: back.getBoundingClientRect().top - top, behavior: 'instant' });
     } catch { location.assign(pathname); }
     flipping = false;
   }
-  // Back and forward between versions load the page they name. A jump inside the page is not one of those.
-  addEventListener('popstate', () => { if (location.pathname !== shown) location.reload(); });
+  function glitch(e) {
+    // Opening it in a new tab is the visitor's choice, so leave that alone.
+    if (!song || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const link = e.currentTarget;
+    flipTo(link.pathname, link.dataset.src, link.getBoundingClientRect().top, true);
+  }
+  // Back and forward between versions flip in place too, so the sound carries on. Any other page is loaded fresh.
+  addEventListener('popstate', () => {
+    if (location.pathname === shown) return;
+    const way = song && [...document.querySelectorAll('.glitch-link[data-src]')].find((a) => a.pathname === location.pathname);
+    if (way) flipTo(way.pathname, way.dataset.src, null, false); else location.reload();
+  });
 
   /* ---------- Everything inside the page, set up again after each Glitch ---------- */
   function wire() {
@@ -73,29 +86,10 @@
     const { era } = document.body.dataset;
     if (era) root.style.setProperty('--era', era); else root.style.removeProperty('--era');
     hunt.then((m) => m.song()).catch(() => {});
+    plays.then((m) => m.show()).catch(() => {});
     document.querySelectorAll('.glitch-link[data-src]').forEach((a) => a.addEventListener('click', glitch));
 
-    const copy = $('copy'), note = $('copy-note');
-    if (copy) copy.addEventListener('click', () => {
-      const done = () => { note.textContent = 'Link copied.'; };
-      const pick = () => {
-        // Older browsers and some in-app views refuse the clipboard: select the link so it can be copied by hand.
-        const range = document.createRange();
-        range.selectNodeContents($('share-url'));
-        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-        note.textContent = 'The link is selected. Copy it from here.';
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copy.dataset.url).then(done, pick);
-      else pick();
-    });
-
-    const share = $('native-share');
-    if (share && navigator.share) {
-      share.hidden = false;
-      share.addEventListener('click', () => {
-        navigator.share({ title: share.dataset.title, url: share.dataset.url }).catch(() => { /* the visitor closed the sheet */ });
-      });
-    }
+    import('./share.js').then((m) => m.wireShare()).catch(() => {});
 
     // One sound at a time: opening the video stops the song, and playing the song puts the video away.
     document.querySelectorAll('.video[data-yt]').forEach((box) => {

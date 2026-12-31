@@ -34,7 +34,8 @@ let ctx = null;
 export const context = (catalog, idOf, songs, secrets, titles) => ({
   songs, secrets, titles,
   worlds: catalog.worlds.map((w) => w.tracks.map((t) => idOf(t.title)).filter(Boolean)),
-  twins: [...catalog.worlds.flatMap((w) => w.tracks.filter((t) => t.twin).map((t) => [t.title, t.twin])), ...catalog.pairs.map((p) => [p.a.title, p.b.title])].map((p) => p.map(idOf)).filter((p) => p[0] && p[1])
+  // A second or third Fractured version of a song is the other side of it too.
+  twins: [...catalog.worlds.flatMap((w) => w.tracks.filter((t) => t.twin || t.versionOf).map((t) => [t.title, t.twin || t.versionOf])), ...catalog.pairs.map((p) => [p.a.title, p.b.title])].map((p) => p.map(idOf)).filter((p) => p[0] && p[1])
 });
 
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
@@ -43,7 +44,9 @@ const load = () => { const s = stored(SAVE) || {}; return { songs: list(s.songs)
 let memory = null; // A private window may refuse to save. The hunt still works until the page closes.
 const get = () => memory || load();
 const put = (s) => { try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch { memory = s; } };
-const doors = () => list(stored('rb-doors')).length;
+// The page tells the hunt how many doors are open. A private window cannot save them, so storage alone would always say none.
+let openDoors = null;
+const doors = () => openDoors ?? list(stored('rb-doors')).length;
 
 export const points = (s, d = 0) => s.songs.length * XP.song + s.secrets.length * XP.secret + s.heard.length * XP.heard + (s.badges || []).length * XP.badge + d * XP.door;
 export const level = (xp) => Math.min(RANKS.length, 1 + Math.floor((RANKS.length - 1) * Math.sqrt(xp / TOP)));
@@ -126,7 +129,8 @@ const know = () => {
   return known = Promise.all([json('catalog'), json('links'), json('secrets')]).then(([catalog, links, secrets]) => {
     const ids = Object.fromEntries(Object.entries(links).map(([s, t]) => [key(t), s]));
     ctx = context(catalog, (t) => ids[key(t)], Object.keys(links).length, secrets.length, links);
-  });
+    // One dropped connection must not end the hunt for the rest of the visit: forget the failure and ask again next time.
+  }).catch((e) => { known = null; throw e; });
 };
 
 /* ---------- The achievements page ---------- */
@@ -241,9 +245,18 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     $('hunt-reset').hidden = !at.xp;
     $('hunt-next').hidden = s.songs.length >= slugs.length;
   };
+  // A secret still hidden blinks, and a picture holding one is a button. Once it is found, the picture is a picture again.
+  const hide = (x, on) => {
+    const n = document.querySelector(x.at);
+    if (!n) return;
+    n.classList.toggle('egg', on);
+    if (n.matches('a')) return;
+    if (on) { n.setAttribute('role', 'button'); n.tabIndex = 0; } else { n.removeAttribute('role'); n.removeAttribute('tabindex'); }
+  };
   const find = (x) => {
     const line = earn((s) => { add(s.secrets, x.id); add(s.songs, x.song); });
     if (line) say('Secret found', x.found + ' ' + line, ['It opened ' + titles[x.song], '/' + x.song + '#lock']);
+    if (x.on === 'tap') hide(x, false);
   };
   const missing = (x) => !get().secrets.includes(x.id);
   const by = (on) => secrets.filter((x) => x.on === on);
@@ -251,13 +264,12 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   by('tap').forEach((x) => {
     const n = document.querySelector(x.at);
     if (!n) return;
-    n.classList.add('egg');
+    if (missing(x)) hide(x, true);
     if (n.matches('a')) {
       // The first tap on a painting finds the secret. After that it opens the painting, like the others.
       n.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || !missing(x)) return; e.preventDefault(); find(x); });
       return;
     }
-    n.setAttribute('role', 'button'); n.tabIndex = 0;
     n.addEventListener('click', () => find(x));
     n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); find(x); } });
   });
@@ -272,12 +284,15 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     out.textContent = !hit ? 'Nothing moved.' : missing(hit) ? 'Something heard that.' : 'You already said that one.';
     if (hit) { find(hit); box.value = ''; } else box.select();
   });
-  let loops = 0;
-  $('loop').addEventListener('click', () => { loops += 1; if (loops === 2) by('loop').forEach(find); });
+  // The count outlives a trip to a song page and back, for this sitting.
+  const looped = () => { try { return Number(sessionStorage.getItem('rb-loops')) || 0; } catch { return 0; } };
+  let loops = looped();
+  $('loop').addEventListener('click', () => { loops += 1; try { sessionStorage.setItem('rb-loops', String(loops)); } catch { /* kept in memory */ } if (loops === 2) by('loop').forEach(find); });
   $('ticket').addEventListener('click', () => by('ticket').forEach(find));
   const allDoors = () => { paint(); if (doorCount && doors() >= doorCount) by('doors').forEach(find); };
   document.addEventListener('rb', (e) => {
     const d = e.detail;
+    if (d.doors != null) openDoors = d.doors;
     if (d.door) allDoors();
     if (d.glitch) by('glitch').forEach(find);
     if (d.ended) heard(slugOf(d.ended), d.ended);
@@ -294,6 +309,8 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     put({ songs: [], secrets: [], heard: [], badges: [] });
     // The doors are part of the save. Empty them in storage and tell the page to forget them.
     try { localStorage.removeItem('rb-doors'); } catch { /* nothing to clear */ }
+    openDoors = 0;
+    by('tap').forEach((x) => hide(x, true));
     dispatchEvent(new Event('rb-reset'));
     paint();
     $('hunt-h').focus();

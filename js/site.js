@@ -2,6 +2,8 @@
 import { $, el, key } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
+import { listen, fill, counts } from './plays.js';
+import { wireShare } from './share.js';
 
 const root = document.documentElement;
 const setEra = (color) => root.style.setProperty('--era', color);
@@ -82,8 +84,8 @@ const load = (track, opts = {}) => {
   // Between two quick flips the new song has not found its place yet, so carry the place it was heading for.
   const was = nearEnd ? 0 : pendingSeek ?? audio.currentTime, wasPlaying = !audio.paused;
   now = track;
-  // Playing from an album lines up the rest of it. Glitch keeps the line; anything else clears it.
-  queue = opts.queue || (opts.keepTime ? queue : []);
+  // Playing from an album lines up the rest of it, and Glitch turns that line. Anything else clears it.
+  queue = opts.queue || [];
   const frac = isFrac(track);
   setSide(frac);
   const era = opts.era || (worldByTitle[k] && worldByTitle[k].era);
@@ -109,7 +111,14 @@ const load = (track, opts = {}) => {
 const picker = $('versions');
 const closePicker = () => { picker.hidden = true; if (flip.hasAttribute('aria-expanded')) flip.setAttribute('aria-expanded', 'false'); };
 // A paused song stays paused on the other side. One that had just finished starts its twin from the top.
-const swap = (t) => { load(t, { keepTime: true, autoplay: audio.ended }); tell({ glitch: true }); };
+// The rest of the album turns with it. Some albums hold both sides of a song, so nothing is lined up twice.
+const swap = (t) => {
+  const frac = isFrac(t), seen = new Set([key(t.title)]);
+  const line = queue.map((q) => (isFrac(q) === frac ? q : others(q).find((o) => isFrac(o) === frac) || q))
+    .filter((q) => !seen.has(key(q.title)) && seen.add(key(q.title)));
+  load(t, { keepTime: true, autoplay: audio.ended, queue: line });
+  tell({ glitch: true });
+};
 function paintFlip(track, frac) {
   const alt = others(track), many = alt.length > 1, line = $('hud-twin');
   closePicker();
@@ -177,7 +186,7 @@ const openDoor = (id) => {
   if (doors.has(id)) return;
   doors.add(id);
   try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
-  tell({ door: true });
+  tell({ door: true, doors: doors.size });
 };
 // Start over in the hunt empties the doors here as well, so every one can be opened again.
 addEventListener('rb-reset', () => { doors = new Set(); });
@@ -201,6 +210,7 @@ const songRow = ({ title, n }, onPlay) => {
   li.append(name);
   const slug = links[key(title)];
   if (slug) { const more = el('a', 't-page', 'lyrics and more'); more.href = '/' + slug; more.setAttribute('aria-label', title + ': lyrics and more'); li.append(more); }
+  if (slug) { const plays = el('span', 't-plays'); plays.dataset.plays = slug; plays.hidden = true; li.append(plays); fill(plays); }
   return li;
 };
 
@@ -293,7 +303,9 @@ const drawWorlds = (c) => {
     grid.append(b);
   });
 
-  grid.addEventListener('pointerleave', () => { if (activeWorld) setEra(activeWorld.era); });
+  const settle = () => { if (activeWorld) setEra(activeWorld.era); };
+  grid.addEventListener('pointerleave', settle);
+  grid.addEventListener('focusout', (e) => { if (!grid.contains(e.relatedTarget)) settle(); });
   document.querySelectorAll('a[href^="#world-"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       const w = worldAt(c, a.getAttribute('href'));
@@ -408,6 +420,10 @@ setInterval(() => {
 $('loop').addEventListener('click', () => {
   loops += 1;
   $('loopn').textContent = 'Loop ' + loops;
+  // The first press only asks. The second goes back to the top, so nobody walks the whole page twice to loop twice.
+  const again = loops % 2 === 0;
+  $('loop').textContent = again ? 'Again?' : 'Run the loop again';
+  if (again) return;
   scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
   start.focus({ preventScroll: true });
 });
@@ -419,11 +435,49 @@ ticket.addEventListener('click', () => {
   room.hidden = !open;
   ticket.setAttribute('aria-expanded', String(open));
   ticket.textContent = open ? 'ADMIT ONE: #117' : 'ADMIT ONE: #017';
-  if (open) setEra('#AD50FF');
+  // The ticket lends the page its color and gives the world's own back when it is put away.
+  if (open) setEra('#AD50FF'); else if (activeWorld) setEra(activeWorld.era);
 });
 
 /* ---------- The signal ---------- */
 arrive();
+listen(audio);
+wireShare();
+
+/* ---------- The numbers at the top ---------- */
+// Visits and plays are read live. The host's log comes from the last daily reading. Nothing shows until both have answered.
+Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([live, log]) => {
+  if (!live) return;
+  const n = (x) => x.toLocaleString('en-US'), played = live.plays.reduce((sum, p) => sum + p.plays, 0);
+  $('c-visits').textContent = n(live.visits);
+  $('c-plays').textContent = n(played);
+  $('c-reach').textContent = n((log ? log.total : 0) + live.visits + played);
+  $('counts').hidden = false;
+});
+
+/* ---------- The screen in the Transmission Room ---------- */
+// Every video plays here, in the page, after a tap. Nothing loads from YouTube before that.
+const tv = $('tv'), tvNow = $('tv-now');
+document.querySelectorAll('#videos a[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
+  // Opening it in a new tab is the visitor's choice, so leave that alone.
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  audio.pause();
+  const f = el('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1';
+  f.title = 'Video: ' + a.dataset.title;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  tv.replaceChildren(f);
+  tv.hidden = false;
+  tvNow.textContent = 'Now showing: ' + a.dataset.title + '.';
+  document.querySelectorAll('#videos a[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
+  a.setAttribute('aria-current', 'true');
+  tv.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+  f.focus({ preventScroll: true });
+}));
+// One sound at a time: the music starting puts the video away.
+audio.addEventListener('play', () => { if (!tv.hidden) { tv.replaceChildren(); tv.hidden = true; tvNow.textContent = ''; } });
 
 /* ---------- Sign-up ---------- */
 const form = $('join'), out = $('join-out'), go = $('join-go');

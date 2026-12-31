@@ -199,7 +199,7 @@ const shell = (g, picture, inside) => frame({
   image: SITE + picture.src, imageAlt: picture.alt, skip: 'Skip to the page', isAchievements: g.slug === 'achievements', head: g.head || [],
   main: ['  <p class="hud-label">' + esc(g.label) + '</p>', '  <h1 class="song-title">' + esc(g.title) + '</h1>',
     '  <div class="vn small"><div class="vn-box">', '    <p class="vn-name">Player One</p>', ...g.lines.map((l) => '    <p class="vn-text">' + esc(l) + '</p>'), '  </div></div>',
-    ...inside]
+    ...inside, ...shareRow(SITE + g.slug, g.title + ' / Reality Bends')]
 });
 
 // The photo pages. One per entry in data/galleries.json: my photography, wild animals, fishing, my work, my adventures, my pets, Kairo and Queen Maki.
@@ -245,16 +245,20 @@ function glitchRow(s) {
     '      </p>'];
 }
 
-function shareRow(url, title) {
+// The share row at the foot of every page. Plain links to each site's own share page: nothing loads from them until a tap.
+export function shareRow(url, title, cls = 'song-part') {
   const share = encodeURIComponent(url), say = encodeURIComponent(title);
-  return ['  <section class="song-part" aria-labelledby="share-h">', '    <h2 id="share-h">Send it to someone</h2>',
+  const to = [['X', 'https://twitter.com/intent/tweet?url=' + share + '&amp;text=' + say], ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + share],
+    ['Threads', 'https://www.threads.net/intent/post?text=' + say + '%20' + share], ['Bluesky', 'https://bsky.app/intent/compose?text=' + say + '%20' + share],
+    ['Reddit', 'https://www.reddit.com/submit?url=' + share + '&amp;title=' + say], ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + share],
+    ['Pinterest', 'https://www.pinterest.com/pin/create/button/?url=' + share + '&amp;description=' + say], ['Tumblr', 'https://www.tumblr.com/widgets/share/tool?canonicalUrl=' + share + '&amp;title=' + say],
+    ['WhatsApp', 'https://wa.me/?text=' + say + '%20' + share], ['Telegram', 'https://t.me/share/url?url=' + share + '&amp;text=' + say],
+    ['Email', 'mailto:?subject=' + say + '&amp;body=' + share], ['Text message', 'sms:?&amp;body=' + say + '%20' + share]];
+  return ['  <section class="' + cls + '" id="share" aria-labelledby="share-h">', '    <h2 id="share-h">Send it to someone</h2>',
     '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
     '    <p class="note" id="copy-note" role="status"></p>',
-    '    <ul class="links">',
-    '      <li><a href="https://twitter.com/intent/tweet?url=' + share + '&amp;text=' + say + '" rel="noopener">X</a></li>',
-    '      <li><a href="https://www.facebook.com/sharer/sharer.php?u=' + share + '" rel="noopener">Facebook</a></li>',
-    '      <li><a href="https://www.reddit.com/submit?url=' + share + '&amp;title=' + say + '" rel="noopener">Reddit</a></li>',
-    '      <li><a href="https://wa.me/?text=' + say + '%20' + share + '" rel="noopener">WhatsApp</a></li>',
+    '    <ul class="links share-to">',
+    ...to.map(([name, href]) => '      <li><a href="' + href + '" rel="noopener">' + name + '</a></li>'),
     '    </ul>', '  </section>'];
 }
 
@@ -305,7 +309,7 @@ export function albumPage(w, tracks, merch) {
       '    <p class="note" id="album-note" role="status"></p>', '  </section>',
       '  <section class="song-part prose" aria-labelledby="bio-h">', '    <h2 id="bio-h">About this album</h2>', ...w.bio.map((t) => '    <p>' + esc(t) + '</p>'), '  </section>',
       '  <section class="song-part" aria-labelledby="tracks-h">', '    <h2 id="tracks-h">The songs</h2>', '    <ol class="admits">',
-      ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><b>' + esc(s.title) + '</b></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">Lyrics</a></li>'),
+      ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><b>' + esc(s.title) + '</b><span class="t-plays" data-plays="' + s.slug + '" hidden></span></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">Lyrics</a></li>'),
       '    </ol>', '  </section>', ...merchRow(goods), ...shareRow(url, title),
       '  <p class="start-row"><a class="btn" href="/#worlds">All worlds</a></p>']
   });
@@ -345,7 +349,8 @@ export function page(s, notes) {
     '    <div class="song-head">',
     '      <p class="hud-label">' + (s.fractured ? 'Fractured / ' : '') + from + '</p>',
     '      <h1 class="song-title">' + esc(s.title) + '</h1>',
-    '      <p class="song-by">' + esc(credit) + '</p>');
+    '      <p class="song-by">' + esc(credit) + '</p>',
+    '      <p class="note plays" data-plays="' + s.slug + '" hidden></p>');
   if (s.file || s.preview) L.push('      <audio class="song-audio" controls controlslist="nodownload" preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
   L.push(...glitchRow(s));
   // The words sit under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
@@ -378,12 +383,13 @@ function withVideo(notes, id) {
 }
 
 // The signal log at /stats. It holds no number of its own: js/stats.js draws every one from data/stats.json.
-const STAT_LISTS = [['st-days', 'Day by day'], ['st-pages', 'Pages that got opened'], ['st-places', 'Where in the world'], ['st-roads', 'How they got here'],
+const STAT_LISTS = [['st-plays', 'Most played here'], ['st-days', 'Day by day'], ['st-pages', 'Pages that got opened'], ['st-places', 'Where in the world'], ['st-roads', 'How they got here'],
   ['st-sites', 'The websites that sent someone'], ['st-robots', 'Robots that signed the guest book'], ['st-answers', 'What my host answered']];
 export const STAT_NOTES = ['A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people.',
   'My host counts robots too. Link checkers and crawlers are most of this.',
   'The country comes from my host\'s own log. This site never sees an address and keeps nothing about you.',
-  'The numbers are read once a day. The time of the last reading is at the top.'];
+  'The numbers are read once a day. The time of the last reading is at the top.',
+  'A play is thirty seconds of a full song heard on this site. Plays, the signal and sign-ups are counted live, as numbers and nothing else. Plays on Spotify, Apple Music and YouTube are not in here.'];
 export const statsPage = () => shell({ slug: 'stats', title: 'How Far It Got', label: 'Signal log',
   description: 'How far the Reality Bends signal has travelled: requests by day, page, country and road, counted by the host with no trackers and nothing kept about a visitor.',
   lines: ['I count requests, not people. No cookies, no trackers, nothing kept about you.', 'These are the numbers my host hands me, robots and all.'],

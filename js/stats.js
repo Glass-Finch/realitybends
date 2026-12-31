@@ -1,5 +1,6 @@
 /* The signal log at /stats. Every number on that page comes from data/stats.json; none is typed here or in the page. */
 import { $, el } from './shared.js';
+import { counts } from './plays.js';
 
 const count = new Intl.NumberFormat('en-US');
 const place = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -18,6 +19,7 @@ const ANSWERS = { 200: 'Here you go', 206: 'A piece of a song', 304: 'You alread
 // One row per thing counted: its name, its number, and a bar as long as its share of the biggest.
 function bars(id, rows, name) {
   const list = $(id);
+  if (!rows || !rows.length) { list.replaceChildren(el('li', 'st-none', 'Nothing counted here yet.')); return; }
   const top = Math.max(...rows.map((r) => r.requests));
   list.replaceChildren(...rows.map((r) => {
     const li = el('li');
@@ -29,13 +31,17 @@ function bars(id, rows, name) {
   }));
 }
 
-function tiles(s) {
+// live: the counts the database answered with just now. Without them, the file's last reading stands.
+function tiles(s, live) {
   const pair = (label, n) => { const d = el('div'); d.append(el('dt', '', label), el('dd', '', count.format(n))); return d; };
   // The fold: every counter added into one number, and the small type says what each one gave.
-  const visits = (s.signal && s.signal.visits) || 0;
+  const visits = live ? live.visits : (s.signal && s.signal.visits) || 0;
+  const joined = live ? live.signups : (s.signups && s.signups.total) || 0;
+  const played = live ? live.plays.reduce((n, p) => n + p.plays, 0) : 0;
+  const outside = (s.roads.find((r) => r.road === 'outside') || { requests: 0 }).requests;
   $('st-fold').textContent = count.format(s.total) + ' from my host’s log, plus ' + count.format(visits) + ' counted by the signal on the page.';
-  $('st-totals').replaceChildren(pair('Everything counted', s.total + visits), pair('Joined the party', (s.signups && s.signups.total) || 0), pair('Of the requests, pages', s.pages),
-    pair('Countries', s.countries.length), pair('From another website', s.roads.find((r) => r.road === 'outside').requests));
+  $('st-totals').replaceChildren(pair('Everything counted', s.total + visits), pair('Songs played here', played), pair('Joined the party', joined), pair('Of the requests, pages', s.pages),
+    pair('Countries', s.countries.length), pair('From another website', outside));
 }
 
 async function draw() {
@@ -44,7 +50,10 @@ async function draw() {
     const r = await fetch('/data/stats.json');
     if (!r.ok) throw new Error(String(r.status));
     const s = await r.json();
-    tiles(s);
+    // The live counts and the song names are extra. The page still draws the last reading without them.
+    const [live, titles] = await Promise.all([counts(), fetch('/data/links.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
+    tiles(s, live);
+    bars('st-plays', live ? live.plays.map((p) => ({ requests: p.plays, slug: p.slug })) : [], (r) => titles[r.slug] || r.slug);
     bars('st-days', s.days, (r) => day(noon(r.day)) + (r.day === s.days[s.days.length - 1].day ? ', so far' : ''));
     bars('st-pages', s.top_pages, (r) => r.path);
     bars('st-places', s.countries, (r) => place.of(r.code) || r.code);

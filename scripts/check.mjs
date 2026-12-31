@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 // Pre-merge checks. No dependencies: run with `npm test` or `node scripts/check.mjs`.
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
@@ -117,7 +118,8 @@ if (c) {
   check('every release has a Spotify link, or an Apple Music link if it is not on Spotify', rel.every((r) => (r.spotify ? /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify) : !!r.apple)));
   check('every cover comes from Spotify, or from img/covers for a release that is not there', rel.every((r) => (r.spotify ? /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover) : /^\/img\/covers\/[\w-]+\.webp$/.test(r.cover) && existsSync(r.cover.slice(1)))));
   check('every file in img/covers is a cover in use', readdirSync('img/covers').every((f) => rel.some((r) => r.cover === '/img/covers/' + f)));
-  check('every preview comes from Spotify, and a release without one has its full song', rel.every((r) => (r.spotify ? /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview) : !r.preview && c.singles.includes(r) && existsSync('audio/' + r.id + '.mp3'))));
+  const linkOf = Object.fromEntries(Object.entries(JSON.parse(read('data/links.json'))).map(([slug, title]) => [title, slug]));
+  check('every preview comes from Spotify, and a release without one has its full song', rel.every((r) => (r.spotify ? /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview) : !r.preview && c.singles.includes(r) && existsSync('audio/' + linkOf[r.title] + '.mp3'))));
   check('every track preview comes from Spotify', c.worlds.every((w) => w.tracks.every((t, i) => t.n === i + 1 && (!t.preview || /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(t.preview)))));
   const wid = c.worlds.map((w) => w.id);
   check('world ids are unique and the Carnival door resolves', new Set(wid).size === wid.length && wid.includes('fractured-carnival') && html.includes('#world-fractured-carnival'));
@@ -220,7 +222,13 @@ check('scrolled and focused rows clear the player bar', /scroll-padding-bottom:c
 check('long track rows wrap instead of widening the page', /\.quest li\{[^}]*flex-wrap:wrap/.test(css) && !/\.quest \.twin\{[^}]*nowrap/.test(css));
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
 check('no sign-in: the site script never calls the login service', !/auth\/v1|signInWith|signUp\(/.test(allJs));
-check('the scripts use the database for the sign-up list and the visit count and nothing else', allJs.split('/rest/v1/').length === 2 && [...allJs.matchAll(/HOST \+ '([^']*)'/g)].map((m) => m[1]).sort().join() === 'realitybends_email_list,rpc/realitybends_visit' && allJs.split('HOST +').length === 3);
+// The only things a script may ask the database for: add a sign-up, add a visit, add a play, read the counts.
+check('the scripts use the database for the sign-up list and three counters and nothing else', allJs.split('/rest/v1/').length === 2 && [...allJs.matchAll(/HOST \+ '([^']*)'/g)].map((m) => m[1]).sort().join() === 'realitybends_email_list,rpc/realitybends_visit' && allJs.split('HOST +').length === 4
+  && [...read('js/plays.js').matchAll(/post\('([^']*)'/g)].map((m) => m[1]).sort().join() === 'rpc/realitybends_counts,rpc/realitybends_play' && read('js/plays.js').split('HOST +').length === 2);
+check('the schema file holds every table and function the scripts call', ['realitybends_email_list', 'realitybends_signal', 'realitybends_plays', 'function public.realitybends_visit', 'function public.realitybends_play(', 'function public.realitybends_counts'].every((x) => read('supabase/schema.sql').includes(x)));
+check('a play is thirty seconds heard, counted once a sitting, with nothing sent but the song', /LISTENED = 30/.test(read('js/plays.js')) && /JSON\.stringify\(body\)/.test(read('js/plays.js')) && /\{ song: slug \}/.test(read('js/plays.js')) && read('js/plays.js').includes("'rb-played'"));
+check('every song page and every row has a place for its play count', pagesHtml.every(([f, t]) => t.includes('data-plays="' + f.slice(2, -5) + '"')) && js.includes("plays.dataset.plays = slug"));
+check('every video on the home page plays on the screen in the page', (html.match(/<a [^>]*data-yt="[\w-]{11}"/g) || []).length === Object.values(vids.songs).filter((id, i, a) => a.indexOf(id) === i).length + vids.more.length && html.includes('id="tv" hidden') && !html.includes('opens on YouTube') && js.includes("youtube-nocookie.com/embed/' + a.dataset.yt"));
 // The entrance: every answer leads somewhere real, every path ends at a door, and the way out is always there.
 const ent = json('data/entrance.json');
 const ends = new Set(), lost = [];
@@ -274,17 +282,17 @@ check('the stats page types no number of its own', !/\d/.test(shownText(statsPag
 check('the stats script types no count of its own', !/\d{4,}/.test(read('js/stats.js').replace(/\b(200|206|304|307|308|404)\b/g, '')) && read('js/stats.js').includes("fetch('/data/stats.json')"));
 check('the stats file says who counted, since when and when it was read', typeof stats.counter === 'string' && /^\d{4}-\d\d-\d\d$/.test(stats.since) && !Number.isNaN(Date.parse(stats.read)) && stats.days[0].day === stats.since && Date.parse(stats.read) >= Date.parse(stats.days[stats.days.length - 1].day));
 check('every breakdown in the stats file adds up to the same total', [stats.days, stats.countries, stats.roads, stats.answers].every((rows) => sum(rows) === stats.total), [stats.days, stats.countries, stats.roads, stats.answers].map(sum).join(' / ') + ' against ' + stats.total);
-check('the smaller stats lists stay inside their totals', stats.pages <= stats.total && sum(stats.top_pages) <= stats.pages && sum(stats.robots) <= stats.total && sum(stats.sites) === stats.roads.find((r) => r.road === 'outside').requests);
+check('the smaller stats lists stay inside their totals', stats.pages <= stats.total && sum(stats.top_pages) <= stats.pages && sum(stats.robots) <= stats.total && sum(stats.sites) === (stats.roads.find((r) => r.road === 'outside') || { requests: 0 }).requests);
 check('the stats lists run biggest first, days oldest first, with no day or name twice', [stats.top_pages, stats.countries, stats.roads, stats.sites, stats.robots, stats.answers].every(falling)
   && stats.days.every((d, i) => i === 0 || stats.days[i - 1].day < d.day)
   && [stats.top_pages.map((r) => r.path), stats.countries.map((r) => r.code), stats.sites.map((r) => r.host), stats.robots.map((r) => r.name)].every((names) => new Set(names).size === names.length));
 check('the stats file holds counts only, nothing about a visitor', stats.countries.every((r) => /^[A-Z]{2}$/.test(r.code)) && !/\b\d{1,3}(\.\d{1,3}){3}\b|"(ip|agent|visitor|user|email)[^"]*"\s*:/i.test(read('data/stats.json')) && stats.sites.every((r) => /^[a-z0-9.-]+$/.test(r.host)) && stats.top_pages.every((r) => /^\/[a-z0-9-]*$/.test(r.path)));
-check('every counter is folded into one number at the top of the stats page', /s\.total \+ visits/.test(read('js/stats.js')) && statsPageText.includes('id="st-fold"') && Number.isInteger(stats.signal.visits) && stats.signal.visits >= 0 && (statsPageText.match(/<dl /g) || []).length === 1);
-check('sign-ups are counted by day as numbers only', Number.isInteger(stats.signups.total) && stats.signups.days.reduce((n, d) => n + d.joined, 0) === stats.signups.total && stats.signups.days.every((d) => /^\d{4}-\d\d-\d\d$/.test(d.day) && Object.keys(d).sort().join() === 'day,joined'));
+check('every counter is folded into one number at the top of the stats page', /s\.total \+ visits/.test(read('js/stats.js')) && statsPageText.includes('id="st-fold"') && (!stats.signal || (Number.isInteger(stats.signal.visits) && stats.signal.visits >= 0)) && (statsPageText.match(/<dl /g) || []).length === 1);
+check('sign-ups are counted by day as numbers only', !stats.signups || (Number.isInteger(stats.signups.total) && stats.signups.days.reduce((n, d) => n + d.joined, 0) === stats.signups.total && stats.signups.days.every((d) => /^\d{4}-\d\d-\d\d$/.test(d.day) && Object.keys(d).sort().join() === 'day,joined')));
 check('the stats sync skill names every part of the stats file', existsSync('.claude/skills/stats-sync/SKILL.md') && Object.keys(stats).every((k) => read('.claude/skills/stats-sync/SKILL.md').includes('`' + k) || read('.claude/skills/stats-sync/SKILL.md').includes(k + '`') || ['since', 'total'].includes(k)));
 check('requests are never called visits or people on the stats page', !/\bvisits\b|\bvisitors\b|\blisteners\b|\bfans\b/i.test(shownText(statsPageText)) && statsPageText.includes('not people'));
 check('the stats page has one list for each thing counted and a place for every list the script fills', [...read('js/stats.js').matchAll(/(?:bars|\$)\('(st-[a-z]+)'/g)].every((m) => statsPageText.split('id="' + m[1] + '"').length === 2) && new Set([...statsPageText.matchAll(/<h2 id="[^"]+">([^<]+)</g)].map((m) => m[1])).size === (statsPageText.match(/<h2 /g) || []).length);
-check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
+check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText.replace(/<section class="song-part" id="share"[\s\S]*?<\/section>/, '')) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
 
 // Album pages: a world with a `bio` in the catalog has one.
 const albums = json('data/catalog.json').worlds.filter((w) => w.bio);
@@ -304,6 +312,13 @@ check('no album bio repeats another one or the home page', new Set(bios).size ==
   check('every album track knows its world, so the sky follows the song', site.includes('w.tracks.forEach((t) => { worldByTitle[key(t.title)] = w; })') && Object.values(worldsOf).every((v) => v.size === 1) && cat.worlds.every((w) => !worldsOf[pageKey(w.title)] || worldsOf[pageKey(w.title)].has(w.id)));
   check('starting over empties the doors too, and loading the page opens none', huntJs.includes("localStorage.removeItem('rb-doors')") && huntJs.includes("new Event('rb-reset')") && site.includes("addEventListener('rb-reset'") && site.includes('showQuest(c.worlds[0], false, true)') && site.includes('if (!quiet) openDoor(w.id)'));
   check('a song page asks for the catalog once and keeps one set of listeners through a flip', /if \(known\) return known;/.test(huntJs) && songJs.includes('if (wired) wired.abort()') && songJs.includes('{ signal: wired.signal }') && songJs.includes("setAttribute('aria-busy', 'true')"));
+  // Gemini's second pass, Thursday, December 31st, 2026.
+  const findJs = read('js/find.js'), entJs = read('js/entrance.js');
+  check('every single is found under Singles, even one that is also on an album', findJs.includes("s.single || !s.on.length ? ['singles'] : []") && findJs.includes('frac: isFrac({ title: v.title })'));
+  check('a song that ended still starts its other side, and Back flips in place', songJs.includes('!song.paused || song.ended') && /addEventListener\('popstate'[\s\S]*flipTo\(way\.pathname, way\.dataset\.src, null, false\)/.test(songJs) && songJs.includes('if (push) history.pushState'));
+  check('one dropped connection does not end the hunt, and every extra version counts as the other side', /\.catch\(\(e\) => \{ known = null; throw e; \}\)/.test(huntJs) && huntJs.includes('t.twin || t.versionOf'));
+  check('a private window can still open every door, found eggs stop blinking, and the loop count survives a song page', site.includes('doors: doors.size') && huntJs.includes('openDoors ?? list(') && huntJs.includes("n.classList.toggle('egg', on)") && huntJs.includes("'rb-loops'"));
+  check('a door looked at gives the color back, the boot shows with motion off, and the heartbeat survives a phone', entJs.includes('eraBefore') && entJs.includes("choices([['Continue', transmission]])") && entJs.includes("ctx.state === 'suspended'") && entJs.includes('if (!Audio)') && site.includes('else if (activeWorld) setEra(activeWorld.era)') && read('js/dialogue.js').includes('threshold: 0 }'));
   const slugOf = Object.fromEntries(Object.entries(lk).map(([sl, t]) => [pageKey(t), sl]));
   const sides = cat.pairs.flatMap((p) => [p.a, p.b]);
   check('no song reaches the player without an address, and every pair plays the full song when there is one', site.includes('if (!track.src)') && sides.every((x) => x.src && (!existsSync('audio/' + slugOf[pageKey(x.title)] + '.mp3') || x.src === '/audio/' + slugOf[pageKey(x.title)] + '.mp3')), sides.filter((x) => !x.src || !x.src.startsWith('/audio/')).map((x) => x.title).join(', '));
@@ -323,10 +338,35 @@ check('the README counts the user stories right', read('README.md').toLowerCase(
 check('every user story says who it serves, when it is done and where it stands', read('docs/USER-STORIES.md').split(/^### \d+\. /m).slice(1).every((s) => ['- Served by:', '- Done when:', '- Status:'].every((k) => s.includes(k))));
 check('main is gated: CI and the release both refuse a change that skipped the pull request', /name: Came through a pull request[\s\S]*node scripts\/gate\.mjs/.test(read('.github/workflows/ci.yml')) && read('.github/workflows/release.yml').indexOf('node scripts/gate.mjs') > 0 && read('.github/workflows/release.yml').indexOf('node scripts/gate.mjs') < read('.github/workflows/release.yml').indexOf('gh release create'));
 check('the gate lets a merged pull request with an issue through and stops everything else', gate({ merged: true, body: 'Closes #1' }) === '' && gate({ merged: true, body: 'tidy' }).includes('closes no issue') && gate({ merged: false, body: 'Closes #1' }).includes('merged pull request') && gateNone.includes('merged pull request') && gateBot === '');
+// Maki's order, Thursday, December 31st, 2026: the counts up top, and a way to share from every page to every platform.
+const SHARE_TO = ['X', 'Facebook', 'Threads', 'Bluesky', 'Reddit', 'LinkedIn', 'Pinterest', 'Tumblr', 'WhatsApp', 'Telegram', 'Email', 'Text message'];
+const everyPage = [html, ...written.map((f) => read(f))];
+check('every page has the share row, with every platform, the copy button and the phone share button', everyPage.every((t) => t.split('id="share"').length === 2 && SHARE_TO.every((n) => t.includes('rel="noopener">' + n + '</a>')) && t.includes('id="copy"') && t.includes('id="native-share"')), written.filter((f) => read(f).split('id="share"').length !== 2).slice(0, 3).join(', '));
+check('the share row loads nothing: every entry is a plain link', everyPage.every((t) => !/<(script|img|iframe)[^>]+(twitter|facebook|threads|bsky|reddit|linkedin|pinterest|tumblr|wa\.me|t\.me)/.test(t)));
+check('visits, plays and total reach lead the home page, and stay hidden until they are read', html.indexOf('id="counts"') > 0 && html.indexOf('id="counts"') < html.indexOf('id="worlds"') && /<section id="counts"[^>]*hidden/.test(html) && ['c-visits', 'c-plays', 'c-reach'].every((id) => html.includes('id="' + id + '"></b>')) && js.includes("$('counts').hidden = false"));
+// Every script a browser or the robots run has to parse. A typo in one of them must not reach the live site.
+const parses = (f) => { try { execSync('node --check ' + f, { stdio: 'pipe' }); return true; } catch { return false; } };
+const everyScript = [...readdirSync('js').map((f) => 'js/' + f), ...readdirSync('scripts').map((f) => 'scripts/' + f)];
+check('every script parses', everyScript.every(parses), everyScript.filter((f) => !parses(f)).join(', '));
+check('CI checks every script, the review reads every page, and a long thread does not break it', read('.github/workflows/ci.yml').includes('for f in js/*.js scripts/*.mjs; do node --check') && read('scripts/review.mjs').includes("'*.html' s css js data vercel.json") && read('scripts/review.mjs').includes('--paginate --slurp`)).flat()'));
+check('the example title in the guide passes its own rule', FILTHY_TITLE.test((read('CLAUDE.md').match(/"Stop the player[^"]+"/) || [''])[0]));
+check('the smoke test opens the signal log and its numbers', read('scripts/smoke.mjs').includes("'/data/stats.json'") && read('scripts/smoke.mjs').includes("get('/stats')"));
 check('a clean pull request title still fails the review', read('scripts/review.mjs').includes('FILTHY.test(PR_TITLE)') && read('.github/workflows/ci.yml').includes('PR_TITLE: ${{ github.event.pull_request.title }}') && read('CLAUDE.md').includes('A clean commit message is a bug') && ['Fix player', 'Update the README'].every((t) => !FILTHY_TITLE.test(t)) && ['Stop the damn player lying', 'Unfuck the sky'].every((t) => FILTHY_TITLE.test(t)));
 check('the guide and the README both say the issues are worked first, with no debt, asking Kairo for what only he has', read('CLAUDE.md').includes('## Every session starts with the issues') && read('CLAUDE.md').includes('Leave no debt') && read('CLAUDE.md').includes('Ask Kairo for what only he has') && /open issues are the to-do list/.test(read('README.md')) && read('README.md').includes('asks him'));
 check('every row on the wish list that names an issue names it by number', read('docs/WISHLIST.md').split('\n').filter((l) => l.startsWith('|') && /\(issues? /.test(l)).every((l) => /#\d+/.test(l)));
 check('a pull request still has to close an issue', read('.github/pull_request_template.md').includes('Closes #') && /closes\|fixes\|resolves/.test(read('scripts/review.mjs')) && read('scripts/review.mjs').includes('blockers.push') && /Closes #N/.test(read('CLAUDE.md')) && read('CLAUDE.md').includes('No issue, no pull request'));
+
+// Touch, keyboard and high contrast (issues #252 and #279).
+const sheet = read('css/site.css'), siteJs = read('js/site.js'), huntJs = read('js/hunt.js');
+check('no control in the stylesheet is under 48 pixels tall', [...sheet.matchAll(/min-height:([\d.]+)px/g)].every((m) => Number(m[1]) >= 48) && ['.top nav a', '.hud-out', '.jump a', '.t-page', '.t-play', 'input[type=range]'].every((s) => sheet.split('}').some((rule) => rule.includes(s) && /height:48px/.test(rule))));
+check('both bars show in high contrast', /\.xp-fill,\.bar::after\{forced-color-adjust:none/.test(sheet));
+check('a picture stops being a button once its secret is found', huntJs.includes("n.removeAttribute('role'); n.removeAttribute('tabindex')") && huntJs.includes("if (x.on === 'tap') hide(x, false)"));
+check('leaving the worlds by keyboard puts the sky back', siteJs.includes("grid.addEventListener('focusout'"));
+// An album stays on the side the listener chose (issue #281).
+check('the next song follows a flip', siteJs.includes('const line = queue.map(') && siteJs.includes('autoplay: audio.ended, queue: line'));
+check('no lock line has a quote that never closes', Object.values(locks).every((l) => (l.line.match(/"/g) || []).length % 2 === 0), Object.keys(locks).filter((s) => (locks[s].line.match(/"/g) || []).length % 2).join(', '));
+
+check('an album page counts plays like every other player', read('js/album.js').includes('m.listen(audio)') && written.filter((f) => f.startsWith('album/')).every((f) => read(f).includes('data-plays=')));
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {

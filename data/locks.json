@@ -260,10 +260,10 @@
  },
  "second-heartbeat": {
   "from": "loop",
-  "line": "\"You weren't listening to the ____",
-  "first": "a",
-  "size": 5,
-  "print": "bf772e2319e0a09cd4473fa9f9b600a0cd30fa4ebc1dbca39e3a426a7e97cb4d"
+  "line": "But another me ____ into me?",
+  "first": "r",
+  "size": 8,
+  "print": "490edc01a1a20a42b42af46ba60ef110ce3a482f46399c1423903d40fb052620"
  },
  "gates-open": {
   "from": "gates-open",

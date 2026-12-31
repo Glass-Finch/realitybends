@@ -6,8 +6,9 @@ const songs = [...document.querySelectorAll('.admit-play')];
 const titleOf = (b) => b.querySelector('b').textContent;
 let at = 0;
 
-// The level meter and its save file are extra. If they do not load, the album still plays.
+// The level meter, its save file and the play counts are extra. If they do not load, the album still plays.
 const hunt = import('./hunt.js').catch(() => null);
+import('./plays.js').then((m) => m.listen(audio)).catch(() => {});
 
 function show() {
   const isOn = !audio.paused && !audio.ended;

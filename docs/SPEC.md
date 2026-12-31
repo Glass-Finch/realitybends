@@ -114,7 +114,7 @@ Each piece is taken from the music, and each one is small.
 - **The doors.** Every world you open is counted, and the count is remembered in your browser.
 - **The dialogue box.** Player One types his lines to you and offers you doors.
 - **The heartbeat.** One ECG line before the footer, faster when fractured. (The Second Heartbeat.)
-- **The loop.** "Run the loop again" sends you to the top and counts the loop. (The Loop.)
+- **The loop.** "Run the loop again" counts the loop and asks "Again?" on the same button. The second press counts again and goes to the top. (The Loop.)
 - **The ticket.** ADMIT ONE: #017 becomes #117 and opens a hidden room with stairs to Hotel Deadland. (Admit One: Eternity.)
 
 ## 7. Design system
@@ -141,7 +141,7 @@ Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short 
 - World tiles and single tiles report pressed state. Glitch is a switch that reports checked, and its name says which song it will switch to.
 - The quest log and the sign-up message are live regions. The system line and the heartbeat are hidden from assistive tech.
 - `prefers-reduced-motion` stops every animation; colors still change.
-- Tap targets are 44px or larger; body text is 17px.
+- Tap targets are 48px or larger; body text is 17px.
 - Dialogue lines that type themselves are also present whole for screen readers.
 - In forced-colors mode the gilded text falls back to plain text and the decorative trim is removed.
 

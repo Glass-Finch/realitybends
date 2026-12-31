@@ -56,6 +56,18 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Take me somewhere I should not go †
 - Who are you under the paint? †
 
+## The signal so far
+
+† Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting for his read.
+
+- The signal so far
+- Visits / Songs played here / Total reach
+
+## Send it to someone (every page)
+
+- Send it to someone / Copy the link / Share / Link copied. / The link is selected. Copy it from here.
+- X / Facebook / Threads / Bluesky / Reddit / LinkedIn / Pinterest / Tumblr / WhatsApp / Telegram / Email / Text message
+
 ## World select
 
 - World select
@@ -64,7 +76,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
 - Taglines Kairo approved December 28th, 2026: The Fractured Carnival, "Every ride remembers your name." Resonance Saga, "Follow the heartbeat under the static." Fractured Destinies, "Every choice leaves another me behind."
 - Album pages: buttons "Go inside" (home page), "Play the album" / "Pause"; headings "About this album", "The songs"; "Up first:" before the first tap; "That was the whole album." at the end.
-- The Fractured Carnival, album bio †: This is my wicked clown record. Calliope, distorted guitars, 808s, and a WHOOP WHOOP for anybody who needs to shout one. / There are two of me in most rooms. One stays up asking who built all this. The other has a chaotic, dark sense of humor and thinks a preacher in a birdcage is funny. For fourteen songs, the second one has the keys. / Under the clowns there is a man who says he owns you. The Ringmaster swears you signed his contract before your first breath, and every ride is built to make you believe him. I have spent years questioning the rules I was handed, so I am not taking his word for it. You should not either. / Walk it in order the first time. Count the horses on the carousel, then count them again. Keep an eye on what Page 17 does. And when the last door opens, do not be so sure it was the last door.
+- The Fractured Carnival, album bio (approved by Kairo, December 31st, 2026): This is my wicked clown record. Calliope, distorted guitars, 808s, and a WHOOP WHOOP for anybody who needs to shout one. / There are two of me in most rooms. One stays up asking who built all this. The other has a chaotic, dark sense of humor and thinks a preacher in a birdcage is funny. For fourteen songs, the second one has the keys. / Under the clowns there is a man who says he owns you. The Ringmaster swears you signed his contract before your first breath, and every ride is built to make you believe him. I have spent years questioning the rules I was handed, so I am not taking his word for it. You should not either. / Walk it in order the first time. Count the horses on the carousel, then count them again. Keep an eye on what Page 17 does. And when the last door opens, do not be so sure it was the last door.
 - Loading worlds.
 - The doors need JavaScript. Every song still has its own page, and everything is on Spotify.
 
@@ -106,7 +118,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 - Videos
 - The Transmission Room
-- The music videos. Some play right here on their song page. The rest open on YouTube.
+- The music videos. Tap one and it plays right here. †
+- Now showing: {title}. †
 - The titles come from `data/videos.json`. The First Reality songs are listed under the heading First Reality.
 
 ## The manifesto
@@ -257,7 +270,7 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 - You reached the bottom of the page, or at least the bottom of this branch. Somewhere on a parallel tab, another version of you clicked a different track first and ended up in the Carnival. Glad we crossed paths in this one.
 - Reality isn't fixed. Keep moving.
 - THUMP... THUMP...
-- Run the loop again
+- Run the loop again (then, on the same button: Again? †)
 - ADMIT ONE: #017
 - Secret level found
 - You kept your ticket. Most people drop it on the midway. Page 17 is where the Carnival hides its history. Page 18 is next door, in a hotel where nobody can check out, and Player One is on the guest list.
@@ -333,10 +346,11 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 
 - Signal log / How Far It Got
 - I count requests, not people. No cookies, no trackers, nothing kept about you. / These are the numbers my host hands me, robots and all.
-- All of it / Everything counted / Joined the party / Of the requests, pages / Countries / From another website / (number) from my host's log, plus (number) counted by the signal on the page.
-- Day by day / Pages that got opened / Where in the world / How they got here / The websites that sent someone / Robots that signed the guest book / What my host answered
+- All of it / Everything counted / Songs played here / Joined the party / Of the requests, pages / Countries / From another website / (number) from my host's log, plus (number) counted by the signal on the page.
+- Most played here / Nothing counted here yet. / Day by day / Pages that got opened / Where in the world / How they got here / The websites that sent someone / Robots that signed the guest book / What my host answered
 - Typed in, tapped from an app, or a robot / From one page of mine to another / From another website
 - Here you go / A piece of a song / You already have it / Sent to the right door / Sent to the right door for good / Nothing there
-- Notes: A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people. / My host counts robots too. Link checkers and crawlers are most of this. / The country comes from my host's own log. This site never sees an address and keeps nothing about you. / The numbers are read once a day. The time of the last reading is at the top.
+- Notes: A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people. / My host counts robots too. Link checkers and crawlers are most of this. / The country comes from my host's own log. This site never sees an address and keeps nothing about you. / The numbers are read once a day. The time of the last reading is at the top. / A play is thirty seconds of a full song heard on this site. Plays, the signal and sign-ups are counted live, as numbers and nothing else. Plays on Spotify, Apple Music and YouTube are not in here.
+- On a song page: Played once on this site. / Played (number) times on this site. On a row: (number) play / (number) plays
 - Loading the numbers. / The numbers did not load. Refresh the page to try again. The music still works. / The numbers need JavaScript. The music does not. / Back to the music
 - In every footer: Signal log

@@ -11,7 +11,7 @@ const get = async (path) => {
 };
 
 const paths = ['/', '/css/site.css', '/js/site.js', '/data/catalog.json', '/robots.txt', '/sitemap.xml', '/img/og.jpg',
-  '/fonts/cinzel-decorative-latin-700-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp', '/data/links.json', '/js/song.js'];
+  '/fonts/cinzel-decorative-latin-700-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp', '/data/links.json', '/js/song.js', '/js/signal.js', '/js/stats.js', '/data/stats.json'];
 for (const p of paths) {
   const r = await fetch(SITE + p);
   check('200 ' + p, r.status === 200, String(r.status));
@@ -34,6 +34,8 @@ for (const w of (await (await fetch(SITE + '/data/catalog.json')).json()).worlds
   const { r, body } = await get('/album/' + w.id);
   check('album page /album/' + w.id, r.status === 200 && body.split('class="admit-play"').length === w.tracks.length + 1, String(r.status));
 }
+const log = await get('/stats');
+check('the signal log opens', log.r.status === 200 && log.body.includes('id="st-totals"'), String(log.r.status));
 const feats = await get('/achievements');
 check('the achievements page opens', feats.r.status === 200 && feats.body.includes('id="badges"'), String(feats.r.status));
 for (const src of new Set(galleries.flatMap((g) => g.photos.map((f) => f.src)))) {

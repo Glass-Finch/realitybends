@@ -58,7 +58,7 @@ As the Scroller, I want sound right away, so I can decide whether to stay.
 ### 2. Flip the song
 As the Scroller or the Listener, I want to flip a song into its Fractured twin, so I can feel what "Reality Bends" means without reading about it.
 - Served by: the Glitch switch on the bottom bar; the hint under Press start.
-- Done when: the word Glitch is visible on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
+- Done when: the word Glitch is visible on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; an album keeps to the side I chose when the next song starts; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
 - Status: Built. Needs a phone. The sky does not always follow the song (issue #244).
 
 ### 3. Know which songs have a twin
@@ -118,7 +118,7 @@ As a new fan, I want to hear about the next release without following five accou
 ### 12. Poke at the weird stuff
 As the Explorer, I want the page to reward curiosity.
 - Served by: the dialogue choices; the doors counter; the system line and its clock; the Observer; the mirrored Player One; the paintings; the heartbeat; Run the loop again; the ADMIT ONE ticket.
-- Done when: flipping Glitch changes at least five things I can see; the clock runs backward; the doors counter climbs; the loop counts up; the ticket turns to #117 and opens the room.
+- Done when: flipping Glitch changes at least five things I can see; the clock runs backward; the doors counter climbs; the loop counts up, and its second press is on the same button as its first; the ticket turns to #117 and opens the room.
 - Status: Built.
 
 ### 13. Add a release without a developer
@@ -283,8 +283,32 @@ As a visitor, I want his photographs and paintings to be the scenery of the sect
 - Done when: the sections named carry a picture of his with the chosen effect, still readable, still there with motion off.
 - Status: Not built. Issue #263, waiting on the ruling about the front page (#250).
 
-### 40. Walk into one album and stay there
+### 40. See how many times a song has been played
+As a fan, I want to see the play count on every song, so I know what other people are listening to.
+- Served by: a line under the title on every song page, a count on every row in a track list and in search, and "Most played here" on the signal log.
+- Done when: thirty seconds of a full song heard on this site adds one play to that song, once a sitting; a preview copy of the site adds nothing; the count shows wherever the song is named; the database keeps one number per song and nothing about the listener.
+- Status: Built Thursday, December 31st, 2026. Counting starts from zero that day. Plays on Spotify, Apple Music and YouTube are not in the count: none of them hands the numbers over without Kairo signing in. Not yet heard counting on a real phone.
+
+### 41. Watch every video without leaving
+As a visitor, I want every music video to play on the page, so I do not lose the site to watch one.
+- Served by: the screen at the top of The Transmission Room, and the video section of a song page.
+- Done when: tapping any title in The Transmission Room plays it on the screen in the page; nothing loads from YouTube before the tap; the music stops when a video starts and the video goes away when the music starts; with scripts off the link still goes to the video.
+- Status: Built Thursday, December 31st, 2026. Not yet watched on a real phone.
+
+### 42. See the numbers the moment I arrive
+As a visitor, I want the visits, the plays and the total reach at the top of the home page, so I know this place is alive.
+- Served by: the strip under the first screen, "The signal so far".
+- Done when: visits and plays are read live, the total reach adds the host's last reading to both, each number links to its detail, and nothing shows until the numbers have been read.
+- Status: Built Thursday, December 31st, 2026. Not yet seen on a real phone.
+
+### 43. Share any page anywhere
+As a fan, I want to send any page to any app I use, so I can pass a song on without hunting for a button.
+- Served by: "Send it to someone" at the foot of every page.
+- Done when: every page has the copy button, the phone's share button where the phone has one, and a link for X, Facebook, Threads, Bluesky, Reddit, LinkedIn, Pinterest, Tumblr, WhatsApp, Telegram, email and text message; nothing loads from any of them before a tap.
+- Status: Built Thursday, December 31st, 2026. Not yet tapped on a real phone.
+
+### 44. Walk into one album and stay there
 As a fan, I want a page for the album I love that plays it front to back and tells me about it, so I can send somebody the whole thing with one link.
 - Served by: `/album/fractured-carnival`, and "Go inside" on that album in the worlds.
 - Done when: every album has a page with its bio, one player that runs from the first song to the last, a link to every song's page, and its own merch.
-- Status: Built for The Fractured Carnival. The other six wait on Kairo's yes to their bios.
+- Status: Built for The Fractured Carnival. The other six wait on Kairo's yes to their bios. Not yet heard on a real phone.

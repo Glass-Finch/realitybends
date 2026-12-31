@@ -47,6 +47,15 @@
   </nav>
 </header>
 
+<section id="counts" class="wrap counts" aria-labelledby="counts-h" hidden>
+  <h2 id="counts-h" class="hud-label">The signal so far</h2>
+  <ul class="big-counts">
+    <li><a href="#signal"><span>Visits</span><b id="c-visits"></b></a></li>
+    <li><a href="/stats#st-plays-h"><span>Songs played here</span><b id="c-plays"></b></a></li>
+    <li><a href="/stats"><span>Total reach</span><b id="c-reach"></b></a></li>
+  </ul>
+</section>
+
 <main id="main">
 
 <section class="stage" aria-labelledby="hero-h">
@@ -186,38 +195,40 @@
 <section id="videos" class="wrap" aria-labelledby="videos-h">
   <p class="hud-label">Videos</p>
   <h2 id="videos-h">The Transmission Room</h2>
-  <p>The music videos. Some play right here on their song page. The rest open on YouTube.</p>
+  <p>The music videos. Tap one and it plays right here.</p>
   <!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->
+  <div class="video" id="tv" hidden></div>
+  <p id="tv-now" class="note" role="status"></p>
   <ul class="links">
-    <li><a href="/hologram-heart#video-h">Hologram Heart</a></li>
-    <li><a href="/first-signal#video-h">The First Signal</a></li>
-    <li><a href="/descent-protocol#video-h">Descent Protocol</a></li>
-    <li><a href="/destiny-player#video-h">Destiny Player 1</a></li>
-    <li><a href="/feels-home#video-h">The Fracture That Feels Like Home</a></li>
-    <li><a href="/destiny#video-h">Destiny</a></li>
-    <li><a href="/static#video-h">I Found You in the Static</a></li>
-    <li><a href="https://youtu.be/YOb7xBgpFuc" rel="noopener">Player 1: The Devil In My Code<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/g8HcDJvFTTI" rel="noopener">Identity Theft<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/471PTSYR9Ng" rel="noopener">Reality Bleed<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/WngLk8mVGm4" rel="noopener">The Skin of a False God<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/FbdYQv5md1Y" rel="noopener">The Bard Who Bent Christmas<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/hTm5UejZrk8" rel="noopener">THUMP THUMP<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/FeQnS_sixuc" rel="noopener">I Found You in the Static (Fractured)<span class="where">Reality Bends &amp; Maki, opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/SOs337ehYOA" rel="noopener">Elephant in the Mainframe<span class="where">Reality Bends &amp; Maki, opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/y9S5LD3uvmM" rel="noopener">9 Tits 2 Gods 12 Tentacles<span class="where">Reality Bends &amp; Maki, opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/iHGs8Xsl73k" rel="noopener">The Goddess Got Bored<span class="where">Reality Bends &amp; Maki, opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/AzT9iPj7gQY" rel="noopener">The Big Bang Plus One<span class="where">Reality Bends &amp; Maki, opens on YouTube</span></a></li>
+    <li><a href="/hologram-heart#video-h" data-yt="xnyiugZwGUY" data-title="Hologram Heart">Hologram Heart</a></li>
+    <li><a href="/first-signal#video-h" data-yt="BWxNueH86Qw" data-title="The First Signal">The First Signal</a></li>
+    <li><a href="/descent-protocol#video-h" data-yt="bSnfVo_hnw8" data-title="Descent Protocol">Descent Protocol</a></li>
+    <li><a href="/destiny-player#video-h" data-yt="iQ3B5bawcY8" data-title="Destiny Player 1">Destiny Player 1</a></li>
+    <li><a href="/feels-home#video-h" data-yt="dOqM_KpnOms" data-title="The Fracture That Feels Like Home">The Fracture That Feels Like Home</a></li>
+    <li><a href="/destiny#video-h" data-yt="pge3EmHHkT4" data-title="Destiny">Destiny</a></li>
+    <li><a href="/static#video-h" data-yt="NTJt6ChIj-U" data-title="I Found You in the Static">I Found You in the Static</a></li>
+    <li><a href="https://youtu.be/YOb7xBgpFuc" rel="noopener" data-yt="YOb7xBgpFuc" data-title="Player 1: The Devil In My Code">Player 1: The Devil In My Code</a></li>
+    <li><a href="https://youtu.be/g8HcDJvFTTI" rel="noopener" data-yt="g8HcDJvFTTI" data-title="Identity Theft">Identity Theft</a></li>
+    <li><a href="https://youtu.be/471PTSYR9Ng" rel="noopener" data-yt="471PTSYR9Ng" data-title="Reality Bleed">Reality Bleed</a></li>
+    <li><a href="https://youtu.be/WngLk8mVGm4" rel="noopener" data-yt="WngLk8mVGm4" data-title="The Skin of a False God">The Skin of a False God</a></li>
+    <li><a href="https://youtu.be/FbdYQv5md1Y" rel="noopener" data-yt="FbdYQv5md1Y" data-title="The Bard Who Bent Christmas">The Bard Who Bent Christmas</a></li>
+    <li><a href="https://youtu.be/hTm5UejZrk8" rel="noopener" data-yt="hTm5UejZrk8" data-title="THUMP THUMP">THUMP THUMP</a></li>
+    <li><a href="https://youtu.be/FeQnS_sixuc" rel="noopener" data-yt="FeQnS_sixuc" data-title="I Found You in the Static (Fractured)">I Found You in the Static (Fractured)<span class="where">Reality Bends &amp; Maki</span></a></li>
+    <li><a href="https://youtu.be/SOs337ehYOA" rel="noopener" data-yt="SOs337ehYOA" data-title="Elephant in the Mainframe">Elephant in the Mainframe<span class="where">Reality Bends &amp; Maki</span></a></li>
+    <li><a href="https://youtu.be/y9S5LD3uvmM" rel="noopener" data-yt="y9S5LD3uvmM" data-title="9 Tits 2 Gods 12 Tentacles">9 Tits 2 Gods 12 Tentacles<span class="where">Reality Bends &amp; Maki</span></a></li>
+    <li><a href="https://youtu.be/iHGs8Xsl73k" rel="noopener" data-yt="iHGs8Xsl73k" data-title="The Goddess Got Bored">The Goddess Got Bored<span class="where">Reality Bends &amp; Maki</span></a></li>
+    <li><a href="https://youtu.be/AzT9iPj7gQY" rel="noopener" data-yt="AzT9iPj7gQY" data-title="The Big Bang Plus One">The Big Bang Plus One<span class="where">Reality Bends &amp; Maki</span></a></li>
   </ul>
   <h3 class="from" id="from-first-reality">First Reality</h3>
   <ul class="links">
-    <li><a href="https://youtu.be/8Q03Ni6kxbM" rel="noopener">The First Reality<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/QnJ9rq3w4DU" rel="noopener">Let There Be Light<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/jGi6IzMv53I" rel="noopener">The Big Bang<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/0TMBKKfbCog" rel="noopener">Building Blocks<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/07NJs_adjcA" rel="noopener">String Theory<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/IB4NdN2O6dg" rel="noopener">Quantum Mechanics<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/2_VdLSJHpts" rel="noopener">General Relativity<span class="where">opens on YouTube</span></a></li>
-    <li><a href="https://youtu.be/hZShILvcQ2g" rel="noopener">Evolution<span class="where">opens on YouTube</span></a></li>
+    <li><a href="https://youtu.be/8Q03Ni6kxbM" rel="noopener" data-yt="8Q03Ni6kxbM" data-title="The First Reality">The First Reality</a></li>
+    <li><a href="https://youtu.be/QnJ9rq3w4DU" rel="noopener" data-yt="QnJ9rq3w4DU" data-title="Let There Be Light">Let There Be Light</a></li>
+    <li><a href="https://youtu.be/jGi6IzMv53I" rel="noopener" data-yt="jGi6IzMv53I" data-title="The Big Bang">The Big Bang</a></li>
+    <li><a href="https://youtu.be/0TMBKKfbCog" rel="noopener" data-yt="0TMBKKfbCog" data-title="Building Blocks">Building Blocks</a></li>
+    <li><a href="https://youtu.be/07NJs_adjcA" rel="noopener" data-yt="07NJs_adjcA" data-title="String Theory">String Theory</a></li>
+    <li><a href="https://youtu.be/IB4NdN2O6dg" rel="noopener" data-yt="IB4NdN2O6dg" data-title="Quantum Mechanics">Quantum Mechanics</a></li>
+    <li><a href="https://youtu.be/2_VdLSJHpts" rel="noopener" data-yt="2_VdLSJHpts" data-title="General Relativity">General Relativity</a></li>
+    <li><a href="https://youtu.be/hZShILvcQ2g" rel="noopener" data-yt="hZShILvcQ2g" data-title="Evolution">Evolution</a></li>
   </ul>
   <!-- videos:end -->
 </section>
@@ -472,6 +483,28 @@
     <ol class="route" id="signal-route"></ol>
   </div>
 </section>
+
+<!-- share:start (written by scripts/seo.mjs) -->
+  <section class="wrap" id="share" aria-labelledby="share-h">
+    <h2 id="share-h">Send it to someone</h2>
+    <p class="share-link"><span id="share-url">realitybends.vercel.app/</span> <button class="btn" type="button" id="copy" data-url="https://realitybends.vercel.app/">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="https://realitybends.vercel.app/" data-title="Reality Bends, the music of Kairo Sol" hidden>Share</button></p>
+    <p class="note" id="copy-note" role="status"></p>
+    <ul class="links share-to">
+      <li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Frealitybends.vercel.app%2F&amp;text=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol" rel="noopener">X</a></li>
+      <li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frealitybends.vercel.app%2F" rel="noopener">Facebook</a></li>
+      <li><a href="https://www.threads.net/intent/post?text=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol%20https%3A%2F%2Frealitybends.vercel.app%2F" rel="noopener">Threads</a></li>
+      <li><a href="https://bsky.app/intent/compose?text=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol%20https%3A%2F%2Frealitybends.vercel.app%2F" rel="noopener">Bluesky</a></li>
+      <li><a href="https://www.reddit.com/submit?url=https%3A%2F%2Frealitybends.vercel.app%2F&amp;title=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol" rel="noopener">Reddit</a></li>
+      <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frealitybends.vercel.app%2F" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Frealitybends.vercel.app%2F&amp;description=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol" rel="noopener">Pinterest</a></li>
+      <li><a href="https://www.tumblr.com/widgets/share/tool?canonicalUrl=https%3A%2F%2Frealitybends.vercel.app%2F&amp;title=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol" rel="noopener">Tumblr</a></li>
+      <li><a href="https://wa.me/?text=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol%20https%3A%2F%2Frealitybends.vercel.app%2F" rel="noopener">WhatsApp</a></li>
+      <li><a href="https://t.me/share/url?url=https%3A%2F%2Frealitybends.vercel.app%2F&amp;text=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol" rel="noopener">Telegram</a></li>
+      <li><a href="mailto:?subject=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol&amp;body=https%3A%2F%2Frealitybends.vercel.app%2F" rel="noopener">Email</a></li>
+      <li><a href="sms:?&amp;body=Reality%20Bends%2C%20the%20music%20of%20Kairo%20Sol%20https%3A%2F%2Frealitybends.vercel.app%2F" rel="noopener">Text message</a></li>
+    </ul>
+  </section>
+<!-- share:end -->
 
 <section id="party" class="wrap" aria-labelledby="party-h">
   <div class="panel party">
