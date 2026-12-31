@@ -283,3 +283,8 @@ As a visitor, I want his photographs and paintings to be the scenery of the sect
 - Done when: the sections named carry a picture of his with the chosen effect, still readable, still there with motion off.
 - Status: Not built. Issue #263, waiting on the ruling about the front page (#250).
 
+### 40. Walk into one album and stay there
+As a fan, I want a page for the album I love that plays it front to back and tells me about it, so I can send somebody the whole thing with one link.
+- Served by: `/album/fractured-carnival`, and "Go inside" on that album in the worlds.
+- Done when: every album has a page with its bio, one player that runs from the first song to the last, a link to every song's page, and its own merch.
+- Status: Built for The Fractured Carnival. The other six wait on Kairo's yes to their bios.

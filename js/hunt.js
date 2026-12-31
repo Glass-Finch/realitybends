@@ -112,7 +112,7 @@ const earn = (change) => {
     + won.map(([name, opens]) => ' Achievement: ' + name + '.' + (opens ? ' It opened ' + ctx.titles[opens] + '.' : '')).join('');
 };
 const add = (arr, v) => { if (!arr.includes(v)) arr.push(v); };
-const heard = (slug, title) => { const got = slug && earn((s) => add(s.heard, slug)); if (got) say('You heard it out', title + ', all the way to the end. ' + got); };
+export const heard = (slug, title) => { const got = slug && earn((s) => add(s.heard, slug)); if (got) say('You heard it out', title + ', all the way to the end. ' + got); };
 
 // Achievements earned where they could not be awarded, on a song page or before this one existed, are given out here.
 const catchUp = () => { const got = earn(() => {}); if (got) say('Save loaded', got); };
