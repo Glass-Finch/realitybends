@@ -33,7 +33,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All forty-nine stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All fifty stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 **How the work gets done here.** The open issues are the to-do list. Kairo's Claude reads them at the start of every session and works them right away, oldest first, before anything new. When an issue needs something only Kairo has (a file, a screenshot, a ruling, a look on his phone) it asks him, in plain words, and writes down what he said. Nothing is left half done and nothing is pushed down the road. Every change is a pull request that closes an issue, with a title that swears. The rules are in [CLAUDE.md](CLAUDE.md).
 
@@ -53,6 +53,7 @@ All forty-nine stories, with where the page serves each and how we know it worke
 | `js/stats.js`, `data/stats.json` | The signal log at `/stats`: what the host counted, by day, page, country and road. The file holds every number and the page holds none. Requests, not people, and nothing about a visitor. |
 | `scripts/plays.mjs` | `npm run plays`: reads how many times his music got played on YouTube, Mureka and Suno and writes it into `data/stats.json`. |
 | `data/carnival.json` | The fractured side's own words: each straight heading, label and line paired with its madhouse twin. The Glitch swaps them on the home page. A line with no twin stays as it is. |
+| `data/mirror.json` | The fractured side's version of his own words: every dialogue line, Journal paragraph and photo caption paired with what his shadow says in his place. Read by `js/site.js`. Waiting for Kairo's read |
 | `data/site.json`, `scripts/store.mjs` | The store's address, the site's own address, Kairo's links and Maki's links, in one file. `npm run pages` writes the store address into every data file and page, so a move to a new store is one line. |
 | `js/styles.js` | One stylesheet object for rules written at run time, such as the color of the world that is playing. |
 | `img/ui/favicon.svg`, `img/ui/touch-icon.png` | The tab icon, and the one a phone shows when somebody saves the site to the home screen. On every page. |

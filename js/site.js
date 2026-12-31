@@ -1,7 +1,7 @@
 /* Reality Bends: the carnival at the edge of the multiverse. No libraries. */
 import { setEraColor } from './styles.js';
 import { $, el, key, away } from './shared.js';
-import { typeLines } from './dialogue.js';
+import { typeLines, say as sayLine } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
 import { listen, fill, counts, played, reach, visits, here } from './plays.js';
 import { draw as drawSignal, parts } from './signal.js';
@@ -53,11 +53,25 @@ const SIDES = {
   'sheet-tag': ['Player 1', 'Player 1, mirrored'],
   'sheet-class': ['Player One', 'Parallel Self']
 };
-const SPEAKER = ['Player One', 'Parallel Self'];
+// On the fractured side the page has been taken over by his shadow. The box does not say who is talking.
+const SPEAKER = ['Player One', '???'];
 // The fractured side talks differently. data/carnival.json pairs each straight line with its madhouse twin; a line with no twin stays as it is.
-let carnival = null;
+let carnival = null, mirror = null;
 const straight = new WeakMap();
+// His own words have a second self too: the dialogue boxes, the Journal and the captions. Same facts, told by the one in the mirror.
+const reflect = (frac) => {
+  if (!mirror) return;
+  const turn = (pick, twins) => document.querySelectorAll(pick).forEach((e) => {
+    if (e.querySelector('a,img,br')) return;
+    if (!straight.has(e)) straight.set(e, (e.querySelector('.sr') || e).textContent);
+    const a = straight.get(e), b = twins[a.trim()];
+    if (!b) return;
+    if (!sayLine(e, frac ? b : a)) e.textContent = frac ? b : a;
+  });
+  turn('.vn-text', mirror.lines); turn('#journal .prose p', mirror.journal); turn('.shots span, .plate span, .posters span', mirror.captions);
+};
 const speak = (frac) => {
+  reflect(frac);
   if (!carnival) return;
   document.querySelectorAll('.hud-label, h2, .sub, .lede, #start').forEach((e) => {
     if (e.children.length) return;
@@ -66,6 +80,7 @@ const speak = (frac) => {
     if (b) e.textContent = frac ? b : a;
   });
 };
+fetch('/data/mirror.json').then((r) => (r.ok ? r.json() : null)).then((j) => { mirror = j; if (j && root.classList.contains('fractured')) reflect(true); }).catch(() => {});
 fetch('/data/carnival.json').then((r) => (r.ok ? r.json() : null)).then((j) => { carnival = j; if (j && root.classList.contains('fractured')) speak(true); }).catch(() => {});
 const setSide = (frac) => {
   root.classList.toggle('fractured', frac);

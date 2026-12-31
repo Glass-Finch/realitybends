@@ -4,8 +4,20 @@ import { el } from './shared.js';
 // Each line is split into what has been typed and what has not. The untyped part is invisible but still
 // takes up its space, so the box is its final height from the first frame and nothing jumps under a thumb.
 // Screen readers get the whole line at once. A tap on the box finishes the line, as in a visual novel.
+// Lines that have been taken apart for typing, so the other side of the page can change what one says.
+const state = new WeakMap();
+// Give a line new words. A line that has been typed shows them at once; one still waiting types the new words when its turn comes.
+// Answers false for a line this script never took apart, so the caller can set its text plainly.
+export const say = (p, text) => {
+  const st = state.get(p);
+  if (!st) return false;
+  st.full = text;
+  p.querySelector('.sr').textContent = text;
+  if (st.done) st.shown.textContent = text; else { st.shown.textContent = ''; st.rest.textContent = text; }
+  return true;
+};
+
 export function typeLines() {
-  const state = new WeakMap();
   const prep = (p) => {
     const full = p.textContent;
     const heard = el('span', 'sr', full), shown = el('span'), rest = el('span', 'untyped', full);
@@ -30,6 +42,7 @@ export function typeLines() {
     let i = 0;
     const step = () => {
       if (st.done) { next(); return; }
+      // The words can change under a line while it types. It carries on with the new ones.
       i = Math.min(st.full.length, i + 2);
       st.shown.textContent = st.full.slice(0, i);
       st.rest.textContent = st.full.slice(i);
