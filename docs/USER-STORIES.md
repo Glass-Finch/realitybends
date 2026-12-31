@@ -209,7 +209,7 @@ As a visitor or as Kairo, I want the real numbers for this site, so I know how f
 As Kairo, I want to know each morning how many people joined and how far the signal got, so I am not guessing and I am not asking Maki.
 - Served by: the sign-up count for each day in `data/stats.json`, shown on `/stats` as "Joined the party", and the daily digest.
 - Done when: sign-ups are counted by day as numbers only, with no address or name anywhere; the digest arrives once a day from the same file the page draws from.
-- Status: The count is on `/stats` and is zero. The daily reading is issue #239 and the digest is issue #231, which is waiting on Maki for where to send it.
+- Status: The count is on `/stats`, and each day's row in Day by day says how many joined that day, read live. The daily reading is issue #239 and the digest is issue #231, which is waiting on Maki for where to send it.
 
 ### 28. Know which road brought them
 As Kairo, I want to see which link, which of my socials and which of Maki's pages sent somebody, and whether they flipped the player or tapped out to Spotify, so I know what is working.
