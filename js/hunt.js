@@ -118,6 +118,8 @@ const add = (arr, v) => { if (!arr.includes(v)) arr.push(v); };
 export const heard = (slug, title) => { const got = slug && earn((s) => add(s.heard, slug)); if (got) say('You heard it out', title + ', all the way to the end. ' + got); };
 
 // Achievements earned where they could not be awarded, on a song page or before this one existed, are given out here.
+// For pages with no lock of their own, like an album: learn the catalog first, so a song heard to the end can earn what it should.
+export const ready = () => know().then(() => { meter(); catchUp(); }).catch(() => {});
 const catchUp = () => { const got = earn(() => {}); if (got) say('Save loaded', got); };
 
 // Away from the home page, the catalog has to be fetched before anything can be awarded.
@@ -288,7 +290,7 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   // The count outlives a trip to a song page and back, for this sitting.
   const looped = () => { try { return Number(sessionStorage.getItem('rb-loops')) || 0; } catch { return 0; } };
   let loops = looped();
-  $('loop').addEventListener('click', () => { loops += 1; try { sessionStorage.setItem('rb-loops', String(loops)); } catch { /* kept in memory */ } if (loops === 2) by('loop').forEach(find); });
+  $('loop').addEventListener('click', () => { loops += 1; try { sessionStorage.setItem('rb-loops', String(loops)); } catch { /* kept in memory */ } if (loops >= 2) by('loop').forEach(find); });
   $('ticket').addEventListener('click', () => by('ticket').forEach(find));
   const allDoors = () => { paint(); if (doorCount && doors() >= doorCount) by('doors').forEach(find); };
   document.addEventListener('rb', (e) => {
@@ -310,6 +312,9 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     put({ songs: [], secrets: [], heard: [], badges: [] });
     // The doors are part of the save. Empty them in storage and tell the page to forget them.
     try { localStorage.removeItem('rb-doors'); } catch { /* nothing to clear */ }
+    // A reset save starts the loop count over too, or the loop egg could never be earned again this sitting.
+    loops = 0;
+    try { sessionStorage.removeItem('rb-loops'); } catch { /* kept in memory */ }
     openDoors = 0;
     by('tap').forEach((x) => hide(x, true));
     dispatchEvent(new Event('rb-reset'));
