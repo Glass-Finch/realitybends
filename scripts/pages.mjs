@@ -167,7 +167,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '<title>' + esc(title) + '</title>',
     '<meta name="description" content="' + esc(description) + '">',
     '<meta name="robots" content="index, follow, max-image-preview:large">',
-    '<link rel="canonical" href="' + url + '">', '<link rel="icon" href="/img/ui/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/img/ui/apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/img/ui/touch-icon.png">',
+    '<link rel="canonical" href="' + url + '">', '<link rel="icon" href="/img/ui/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/img/ui/touch-icon.png">',
     '<meta name="theme-color" content="#07040D">',
     '<meta property="og:type" content="' + type + '">',
     '<meta property="og:site_name" content="Reality Bends">',
@@ -241,7 +241,9 @@ export const lostPage = () => shell({ slug: '404', title: 'Wrong Door', label: '
   description: 'There is nothing at this address in the world of Reality Bends. The music is one tap away.',
   lines: ['You tried a door that is not on any of my maps. I respect that.', 'Whatever was here moved, or it never happened. The music is back this way.'] },
 { src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
-['  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a> <a class="btn" href="/#find">Find a song</a></p>']);
+['  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a> <a class="btn" href="/#find">Find a song</a></p>'])
+  // A wrong address is not a page to list in a search engine or to send to a friend.
+  .replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">').replace(/\s*<section id="share"[\s\S]*?<\/section>/, '');
 
 // The achievements page. js/hunt.js fills the list from the visitor's own save: ??? until one is earned.
 export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achievements', label: 'Save file',

@@ -426,7 +426,6 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .hud-out[hidden]{display:none}
 .hud.trouble #full{display:inline-flex}
 @media (max-width:30rem){.hud-time{display:none}.hud{column-gap:.45rem}/* No room for both: the artist's name stays, and the line above says which side this is. */.hud:not(.preview) .hud-side{display:none}.hud.trouble :is(.hud-twin,.glitch-switch){display:none}.gate-bar .btn{padding-inline:1rem;font-size:.9rem}.glitch-switch{padding:0 .5rem 0 .3rem}}
-@media (max-width:25rem){.hud-cover{display:none}}
 
 /* Scroll-driven touches, only where the browser has them and the visitor has not asked for stillness.
    The curtains draw back as the stage leaves the screen, the hero drifts, and the posters straighten as they arrive. */
@@ -831,10 +830,10 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 :root.playing .hud-play{box-shadow:0 0 0 2px var(--wine),0 0 0 3px var(--gold-hi),0 0 18px 2px var(--gold)}
 @media (prefers-reduced-motion:no-preference){
   .hud.loading .hud-play{animation:tuning 1s ease-in-out infinite}
-  :root.playing .hud:not(.loading) .hud-play{animation:beat 1.6s ease-in-out infinite}
+  :root.playing .hud:not(.loading) .hud-play{animation:hud-beat 1.6s ease-in-out infinite}
 }
 @keyframes tuning{0%,100%{opacity:1}50%{opacity:.45}}
-@keyframes beat{0%,100%{scale:1}50%{scale:1.06}}
+@keyframes hud-beat{0%,100%{scale:1}50%{scale:1.06}}
 
 /* ---------- Straight frames ---------- */
 /* Maki, Thursday, December 31st, 2026: nothing is tilted just to look edgy. Photographs, world cards and covers hang level. A card still lifts under a pointer. */
