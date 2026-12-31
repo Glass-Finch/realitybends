@@ -25,6 +25,10 @@ The counters live on Maki's Vercel and Supabase. A session with her connectors c
    `select to_char(created_at at time zone 'America/Los_Angeles', 'YYYY-MM-DD') as day, count(*) as joined from public.realitybends_email_list group by 1 order by 1;`
    The rows go in `signups.days` and their sum in `signups.total`.
 
+## Plays somewhere else
+
+`npm run plays` reads YouTube, Mureka and Suno from pages anyone can open and rewrites `plays_elsewhere` in the file: `service`, `plays`, `read`. Any session can run it, Kairo's Claude too. Spotify, Apple Music and anything else behind a sign-in are typed in from Kairo's own dashboards, with the day he read them. **When you rewrite the file, keep this key.** `docs/METRICOOL.md` has the rest.
+
 ## The fold
 
 Do not build a second page, a second list or a second chart for a second counter. Maki's site did that and it took a week to undo.

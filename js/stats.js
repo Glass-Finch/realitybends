@@ -1,6 +1,6 @@
 /* The signal log at /stats. Every number on that page comes from data/stats.json; none is typed here or in the page. */
 import { $, el } from './shared.js';
-import { counts, played as sum, reach, visits } from './plays.js';
+import { counts, here, played, reach, visits } from './plays.js';
 
 const count = new Intl.NumberFormat('en-US');
 const place = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -37,10 +37,9 @@ function tiles(s, live) {
   // The fold: every counter added into one number, and the small type says what each one gave.
   const counted = live ? live.visits : (s.signal && s.signal.visits) || 0;
   const joined = live ? live.signups : (s.signups && s.signups.total) || 0;
-  const played = sum(live);
   const outside = (s.roads.find((r) => r.road === 'outside') || { requests: 0 }).requests;
-  $('st-fold').textContent = count.format(s.total) + ' from my host’s log, plus ' + count.format(counted) + ' counted by the signal on the page, plus ' + count.format(played) + ' songs played here.';
-  $('st-totals').replaceChildren(pair('Everything counted', reach(s, live)), pair('Visits', visits(s, live)), pair('Songs played here', played), pair('Joined the party', joined), pair('Of the requests, pages', s.pages),
+  $('st-fold').textContent = count.format(s.total) + ' from my host’s log, plus ' + count.format(counted) + ' counted by the signal on the page, plus ' + count.format(played(s, live)) + ' songs played, here and everywhere else.';
+  $('st-totals').replaceChildren(pair('Everything counted', reach(s, live)), pair('Visits', visits(s, live)), pair('Songs played', played(s, live)), pair('Joined the party', joined), pair('Of the requests, pages', s.pages),
     pair('Countries', s.countries.length), pair('From another website', outside));
 }
 
@@ -53,6 +52,7 @@ async function draw() {
     // The live counts and the song names are extra. The page still draws the last reading without them.
     const [live, titles] = await Promise.all([counts(), fetch('/data/links.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
     tiles(s, live);
+    bars('st-everywhere', [...(s.plays_elsewhere || []), { service: '', plays: here(live) }].sort((a, b) => b.plays - a.plays).map((r) => ({ ...r, requests: r.plays })), (r) => (r.service ? r.service + ', read ' + day(new Date(r.read)) : 'This site, counted live'));
     bars('st-plays', live ? live.plays.map((p) => ({ requests: p.plays, slug: p.slug })) : [], (r) => titles[r.slug] || r.slug);
     // One time section: the day's requests are the bar, and anyone who joined the party that day is named on the same row.
     const joinedOn = Object.fromEntries((live ? live.signup_days : (s.signups && s.signups.days) || []).map((d) => [d.day, d.joined]));

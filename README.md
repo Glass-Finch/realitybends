@@ -51,6 +51,7 @@ All forty-seven stories, with where the page serves each and how we know it work
 | `js/portrait.js` | The sparks rising from Player One's open hand, on a canvas over the painting. Rests off screen, never runs under reduced motion. |
 | `js/hunt.js`, `js/song.js` | The locks, Easter eggs, achievements and level meter, and the small script on every page that is not the home page. |
 | `js/stats.js`, `data/stats.json` | The signal log at `/stats`: what the host counted, by day, page, country and road. The file holds every number and the page holds none. Requests, not people, and nothing about a visitor. |
+| `scripts/plays.mjs` | `npm run plays`: reads how many times his music got played on YouTube, Mureka and Suno and writes it into `data/stats.json`. |
 | `data/timeline.json` | His own stops on [The Road So Far](https://realitybends.vercel.app/timeline). The albums come from the catalog. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 38 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |

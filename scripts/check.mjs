@@ -461,13 +461,17 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
 {
   const sig = read('js/signal.js'), pl = read('js/plays.js'), log = JSON.parse(read('data/stats.json'));
   const visits = new Function('return ' + sig.match(/export const visits = (\(log, live\) => [^\n]+);/)[1])();
-  const played = new Function('return ' + pl.match(/export const played = (\(live\) => [^\n]+);/)[1])();
+  const here = new Function('return ' + pl.match(/export const here = (\(live\) => [^\n]+);/)[1])();
+  const played = new Function('here', 'return ' + pl.match(/export const played = (\(log, live\) => [^\n]+);/)[1])(here);
   const reach = new Function('visits', 'played', 'return ' + pl.match(/export const reach = (\(log, live\) => [^\n]+);/)[1])(visits, played);
   const whole = (x) => Number.isInteger(x) && x >= 0;
   const lives = [null, { visits: 0, plays: [] }, { visits: 7, plays: [{ slug: 'a', plays: 3 }, { slug: 'b', plays: 2 }] }, { visits: 1e6, plays: [{ slug: 'a', plays: 1e5 }] }];
-  check('every folded number is a whole number that is never negative', [log, null].every((l) => lives.every((v) => [visits(l, v), played(v), reach(l, v)].every(whole))));
-  check('total reach is never smaller than visits plus songs played', lives.every((v) => reach(log, v) >= visits(log, v) + played(v) && reach(log, v) >= log.total));
-  check('one more visit or one more play moves the totals by exactly one', reach(log, { visits: 8, plays: [] }) - reach(log, { visits: 7, plays: [] }) === 1 && visits(log, { visits: 8 }) - visits(log, { visits: 7 }) === 1 && played({ plays: [{ plays: 4 }] }) - played({ plays: [{ plays: 3 }] }) === 1);
+  check('every folded number is a whole number that is never negative', [log, null].every((l) => lives.every((v) => [visits(l, v), played(l, v), reach(l, v)].every(whole))));
+  check('total reach is never smaller than visits plus songs played', lives.every((v) => reach(log, v) >= visits(log, v) + played(log, v) && reach(log, v) >= log.total));
+  check('one more visit or one more play moves the totals by exactly one', reach(log, { visits: 8, plays: [] }) - reach(log, { visits: 7, plays: [] }) === 1 && visits(log, { visits: 8 }) - visits(log, { visits: 7 }) === 1 && played(log, { plays: [{ plays: 4 }] }) - played(log, { plays: [{ plays: 3 }] }) === 1);
+  const out = log.plays_elsewhere || [], names = out.map((r) => r.service);
+  check('songs played adds every service that was read to the plays on this site, once each', out.length > 0 && new Set(names).size === names.length && out.every((r) => r.service && whole(r.plays) && !Number.isNaN(Date.parse(r.read))) && played(log, lives[2]) === out.reduce((n, r) => n + r.plays, 0) + 5 && played(log, null) === out.reduce((n, r) => n + r.plays, 0));
+  check('the home tile and the stats page both use that one sum', read('js/site.js').split('played(log, live)').length === 3 && /pair\('Songs played', played\(s, live\)\)/.test(read('js/stats.js')));
   const add = (rows) => rows.reduce((n, r) => n + r.requests, 0);
   check('the daily reading agrees with itself: pages inside the total, days, countries and answers each add up to it or less', whole(log.total) && whole(log.pages) && log.pages <= log.total && add(log.days) === log.total && add(log.answers) === log.total && add(log.countries) <= log.total && add(log.top_pages) <= log.pages && !Number.isNaN(Date.parse(log.read)) && Date.parse(log.read) >= Date.parse(log.since));
 }
