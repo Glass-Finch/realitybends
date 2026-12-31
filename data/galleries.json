@@ -2651,7 +2651,7 @@
     ],
     "link": [
      "Visit my Queen Maki's page",
-     "https://maki-lisk.vercel.app/"
+     "https://maki-lisk.vercel.app/?from=realitybends"
     ]
    },
    {
@@ -2661,7 +2661,7 @@
     ],
     "link": [
      "Read about The Book of Maki",
-     "https://maki-lisk.vercel.app/#read"
+     "https://maki-lisk.vercel.app/?from=realitybends#read"
     ]
    }
   ]
