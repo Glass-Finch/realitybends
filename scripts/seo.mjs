@@ -2,7 +2,7 @@
 // so a release is typed once. Run `npm run seo` after changing the catalog. `npm test` fails if they drift.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { key } from '../js/shared.js';
-import { songs, assign, absolute, esc, SITE, SOCIAL, shareRow } from './pages.mjs';
+import { songs, assign, absolute, esc, SITE, SOCIAL, shareRow, MAKI_LINKS } from './pages.mjs';
 
 export function build(html, c, links = {}, videos = { more: [] }) {
   const all = songs(c, assign(c, links));
@@ -55,6 +55,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
     .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list)
     .replace(/<!-- videos:start[\s\S]*?<!-- videos:end -->/, () => vids)
+    .replace(/<ul class="maki-links">[\s\S]*?<\/ul>/, () => MAKI_LINKS)
     .replace(/<!-- share:start[\s\S]*?<!-- share:end -->/, () => ['<!-- share:start (written by scripts/seo.mjs) -->', ...shareRow(SITE, 'Reality Bends, the music of Kairo Sol', 'wrap scene'), '<!-- share:end -->'].join('\n'));
 }
 
