@@ -32,7 +32,7 @@ One scroll. A level meter is fixed in the bottom left corner of every page, abov
 | --- | --- |
 | **The stage** | Curtains, valance, the gilded wordmark, the A-side question, Press start, the system line, and Player One painted in the spotlight. |
 | **Player One speaks** | The first dialogue box: who he is, then four choices that lead to the music, the doors, the Carnival and the Journal. |
-| **World select** | Covers hung like posters. Opening one shows its quest log: tracklist with twins marked, Play preview, Open in Spotify, Apple Music. |
+| **World select** | Covers hung like posters. Each is a link to its album's own page: every song, the story, Spotify, Apple Music, its shelf in the store and its merch. |
 | **Signal reach** | The visit count, drawn as how far the signal has travelled past real places in space. One visit is one light-year. Hidden until the count answers. |
 | **The hunt** | The visitor's save file: level, XP, clues, the Easter egg log, achievements and the songs they have opened. |
 | **The map** | The painted RB Multiverse map, the posters for The First Reality, and three paintings of the worlds. |
@@ -66,7 +66,7 @@ An album with a `bio` in `data/catalog.json` gets a page at `/album/` and its id
 - **Find a song** (`js/find.js`) searches songs, worlds, versions, aliases and videos from the same catalog the worlds are drawn from.
 - A song page shows the merch that matches it, under Where to hear it: its own things first, then its album's, then the CD. The list is `data/merch.json`. Only things live in the store go in it, and only when the name or the art is that song's or that album's. A single with nothing of its own shows no merch.
 - A video stops the song. On a song page, playing the song puts the video away.
-- Any single's tile, Play the album button or track title loads that song into the bar and plays it. Playing from an album carries on through the rest of the album in order.
+- Any single's tile or a song in the search loads into the bar and plays. A song from an album carries on through the rest of that album in order.
 - **Glitch** is enabled only when the loaded song has a twin: a track marked `twin` in the catalog where both halves have a full file, or a pair in `pairs`. The bar names the other side before you tap. Tapping it loads the twin and keeps your place; a playing song keeps playing and a paused one stays paused. A song with several versions opens a list to pick from. If the song had ended or was within a second and a half of ending, or the twin is shorter than your place in the song, the twin starts from 0:00.
 - **Fractured mode** is on when the loaded song is the B-side of a pair, is on an album that is one, or is marked `"fractured": true`. It is decided by the catalog and never by the words in a title, because The Fractured Carnival and Fractured Destinies are A-sides.
 - Songs play in full from the MP3s in `audio/`, and the site does not offer them as downloads: no button, no download choice in the song page's player, and no file address in the structured data. That is Kairo's call, made on Monday, December 28th, 2026. It replaces his call of December 27th to let anyone download them. The one way to a download button is the hunt, below. A file a browser can play can still be saved by someone who knows how. A song with no file plays Spotify's 30-second preview.
@@ -139,8 +139,8 @@ Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short 
 
 - One `<h1>`, a heading per section, a skip link.
 - Every control is a real button or link, reachable by keyboard, with a gold focus ring.
-- World tiles and single tiles report pressed state. Glitch is a switch that reports checked, and its name says which song it will switch to.
-- The quest log and the sign-up message are live regions. The system line and the heartbeat are hidden from assistive tech.
+- Single tiles report pressed state. World tiles are links. Glitch is a switch that reports checked, and its name says which song it will switch to.
+- The sign-up message is a live region. The system line and the heartbeat are hidden from assistive tech.
 - `prefers-reduced-motion` stops every animation; colors still change.
 - Tap targets are 48px or larger; body text is 17px.
 - Dialogue lines that type themselves are also present whole for screen readers.

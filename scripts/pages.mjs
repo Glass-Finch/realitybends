@@ -129,7 +129,7 @@ function lockOn(s) {
   const { lock, from } = s, spot = from.on[0];
   const lead = from.slug === s.slug ? 'This lock listens to this song. Finish the line.'
     : [s.twin, s.versionOf].some((t) => t && key(t) === key(from.title)) ? 'The other side of the fracture knows this one. Hear <a href="/' + from.slug + '">' + esc(from.title) + '</a> and finish the line.'
-      : 'The signal is coming from another world. Go to <a href="/#world-' + esc(spot.world.id) + '">' + esc(spot.world.title) + '</a>, track ' + spot.n + ', and finish the line.';
+      : 'The signal is coming from another world. Go to <a href="' + albumLink(spot.world) + '">' + esc(spot.world.title) + '</a>, track ' + spot.n + ', and finish the line.';
   return ['      <section class="lock" id="lock" hidden aria-labelledby="lock-h" data-slug="' + s.slug + '" data-title="' + esc(s.title) + '" data-print="' + lock.print + '" data-first="' + lock.first + '" data-size="' + lock.size + '">',
     '        <h2 class="lyrics-h" id="lock-h">Pick the lock</h2>',
     '        <div id="lock-shut">',
@@ -318,10 +318,10 @@ export function albumPage(w, tracks, merch) {
       '      <div class="song-head">', ...(w.saga ? ['        <p class="hud-label">' + esc(w.saga) + '</p>'] : []),
       '        <h1 class="song-title">' + esc(w.title) + '</h1>', '        <p class="song-by">' + esc(w.tagline) + '</p>',
       '        <p class="note">' + w.type + ' / ' + tracks.length + ' songs / ' + LONG_DATE.format(new Date(w.released)) + '</p>',
-      '        <p class="start-row"><button class="btn start" type="button" id="album-play">Play the album</button> <a class="btn" href="' + esc(w.spotify) + '" ' + OUT + '>Spotify</a> <a class="btn" href="' + esc(w.apple) + '" ' + OUT + '>Apple Music</a></p>',
+      '        <p class="start-row"><button class="btn start" type="button" id="album-play">Play the album</button> <a class="btn" href="' + esc(w.spotify) + '" ' + OUT + '>Spotify</a> <a class="btn" href="' + esc(w.apple) + '" ' + OUT + '>Apple Music</a> <a class="btn" href="' + esc(w.shop) + '" ' + OUT + '>Shop this world</a></p>',
       '      </div>', '    </div>', '  </div>',
       '  <section class="album-bar" aria-label="Album player">', '    <p id="album-now">Up first: ' + esc(tracks[0].title) + '</p>',
-      '    <audio id="album-audio" data-album="' + esc(w.title) + '" data-cover="' + esc(big) + '" controls controlslist="nodownload" preload="none" src="' + tracks[0].file + '" aria-label="Album player"></audio>',
+      '    <audio id="album-audio" data-id="' + w.id + '" data-album="' + esc(w.title) + '" data-cover="' + esc(big) + '" controls controlslist="nodownload" preload="none" src="' + tracks[0].file + '" aria-label="Album player"></audio>',
       '    <p class="note" id="album-note" role="status"></p>', '  </section>',
       '  <section class="song-part prose" aria-labelledby="bio-h">', '    <h2 id="bio-h">About this album</h2>', ...w.bio.map((t) => '    <p>' + esc(t) + '</p>'), '  </section>',
       '  <section class="song-part" aria-labelledby="tracks-h">', '    <h2 id="tracks-h">The songs</h2>', '    <ol class="admits">',
@@ -335,7 +335,7 @@ export function albumPage(w, tracks, merch) {
 const songNav = (s, { world, prev, next }) => {
   const step = (t, rel, word) => (t ? '    <a href="' + linkTo(s, t.title) + '" rel="' + rel + '"><span>' + word + '</span> ' + esc(t.title) + '</a>' : '    <span></span>');
   return ['  <nav class="song-nav" aria-label="More from ' + esc(world.title) + '">', step(prev, 'prev', 'Before'),
-    '    <a href="' + (world.bio ? albumLink(world) : '/#world-' + esc(world.id)) + '"><span>The whole world</span> ' + esc(world.title) + '</a>', step(next, 'next', 'After'), '  </nav>'];
+    '    <a href="' + albumLink(world) + '"><span>The whole world</span> ' + esc(world.title) + '</a>', step(next, 'next', 'After'), '  </nav>'];
 };
 
 export function page(s, notes) {

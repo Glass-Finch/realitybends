@@ -5,7 +5,7 @@ import { setEraColor, eraColor } from './styles.js';
 
 const BOOT = 2600, BEAT = 1300;
 
-export function setup({ data, still, music, isPlaying, world, openWorld, focusPlayer }) {
+export function setup({ data, still, music, isPlaying, world, focusPlayer }) {
   const gate = $('gate'), box = $('gate-step'), skip = $('gate-skip'), sound = $('gate-sound');
   if (typeof gate.showModal !== 'function') return null;
   let timer = 0, beat = 0, ctx = null;
@@ -79,7 +79,7 @@ export function setup({ data, still, music, isPlaying, world, openWorld, focusPl
     setEraColor(w.era);
     const pic = el('img', 'gate-cover'); pic.src = w.cover; pic.alt = 'Cover art for ' + w.title; pic.width = 300; pic.height = 300;
     show(w.title, el('p', 'hud-label', 'Your door'), pic, ...(w.tagline ? [el('p', 'vn-text', w.tagline)] : []),
-      choices([['Open the door and play', () => { eraBefore = null; leave(); openWorld(w); focusPlayer(); }], all]));
+      choices([['Open the door', () => { location.href = '/album/' + w.id; }], all]));
   };
   const ask = (name) => {
     const q = data.questions[name];

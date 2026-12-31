@@ -45,8 +45,7 @@ let memory = null; // A private window may refuse to save. The hunt still works 
 const get = () => memory || load();
 const put = (s) => { try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch { memory = s; } };
 // The page tells the hunt how many doors are open. A private window cannot save them, so storage alone would always say none.
-let openDoors = null;
-const doors = () => openDoors ?? list(stored('rb-doors')).length;
+const doors = () => list(stored('rb-doors')).length;
 
 export const points = (s, d = 0) => s.songs.length * XP.song + s.secrets.length * XP.secret + s.heard.length * XP.heard + (s.badges || []).length * XP.badge + d * XP.door;
 export const level = (xp) => Math.min(RANKS.length, 1 + Math.floor((RANKS.length - 1) * Math.sqrt(xp / TOP)));
@@ -296,8 +295,6 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   const allDoors = () => { paint(); if (doorCount && doors() >= doorCount) by('doors').forEach(find); };
   document.addEventListener('rb', (e) => {
     const d = e.detail;
-    if (d.doors != null) openDoors = d.doors;
-    if (d.door) allDoors();
     if (d.glitch) by('glitch').forEach(find);
     if (d.ended) heard(slugOf(d.ended), d.ended);
   });
@@ -314,18 +311,18 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     if (!sure) { sure = true; reset.textContent = 'Erase my XP and songs? Tap again'; return; }
     sure = false; reset.textContent = 'Start over';
     put({ songs: [], secrets: [], heard: [], badges: [] });
-    // The doors are part of the save. Empty them in storage and tell the page to forget them.
+    // The doors are part of the save.
     try { localStorage.removeItem('rb-doors'); } catch { /* nothing to clear */ }
     // A reset save starts the loop count over too, or the loop egg could never be earned again this sitting.
     loops = 0;
     try { sessionStorage.removeItem('rb-loops'); } catch { /* kept in memory */ }
-    openDoors = 0;
     by('tap').forEach((x) => hide(x, true));
-    dispatchEvent(new Event('rb-reset'));
     paint();
     $('hunt-h').focus();
   });
   $('hunt-game').hidden = false;
   allDoors();
+  // Back from an album: the page can come out of the browser's memory as it was, so the doors are counted again.
+  addEventListener('pageshow', (e) => { if (e.persisted) allDoors(); });
   catchUp();
 }

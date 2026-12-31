@@ -63,26 +63,26 @@ As the Scroller or the Listener, I want to flip a song into its Fractured twin, 
 
 ### 3. Know which songs have a twin
 As the Listener, I want to see which songs can be flipped before I tap them.
-- Served by: the Glitch badge on single tiles; "twin:" notes in every quest log.
+- Served by: the Glitch badge on single tiles; the Glitch button on every song page that has a twin.
 - Done when: every single with a pair carries the badge, and no single without one does.
 - Status: Built.
 
 ### 4. Take it to my own app
 As the Listener, I want the full song or album in the app I already use.
-- Served by: Open in Spotify in each quest log; the Spotify link on the bottom bar, which follows the song that is playing.
+- Served by: Spotify and Apple Music on each album page; the Spotify link on the bottom bar, which follows the song that is playing.
 - Done when: each link opens that exact release, not a search.
 - Status: Built for Spotify and Apple Music. A single with no file and no preview no longer reaches the player; that was fixed.
 
 ### 5. Find the saga a song belongs to
 As the Listener, I want the albums laid out as worlds, so I can see what else is in the story.
-- Served by: World select and the quest log.
+- Served by: World select and the album pages.
 - Done when: all seven albums and EPs on his Spotify are tiles; a tile opens its full tracklist in order; the page tint follows the world.
 - Status: Built.
 
 ### 6. Walk into the Carnival
 As the Carnival Kid, I want a straight door to The Fractured Carnival.
 - Served by: Enter the Carnival on the title screen.
-- Done when: one tap lands on the Carnival's quest log, opened, in violet.
+- Done when: one tap lands on the Carnival's own page, in violet.
 - Status: Built.
 
 ### 7. Cross between the two houses
@@ -309,7 +309,7 @@ As a fan, I want to send any page to any app I use, so I can pass a song on with
 
 ### 44. Walk into one album and stay there
 As a fan, I want a page for the album I love that plays it front to back and tells me about it, so I can send somebody the whole thing with one link.
-- Served by: `/album/fractured-carnival`, and "Go inside" on that album in the worlds.
+- Served by: `/album/fractured-carnival` and the other six album pages. Tapping an album in the worlds opens its page.
 - Done when: every album has a page with its bio, one player that runs from the first song to the last, a link to every song's page, and its own merch.
 - Status: Built for all seven albums. Kairo said yes to every bio on Thursday, December 31st, 2026. Not yet heard on a real phone.
 
@@ -334,11 +334,11 @@ As someone who likes the music, I want to see how he got here, so the songs have
 ### 48. Choose what happens when a song ends
 As a listener, I want to repeat a song, play one and stop, or shuffle, so the music does what I am in the mood for.
 - Served by: the repeat and shuffle icons on the player bar.
-- Done when: the bar prints no words but the song and who made it; the repeat icon turns through play through, repeat one and play once; shuffle is a switch that picks any other full song; the bar has the same face at rest and playing and stays under 12 percent of a phone screen; every icon works by tap and keyboard and has a spoken name.
+- Done when: the bar prints no words but the song, who made it and Glitch; the repeat icon turns through play through, repeat one and play once; shuffle is a switch that picks any other full song; the bar has the same face at rest and playing and stays under 12 percent of a phone screen; every icon works by tap and keyboard and has a spoken name.
 - Status: Built Thursday, December 31st, 2026. Not yet tapped on a real phone or heard with real sound.
 
 ### 49. Flip the whole place into the carnival
 As a visitor, I want one obvious thing to tap that turns the site inside out, so the other side feels like another place and not a color change.
-- Served by: the floating seed of life at the bottom right of the home page, and `data/carnival.json`.
-- Done when: the Glitch floats on its own outside the player with no words on it; tapping it turns the colors, the skies and the words; every heading and label with a twin shows the twin; tapping again brings the straight words back exactly; it works by keyboard and has a spoken name.
+- Served by: the Glitch switch in the player on the home page, and `data/carnival.json`.
+- Done when: the Glitch is in the player with its name on it and its square turns to a diamond; tapping it turns the colors, the skies and the words; every heading and label with a twin shows the twin; tapping again brings the straight words back exactly; it works by keyboard and has a spoken name.
 - Status: Built Thursday, December 31st, 2026. The twins are waiting for Kairo's read. Not yet tapped on a real phone.

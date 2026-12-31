@@ -3,7 +3,7 @@ import { $, el, key } from './shared.js';
 
 const NUMBERS = new Map(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].map((w, n) => [String(n), w]));
 
-export function setup({ c, links, videos, songRow, isFrac, creditOf, play, openWorld }) {
+export function setup({ c, links, videos, songRow, isFrac, creditOf, play }) {
   // "player 1", "Player1" and "Player One" are the same search. So are "whos" and "Who's".
   const words = (s) => key(String(s || '').replace(/['\u2018\u2019]/g, '').replace(/([a-z])(\d)/gi, '$1 $2'))
     .split(' ').filter(Boolean).map((w) => NUMBERS.get(w) || w);
@@ -64,10 +64,8 @@ export function setup({ c, links, videos, songRow, isFrac, creditOf, play, openW
 
   const line = (e) => {
     if (e.kind === 'world') {
-      const li = el('li'), b = el('button', 't t-play', e.title); b.type = 'button';
-      b.setAttribute('aria-label', 'Open ' + e.title);
-      b.addEventListener('click', () => openWorld(e.w));
-      li.append(b, el('span', 'where', e.w.type + ', ' + e.w.tracks.length + ' tracks'));
+      const li = el('li'), a = el('a', 't', e.title); a.href = '/album/' + e.w.id;
+      li.append(a, el('span', 'where', e.w.type + ', ' + e.w.tracks.length + ' tracks'));
       return li;
     }
     if (e.kind === 'video') {

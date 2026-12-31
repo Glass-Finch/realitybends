@@ -34,7 +34,7 @@ import('./hunt.js').then((m) => m.meter()).catch(() => {});
 
 /* ---------- Now playing ---------- */
 const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start'), music = $('music');
-let now = null, activeWorld = null, firstPair = null, pendingSeek = null, queue = [], wantsMusic = false, catalogFailed = false;
+let now = null, firstPair = null, pendingSeek = null, queue = [], wantsMusic = false, catalogFailed = false;
 const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
 const isFrac = (t) => bSides.has(key(t.title));
 
@@ -110,11 +110,11 @@ const load = (track, opts = {}) => {
   // Between two quick flips the new song has not found its place yet, so carry the place it was heading for.
   const was = nearEnd ? 0 : pendingSeek ?? audio.currentTime, wasPlaying = !audio.paused;
   now = track;
-  // Playing from an album lines up the rest of it, and Glitch turns that line. Anything else clears it.
-  queue = opts.queue || [];
+  // A song from an album lines up the rest of it, and Glitch turns that line.
+  queue = opts.queue || restOf(track);
   const frac = isFrac(track);
   setSide(frac);
-  const era = opts.era || (worldByTitle[k] && worldByTitle[k].era);
+  const era = worldByTitle[k] && worldByTitle[k].era;
   if (era) setEra(era);
   paintHud();
   const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
@@ -130,7 +130,7 @@ const load = (track, opts = {}) => {
   audio.src = track.src;
   seek.disabled = false;
   if (opts.autoplay || (opts.keepTime && wasPlaying)) playNow();
-  document.querySelectorAll('.tile,.world').forEach((b) => { if (b.dataset.track) b.setAttribute('aria-pressed', String(key(b.dataset.track) === k)); });
+  document.querySelectorAll('.tile').forEach((b) => { b.setAttribute('aria-pressed', String(key(b.dataset.track) === k)); });
 };
 
 /* Glitch. One other version: a switch, and the bar names where it goes before you tap. Several: a list to pick from. */
@@ -233,27 +233,13 @@ seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (
 audio.addEventListener('loadedmetadata', () => { if (seekTo != null && audio.duration) { audio.currentTime = seekTo * audio.duration; seekTo = null; } });
 
 /* ---------- Worlds ---------- */
-// Each world you open is a door. The count is kept in this browser only, and the page works without it.
-let doors = new Set(), doorCount = 0;
-try { doors = new Set(JSON.parse(localStorage.getItem('rb-doors') || '[]')); } catch { /* private window: start at zero */ }
-const openDoor = (id) => {
-  if (doors.has(id)) return;
-  doors.add(id);
-  try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
-  tell({ door: true, doors: doors.size });
-};
-// Start over in the hunt empties the doors here as well, so every one can be opened again.
-addEventListener('rb-reset', () => { doors = new Set(); });
-
 // The full song when we have it, Spotify's 30-second preview when we do not.
 const asTrack = (r) => full[key(r.title)] || { title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify, apple: r.apple };
-const playAlbum = (w, from) => {
-  const line = w.tracks.slice(from).map((t) => full[key(t.title)]).filter(Boolean);
-  load(line[0], { autoplay: true, era: w.era, queue: line.slice(1) });
+// The rest of the album after a song, so play through has somewhere to go.
+const restOf = (track) => {
+  const w = worldByTitle[key(track.title)], line = w ? w.tracks : [], at = line.findIndex((t) => key(t.title) === key(track.title));
+  return at < 0 ? [] : line.slice(at + 1).map((t) => full[key(t.title)]).filter(Boolean);
 };
-
-const hasFull = (w) => w.tracks.some((t) => full[key(t.title)]);
-const playWorld = (w) => (hasFull(w) ? playAlbum(w, 0) : load(asTrack(w), { autoplay: true }));
 
 // One song in a list: its number, a button that plays it, and a link to its page.
 const songRow = ({ title, n }, onPlay) => {
@@ -273,46 +259,6 @@ const outLink = (text, href, label) => {
   a.href = href; away(a);
   if (label) a.setAttribute('aria-label', label);
   return a;
-};
-
-// quiet: the page showing its first world by itself is not the visitor opening a door.
-const showQuest = (w, scroll, quiet) => {
-  activeWorld = w;
-  if (!quiet) openDoor(w.id);
-  const q = $('quest');
-  q.textContent = '';
-  q.hidden = false;
-  q.style.setProperty('--c', w.era);
-  setEra(w.era);
-  const head = el('div', 'quest-head');
-  const left = el('div');
-  if (w.saga && w.saga !== w.title) left.append(el('p', 'hud-label', w.saga));
-  left.append(el('h3', '', w.title));
-  if (w.tagline) left.append(el('p', 'tag', w.tagline));
-  const acts = el('div', 'quest-actions');
-  const pb = el('button', 'btn', hasFull(w) ? 'Play the album' : 'Play preview'); pb.type = 'button';
-  pb.addEventListener('click', () => playWorld(w));
-  acts.append(pb, outLink('Open in Spotify', w.spotify));
-  if (w.apple) acts.append(outLink('Apple Music', w.apple, 'Apple Music: open ' + w.title));
-  if (w.cd) acts.append(outLink('Get the CD', w.cd, 'Get the CD of ' + w.title));
-  if (w.shop) acts.append(outLink('Shop this world', w.shop, 'Shop ' + w.title + ' merch'));
-  if (w.bio) { const own = el('a', 'btn', 'Go inside'); own.href = '/album/' + w.id; own.setAttribute('aria-label', 'Go inside ' + w.title); acts.append(own); }
-  const all = el('a', 'btn', 'All worlds'); all.href = '#worlds';
-  acts.append(all);
-  head.append(left, acts);
-  q.append(head);
-  if (w.tracks.length) {
-    const ol = el('ol');
-    w.tracks.forEach((t, i) => {
-      const hit = playableByTitle[key(t.title)];
-      const li = songRow(t, hit && (() => (full[key(t.title)] ? playAlbum(w, i) : load(hit, { autoplay: true }))));
-      if (t.twin) li.append(el('span', 'twin', 'twin: ' + t.twin));
-      ol.append(li);
-    });
-    q.append(ol);
-  }
-  document.querySelectorAll('.world').forEach((b) => b.setAttribute('aria-pressed', String(b.id === 'world-' + w.id)));
-  if (scroll) q.scrollIntoView({ block: 'nearest' });
 };
 
 // Which songs can play, which are Fractured, and what each one flips to.
@@ -337,37 +283,26 @@ const indexSongs = (c) => {
   if (!now && firstPair) { const side = root.classList.contains('fractured') ? firstPair.b : firstPair.a; load(playableByTitle[key(side.title)] || side, {}); $('hud-side').textContent = 'Ready'; }
 };
 
-const worldAt = (c, hash) => c.worlds.find((w) => '#world-' + w.id === hash);
+// The color goes back to the album of the song in the player.
+const restEra = () => { const w = now && worldByTitle[key(now.title)]; if (w) setEra(w.era); };
 
 const drawWorlds = (c) => {
-  // Stale door ids from an older catalog do not count.
-  doorCount = c.worlds.length;
-  doors = new Set([...doors].filter((id) => c.worlds.some((w) => w.id === id)));
-
   const grid = $('world-grid');
   grid.textContent = '';
   c.worlds.forEach((w) => {
-    const b = el('button', 'world'); b.type = 'button'; b.id = 'world-' + w.id;
+    // Every world is a door to its own page: the album, its songs, its story and its merch.
+    const b = el('a', 'world'); b.href = '/album/' + w.id; b.id = 'world-' + w.id;
     b.style.setProperty('--c', w.era);
-    b.setAttribute('aria-pressed', 'false');
     const cap = el('span', 'cap');
     cap.append(el('b', '', w.title), el('i', '', w.type + (w.tracks.length ? ' / ' + w.tracks.length + ' tracks' : '')));
     b.append(cover(w.cover, w.title, 300), cap);
-    b.addEventListener('click', () => showQuest(w, true));
     b.addEventListener('pointerenter', () => setEra(w.era));
     b.addEventListener('focus', () => setEra(w.era));
     grid.append(b);
   });
 
-  const settle = () => { if (activeWorld) setEra(activeWorld.era); };
-  grid.addEventListener('pointerleave', settle);
-  grid.addEventListener('focusout', (e) => { if (!grid.contains(e.relatedTarget)) settle(); });
-  document.querySelectorAll('a[href^="#world-"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const w = worldAt(c, a.getAttribute('href'));
-      if (w) { e.preventDefault(); history.replaceState(null, '', '#world-' + w.id); showQuest(w, true); }
-    });
-  });
+  grid.addEventListener('pointerleave', restEra);
+  grid.addEventListener('focusout', (e) => { if (!grid.contains(e.relatedTarget)) restEra(); });
 };
 
 const drawSingles = (c) => {
@@ -395,7 +330,7 @@ const drawSingles = (c) => {
 const searchOff = () => { $('find-note').textContent = 'Search did not load. Every song is in the list below.'; };
 const loadExtras = (c) => {
   fetch('data/secrets.json').then((r) => r.json()).then((secrets) => import('./hunt.js').then((m) => m.home({
-    secrets, titles, doorCount, catalog: c, slugOf: (title) => links[key(title)]
+    secrets, titles, doorCount: c.worlds.length, catalog: c, slugOf: (title) => links[key(title)]
   }))).catch(() => { $('hunt-game').hidden = true; $('hunt-off').hidden = false; });
 
   // Without search, the whole list is still on the page.
@@ -403,8 +338,7 @@ const loadExtras = (c) => {
     .then((videos) => import('./find.js').then((m) => m.setup({
       c, links, videos: videos || { songs: {}, more: [] }, songRow, isFrac,
       creditOf: (title) => (full[key(title)] || {}).credit,
-      play: (title) => { const t = playableByTitle[key(title)]; return t && (() => load(t, { autoplay: true })); },
-      openWorld: (w) => showQuest(w, true)
+      play: (title) => { const t = playableByTitle[key(title)]; return t && (() => load(t, { autoplay: true })); }
     }))).catch(searchOff);
 };
 
@@ -415,13 +349,9 @@ const render = (c) => {
   drawWorlds(c);
   drawSingles(c);
 
-  const fromHash = () => {
-    const w = worldAt(c, location.hash);
-    if (w) showQuest(w, true);
-  };
-  addEventListener('hashchange', fromHash);
-  showQuest(c.worlds[0], false, true);
-  fromHash();
+  // An old link straight to a world still lands on it.
+  const asked = c.worlds.find((w) => location.hash === '#world-' + w.id);
+  if (asked) { location.replace('/album/' + asked.id); return; }
   if (wantsMusic) playFirst();
   loadExtras(c);
 };
@@ -458,7 +388,6 @@ fetch('data/entrance.json').then((r) => { if (!r.ok) throw new Error(r.status); 
     enter = m.setup({
       data, still: calm.matches, music: playFirst, isPlaying: () => !audio.paused || !$('tv').hidden,
       world: (id) => catalog && catalog.worlds.find((w) => w.id === id),
-      openWorld: (w) => { showQuest(w, true); playWorld(w); },
       focusPlayer: () => play.focus({ preventScroll: true })
     });
   })).catch(() => { enter = null; });
@@ -492,7 +421,7 @@ ticket.addEventListener('click', () => {
   ticket.setAttribute('aria-expanded', String(open));
   ticket.textContent = open ? 'ADMIT ONE: #117' : 'ADMIT ONE: #017';
   // The ticket lends the page its color and gives the world's own back when it is put away.
-  if (open) setEra('#AD50FF'); else if (activeWorld) setEra(activeWorld.era);
+  if (open) setEra('#AD50FF'); else restEra();
 });
 
 /* ---------- The signal ---------- */
