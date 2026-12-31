@@ -44,6 +44,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `js/site.js` | The home page script: the player and its Glitch switch, the doors counter, the world select, the ticket, the sign-up. |
 | `js/shared.js`, `js/dialogue.js` | What every script shares (title matching, making an element), and the typing in the dialogue box. |
 | `js/hunt.js`, `js/song.js` | The locks, Easter eggs, achievements and level meter, and the small script on every page that is not the home page. |
+| `js/stats.js`, `data/stats.json` | The signal log at `/stats`: what the host counted, by day, page, country and road. The file holds every number and the page holds none. Requests, not people, and nothing about a visitor. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 38 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
 | `img/art/` | Thirteen of his paintings and posters, in gilded frames on the page. |

@@ -196,3 +196,9 @@ As a fan, I want to earn each song by finding clues in the music and on the page
 - Served by: the lock on each song page, the twenty-four Easter eggs, the log, the achievements and the save file on the home page.
 - Done when: every lock opens with a word from the lyrics; every secret opens a song; XP and levels survive a reload; it all works by keyboard and with motion off.
 - Status: Built. The lines Player One says need Kairo's read, and it needs a real phone.
+
+## The one who wants to know how far it got
+
+- Came for: the real numbers, without being counted like cattle to get them.
+- Served by: `/stats`, linked as "Signal log" in every footer. Requests by day, page, country and road, each with who counted it and when it was read.
+- How we know it worked: the ten stats checks in `npm test` pass, and the page read back from the live address shows the same total as `data/stats.json`.
