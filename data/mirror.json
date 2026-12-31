@@ -106,5 +106,21 @@
     "I'm destruction learning how to build": "living-paradox",
     "No strings when I breathe now": "red-pill",
     "I am both and I am still": "living-paradox"
+  },
+  "route": {
+    "reached": "Taken. ",
+    "next": " more light-years. I am in no hurry.",
+    "dark": "Nothing has screamed this far yet.",
+    "places": {
+      "Proxima Centauri": "the closest star to our sun, close enough to hear us coming",
+      "Sirius": "the brightest star in the night sky, and brightness is only good hiding",
+      "Vega": "one of the first stars ever photographed, and it has not forgiven the camera",
+      "TRAPPIST-1": "seven rocky planets around one small red star, seven places to hide",
+      "The Pleiades": "the Seven Sisters, though you will only ever count six",
+      "The Orion Nebula": "where new stars are being born, and none of them asked",
+      "The Pillars of Creation": "towers of gas and dust in the Eagle Nebula, seen by light that left before anyone could warn it",
+      "The center of the Milky Way": "a black hole four million times heavier than our sun, and it is listening",
+      "The Andromeda Galaxy": "the next big galaxy over, and it is coming to us anyway"
+    }
   }
 }

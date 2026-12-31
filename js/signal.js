@@ -70,7 +70,11 @@ function rings(list) {
   dish.prepend(svg); dish.classList.add('ringed');
   key.replaceChildren(...list.map(([name, n], i) => { const li = el('li', 'key-' + (i % 10)); li.append(el('span', '', name), el('b', '', count(n))); return li; }));
 }
+// The other side tells the same route in its own words. Null puts the plain words back.
+let shadow = null, last = null;
+export const shade = (words) => { shadow = words || null; if (last != null) draw(last); };
 export function draw(seen, list) {
+  last = seen;
   if (list) rings(list);
   const next = PLACES.findIndex(([far]) => far > seen);
   $('signal-visits').textContent = count(seen);
@@ -78,9 +82,9 @@ export function draw(seen, list) {
     const row = el('li'), passed = next < 0 || i < next;
     row.className = passed ? 'passed' : i === next ? 'next' : 'dark';
     row.append(el('b', '', passed || i === next ? name : '???'));
-    if (passed) row.append(el('span', '', 'Reached. ' + count(far) + ' light-years out, ' + what + '.'));
-    else if (i === next) row.append(el('span', '', count(Math.ceil(far - seen)) + ' more light-years to go.'));
-    else row.append(el('span', '', 'The signal has not made it this far.'));
+    if (passed) row.append(el('span', '', (shadow ? shadow.reached : 'Reached. ') + count(far) + ' light-years out, ' + ((shadow && shadow.places[name]) || what) + '.'));
+    else if (i === next) row.append(el('span', '', count(Math.ceil(far - seen)) + (shadow ? shadow.next : ' more light-years to go.')));
+    else row.append(el('span', '', shadow ? shadow.dark : 'The signal has not made it this far.'));
     return row;
   }));
   $('signal').hidden = false;

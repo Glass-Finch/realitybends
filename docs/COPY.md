@@ -543,3 +543,20 @@ Maki's order, Thursday, December 31st, 2026, 5:58 AM Pacific: "the dark side ver
 12. I have not reached the final layer. Somewhere inside infinity there are realities where infinity itself does not exist, and I have a key to those too. There is no final layer. There is no final authority. I am both and I am still. Keep walking.
 
 His own lines hidden in it: "no beginning survives" (reality-breaks); "No commandments in the noise" (dead-gods); "No savior coming, I forged my blade" (red-pill); "I'm done being measured" (static-gods); "Who chose the frame?" (static-gods); "I'm destruction learning how to build" (living-paradox); "No strings when I breathe now" (red-pill); "I am both and I am still" (living-paradox).
+
+### The signal's route, in the shadow's words †
+
+Maki, Thursday, December 31st, 2026, 6:07 AM Pacific: "This copy should change on the fractured version too." Each line keeps the fact and adds the shadow's tail. "Reached." becomes "Taken." Waiting for Kairo's read.
+
+- Proxima Centauri: the closest star to our sun, close enough to hear us coming
+- Sirius: the brightest star in the night sky, and brightness is only good hiding
+- Vega: one of the first stars ever photographed, and it has not forgiven the camera
+- TRAPPIST-1: seven rocky planets around one small red star, seven places to hide
+- The Pleiades: the Seven Sisters, though you will only ever count six
+- The Orion Nebula: where new stars are being born, and none of them asked
+- The Pillars of Creation: towers of gas and dust in the Eagle Nebula, seen by light that left before anyone could warn it
+- The center of the Milky Way: a black hole four million times heavier than our sun, and it is listening
+- The Andromeda Galaxy: the next big galaxy over, and it is coming to us anyway
+- (next stop) more light-years. I am in no hurry.
+- (not reached) Nothing has screamed this far yet.
+
