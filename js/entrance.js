@@ -25,7 +25,11 @@ export function setup({ data, still, music, isPlaying, world, openWorld, focusPl
   sound.addEventListener('click', () => {
     if (ctx) { quiet(); return; }
     const Audio = window.AudioContext || window.webkitAudioContext;
+    // A browser with no sound engine keeps the button and says so.
+    if (!Audio) { sound.textContent = 'Heartbeat: not on this browser'; sound.disabled = true; return; }
     ctx = new Audio();
+    // A phone hands over a sleeping engine until it is woken during the tap.
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     const pair = () => { thump(ctx.currentTime + .03, .7); thump(ctx.currentTime + .33, .45); };
     pair(); beat = setInterval(pair, BEAT);
     sound.setAttribute('aria-pressed', 'true'); sound.textContent = 'Heartbeat: on';
@@ -49,7 +53,9 @@ export function setup({ data, still, music, isPlaying, world, openWorld, focusPl
   const stop = () => { clearTimeout(timer); quiet(); };
   // Every way out goes through here first, so nothing from the story can arrive after the music has started.
   const leave = () => { stop(); if (gate.open) gate.close(); };
-  gate.addEventListener('close', () => { stop(); box.textContent = ''; });
+  // A door looked at and not opened gives the page its own color back.
+  let eraBefore = null;
+  gate.addEventListener('close', () => { stop(); box.textContent = ''; if (eraBefore != null) { if (eraBefore) document.documentElement.style.setProperty('--era', eraBefore); else document.documentElement.style.removeProperty('--era'); eraBefore = null; } });
 
   const show = (title, ...rest) => {
     const h = el('h2', '', title); h.id = 'gate-h'; h.tabIndex = -1;
@@ -68,10 +74,11 @@ export function setup({ data, still, music, isPlaying, world, openWorld, focusPl
     const all = ['Show me all the worlds', () => { leave(); $('worlds').scrollIntoView(); $('worlds-h').focus({ preventScroll: true }); }];
     // The catalog can still be loading, or can have failed. The other doors are open either way.
     if (!w) { show('The door is stuck', el('p', 'vn-text', 'That world did not load. The music and the other doors still work.'), choices([['Try the door again', () => door(id)], all])); return; }
+    if (eraBefore == null) eraBefore = document.documentElement.style.getPropertyValue('--era');
     document.documentElement.style.setProperty('--era', w.era);
     const pic = el('img', 'gate-cover'); pic.src = w.cover; pic.alt = 'Cover art for ' + w.title; pic.width = 300; pic.height = 300;
     show(w.title, el('p', 'hud-label', 'Your door'), pic, ...(w.tagline ? [el('p', 'vn-text', w.tagline)] : []),
-      choices([['Open the door and play', () => { leave(); openWorld(w); focusPlayer(); }], all]));
+      choices([['Open the door and play', () => { eraBefore = null; leave(); openWorld(w); focusPlayer(); }], all]));
   };
   const ask = (name) => {
     const q = data.questions[name];
@@ -80,9 +87,11 @@ export function setup({ data, still, music, isPlaying, world, openWorld, focusPl
   const transmission = () => show('Incoming transmission', el('p', 'hud-label', 'From ' + data.from),
     el('p', 'vn-text', data.player.replace('{n}', playerNumber())),
     ...data.transmission.map((t) => el('p', 'vn-text', t)), choices([[data.ready, () => ask(data.first)]]));
+  // With motion off the boot lines are still shown, all at once, and the visitor moves on when ready.
   const boot = () => {
     const ul = el('ul', 'gate-boot');
     data.boot.forEach((t) => ul.append(el('li', '', t)));
+    if (still) { show('Reality Bends', ul, choices([['Continue', transmission]])); return; }
     show('Reality Bends', ul);
     timer = setTimeout(transmission, BOOT);
   };
@@ -95,6 +104,6 @@ export function setup({ data, still, music, isPlaying, world, openWorld, focusPl
     sound.hidden = isPlaying();
     skip.textContent = isPlaying() ? 'Back to the music' : 'Skip to music';
     gate.showModal();
-    if (still) transmission(); else boot();
+    boot();
   };
 }

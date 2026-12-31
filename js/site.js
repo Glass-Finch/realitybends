@@ -178,7 +178,7 @@ const openDoor = (id) => {
   if (doors.has(id)) return;
   doors.add(id);
   try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
-  tell({ door: true });
+  tell({ door: true, doors: doors.size });
 };
 // Start over in the hunt empties the doors here as well, so every one can be opened again.
 addEventListener('rb-reset', () => { doors = new Set(); });
@@ -420,7 +420,8 @@ ticket.addEventListener('click', () => {
   room.hidden = !open;
   ticket.setAttribute('aria-expanded', String(open));
   ticket.textContent = open ? 'ADMIT ONE: #117' : 'ADMIT ONE: #017';
-  if (open) setEra('#AD50FF');
+  // The ticket lends the page its color and gives the world's own back when it is put away.
+  if (open) setEra('#AD50FF'); else if (activeWorld) setEra(activeWorld.era);
 });
 
 /* ---------- The signal ---------- */
