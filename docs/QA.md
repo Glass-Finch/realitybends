@@ -216,3 +216,7 @@ Before a pull request merges.
 ### The Road So Far
 - [ ] Open `/timeline` from the Journal. Every stop on the spiral can be tapped, and jumps to its own line.
 - [ ] Six photos of Kairo show, and every album opens its page.
+
+## Screenshots, every change
+
+Before a pull request that touches the page or the stylesheet: a phone-width screenshot of each section changed, on the straight side and the fractured side, looked at by whoever made the change. Say in the pull request which screenshots were taken. If a photograph looks darker, tinted or covered compared with its file, that is a bug, not a mood.
