@@ -1000,7 +1000,13 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .share-host{position:relative}
 .share-menu>summary{list-style:none}
 .share-menu>summary::-webkit-details-marker{display:none}
-.links.mine .share-menu>summary{color:var(--signal);border:1.5px dashed color-mix(in srgb,var(--signal) 70%,transparent);border-radius:12px;box-shadow:none}
+.share-menu>summary.chip,.links.mine .share-menu>summary.chip{color:var(--signal);border:1.5px solid var(--signal);border-radius:50%;box-shadow:0 0 14px -6px var(--signal)}
+.share-host>.hud-label{text-align:center}
+nav.share-host .links.mine{justify-content:center;margin-inline:auto}
+@media (max-width:33rem){nav.share-host .links.mine{max-width:calc(208px + 2.1rem)}}
+.song-part.share-host>.hud-label{text-align:left}
+.song-part.share-host>.share-menu>summary{position:absolute;right:0;top:.9rem}
+.song-part.share-host>h2{padding-right:64px}
 .share-panel{position:absolute;z-index:36;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));margin-top:.6rem;max-width:26rem;padding:.9rem 1rem;background:var(--deep);border:1px solid var(--gold-lo);border-radius:16px;box-shadow:0 18px 40px -12px #000}
 .song-part .share-panel{position:static}
 body:has(.share-menu[open]) .xp{visibility:hidden}
