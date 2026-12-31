@@ -41,7 +41,7 @@ One scroll. A level meter is fixed in the bottom left corner of every page, abov
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
 | **Journal** | The bio, the character sheet, Player One in other timelines (six paintings), in this one (nine photos), and four pictures he took (Through my eyes). |
 | **Inventory** | Three merch artifacts and the door to the store. |
-| **Join the party** | Email sign-up and the official links. |
+| **Join the party** | Email sign-up, right after the stage and the counts, within two screens on a phone. The official links stay near the foot of the page. |
 | **Every song** | A fold-out list linking each song to its own page, grouped by album, so no page is an orphan. |
 | **Heartbeat and footer** | An ECG line, Continue?, Run the loop again, and the ADMIT ONE ticket. |
 | **Now playing bar** | Fixed to the bottom on every screen: cover, play, title, seek, time, Glitch, Spotify. |

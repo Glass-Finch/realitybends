@@ -38,14 +38,14 @@ Status is as of Thursday, December 31st, 2026. **Built** means it is on the live
 ## The order of the page, and why
 
 1. **The stage.** The name, the question, and Press start. Sound before explanation.
-2. **Player One speaks.** He says who he is and offers four doors, so nobody has to hunt for a menu.
-3. **World select.** The albums, because a Listener came for one of them.
-3. **Side quests.** The singles, where most of the Glitch pairs live.
-4. **Co-op mode.** The hallway to Queen Maki's house.
-5. **Journal.** The man, after you have heard him.
-6. **Inventory.** Things to own, after you care.
-7. **Join the party.** The ask comes last.
-8. **Footer.** The loop and the ticket, for whoever reads to the end.
+2. **Join the party.** The sign-up, within two screens on a phone, because hardly anybody reaches the foot of a long page. Moved up on December 31st, 2026.
+3. **Player One speaks.** He says who he is and offers four doors, so nobody has to hunt for a menu.
+4. **World select.** The albums, because a Listener came for one of them.
+5. **Side quests.** The singles, where most of the Glitch pairs live.
+6. **Co-op mode.** The hallway to Queen Maki's house.
+7. **Journal.** The man, after you have heard him.
+8. **Inventory.** Things to own, after you care.
+9. **Footer.** The loop and the ticket, for whoever reads to the end.
 
 ## Stories
 

@@ -504,6 +504,8 @@ check('a wrong address has a page of its own that leads back to the music', read
 const forSale = everyPage.flatMap((t) => (t.match(/<li class="slot[\s\S]*?<\/li>/g) || []).map((li) => [(li.match(/products\/([\w-]+)"/) || [])[1], (li.match(/src="\/?img\/merch\/([\w-]+)\.webp" width="480" height="480" loading="lazy" alt="[^"]{15,}"/) || [])[1]]));
 check('everything for sale shows its own picture', forSale.length > 100 && forSale.every(([a, b]) => a === b && existsSync('img/merch/' + a + '.webp')) && readdirSync('img/merch').every((f) => forSale.some(([a]) => a + '.webp' === f)));
 
+check('there is one sign-up form, and it comes before the worlds and every photo section', html.split('id="join"').length === 2 && ['worlds', 'journal', 'pets', 'photography'].every((id) => html.indexOf('id="join"') < html.indexOf('id="' + id + '"')));
+
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {
   console.error('\n' + fails.map((n) => '  FAIL  ' + n).join('\n'));

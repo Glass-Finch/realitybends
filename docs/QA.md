@@ -115,6 +115,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Each of the three artifacts opens its own product. Shop this world on two worlds opens the right collection, and Get the CD opens that album's CD.
 
 ### Sign-up
+- [ ] On a phone, the form starts within two screens from the top of the home page.
 - [ ] An empty or broken email gets "That email does not look right."
 - [ ] A real email gets "Signal received. You are in the party."
 - [ ] The same email again gets "You are already in the party."
