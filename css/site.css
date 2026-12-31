@@ -895,11 +895,11 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .dish.ringed{background:radial-gradient(circle,#0B0718 0 58%,color-mix(in srgb,var(--signal) 9%,#0B0718) 100%);box-shadow:0 0 46px color-mix(in srgb,var(--signal) 34%,transparent),inset 0 0 30px rgba(0,0,0,.6)}
 .dish.ringed::after{display:none}
 .dish .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ring{fill:none;stroke-width:1.5}
+.ring{fill:none;stroke-width:1.1;stroke-opacity:.42}
 .bead{fill:var(--c);filter:drop-shadow(0 0 4px var(--c))}
 .ring-0,.key-0{--c:var(--signal)}.ring-1,.key-1{--c:var(--gold)}.ring-2,.key-2{--c:var(--orchid)}.ring-3,.key-3{--c:var(--lagoon)}.ring-4,.key-4{--c:var(--amethyst)}.ring-5,.key-5{--c:var(--sapphire)}.ring-6,.key-6{--c:var(--ruby)}.ring-7,.key-7{--c:var(--garnet)}.ring-8,.key-8{--c:var(--topaz)}.ring-9,.key-9{--c:var(--kelp)}
 .ring{stroke:var(--c)}
-.ring{filter:drop-shadow(0 0 2.5px var(--c))}
+.ring{filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 1.5px var(--c))}
 .dish.ringed b{font-size:clamp(2.2rem,1.4rem + 4vw,3.4rem);position:relative}
 .signal-key{list-style:none;margin:1rem auto 0;padding:0;display:grid;gap:.35rem;max-width:21rem}
 .signal-key li{display:flex;align-items:baseline;gap:.6rem;font:400 .95rem/1.3 var(--body);color:var(--ink)}
