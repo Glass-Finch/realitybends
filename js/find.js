@@ -1,5 +1,5 @@
 /* Find a song: search over the same catalog the worlds are drawn from. Loaded by site.js once the catalog is in. */
-import { $, el, key, away } from './shared.js';
+import { $, el, key } from './shared.js';
 
 const NUMBERS = new Map(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].map((w, n) => [String(n), w]));
 

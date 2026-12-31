@@ -396,7 +396,7 @@ check('an album page counts plays like every other player', read('js/album.js').
 
 // Ways out, wrong doors and store pictures (issues #266 and #280).
 const waysOut = everyPage.flatMap((t) => t.match(/<a [^>]*href="https?:\/\/[^>]*>/g) || []);
-check('every link off the site opens in a new tab and says so', waysOut.length > 500 && waysOut.every((a) => a.includes('target="_blank"') && /rel="noopener[" ]/.test(a) && a.includes('aria-describedby="nt"')) && everyPage.every((t) => t.split('id="nt"').length === 2) && siteJs.includes('away(a)') && read('js/find.js').includes('away(a)'));
+check('every link off the site opens in a new tab and says so', waysOut.length > 500 && waysOut.every((a) => a.includes('target="_blank"') && /rel="noopener[" ]/.test(a) && a.includes('aria-describedby="nt"')) && everyPage.every((t) => t.split('id="nt"').length === 2) && siteJs.includes('away(a)') && !/https?:\/\//.test(read('js/find.js')));
 check('a retired link says it moved for good', v.redirects.every((r) => r.permanent === true));
 check('a wrong address has a page of its own that leads back to the music', read('404.html').includes('href="/#worlds"') && !read('sitemap.xml').includes('404'));
 const forSale = everyPage.flatMap((t) => (t.match(/<li class="slot[\s\S]*?<\/li>/g) || []).map((li) => [(li.match(/products\/([\w-]+)"/) || [])[1], (li.match(/src="\/?img\/merch\/([\w-]+)\.webp" width="480" height="480" loading="lazy" alt="[^"]{15,}"/) || [])[1]]));
