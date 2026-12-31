@@ -1,5 +1,5 @@
 /* Reality Bends: the carnival at the edge of the multiverse. No libraries. */
-import { $, el, key } from './shared.js';
+import { $, el, key, away } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
 import { listen, fill, counts } from './plays.js';
@@ -216,7 +216,7 @@ const songRow = ({ title, n }, onPlay) => {
 
 const outLink = (text, href, label) => {
   const a = el('a', 'btn', text);
-  a.href = href; a.rel = 'noopener';
+  a.href = href; away(a);
   if (label) a.setAttribute('aria-label', label);
   return a;
 };

@@ -323,7 +323,9 @@ html:has(.gate[open]){overflow:hidden}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--gap);padding:0;margin:1.5rem 0 1rem;list-style:none}
 .slot{position:relative;--r:var(--signal);border:2px solid var(--r);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--r) 22%,transparent),var(--surface) 70%);padding:1.4rem 1.1rem;display:grid;gap:.35rem;justify-items:start}
 .slot.epic{--r:var(--violet)}.slot.legend{--r:var(--gold)}
-.glyph{font-size:2.6rem;line-height:1;color:var(--r)}
+.shot{order:-1;width:100%;margin-bottom:.6rem;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--r) 22%,#fff),color-mix(in srgb,var(--r) 70%,#fff))}
+.shot img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.shot.cd img{mix-blend-mode:normal}
 .slot b{font:700 1.05rem/1.15 var(--label)}
 /* The whole card opens the product. */
 .slot a{color:inherit;text-decoration:none}

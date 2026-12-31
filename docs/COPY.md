@@ -354,3 +354,13 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 - On a song page: Played once on this site. / Played (number) times on this site. On a row: (number) play / (number) plays
 - Loading the numbers. / The numbers did not load. Refresh the page to try again. The music still works. / The numbers need JavaScript. The music does not. / Back to the music
 - In every footer: Signal log
+
+## Wrong Door (404) †
+
+- Signal lost
+- Wrong Door
+- You tried a door that is not on any of my maps. I respect that.
+- Whatever was here moved, or it never happened. The music is back this way.
+- Back to the music
+- Find a song
+- (screen readers only) Opens in a new tab.
