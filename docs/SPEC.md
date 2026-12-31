@@ -159,7 +159,7 @@ Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short 
 - The security header allows scripts and styles from this site only, images from this site and Spotify's image host, audio from this site and Spotify's preview host, and one connection: the sign-up table.
 - Browsers keep pictures and songs for a day and fonts for a year, so a repeat visit asks the host for much less. A changed picture or song gets a new file name, or visitors may see the old one for up to a day.
 - The sign-up writes an email, an optional name and a source to `realitybends_email_list`. The public key can insert a row and cannot read, change or delete one. Emails must be unique.
-- Nothing about Kairo beyond his name, his music and the bio he approved. His former name, birth details, home town, health and relationships are not on the site or in this repository.
+- What the site says about Kairo is his to decide. The site stores nothing about a visitor.
 
 ## 12. Search and sharing
 
