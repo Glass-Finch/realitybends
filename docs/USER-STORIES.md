@@ -18,7 +18,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 
 New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no until she says yes; she has said yes once, to the one-number visit count.
 
-A full audit of the code, the copy and the design is open as issue #227, with Gemini's fifteen findings filed under it as #244 to #258. A story below that an open finding touches says so in its status.
+A full audit of the code, the copy and the design is open as issue #227, with Gemini's fifteen findings filed under it as #244 to #258. A story below that an open finding touches says so in its status, and loses the line when the finding is closed.
 
 Status is as of Thursday, December 31st, 2026. **Built** means it is on the live page. **Needs a phone** means it is built and has not been tapped through on a real device yet. **Waiting** names what it is waiting on.
 
@@ -59,7 +59,7 @@ As the Scroller, I want sound right away, so I can decide whether to stay.
 As the Scroller or the Listener, I want to flip a song into its Fractured twin, so I can feel what "Reality Bends" means without reading about it.
 - Served by: the Glitch switch on the bottom bar; the hint under Press start.
 - Done when: the word Glitch is visible on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; an album keeps to the side I chose when the next song starts; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
-- Status: Built. Needs a phone. The sky does not always follow the song (issue #244).
+- Status: Built. Needs a phone. The sky follows the song now; that was fixed.
 
 ### 3. Know which songs have a twin
 As the Listener, I want to see which songs can be flipped before I tap them.
@@ -71,7 +71,7 @@ As the Listener, I want to see which songs can be flipped before I tap them.
 As the Listener, I want the full song or album in the app I already use.
 - Served by: Open in Spotify in each quest log; the Spotify link on the bottom bar, which follows the song that is playing.
 - Done when: each link opens that exact release, not a search.
-- Status: Built for Spotify and Apple Music. A single with no file and no preview hands the player an empty address (issue #247).
+- Status: Built for Spotify and Apple Music. A single with no file and no preview no longer reaches the player; that was fixed.
 
 ### 5. Find the saga a song belongs to
 As the Listener, I want the albums laid out as worlds, so I can see what else is in the story.
@@ -143,7 +143,7 @@ As a fan, I want the art, big.
 As a reader of Maki's book, or anyone sent a link, I want to land on that one song.
 - Served by: the song pages in `s/` and the short links in `data/links.json`.
 - Done when: every song has a link of one or two words; the page shows art, a preview, where to hear it, its twin and share links; lyrics, story and video appear when Kairo adds them; a link never changes.
-- Status: Built, with words on 111 songs and videos on seven. Stories are waiting on Kairo. Glitch on a song page fetches too much and can talk over itself on a slow connection (issue #246).
+- Status: Built, with words on 111 songs and videos on seven. Stories are waiting on Kairo. Glitch on a song page fetches one song and waits for it; that was fixed.
 
 ### 20. Hear the whole song
 As a fan, I want the full song, not a clip.
@@ -179,7 +179,7 @@ As a returning fan, I want to find one song, version or video from the bit I rem
 As someone on a keyboard, a screen reader or with motion turned off, I want everything the page does.
 - Served by: semantic headings, real buttons, the skip link, live regions, the focus ring, the reduced-motion rule.
 - Done when: every control is reachable and named; the switch reports its state; with reduced motion on, nothing animates and the colors still change.
-- Status: Built. Needs a screen reader pass. Open findings: #251 and #252.
+- Status: Built. Needs a screen reader pass. Open finding: #251.
 
 ### 15. Share it
 As a fan, I want the link to look right when I paste it.
@@ -197,7 +197,7 @@ As anyone, I want the page to leave me alone.
 As a fan, I want to earn each song by finding clues in the music and on the page, so keeping one means something.
 - Served by: the lock on each song page, the twenty-four Easter eggs, the log, the achievements and the save file on the home page.
 - Done when: every lock opens with a word from the lyrics; every secret opens a song; XP and levels survive a reload; it all works by keyboard and with motion off.
-- Status: Built. The lines Player One says need Kairo's read, and it needs a real phone. Start over leaves points behind and found pictures stay buttons (issues #245 and #252).
+- Status: Built. The lines Player One says need Kairo's read, and it needs a real phone. Start over clears the points and found pictures stop being buttons; both were fixed.
 
 ### 26. See how far it got
 As a visitor or as Kairo, I want the real numbers for this site, so I know how far the signal travelled without anyone being tracked to find out.

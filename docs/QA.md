@@ -23,7 +23,7 @@ Nobody has to remember any of this. GitHub does it.
 
 | When | What happens | Where to see it |
 | --- | --- | --- |
-| A pull request is opened or changed | **Page checks**: the 96 checks | The checks list on the pull request |
+| A pull request is opened or changed | **Page checks**: every check in `npm test` | The checks list on the pull request |
 | A pull request is opened or changed | **Automatic review**: reads the diff, fails for a missing "Closes #N", an issue that does not exist or has no Tests list, a new page or script the README does not mention, a secret key, an inline script, a tracker or a loosened security header, and leaves one comment listing what a person should look at | A comment on the pull request |
 | Anything lands on `main` | **Came through a pull request**: fails, and opens an issue labeled `needs-maki`, if the commit did not come from a merged pull request that closes an issue. The release workflow runs the same gate and tags nothing when it fails. |  |
 | A pull request is opened or changed | **Labels**: tagged by what it touches (catalog, copy, photos, design, player, page, docs, automation, security) | The labels on the pull request |
@@ -96,12 +96,12 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] In Resonance Saga, track titles that are also singles are tappable and play.
 
 ### Side quests
-- [ ] Twenty-five covers. The strip scrolls sideways; the page does not.
-- [ ] Six tiles carry a Glitch badge (three pairs). Tapping one enables the switch.
+- [ ] Every single in the catalog has a cover. The strip scrolls sideways; the page does not.
+- [ ] Both tiles of every pair in the catalog carry a Glitch badge. Tapping one enables the switch.
 - [ ] A tile without a badge leaves the switch disabled.
 
 ### Co-op, Journal, Inventory
-- [ ] Seventeen photos (three in Co-op, thirteen in the Journal, one on the character sheet) and seventeen paintings, none stretched.
+- [ ] Every photo in Co-op, the Journal and the character sheet, and every painting, none stretched.
 - [ ] "I Found You in the Static" in the Co-op list plays.
 - [ ] The Hotel Deadland button opens the hotel.
 - [ ] A song page's merch (try `/hologram-heart`) opens the right thing in the store. A single with nothing of its own shows none.
@@ -141,7 +141,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] The choices work by tap and by keyboard.
 - [ ] With Glitch on, the name tag reads Parallel Self and the pixel type is crisp, not smeared.
 - [ ] On a wide monitor the hero text lines up with the sections under it.
-- [ ] When a song with a page is playing, the bar shows Words and it opens that page.
+- [ ] When a song with a page is playing, the bar shows Lyrics and it opens that page.
 - [ ] A screen reader reads each line once, whole.
 - [ ] The meter stays in the bottom left corner while scrolling, on the home page, a song page, a photo page and the achievements page, and does not cover the player. Opening a world adds 10 XP; reloading keeps it.
 - [ ] Achievements in the menu and a tap on the meter both open `/achievements`. Locked ones say ???. Earn one: it says what you did and names the song it opened.

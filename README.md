@@ -14,7 +14,7 @@
   <a href="https://realitybends.vercel.app"><img alt="Live site" src="https://img.shields.io/badge/live-realitybends.vercel.app-36f5ff?style=flat-square"></a>
   <img alt="Build step" src="https://img.shields.io/badge/build_step-zero-b6f24a?style=flat-square">
   <img alt="Trackers" src="https://img.shields.io/badge/trackers-also_zero-ff304f?style=flat-square">
-  <img alt="Checks" src="https://img.shields.io/badge/checks-81_and_they_can_fail-f5be61?style=flat-square">
+  <img alt="Checks" src="https://img.shields.io/badge/checks-every_one_can_fail-f5be61?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/code-MIT-ad50ff?style=flat-square">
 </p>
 
@@ -22,7 +22,7 @@
 
 Most musician websites are a press kit wearing a trench coat: a giant photo, a paragraph in the third person, and a row of logos begging you to leave. Kairo writes concept albums where every song has an evil twin, so his site got a stage with velvet curtains, a dialogue box where Player One talks to you and offers you doors, his paintings in gilded frames, and a switch on the bottom bar that flips the song you are hearing into its Fractured version and lets the neon through the tent wall. If the site explained that to you in a paragraph, it would have failed. It makes you do it instead.
 
-It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. The repo is wired to Vercel, so every merge to `main` goes out by itself and gets read back, as [CLAUDE.md](CLAUDE.md) says. There is nothing to build. It is three files, a catalog, and two folders of pictures.
+It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. The repo is wired to Vercel, so every merge to `main` goes out by itself and gets read back, as [CLAUDE.md](CLAUDE.md) says. There is nothing to build. It is plain pages, one stylesheet, a handful of small scripts, a catalog, and folders of pictures.
 
 ## Who this is for
 
@@ -52,20 +52,23 @@ All forty-three stories, with where the page serves each and how we know it work
 | `js/stats.js`, `data/stats.json` | The signal log at `/stats`: what the host counted, by day, page, country and road. The file holds every number and the page holds none. Requests, not people, and nothing about a visitor. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 38 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
-| `img/art/` | Thirteen of his paintings and posters, in gilded frames on the page. |
-| `img/kairo/` | Seventeen photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
+| `img/art/` | His paintings and posters, in gilded frames on the page. |
+| `img/kairo/` | Photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
 | `img/covers/` | Covers for the singles that are not on Spotify |
 | `audio/` | The full songs, 111 MP3s, named after each song's short link. They play on the site and are not offered as downloads. |
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
+| `data/audio.json`, `data/entrance.json` | Which songs have a full file to play, and the lines the entrance boots with. |
+| `data/locks.json`, `data/secrets.json` | The lock on every song page and the Easter eggs on the home page: clues, answers and what each one opens. |
+| `data/merch.json` | What is live in the store, matched to a song or an album. |
+| `data/galleries.json` | The words, captions and order of every photo page. |
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
 | `scripts/check.mjs` (the tests) | The checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
-| `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
 | `.claude/skills/stats-sync/` | The skill that says how the numbers are read from Vercel and the database and folded into `data/stats.json`. One file, one fold, one pull request. |
 | `scripts/gate.mjs`, `scripts/review.mjs` | The two enforcers. The review fails a pull request that closes no real issue, adds a page or script the README does not mention, or breaks a wall. The gate runs on every push to `main` and before every release: a commit that did not come from a merged pull request with an issue gets a red check, no release, and an issue opened about it. |
@@ -105,7 +108,7 @@ Every change rides a pull request that closes an issue, and the issue carries th
 
 ```bash
 npm start        # serves the folder at localhost:8080, that is the whole dev server
-npm test         # 96 checks: words, page, catalog, player, headers
+npm test         # every check: words, page, catalog, player, headers. It prints the count.
 npm run test:smoke   # the live site, after a deploy
 ```
 
