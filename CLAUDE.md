@@ -63,6 +63,7 @@ New feature ideas are welcome. Write them in `docs/WISHLIST.md` and keep going. 
 ## Deploying
 
 - The Vercel project `realitybends` is connected to this repository. A merge to `main` deploys to https://realitybends.vercel.app by itself.
+- Vercel runs `node scripts/check.mjs` as its build step (`buildCommand` in `vercel.json`). If a check fails there, nothing is published and the last good site stays up. The checks have no dependencies, so the build installs nothing; keep it that way.
 - After every merge, read the changed file back from the live address and say what you checked and what you could not. `npm run test:smoke` does the standard read-back.
 - If a deploy breaks the page, revert first, then fix.
 - A new Vercel project or a domain is set up on Maki's account, so ask her for those. Everything inside this repository is yours to build.
