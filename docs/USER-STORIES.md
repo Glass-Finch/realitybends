@@ -13,7 +13,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 | 1 | **His music, in full** | 111 songs play in full on the site. |
 | 2 | **His lyrics** | 111 songs have a words file in `data/songs/`. Nineteen Fractured sheets match their A-sides word for word and several have transcript typos; Kairo rules on those in issue #254. |
 | 3 | **The right links** | Spotify, Apple Music, YouTube, TikTok and Instagram are in, and the store is linked. The store's address still looks like a burner (issue #253). |
-| 4 | **His graphics** | Eighteen paintings and 288 of his photos across seven photo pages. There is no tab icon yet (issue #253). Anything custom he wants made is his to ask for. |
+| 4 | **His graphics** | His paintings and his photos, across the photo pages. There is no tab icon yet (issue #253). Anything custom he wants made is his to ask for. |
 | 5 | **A pass on a real phone** | Not done. Steps are in [QA.md](QA.md). |
 
 New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no until she says yes; she has said yes once, to the one-number visit count.
@@ -136,7 +136,7 @@ As anyone landing cold, I want the artist to speak to me and offer me somewhere 
 ### 18. See the world he paints
 As a fan, I want the art, big.
 - Served by: the hero painting, the map, the poster wall, and "In other timelines".
-- Done when: all seventeen paintings are on the page in frames, each opens full size, each has a description.
+- Done when: every painting in `img/art/` is on the page in a frame, each opens full size, each has a description.
 - Status: Built.
 
 ### 19. Land on one song from a link
@@ -221,7 +221,7 @@ As Kairo, I want to see which link, which of my socials and which of Maki's page
 As a visitor, I want to see how far the signal has travelled, counted honestly, so the number means something.
 - Served by: the one-number visit count on Maki's database, and the signal section of the home page.
 - Done when: the home page shows the real count; one sitting counts once; the count is added into the folded number on `/stats`.
-- Status: The database part is live and at zero (issue #214). The page part is pull request #215, which needs a rebase.
+- Status: Live. The count leads the home page and `/stats`.
 
 ### 30. Change the site without breaking the house
 As Kairo, as his Claude, or as anybody Maki sends, I want the rules to be the same for everyone and held by the machine, so nobody's change slips in sideways.

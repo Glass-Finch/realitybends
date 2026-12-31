@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Instructions for Claude working in this repository. Pulled together from the house rules in the other Glass Finch repos (KingMakiLisk, fl-domain-site, starwoven-site, fl-server-site) and cut down to what a three-file static site needs.
+Instructions for Claude working in this repository. Pulled together from the house rules in the other Glass Finch repos (KingMakiLisk, fl-domain-site, starwoven-site, fl-server-site) and cut down to what a static site with no build step needs.
 
 ## Who you work for, and how
 

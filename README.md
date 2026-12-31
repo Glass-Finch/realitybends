@@ -78,7 +78,7 @@ All forty-five stories, with where the page serves each and how we know it worke
 | `.github/` | The workflows, the issue forms, the pull request template and the labels. What each one does is in [docs/QA.md](docs/QA.md). |
 | `docs/WISHLIST.md` | Feature ideas for later. The real site comes first: music, lyrics, links, graphics, a phone pass. |
 | `docs/` | The handoff primer, the design notes, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits and the open questions. |
-| `supabase/schema.sql` | The whole database: one sign-up table that the public can add to and never read. [docs/BACKEND.md](docs/BACKEND.md) explains the keys and who holds what. |
+| `supabase/schema.sql` | The whole database: the sign-up list the public can add to and never read, the visit count, the plays by song, and the functions the page may call. [docs/BACKEND.md](docs/BACKEND.md) explains the keys and who holds what. |
 | `robots.txt` / `sitemap.xml` | The welcome mat. This site wants to be found. |
 
 ## The family
