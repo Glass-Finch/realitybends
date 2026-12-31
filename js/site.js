@@ -198,8 +198,10 @@ const playFirst = () => {
   else { wantsMusic = true; $('hud-title').textContent = 'Finding the first song'; }
 };
 music.addEventListener('click', () => (now ? toggle() : playFirst()));
-audio.addEventListener('play', () => { play.setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
-audio.addEventListener('pause', () => { play.setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
+audio.addEventListener('play', () => { play.setAttribute('aria-label', 'Pause'); $('play-mid').setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
+// The play button in the middle of the icon row is the same button as the one on the cover.
+$('play-mid').addEventListener('click', () => play.click());
+audio.addEventListener('pause', () => { play.setAttribute('aria-label', 'Play'); $('play-mid').setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
 audio.addEventListener('playing', () => { if (hud.classList.contains('trouble')) paintHud(); });
 audio.addEventListener('play', () => { if (now && !hud.classList.contains('trouble')) paintHud(); });
 // The bar shows that the tap landed: a turning ring while the song loads, then a line saying it is playing.
