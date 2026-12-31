@@ -12,7 +12,7 @@
     "seo": "node scripts/pages.mjs && node scripts/seo.mjs",
     "plays": "node scripts/plays.mjs",
     "lock": "node scripts/hunt.mjs",
-    "pages": "node scripts/pages.mjs && node scripts/seo.mjs"
+    "pages": "node scripts/store.mjs && node scripts/pages.mjs && node scripts/seo.mjs"
   },
   "license": "MIT"
 }
