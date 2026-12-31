@@ -200,7 +200,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '</main>',
     '<footer class="foot">', '  <div class="wrap">',
     '    <p class="fine">Kairo Sol / Player One / Reality Bends. <a href="/stats">Signal log</a></p>',
-    '    <p class="made">Built by Kairo Sol and Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/?from=realitybends" ' + OUT + '>my Queen Maki at maki-lisk.vercel.app</a>.</p>',
+    '    <p class="made">Built by Reality Bends and Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/?from=realitybends" ' + OUT + '>my Queen Maki at maki-lisk.vercel.app</a>.</p>',
     '    ' + MAKI_LINKS,
     '  </div>', '</footer>',
     '<p class="sr" id="nt" hidden>Opens in a new tab.</p>',

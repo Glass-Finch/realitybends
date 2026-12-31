@@ -107,10 +107,13 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - All realities. All versions. All outcomes. No rules.
 - Open the map full size
 - The First Reality, the music video
-- The First Reality, the tall poster
+- Singularity
+- Guardian of the Cosmic Eye
+- Reality Breaks
 - One traveler, two loops †
 - Pick a crack, step through †
 - Ticket 17
+- The Observer
 - See the First Reality songs
 
 ## Side quests
@@ -288,7 +291,7 @@ The official links, near the foot of the page:
 - Take the stairs to Hotel Deadland
 - Wear your reality: the store
 - Kairo Sol / Player One / Reality Bends.
-- Built by Kairo Sol and Glass Finch Studios. Visit my Queen Maki at maki-lisk.vercel.app.
+- Built by Reality Bends and Glass Finch Studios. Visit my Queen Maki at maki-lisk.vercel.app.
 - Her links, on every page, from `data/site.json`: The Book of Maki / Hotel Deadland / Music / Receipts / Giving / Signal Log / YouTube / TikTok / Instagram / Facebook / GitHub
 
 ## The hunt
