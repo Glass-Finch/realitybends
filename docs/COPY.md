@@ -322,6 +322,7 @@ The official links, near the foot of the page:
 - Glitch
 - Spotify
 - Lyrics
+- Under a song in the search and on an album ticket: its length / its album and track, or Single / Fractured. Then a drawn page of lyrics, named for screen readers: (title): lyrics and more
 
 ## Words that change when the timeline fractures
 

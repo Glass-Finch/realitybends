@@ -241,16 +241,23 @@ const restOf = (track) => {
   return at < 0 ? [] : line.slice(at + 1).map((t) => full[key(t.title)]).filter(Boolean);
 };
 
-// One song in a list: its number, a button that plays it, and a link to its page.
-const songRow = ({ title, n }, onPlay) => {
+// One song in a list: its number, a button that plays it, the facts under it, and an icon that opens its page.
+const songRow = ({ title, n, where }, onPlay) => {
   const li = el('li');
   const name = el(onPlay ? 'button' : 'span', onPlay ? 't t-play' : 't', title);
   if (onPlay) { name.type = 'button'; name.setAttribute('aria-label', 'Play ' + title); name.addEventListener('click', onPlay); }
   if (n) li.append(el('span', 'n', String(n).padStart(2, '0')));
   li.append(name);
+  const song = full[key(title)];
+  li.append(el('span', 'where', [song && song.length, where, isFrac({ title }) && 'Fractured'].filter(Boolean).join(' / ')));
   const slug = links[key(title)];
-  if (slug) { const more = el('a', 't-page', 'lyrics and more'); more.href = '/' + slug; more.setAttribute('aria-label', title + ': lyrics and more'); li.append(more); }
-  if (slug) { const plays = el('span', 't-plays'); plays.dataset.plays = slug; plays.hidden = true; li.append(plays); fill(plays); }
+  if (slug) {
+    const plays = el('span', 't-plays'); plays.dataset.plays = slug; plays.hidden = true; fill(plays);
+    // The same page of lyrics as the icon on the player.
+    const more = el('a', 't-page'); more.href = '/' + slug; more.setAttribute('aria-label', title + ': lyrics and more');
+    more.append($('words').firstElementChild.cloneNode(true));
+    li.append(plays, more);
+  }
   return li;
 };
 

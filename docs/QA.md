@@ -98,7 +98,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 ### Album pages
 - [ ] Tap the Carnival in the worlds: its own page opens. Play the album makes sound, and the button says Pause. Its merch is under the songs.
 - [ ] Drag near the end of a song: the next one starts by itself, also with the phone locked.
-- [ ] Tap a ticket in the middle: that song plays and its ticket lights up. Lyrics opens the song's page.
+- [ ] Tap a ticket in the middle: that song plays and its ticket lights up. It shows how long the song is, and the page of lyrics at the end opens the song's page.
 - [ ] Scroll down: the player stays at the top and the level meter stays bottom left, and neither covers the other.
 
 ### Side quests

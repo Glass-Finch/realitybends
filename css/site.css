@@ -229,7 +229,7 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 .rows a.t{color:var(--ink);padding:.2rem 0}
 .rows .t-page,.rows .t{min-height:48px;display:inline-flex;align-items:center}
 .where{font-size:var(--s-1);color:var(--muted)}
-.rows .where{margin-left:auto}
+.rows .where{order:1;flex:0 0 100%}/* The facts sit under the title. */
 .links .where{margin-left:.6rem;font-family:var(--body);font-weight:400;letter-spacing:0}
 .to-list{display:inline-flex;align-items:center;min-height:48px}
 
@@ -559,6 +559,9 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .song-nav a:hover{color:var(--accent)}
 .song-nav span{display:block;font-size:.8rem;letter-spacing:.12em;color:var(--accent)}
 .t-page{display:inline-flex;align-items:center;min-height:48px;font-size:.8rem;white-space:nowrap;color:var(--muted);padding:.2rem 0 .2rem .6rem}
+.t-page svg,.admit>a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rows .t-page{min-width:48px;justify-content:flex-end}
+.rows .t{margin-right:auto}
 .t-page:hover{color:var(--accent)}
 
 /* A song page mid-flip: the old words dim until the new ones land. */
@@ -594,6 +597,8 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .admits{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
 .admit{display:flex;align-items:stretch;min-height:64px;background:linear-gradient(100deg,var(--velvet),var(--wine));clip-path:var(--ticket);transition:background .2s}
 .admit:hover,.admit.on{background:linear-gradient(100deg,var(--blood),var(--velvet))}
+.admit-name{flex:1;min-width:0;display:grid;gap:.25rem}
+.admit-facts{font:400 var(--s-1)/1.2 var(--body)}
 .admit-play{flex:1;min-width:0;display:flex;align-items:center;gap:1rem;padding:.7rem .6rem .7rem 1.4rem;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer}
 .admit-play b{font:700 1.05rem/1.2 var(--label);overflow-wrap:anywhere}
 .admit-n{min-width:1.5em;font:400 1.5rem/1 var(--display);color:var(--gold-hi)}

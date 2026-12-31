@@ -2,66 +2,77 @@
  {
   "title": "Electric Reverie",
   "src": "/audio/electric-reverie.mp3",
+  "length": "2:15",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Neon Alchemy",
   "src": "/audio/neon-alchemy.mp3",
+  "length": "2:50",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Quantum Whispers",
   "src": "/audio/quantum-whispers.mp3",
+  "length": "3:14",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Fractal Mirage",
   "src": "/audio/fractal-mirage.mp3",
+  "length": "3:04",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Celestial Echo",
   "src": "/audio/celestial-echo.mp3",
+  "length": "3:02",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Astral Crucible",
   "src": "/audio/astral-crucible.mp3",
+  "length": "3:07",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Veil of Echoes",
   "src": "/audio/veil-echoes.mp3",
+  "length": "3:18",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Chrome Serpent",
   "src": "/audio/chrome-serpent.mp3",
+  "length": "2:13",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Hologram Heart",
   "src": "/audio/hologram-heart.mp3",
+  "length": "3:24",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Infinite Dawn",
   "src": "/audio/infinite-dawn.mp3",
+  "length": "3:38",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
   "title": "Unknown",
   "src": "/audio/unknown.mp3",
+  "length": "4:39",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
   "twin": "Unknown (Fractured Version)"
@@ -69,6 +80,7 @@
  {
   "title": "Unknown (Fractured Version)",
   "src": "/audio/unknown-fractured.mp3",
+  "length": "4:42",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
   "fractured": true,
@@ -77,54 +89,63 @@
  {
   "title": "Reality Isn't Fixed",
   "src": "/audio/reality-isnt-fixed.mp3",
+  "length": "3:06",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Tunnel Vision",
   "src": "/audio/tunnel-vision.mp3",
+  "length": "4:06",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Red Pill",
   "src": "/audio/red-pill.mp3",
+  "length": "4:12",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Wake Up",
   "src": "/audio/wake-up.mp3",
+  "length": "4:06",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Keep Moving",
   "src": "/audio/keep-moving.mp3",
+  "length": "3:27",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Unbreakable",
   "src": "/audio/unbreakable.mp3",
+  "length": "3:59",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Group 7",
   "src": "/audio/group-7.mp3",
+  "length": "4:31",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Gravity",
   "src": "/audio/gravity.mp3",
+  "length": "4:08",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Fractured Timeline",
   "src": "/audio/fractured-timeline.mp3",
+  "length": "3:59",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
   "twin": "Fractured Timeline (Fractured Version)"
@@ -132,6 +153,7 @@
  {
   "title": "Fractured Timeline (Fractured Version)",
   "src": "/audio/fractured-timeline-fractured.mp3",
+  "length": "3:56",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
   "fractured": true,
@@ -140,30 +162,35 @@
  {
   "title": "Neon Souls",
   "src": "/audio/neon-souls.mp3",
+  "length": "3:43",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Beyond the Veil",
   "src": "/audio/beyond-veil.mp3",
+  "length": "4:27",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Singularity",
   "src": "/audio/singularity.mp3",
+  "length": "3:47",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "Infinite",
   "src": "/audio/infinite.mp3",
+  "length": "3:51",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
   "title": "The Fracture That Feels Like Home",
   "src": "/audio/feels-home.mp3",
+  "length": "4:27",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f883e8f00725417bb1676369",
   "spotify": "https://open.spotify.com/album/5Om6iCNDzw48D5LpKMvpN2",
   "twin": "The Fracture That Feels Like Home (Fractured)"
@@ -171,6 +198,7 @@
  {
   "title": "The Fracture That Feels Like Home (Fractured)",
   "src": "/audio/feels-home-fractured.mp3",
+  "length": "4:05",
   "cover": "https://i.scdn.co/image/ab67616d00001e02a86b4af803628b9b56a0effb",
   "spotify": "https://open.spotify.com/album/3j3m8xyH0R4QByvByrBVdr",
   "fractured": true,
@@ -179,6 +207,7 @@
  {
   "title": "False Reality",
   "src": "/audio/false-reality.mp3",
+  "length": "4:57",
   "cover": "https://i.scdn.co/image/ab67616d00001e02163094e3bd5f362833bc783b",
   "spotify": "https://open.spotify.com/album/1TUWY2tJcB2Uote8OV0MkY",
   "twin": "False Reality (Fractured)"
@@ -186,6 +215,7 @@
  {
   "title": "False Reality (Fractured)",
   "src": "/audio/false-reality-fractured.mp3",
+  "length": "4:44",
   "cover": "https://i.scdn.co/image/ab67616d00001e02eed21287ac262ba153d0e4a8",
   "spotify": "https://open.spotify.com/album/2SjBekN0Hz0sUnDL99Jjlh",
   "fractured": true,
@@ -194,6 +224,7 @@
  {
   "title": "The Timeline Remembers",
   "src": "/audio/timeline-remembers.mp3",
+  "length": "5:16",
   "cover": "https://i.scdn.co/image/ab67616d00001e021e1a233dcf53ae4166ba0019",
   "spotify": "https://open.spotify.com/album/6uFA5gO67KFFrzjs03fFIf",
   "twin": "The Timeline Remembers (Fractured)"
@@ -201,6 +232,7 @@
  {
   "title": "The Timeline Remembers (Fractured)",
   "src": "/audio/timeline-remembers-fractured.mp3",
+  "length": "5:07",
   "cover": "https://i.scdn.co/image/ab67616d00001e02ed5605ee1f215ade2c47c897",
   "spotify": "https://open.spotify.com/album/4JqPZOIpgwR3x6VBUe6kSv",
   "fractured": true,
@@ -209,18 +241,21 @@
  {
   "title": "The Fracture That Feels Like Home 0",
   "src": "/audio/feels-home-0.mp3",
+  "length": "4:18",
   "cover": "https://i.scdn.co/image/ab67616d00001e0294b7862227c2e2992d7c4de8",
   "spotify": "https://open.spotify.com/album/0OTahZ7QXH6gKXVDxMvah6"
  },
  {
   "title": "Destiny",
   "src": "/audio/destiny.mp3",
+  "length": "1:58",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U"
  },
  {
   "title": "Destiny Player 1",
   "src": "/audio/destiny-player.mp3",
+  "length": "4:06",
   "cover": "https://i.scdn.co/image/ab67616d00001e022d7175917d08f44b9da654dc",
   "spotify": "https://open.spotify.com/album/1zR8DiDJVBDoWBdf3StT4w",
   "twin": "Destiny Player 1 (Fractured)",
@@ -233,6 +268,7 @@
  {
   "title": "Destiny Player 1 (Fractured)",
   "src": "/audio/destiny-player-fractured.mp3",
+  "length": "3:49",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
   "fractured": true,
@@ -246,6 +282,7 @@
  {
   "title": "Destiny Player 1 (Fractured 2)",
   "src": "/audio/destiny-player-fractured-2.mp3",
+  "length": "4:15",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
   "fractured": true,
@@ -258,6 +295,7 @@
  {
   "title": "Destiny Player 1 (Fractured 3)",
   "src": "/audio/destiny-player-fractured-3.mp3",
+  "length": "4:09",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U",
   "fractured": true,
@@ -270,12 +308,14 @@
  {
   "title": "Player One: Beyond the Grid",
   "src": "/audio/player-one.mp3",
+  "length": "5:01",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U"
  },
  {
   "title": "Parallax",
   "src": "/audio/parallax.mp3",
+  "length": "4:32",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Parallax (Fractured)"
@@ -283,6 +323,7 @@
  {
   "title": "Parallax (Fractured)",
   "src": "/audio/parallax-fractured.mp3",
+  "length": "5:02",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -291,6 +332,7 @@
  {
   "title": "Echoes of Tomorrow",
   "src": "/audio/echoes-tomorrow.mp3",
+  "length": "4:41",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Echoes of Tomorrow (Fractured)"
@@ -298,6 +340,7 @@
  {
   "title": "Echoes of Tomorrow (Fractured)",
   "src": "/audio/echoes-tomorrow-fractured.mp3",
+  "length": "4:05",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -306,6 +349,7 @@
  {
   "title": "Static Gods",
   "src": "/audio/static-gods.mp3",
+  "length": "4:54",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Dead Gods"
@@ -313,6 +357,7 @@
  {
   "title": "Dead Gods",
   "src": "/audio/dead-gods.mp3",
+  "length": "4:17",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -321,6 +366,7 @@
  {
   "title": "Zero Point",
   "src": "/audio/zero-point.mp3",
+  "length": "5:47",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Fracture Theory"
@@ -328,6 +374,7 @@
  {
   "title": "Fracture Theory",
   "src": "/audio/fracture-theory.mp3",
+  "length": "4:20",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -336,6 +383,7 @@
  {
   "title": "Ghost Frequency",
   "src": "/audio/ghost-frequency.mp3",
+  "length": "4:07",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Echo Chamber"
@@ -343,6 +391,7 @@
  {
   "title": "Echo Chamber",
   "src": "/audio/echo-chamber.mp3",
+  "length": "3:33",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -351,6 +400,7 @@
  {
   "title": "The Observer",
   "src": "/audio/observer.mp3",
+  "length": "4:09",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "The Observed"
@@ -358,6 +408,7 @@
  {
   "title": "The Observed",
   "src": "/audio/observed.mp3",
+  "length": "4:04",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -366,6 +417,7 @@
  {
   "title": "Event Horizon",
   "src": "/audio/event-horizon.mp3",
+  "length": "4:19",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Parallel Self"
@@ -373,6 +425,7 @@
  {
   "title": "Parallel Self",
   "src": "/audio/parallel-self.mp3",
+  "length": "4:41",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -381,6 +434,7 @@
  {
   "title": "False Dawn",
   "src": "/audio/false-dawn.mp3",
+  "length": "4:46",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Hostages"
@@ -388,6 +442,7 @@
  {
   "title": "Hostages",
   "src": "/audio/hostages.mp3",
+  "length": "4:42",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -396,6 +451,7 @@
  {
   "title": "Quantum Heart",
   "src": "/audio/quantum-heart.mp3",
+  "length": "4:15",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Ghost Heart"
@@ -403,6 +459,7 @@
  {
   "title": "Ghost Heart",
   "src": "/audio/ghost-heart.mp3",
+  "length": "4:30",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -411,6 +468,7 @@
  {
   "title": "Reality Bends",
   "src": "/audio/reality-bends.mp3",
+  "length": "4:10",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Reality Breaks"
@@ -418,6 +476,7 @@
  {
   "title": "Reality Breaks",
   "src": "/audio/reality-breaks.mp3",
+  "length": "4:02",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -426,6 +485,7 @@
  {
   "title": "Ascension Protocol",
   "src": "/audio/ascension-protocol.mp3",
+  "length": "4:44",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Descent Protocol"
@@ -433,6 +493,7 @@
  {
   "title": "Descent Protocol",
   "src": "/audio/descent-protocol.mp3",
+  "length": "5:19",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -441,6 +502,7 @@
  {
   "title": "Beyond Infinity",
   "src": "/audio/beyond-infinity.mp3",
+  "length": "4:42",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "Beyond Infinity // ∞"
@@ -448,6 +510,7 @@
  {
   "title": "Beyond Infinity // ∞",
   "src": "/audio/infinity.mp3",
+  "length": "4:00",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -456,6 +519,7 @@
  {
   "title": "The Last Parallax",
   "src": "/audio/last-parallax.mp3",
+  "length": "5:18",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "The First Signal"
@@ -463,6 +527,7 @@
  {
   "title": "The First Signal",
   "src": "/audio/first-signal.mp3",
+  "length": "4:07",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -471,6 +536,7 @@
  {
   "title": "The Loop",
   "src": "/audio/loop.mp3",
+  "length": "4:42",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
   "twin": "The Second Heartbeat"
@@ -478,6 +544,7 @@
  {
   "title": "The Second Heartbeat",
   "src": "/audio/second-heartbeat.mp3",
+  "length": "4:24",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
@@ -486,90 +553,105 @@
  {
   "title": "The Gates Are Open",
   "src": "/audio/gates-open.mp3",
+  "length": "4:45",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "Carnival of Fractures",
   "src": "/audio/carnival-fractures.mp3",
+  "length": "5:17",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "The Ringmaster's Debt",
   "src": "/audio/ringmaster.mp3",
+  "length": "4:30",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "The Riddle of the Dead",
   "src": "/audio/riddle-dead.mp3",
+  "length": "5:27",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "Laughing in the Static",
   "src": "/audio/laughing-static.mp3",
+  "length": "4:26",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "Freakshow of Forgotten Souls",
   "src": "/audio/freakshow.mp3",
+  "length": "4:59",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "The Devil's Carousel",
   "src": "/audio/carousel.mp3",
+  "length": "5:12",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "Cotton Candy Cadavers",
   "src": "/audio/cotton-candy.mp3",
+  "length": "5:03",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "The Milenko Mirror",
   "src": "/audio/milenko.mp3",
+  "length": "4:46",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "Midnight Massacre on the Midway",
   "src": "/audio/midnight-massacre.mp3",
+  "length": "5:20",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "The Clown Beneath My Skin",
   "src": "/audio/clown.mp3",
+  "length": "4:52",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "The Observer's Last Laugh",
   "src": "/audio/observers-laugh.mp3",
+  "length": "5:10",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "The Last Laugh",
   "src": "/audio/last-laugh.mp3",
+  "length": "5:13",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "Admit One: Eternity",
   "src": "/audio/admit-one.mp3",
+  "length": "6:07",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
   "title": "I Found You in the Static",
   "src": "/audio/static.mp3",
+  "length": "5:58",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f0fdba8efc6935d815289a32",
   "spotify": "https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp",
   "credit": "Reality Bends & Maki"
@@ -577,42 +659,49 @@
  {
   "title": "The Carnival Awakens",
   "src": "/audio/carnival-awakens.mp3",
+  "length": "5:13",
   "cover": "https://i.scdn.co/image/ab67616d00001e02cf428dcfb95fed9954c7e73f",
   "spotify": "https://open.spotify.com/album/03fYex0SCRIKAaNLlQfRaD"
  },
  {
   "title": "Living Paradox",
   "src": "/audio/living-paradox.mp3",
+  "length": "4:52",
   "cover": "https://i.scdn.co/image/ab67616d00001e026463d6d29c2153e7c51c49b4",
   "spotify": "https://open.spotify.com/album/4JyzaGqBkQHo0dNRqe5fAj"
  },
  {
   "title": "The Whisper",
   "src": "/audio/whisper.mp3",
+  "length": "4:23",
   "cover": "https://i.scdn.co/image/ab67616d00001e02674216e98b4bcf5167bfde6a",
   "spotify": "https://open.spotify.com/album/5rfEChWmrrQkKB71goW0r8"
  },
  {
   "title": "Who's Dreaming Who",
   "src": "/audio/whos-dreaming.mp3",
+  "length": "5:36",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f89c5fc4d6a8ae2a9377479c",
   "spotify": "https://open.spotify.com/album/7FlGLdnt2yhM0fsrg45pNR"
  },
  {
   "title": "I'll Find You Again",
   "src": "/audio/find-you.mp3",
+  "length": "4:54",
   "cover": "https://i.scdn.co/image/ab67616d00001e027a20e3202ac644dc387e959c",
   "spotify": "https://open.spotify.com/album/5nkPHMUtVtFOpXid1afz08"
  },
  {
   "title": "The Signal",
   "src": "/audio/signal.mp3",
+  "length": "4:20",
   "cover": "https://i.scdn.co/image/ab67616d00001e0237672a927869d6c1c59db894",
   "spotify": "https://open.spotify.com/album/1slSUkK2ajnrx7OTl7zm0S"
  },
  {
   "title": "Fragmented Reality",
   "src": "/audio/fragmented-reality.mp3",
+  "length": "4:57",
   "cover": "/img/covers/fragmented-reality.webp",
   "apple": "https://music.apple.com/us/album/6811498719",
   "twin": "Fragmented Reality (Fractured Version)"
@@ -620,6 +709,7 @@
  {
   "title": "Fragmented Reality (Fractured Version)",
   "src": "/audio/fragmented-reality-fractured.mp3",
+  "length": "4:53",
   "cover": "/img/covers/fragmented-reality-fractured.webp",
   "apple": "https://music.apple.com/us/album/6811498573",
   "fractured": true,
@@ -628,6 +718,7 @@
  {
   "title": "Which One Remembers Me",
   "src": "/audio/remembers-me.mp3",
+  "length": "4:35",
   "cover": "/img/covers/remembers-me.webp",
   "apple": "https://music.apple.com/us/album/6811470010",
   "twin": "Which One Remembers Me (Fractured Version)"
@@ -635,6 +726,7 @@
  {
   "title": "Which One Remembers Me (Fractured Version)",
   "src": "/audio/remembers-me-fractured.mp3",
+  "length": "4:20",
   "cover": "/img/covers/remembers-me-fractured.webp",
   "apple": "https://music.apple.com/us/album/6811470316",
   "fractured": true,
@@ -643,12 +735,14 @@
  {
   "title": "Half Of The Halo",
   "src": "/audio/half-halo.mp3",
+  "length": "5:08",
   "cover": "/img/covers/half-halo.webp",
   "apple": "https://music.apple.com/us/album/6806235906"
  },
  {
   "title": "The Angle",
   "src": "/audio/the-angle.mp3",
+  "length": "3:40",
   "cover": "/img/covers/the-angle.webp",
   "apple": "https://music.apple.com/us/album/6800679835",
   "twin": "The Angle (Fractured Version)"
@@ -656,6 +750,7 @@
  {
   "title": "The Angle (Fractured Version)",
   "src": "/audio/the-angle-fractured.mp3",
+  "length": "3:38",
   "cover": "/img/covers/the-angle-fractured.webp",
   "apple": "https://music.apple.com/us/album/6800681011",
   "fractured": true,
@@ -664,24 +759,28 @@
  {
   "title": "Starforged",
   "src": "/audio/starforged.mp3",
+  "length": "4:37",
   "cover": "/img/covers/starforged.webp",
   "apple": "https://music.apple.com/us/album/6776582509"
  },
  {
   "title": "Super Saiyan",
   "src": "/audio/super-saiyan.mp3",
+  "length": "3:34",
   "cover": "/img/covers/super-saiyan.webp",
   "apple": "https://music.apple.com/us/album/1877860261"
  },
  {
   "title": "My Way",
   "src": "/audio/my-way.mp3",
+  "length": "2:26",
   "cover": "/img/covers/my-way.webp",
   "apple": "https://music.apple.com/us/album/1873753259"
  },
  {
   "title": "Parallel Mirror",
   "src": "/audio/parallel-mirror.mp3",
+  "length": "4:23",
   "cover": "/img/covers/parallel-mirror.webp",
   "apple": "https://music.apple.com/us/album/6798520705",
   "twin": "Parallel Mirror (Fractured Version)"
@@ -689,6 +788,7 @@
  {
   "title": "Parallel Mirror (Fractured Version)",
   "src": "/audio/parallel-mirror-fractured.mp3",
+  "length": "4:45",
   "cover": "/img/covers/parallel-mirror-fractured.webp",
   "apple": "https://music.apple.com/us/album/6800679311",
   "fractured": true,
@@ -697,66 +797,77 @@
  {
   "title": "Unknown (Alternative Version)",
   "src": "/audio/unknown-alternative.mp3",
+  "length": "4:24",
   "cover": "/img/covers/unknown-alternative.webp",
   "apple": "https://music.apple.com/us/album/6786057329"
  },
  {
   "title": "Leap To Suite",
   "src": "/audio/leap-to-suite.mp3",
+  "length": "3:23",
   "cover": "/img/covers/leap-to-suite.webp",
   "apple": "https://music.apple.com/us/album/1881483084"
  },
  {
   "title": "A Year Ago",
   "src": "/audio/a-year-ago.mp3",
+  "length": "3:16",
   "cover": "/img/covers/a-year-ago.webp",
   "apple": "https://music.apple.com/us/album/1873940572"
  },
  {
   "title": "Manifest",
   "src": "/audio/manifest.mp3",
+  "length": "3:51",
   "cover": "/img/covers/manifest.webp",
   "apple": "https://music.apple.com/us/album/1873760067"
  },
  {
   "title": "Rising sun",
   "src": "/audio/rising-sun.mp3",
+  "length": "3:06",
   "cover": "/img/covers/rising-sun.webp",
   "apple": "https://music.apple.com/us/album/1873870155"
  },
  {
   "title": "Control",
   "src": "/audio/control.mp3",
+  "length": "3:42",
   "cover": "/img/covers/control.webp",
   "apple": "https://music.apple.com/us/album/1873870668"
  },
  {
   "title": "Fly",
   "src": "/audio/fly.mp3",
+  "length": "3:15",
   "cover": "/img/covers/fly.webp",
   "apple": "https://music.apple.com/us/album/1873753007"
  },
  {
   "title": "Change",
   "src": "/audio/change.mp3",
+  "length": "2:39",
   "cover": "/img/covers/change.webp",
   "apple": "https://music.apple.com/us/album/1873714742"
  },
  {
   "title": "Be Someone",
   "src": "/audio/be-someone.mp3",
+  "length": "2:24",
   "cover": "/img/covers/be-someone.webp",
   "apple": "https://music.apple.com/us/album/1873714653"
  },
  {
   "title": "Find My Way",
   "src": "/audio/find-my-way.mp3",
+  "length": "3:16",
   "cover": "/img/covers/find-my-way.webp",
   "apple": "https://music.apple.com/us/album/1873714630"
  },
  {
   "title": "Free Me",
   "src": "/audio/free-me.mp3",
+  "length": "2:51",
   "cover": "https://i.scdn.co/image/ab67616d00001e02ea739aba87feaa74190deb64",
   "spotify": "https://open.spotify.com/album/439csw5AAsZs1FHC6xEI3d"
  }
