@@ -11,6 +11,9 @@
   // The meter and the lock are extra. If they do not load, the page still works.
   import('./hunt.js').then((m) => { m.meter(); m.song(); m.achievements(); }).catch(() => {});
 
+  // Count the visit when a song or photo page is where somebody came in.
+  import('./signal.js').then((m) => m.arrive()).catch(() => {});
+
   const copy = $('copy'), note = $('copy-note');
   if (copy) copy.addEventListener('click', () => {
     const done = () => { note.textContent = 'Link copied.'; };

@@ -33,6 +33,7 @@ One scroll. A level meter is fixed in the bottom left corner of every page, abov
 | **The stage** | Curtains, valance, the gilded wordmark, the A-side question, Press start, the system line, and Player One painted in the spotlight. |
 | **Player One speaks** | The first dialogue box: who he is, then four choices that lead to the music, the doors, the Carnival and the Journal. |
 | **World select** | Covers hung like posters. Opening one shows its quest log: tracklist with twins marked, Play preview, Open in Spotify, Apple Music. |
+| **Signal reach** | The visit count, drawn as how far the signal has travelled past real places in space. One visit is one light-year. Hidden until the count answers. |
 | **The hunt** | The visitor's save file: level, XP, clues, the Easter egg log, achievements and the songs they have opened. |
 | **The map** | The painted RB Multiverse map, the posters for The First Reality, and three paintings of the worlds. |
 | **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
@@ -148,6 +149,7 @@ Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short 
 ## 11. Privacy and security
 
 - No analytics, no cookies, no tracking, no remote fonts.
+- The visit count is one total. One sitting counts once, on whichever page somebody comes in, remembered only in that browser tab. Preview copies of the site never add to it.
 - The security header allows scripts and styles from this site only, images from this site and Spotify's image host, audio from this site and Spotify's preview host, and one connection: the sign-up table.
 - Browsers keep pictures and songs for a day and fonts for a year, so a repeat visit asks the host for much less. A changed picture or song gets a new file name, or visitors may see the old one for up to a day.
 - The sign-up writes an email, an optional name and a source to `realitybends_email_list`. The public key can insert a row and cannot read, change or delete one. Emails must be unique.

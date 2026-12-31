@@ -218,6 +218,19 @@ The words and captions on `/photography`, `/wildlife`, `/fishing`, `/work`, `/of
 - Get the CDs
 - What is on the shelf changes, so look inside for what you can get today. †
 
+## Signal reach
+
+Shown only when the visit count answers. Every line was written for Kairo and waits for his read. †
+
+- Signal reach
+- How far my signal got
+- Every visit to this site pushes my signal one light-year deeper into space. Yours too.
+- (number) visits / and that many light-years from home
+- Reached. (distance) light-years out, (what it is).
+- (number) more light-years to go.
+- ??? / The signal has not made it this far.
+- The places, in order: Proxima Centauri, Sirius, Vega, TRAPPIST-1, The Pleiades, The Orion Nebula, The Pillars of Creation, The center of the Milky Way, The Andromeda Galaxy
+
 ## Join the party
 
 - Join the party

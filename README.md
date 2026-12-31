@@ -42,6 +42,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `index.html` | The whole page. The stage, Player One's dialogue, world select, the map, side quests, Co-op, journal, inventory, sign-up, and a ticket in the footer that is hiding something. |
 | `css/site.css` | One stylesheet. Every color, face and frame is a token at the top. The page fractures by flipping one class. |
 | `js/site.js` | The home page script: the player and its Glitch switch, the doors counter, the world select, the ticket, the sign-up. |
+| `js/signal.js` | The visit count and how far the signal got, and the one public database key. Used by every page. |
 | `js/shared.js`, `js/dialogue.js` | What every script shares (title matching, making an element), and the typing in the dialogue box. |
 | `js/hunt.js`, `js/song.js` | The locks, Easter eggs, achievements and level meter, and the small script on every page that is not the home page. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |

@@ -1,5 +1,5 @@
--- The whole database for this site: one table, the email sign-up list.
--- This is the schema as it runs today on Maki's Supabase project.
+-- The whole database for this site: the email sign-up list, and one number that counts visits.
+-- The sign-up list runs today on Maki's Supabase project. The visit count runs there once she has said yes and run it.
 -- To set the list up on a different Supabase project, paste this file into that project's SQL editor and run it once.
 -- It is safe to run twice.
 
@@ -37,3 +37,26 @@ create policy "anyone can sign up"
 -- There is deliberately no select, update or delete policy.
 -- The page can add a sign-up and can never read the list.
 -- The owner of the Supabase project reads the list in the dashboard's table editor.
+
+-- The visit count: one row with one number. It holds nothing about who visited, when or from where.
+create table if not exists public.realitybends_signal (
+  id boolean primary key default true check (id),
+  visits bigint not null default 0 check (visits >= 0)
+);
+insert into public.realitybends_signal default values on conflict do nothing;
+
+-- The public cannot read or change the table. It can only call this function, which adds one visit
+-- (or none, for a page that only wants to show the number) and answers with the total.
+alter table public.realitybends_signal enable row level security;
+revoke all on public.realitybends_signal from anon, authenticated;
+
+create or replace function public.realitybends_visit(arrive boolean default true)
+returns bigint
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.realitybends_signal set visits = visits + arrive::int returning visits;
+$$;
+revoke all on function public.realitybends_visit(boolean) from public;
+grant execute on function public.realitybends_visit(boolean) to anon, authenticated;
