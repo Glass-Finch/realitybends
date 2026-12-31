@@ -171,6 +171,8 @@ At rest the bar already holds the first song: cover, title, links and scrubber, 
 
 ## Icons, not words
 
+The icon row is centered over the title and has play in the middle: lyrics, headphones, play, what happens at the end, shuffle. The middle play is the same button as the one on the cover, in gold, and turns to pause while a song plays.
+
 Maki's rule, Thursday, December 31st, 2026: controls are icons that explain themselves. No written explanation goes inside the player or any other control. If a control needs a sentence to be understood, the icon is wrong; fix the icon. Every icon keeps a spoken name (`aria-label`) and a 48 pixel target, and no plate behind it that blots out what is under it.
 
 ## Gallery photographs open
@@ -185,7 +187,7 @@ The number in the middle is Total reach, the same sum as the tile on the scorebo
 
 ## The Glitch is Metatron's cube, and the other side talks back
 
-The Glitch is Metatron's cube: the thirteen circles of the fruit of life and the seventy-eight straight lines that join every centre to every other. The figure is plain geometry and belongs to everyone; Wikimedia Commons carries it in the public domain. It sits in the player's right column with no word and no box behind it. At rest it is pale orchid and turns once in forty-eight seconds. On the fractured side it lights cyan, the two triangles of the star inside it show in the fracture red, and it turns the other way, faster. History, all on Thursday, December 31st, 2026: three bars, then a floating seed of life, then Kairo's original box with the word Glitch and a square that turns to a diamond, then this, by Maki's ruling at 5:35 AM Pacific.
+The Glitch is Metatron's cube: the thirteen circles of the fruit of life and the seventy-eight straight lines that join every centre to every other. The figure is plain geometry and belongs to everyone; Wikimedia Commons carries it in the public domain. It sits in the player's right column with no box behind it, and its name under it in small capitals in the system's monospace face, which takes nothing from the cube's 52 pixels. At rest it is pale orchid and turns once in forty-eight seconds. On the fractured side it lights cyan, the two triangles of the star inside it show in the fracture red, and it turns the other way, faster. History, all on Thursday, December 31st, 2026: three bars, then a floating seed of life, then Kairo's original box with the word Glitch and a square that turns to a diamond, then this, by Maki's ruling at 5:35 AM Pacific.
 
 When the page fractures, the words fracture too. Headings, labels and lines swap for their twins in `data/carnival.json`: the straight version is the ringmaster sober, the twin is the same man at 3 AM with the keys to the funhouse. Riddles, dares, bad faith and jokes. A twin never explains itself. Add a pair to the file and the page picks it up.
 

@@ -947,7 +947,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .hud .versions,.hud .hud-hint:not(.sr){grid-column:1 / -1}
 @media (max-width:30rem){.hud-acts{gap:0}}
 /* The narrowest phones: four icons, the song and Glitch share the row, so the icons give up a little width and keep their height. */
-@media (max-width:25rem){.hud-chip{min-width:40px}}
+@media (max-width:22.5rem){.hud-chip{min-width:40px}}
 
 /* Small colored captions keep the era's hue and gain enough light to read on both sides (issue #12). */
 .world i{color:color-mix(in srgb,var(--c) 68%,#fff)}
@@ -956,7 +956,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* ---------- The Glitch is Metatron's cube ---------- */
 /* Maki's ruling, Thursday, December 31st, 2026, 5:35 AM Pacific: the cube alone, no word and no box. Thirteen circles and the seventy-eight lines that join their centres,
    a figure as old as the compass and free to everyone. At rest it turns slowly. On the fractured side it lights, the star inside it shows, and it turns the other way. */
-.hud .glitch-switch,.hud .glitch-switch[aria-checked=true]{width:56px;min-width:48px;height:56px;min-height:48px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center;color:color-mix(in srgb,var(--orchid) 55%,#fff);align-self:center}
+.hud .glitch-switch,.hud .glitch-switch[aria-checked=true]{width:56px;min-width:48px;height:auto;min-height:48px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:grid;justify-items:center;align-content:center;gap:1px;color:color-mix(in srgb,var(--orchid) 55%,#fff);align-self:center}
 .hud .glitch-switch[aria-checked=true]{color:var(--signal)}
 .cube{width:52px;height:52px;overflow:visible;fill:none;stroke:currentColor;filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 60%,transparent))}
 .cube-rings{stroke-width:1.5}
@@ -967,3 +967,12 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .glitch-switch:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.cube{animation:cubeturn 48s linear infinite}.glitch-switch[aria-checked=true] .cube{animation-direction:reverse;animation-duration:20s}@keyframes cubeturn{to{transform:rotate(360deg)}}}
 @media (forced-colors:active){.hud .glitch-switch{border:1px solid ButtonText}.cube-star{stroke:Highlight}}
+
+/* ---------- Play in the middle ---------- */
+/* Maki's order, Thursday, December 31st, 2026, 5:39 AM Pacific: a play button in the middle of the icon row, and the row centered. Two icons, play, two icons. */
+.hud-acts{justify-content:center}
+.hud-mid-play svg{fill:currentColor;stroke:none}
+.hud-mid-play{color:var(--gold)}
+.fractured .hud-mid-play{color:var(--signal)}
+/* Its name sits under it, small, in capitals and a plain monospace face, and takes nothing from the cube's size. Maki, 5:39 AM Pacific. */
+.glitch-tag{font:700 .56rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:currentColor;opacity:.85}
