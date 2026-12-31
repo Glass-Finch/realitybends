@@ -171,6 +171,7 @@ music.addEventListener('click', () => (now ? toggle() : playFirst()));
 audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
 audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
 audio.addEventListener('playing', () => { if (hud.classList.contains('trouble')) paintHud(); });
+audio.addEventListener('play', () => { if (now && !hud.classList.contains('trouble')) paintHud(); });
 // The bar shows that the tap landed: a turning ring while the song loads, then a line saying it is playing.
 // A phone on silent plays with no sound and no script can tell, so the first time, the line says to check.
 const hint = $('hud-hint');
@@ -179,6 +180,12 @@ const say = (text, ms) => { hint.textContent = text; hint.hidden = !text; if (ms
 ['loadstart', 'waiting'].forEach((type) => audio.addEventListener(type, () => { if (audio.getAttribute('src') && !audio.paused) { hud.classList.add('loading'); say('Tuning in'); } }));
 audio.addEventListener('play', () => { if (audio.readyState < 3) { hud.classList.add('loading'); say('Tuning in'); } });
 audio.addEventListener('playing', () => { hud.classList.remove('loading'); say(hinted ? 'Playing' : 'Playing. No sound? Check that your phone is not on silent.', hinted ? 2500 : 9000); hinted = true; });
+// The same help, for eyes: a small question mark that opens it and closes it. It never opens by itself.
+const help = $('hud-help'), tip = $('hud-tip');
+const shut = () => { tip.hidden = true; help.setAttribute('aria-expanded', 'false'); };
+help.addEventListener('click', (e) => { e.stopPropagation(); const open = tip.hidden; tip.hidden = !open; help.setAttribute('aria-expanded', String(open)); });
+addEventListener('click', (e) => { if (!tip.hidden && !tip.contains(e.target)) shut(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tip.hidden) { shut(); help.focus(); } });
 ['pause', 'error', 'ended'].forEach((type) => audio.addEventListener(type, () => { hud.classList.remove('loading'); if (type !== 'error') say(''); }));
 audio.addEventListener('ended', () => { if (now) tell({ ended: now.title }); if (queue.length) load(queue[0], { autoplay: true, queue: queue.slice(1) }); });
 audio.addEventListener('timeupdate', () => {
@@ -293,6 +300,8 @@ const indexSongs = (c) => {
     if (s.versions) versions[k] = s.versions.map((t) => full[key(t)]);
   });
   firstPair = c.pairs[0];
+  // At rest the bar already holds the first song, so it looks the same before and after the tap. Nothing loads but the cover.
+  if (!now && firstPair) { load(playableByTitle[key(firstPair.a.title)] || firstPair.a, {}); $('hud-side').textContent = 'Ready'; }
 };
 
 const worldAt = (c, hash) => c.worlds.find((w) => '#world-' + w.id === hash);

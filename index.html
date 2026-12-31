@@ -728,12 +728,14 @@
   <img class="hud-cover" id="hud-cover" alt="" width="56" height="56" hidden>
   <button type="button" id="play" class="hud-play" aria-label="Play"><span id="play-ico" aria-hidden="true">&#9654;</span></button>
   <div class="hud-mid">
-    <p class="hud-title"><strong id="hud-title">A-side standby</strong></p>
+    <p class="hud-title"><strong id="hud-title">Parallax</strong></p>
     <p class="hud-meta"><span class="hud-side" id="hud-side">Idle</span> <span id="hud-by">Reality Bends</span></p>
-    <p class="hud-hint" id="hud-hint" role="status" hidden></p>
+    <p class="hud-hint sr" id="hud-hint" role="status" hidden></p>
     <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Position in the song" disabled>
   </div>
   <span class="hud-time" id="time">0:00</span>
+  <button type="button" class="hud-help" id="hud-help" aria-expanded="false" aria-controls="hud-tip" aria-label="Help with the player"><span aria-hidden="true">?</span></button>
+  <p class="hud-tip" id="hud-tip" hidden>The gold button plays and pauses. A turning ring means the song is on its way. No sound? Check that your phone is not on silent. Glitch flips the song to its other side.</p>
   <button type="button" id="flip" class="glitch-switch" role="switch" aria-checked="false" aria-label="Glitch: turn the page to its fractured side"><span class="knob" aria-hidden="true"></span><span class="glitch-label">Glitch</span></button>
   <a class="hud-out" id="words" href="/" hidden>Lyrics</a>
   <a class="hud-out" id="full" href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ" target="_blank" aria-describedby="nt" rel="noopener">Spotify</a>

@@ -164,3 +164,7 @@ Maki: do not offset things just to look edgy. Photographs, world cards and song 
 ## One heading, everywhere
 
 Every section opens the same way: a small gold label (`.hud-label`), then the gilded title (`h2`) under it. No section gets its own plaque, its own color or a heading with a class. `npm test` fails if a title on the home page is missing its label.
+
+## The player keeps one face
+
+At rest the bar already holds the first song: cover, title, links and scrubber, the same as when it plays. Only the play glyph and the moving meter change. Status words (Tuning in, Playing) are spoken to screen readers and not printed; help for eyes sits behind a small question mark at the left of the bar's second row, and opens only on a tap.

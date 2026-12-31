@@ -310,8 +310,9 @@ The official links, near the foot of the page:
 ## Now playing bar
 
 - ▶
-- Idle
-- A-side standby
+- Idle / Ready
+- Parallax (the first song, already in the bar before any tap)
+- Behind the question mark: The gold button plays and pauses. A turning ring means the song is on its way. No sound? Check that your phone is not on silent. Glitch flips the song to its other side. †
 - Tuning in / Playing / Playing. No sound? Check that your phone is not on silent.
 - Read the manifesto (under Player One's choices)
 - Reality Bends (or the joint credit)
