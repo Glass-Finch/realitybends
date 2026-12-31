@@ -263,8 +263,8 @@ seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (
 audio.addEventListener('loadedmetadata', () => { if (seekTo != null && audio.duration) { audio.currentTime = seekTo * audio.duration; seekTo = null; } });
 
 /* ---------- Worlds ---------- */
-// The full song when we have it, Spotify's 30-second preview when we do not.
-const asTrack = (r) => full[key(r.title)] || { title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify, apple: r.apple };
+// The full song when we have it, Spotify's 30-second preview when we do not. An album with no preview of its own plays its first track.
+const asTrack = (r) => full[key(r.title)] || (!r.preview && r.tracks && r.tracks[0] && full[key(r.tracks[0].title)]) || { title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify, apple: r.apple };
 // The rest of the album after a song, so play through has somewhere to go.
 const restOf = (track) => {
   const w = worldByTitle[key(track.title)], line = w ? w.tracks : [], at = line.findIndex((t) => key(t.title) === key(track.title));
