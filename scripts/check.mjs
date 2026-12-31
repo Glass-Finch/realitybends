@@ -381,6 +381,14 @@ check('a play is only shown for a song with a short link', read('js/plays.js').i
   check('the database lists every song, and a play can only add to a listed one', unseeded.length === 0 && /update public\.realitybends_plays set plays = plays \+ 1 where slug = song/.test(sql) && !/insert into public\.realitybends_plays \(slug, plays\)/.test(sql), unseeded.join(', '));
 }
 check('a found video plays on the site, not on YouTube', !/opens on YouTube/.test(read('js/find.js')) && !/youtu\.be/.test(read('js/find.js')));
+// Gemini Frank's third read, the three that needed no ruling (issue #290).
+check('a flip takes the head with it, so a share sends the song that is showing', /link\[rel=\\?"canonical\\?"\]/.test(read('js/song.js')) && read('js/song.js').includes("meta[property^=") && read('js/song.js').includes('application/ld+json'));
+{
+  const joint = (html.match(/<ul class="joint">[\s\S]*?<\/ul>/) || [''])[0], sees = [...joint.matchAll(/data-see="([^"]+)"/g)].map((m) => m[1]);
+  const ours = json('data/videos.json').more.filter((v) => v.credit === 'Reality Bends & Maki' && !/Static/.test(v.title));
+  check('every joint video is a row in Co-op that plays it', ours.length > 0 && ours.every((v) => sees.includes(v.id)) && sees.every((id) => html.includes('data-yt="' + id + '"')) && siteJs.includes('a[data-see]'), ours.filter((v) => !sees.includes(v.id)).map((v) => v.title).join(', '));
+}
+check('every inside page has Find in its menu', written.every((f) => /<nav aria-label="Menu">[\s\S]*?href="\/#find"/.test(read(f))));
 // The documents count nothing by hand (issue #282).
 {
   const readme = read('README.md');

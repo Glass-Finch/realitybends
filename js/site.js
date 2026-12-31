@@ -459,6 +459,8 @@ Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : 
 /* ---------- The screen in the Transmission Room ---------- */
 // Every video plays here, in the page, after a tap. Nothing loads from YouTube before that.
 const tv = $('tv'), tvNow = $('tv-now');
+// A joint song in Co-op plays its video on the same screen.
+document.querySelectorAll('a[data-see]').forEach((a) => a.addEventListener('click', () => { const tile = document.querySelector('#videos a[data-yt="' + a.dataset.see + '"]'); if (tile) setTimeout(() => tile.click(), 0); }));
 document.querySelectorAll('#videos a[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
   // Opening it in a new tab is the visitor's choice, so leave that alone.
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
