@@ -61,7 +61,7 @@ Each world in `data/catalog.json` carries its own `era` color. Add a world, give
 
 | Role | Face | Notes |
 | --- | --- | --- |
-| Wordmark and headings | **Cinzel Decorative** | The engraved capitals from his posters, filled with `--gilt`. |
+| Wordmark and headings | **Poiret One** | A thin art deco line, filled with `--gilt`. Maki picked it from eight on Thursday, December 31st, 2026. It has one weight, so headings are never set bold. |
 | Labels and buttons | **Cinzel** | Spaced capitals, like lettering on a ticket. |
 | Player One's voice | **IM Fell English** | An old book face, roman and italic. Everything he says in a dialogue box, and photo captions. |
 | Reading text | **Figtree** | Body copy at 17px, lines under 62 characters. |

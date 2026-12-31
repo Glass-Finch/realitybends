@@ -29,7 +29,8 @@ What this site borrows, from whom, and under what terms. Nothing here is copied 
 
 All SIL Open Font License 1.1, served from `fonts/`, from the Fontsource packages.
 
-- **Cinzel** and **Cinzel Decorative** by Natanael Gama.
+- **Poiret One** by Denis Masharov.
+- **Cinzel** by Natanael Gama.
 - **IM Fell English** by Igino Marini.
 - **Figtree** by Erik Kennedy.
 - **Jersey 25** by Sarah Cadigan-Fried.
