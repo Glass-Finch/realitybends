@@ -54,6 +54,11 @@
       if (wasPlaying && song.paused) start();
       root.className = next.documentElement.className;
       document.title = next.title;
+      // The head follows the flip too, so a share from the browser's own menu sends the song that is showing.
+      for (const pick of ['link[rel="canonical"]', 'meta[name="description"]', 'meta[property^="og:"]', 'meta[name^="twitter:"]', 'script[type="application/ld+json"]']) {
+        document.head.querySelectorAll(pick).forEach((tag) => tag.remove());
+        next.head.querySelectorAll(pick).forEach((tag) => document.head.append(document.adoptNode(tag)));
+      }
       document.body.dataset.era = next.body.dataset.era || '';
       shown = pathname;
       if (push) history.pushState(null, '', pathname);

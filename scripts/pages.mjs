@@ -177,6 +177,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '<header class="top">',
     '  <nav aria-label="Menu">',
     '    <a href="/#worlds">Worlds</a>',
+    '    <a href="/#find">Find</a>',
     '    <a href="/#side-quests">Singles</a>',
     '    <a href="/achievements"' + (isAchievements ? ' aria-current="page"' : '') + '>Achievements</a>',
     '    <a class="mark" href="/">Reality Bends</a>',
