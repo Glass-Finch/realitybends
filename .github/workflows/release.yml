@@ -9,17 +9,21 @@ permissions:
   contents: write
   pull-requests: read
 
+# Two merges close together wait in line instead of reaching for the same tag.
+concurrency:
+  group: release
+
 jobs:
   tag:
     name: Tag and write notes
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
       # No release for a change that did not come through a pull request that closes an issue.
@@ -33,6 +37,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           day=$(date -u +%Y.%m.%d)
-          n=$(git tag --list "v$day.*" | wc -l)
-          tag="v$day.$((n + 1))"
+          n=$(git tag --list "v$day.*" --sort=-version:refname | head -1)
+          tag="v$day.$((${n##*.} + 1))"
           gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes

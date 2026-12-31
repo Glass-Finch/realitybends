@@ -96,6 +96,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `scripts/check.mjs` (the tests) | The checks that run before every merge. No dependencies. Each one can fail. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
+| `.claude/skills/issue-sweep/` | The skill that goes through every open issue every six hours: closes what is finished, folds what repeats, builds what can be built, and tells Kairo what is waiting on him. |
 | `.claude/skills/stats-sync/` | The skill that says how the numbers are read from Vercel and the database and folded into `data/stats.json`. One file, one fold, one pull request. |
 | `scripts/filth.mjs` | The filth rule. Says why a title or commit message is too boring to ship: no real curse word, under twelve words, or a bare changelog line. The reviewer and the checks both read it. |
 | `scripts/gate.mjs`, `scripts/review.mjs` | The two enforcers. The review fails a pull request that closes no real issue, adds a page or script the README does not mention, or breaks a wall. The gate runs on every push to `main` and before every release: a commit that did not come from a merged pull request with an issue gets a red check, no release, and an issue opened about it. |
@@ -129,7 +130,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 
 ## Where the decisions are written down
 
-Every change rides a pull request that closes an issue, and the issue carries the acceptance criteria. The planning set is [#1](https://github.com/Glass-Finch/realitybends/issues/1). The build is tracked in [#15](https://github.com/Glass-Finch/realitybends/issues/15), with one issue per part of the page: the catalog in [#3](https://github.com/Glass-Finch/realitybends/issues/3), the foundation in [#4](https://github.com/Glass-Finch/realitybends/issues/4), the player in [#5](https://github.com/Glass-Finch/realitybends/issues/5), the worlds in [#6](https://github.com/Glass-Finch/realitybends/issues/6), the Co-op wing in [#7](https://github.com/Glass-Finch/realitybends/issues/7), the journal in [#8](https://github.com/Glass-Finch/realitybends/issues/8), merch in [#9](https://github.com/Glass-Finch/realitybends/issues/9), the footer in [#10](https://github.com/Glass-Finch/realitybends/issues/10), search in [#11](https://github.com/Glass-Finch/realitybends/issues/11), the real-phone pass in [#12](https://github.com/Glass-Finch/realitybends/issues/12) and the domain in [#13](https://github.com/Glass-Finch/realitybends/issues/13). The review that caught five real bugs is [#20](https://github.com/Glass-Finch/realitybends/issues/20). What we are still waiting on, and from whom, is in [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md).
+Every change rides a pull request that closes an issue, and the issue carries the acceptance criteria. What is still open is tracked in [#227](https://github.com/Glass-Finch/realitybends/issues/227).
 
 ## Changing it
 

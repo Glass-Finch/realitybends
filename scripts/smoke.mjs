@@ -1,6 +1,8 @@
 // Post-deploy smoke test against the live site. No dependencies: `npm run test:smoke`.
 // Set SITE to test a preview address instead of production.
+// Set PAGES_ONLY to skip the photo and song files, which is what a merge does. The weekly run opens every one.
 const SITE = (process.env.SITE || 'https://realitybends.vercel.app').replace(/\/$/, '');
+const everyFile = !process.env.PAGES_ONLY;
 const fails = [];
 const ok = [];
 const check = (name, pass, detail = '') => (pass ? ok : fails).push(name + (pass || !detail ? '' : ': ' + detail));
@@ -40,7 +42,7 @@ const log = await get('/stats');
 check('the signal log opens', log.r.status === 200 && log.body.includes('id="st-totals"'), String(log.r.status));
 const feats = await get('/achievements');
 check('the achievements page opens', feats.r.status === 200 && feats.body.includes('id="badges"'), String(feats.r.status));
-for (const src of new Set(galleries.flatMap((g) => g.photos.map((f) => f.src)))) {
+for (const src of everyFile ? new Set(galleries.flatMap((g) => g.photos.map((f) => f.src))) : []) {
   const r = await fetch(SITE + '/' + src);
   await r.arrayBuffer();
   check('photo ' + src, r.status === 200 && /image\/webp/.test(r.headers.get('content-type') || ''), String(r.status));
@@ -56,7 +58,7 @@ check('the old Destiny Player 1 link opens the kept page', destiny.status === 20
 // Every full song must answer as audio, and let the player jump around inside it.
 const songs = await (await fetch(SITE + '/data/audio.json')).json();
 check('the player has a list of full songs', songs.length > 0);
-for (const s of songs) {
+for (const s of everyFile ? songs : songs.slice(0, 1)) {
   const r = await fetch(SITE + s.src, { headers: { range: 'bytes=0-99' } });
   await r.arrayBuffer();
   check('song file ' + s.src, r.status === 206 && /audio\/mpeg/.test(r.headers.get('content-type') || ''), r.status + ' ' + r.headers.get('content-type'));
