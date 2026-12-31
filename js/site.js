@@ -180,14 +180,26 @@ const say = (text, ms) => { hint.textContent = text; hint.hidden = !text; if (ms
 ['loadstart', 'waiting'].forEach((type) => audio.addEventListener(type, () => { if (audio.getAttribute('src') && !audio.paused) { hud.classList.add('loading'); say('Tuning in'); } }));
 audio.addEventListener('play', () => { if (audio.readyState < 3) { hud.classList.add('loading'); say('Tuning in'); } });
 audio.addEventListener('playing', () => { hud.classList.remove('loading'); say(hinted ? 'Playing' : 'Playing. No sound? Check that your phone is not on silent.', hinted ? 2500 : 9000); hinted = true; });
-// The same help, for eyes: a small question mark that opens it and closes it. It never opens by itself.
-const help = $('hud-help'), tip = $('hud-tip');
-const shut = () => { tip.hidden = true; help.setAttribute('aria-expanded', 'false'); };
-help.addEventListener('click', (e) => { e.stopPropagation(); const open = tip.hidden; tip.hidden = !open; help.setAttribute('aria-expanded', String(open)); });
-addEventListener('click', (e) => { if (!tip.hidden && !tip.contains(e.target)) shut(); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tip.hidden) { shut(); help.focus(); } });
+// Everything that is not play, seek or Glitch folds out of a small handle on the bar's top edge: lyrics, the full song, repeat, shuffle, help.
+const more = $('hud-more'), tray = $('hud-tray');
+const shut = () => { tray.hidden = true; more.setAttribute('aria-expanded', 'false'); };
+more.addEventListener('click', (e) => { e.stopPropagation(); const open = tray.hidden; tray.hidden = !open; more.setAttribute('aria-expanded', String(open)); });
+addEventListener('click', (e) => { if (!tray.hidden && !tray.contains(e.target)) shut(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tray.hidden) { shut(); more.focus(); } });
+// What happens when a song ends: carry on through the album, loop this one, or stop. Shuffle picks any other full song.
+const MODES = [['through', 'Play through'], ['one', 'Repeat song'], ['once', 'Play once']];
+let mode = 0, shuffled = false;
+const rep = $('hud-repeat'), shuf = $('hud-shuffle');
+rep.addEventListener('click', () => { mode = (mode + 1) % MODES.length; rep.dataset.mode = MODES[mode][0]; rep.textContent = MODES[mode][1]; });
+shuf.addEventListener('click', () => { shuffled = !shuffled; shuf.setAttribute('aria-pressed', String(shuffled)); });
+export const afterEnd = (m, mixed, line, pool, pick = Math.random) => (m === 'one' ? 'again' : m === 'once' ? null : mixed && pool.length ? pool[Math.floor(pick() * pool.length)] : line[0] || null);
 ['pause', 'error', 'ended'].forEach((type) => audio.addEventListener(type, () => { hud.classList.remove('loading'); if (type !== 'error') say(''); }));
-audio.addEventListener('ended', () => { if (now) tell({ ended: now.title }); if (queue.length) load(queue[0], { autoplay: true, queue: queue.slice(1) }); });
+audio.addEventListener('ended', () => {
+  if (now) tell({ ended: now.title });
+  const pool = shuffled ? [...new Set(Object.values(playableByTitle))].filter((t) => t !== now && !/^https:/.test(t.src)) : [];
+  const next = afterEnd(MODES[mode][0], shuffled, queue, pool);
+  if (next === 'again') { audio.currentTime = 0; playNow(); } else if (next) load(next, { autoplay: true, queue: next === queue[0] ? queue.slice(1) : [] });
+});
 audio.addEventListener('timeupdate', () => {
   $('time').textContent = fmt(audio.currentTime);
   if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;

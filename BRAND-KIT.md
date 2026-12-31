@@ -167,4 +167,4 @@ Every section opens the same way: a small gold label (`.hud-label`), then the gi
 
 ## The player keeps one face
 
-At rest the bar already holds the first song: cover, title, links and scrubber, the same as when it plays. Only the play glyph and the moving meter change. Status words (Tuning in, Playing) are spoken to screen readers and not printed; help for eyes sits behind a small question mark at the left of the bar's second row, and opens only on a tap.
+At rest the bar already holds the first song: cover, title, links and scrubber, the same as when it plays. Only the play glyph and the moving meter change. The bar is one row: cover, play, title and scrubber, Glitch. Status words (Tuning in, Playing) and the line naming where Glitch leads are spoken to screen readers and not printed. Everything else folds out of a small gold handle on the bar's top edge: Lyrics, the full song on Spotify or Apple Music, the repeat chip (Play through, Repeat song, Play once), Shuffle and one line of help. The tray closes on a tap outside or Escape.
