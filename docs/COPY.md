@@ -60,12 +60,12 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 † Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting for his read.
 
-- The signal so far
+- Scoreboard (label) / The signal so far
 - Visits / Songs played / Total reach
 
 ## Send it to someone (every page)
 
-- Send it to someone / Copy the link / Share / Link copied. / The link is selected. Copy it from here.
+- Pass it on (label) / Send it to someone / Copy the link / Share / Link copied. / The link is selected. Copy it from here.
 - X / Facebook / Threads / Bluesky / Reddit / LinkedIn / Pinterest / Tumblr / WhatsApp / Telegram / Email / Text message
 
 ## World select
@@ -376,3 +376,9 @@ The official links, near the foot of the page:
 - Back to the music
 - Find a song
 - (screen readers only) Opens in a new tab.
+
+## Every song, with its own page
+
+- The index (label) / Every song, with its own page / Open the list
+
+The three labels above (Scoreboard, Pass it on, The index) were written for Kairo on Thursday, December 31st, 2026, at Maki's order, and are waiting for his read.

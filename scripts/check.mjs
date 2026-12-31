@@ -488,6 +488,7 @@ check('play always answers: never locked, starts the first song, and the bar say
 }
 check('photographs, world cards and covers hang level', /\.shots li:nth-child\(odd\),\.shots li:nth-child\(even\),\.world:nth-child\(odd\),\.world:nth-child\(even\),\.song-cover\{transform:none\}/.test(read('css/site.css').split('Straight frames')[1] || ''));
 check('Lyrics and the Spotify link show on a phone, the loop egg survives a reset, and an album page learns the catalog before it scores', !/\.hud-out\{[^}]*display:none/.test(read('css/site.css')) && /if \(loops >= 2\)/.test(read('js/hunt.js')) && /sessionStorage\.removeItem\('rb-loops'\)/.test(read('js/hunt.js')) && /export const ready = \(\) => know\(\)/.test(read('js/hunt.js')) && /m\.ready\(\)\.then\(\(\) => m\)/.test(read('js/album.js')));
+check('every heading on the home page is the same pair: a small label, then the title under it, with no class of its own', (() => { const hs = [...html.matchAll(/<h2\b([^>]*)>/g)].filter((m) => !/gate-h/.test(m[1])); return hs.length > 9 && hs.every((m) => !/class=/.test(m[1]) && /<p class="hud-label">[^<]+<\/p>\s*$/.test(html.slice(0, m.index))); })());
 check('the Glitch switch is never locked, in the page or in the script', !/id="flip"[^>]*disabled/.test(html) && !/flip\.disabled = !/.test(read('js/site.js')) && /if \(!alt\.length\) \{ const on = !root\.classList\.contains\('fractured'\); setSide\(on\)/.test(read('js/site.js')));
 
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.

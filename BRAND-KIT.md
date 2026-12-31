@@ -160,3 +160,7 @@ The plaque is narrower than the frame and laps 54 pixels over it, so the frame's
 
 Maki: do not offset things just to look edgy. Photographs, world cards and song covers hang level. Movement comes from light and from the Glitch, not from tilting boxes. Every section of the home page has one of his photographs behind it, sixteen in all, none used twice on a page.
 
+
+## One heading, everywhere
+
+Every section opens the same way: a small gold label (`.hud-label`), then the gilded title (`h2`) under it. No section gets its own plaque, its own color or a heading with a class. `npm test` fails if a title on the home page is missing its label.
