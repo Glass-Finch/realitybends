@@ -165,7 +165,8 @@ export function achievements() {
 /* ---------- A song page ---------- */
 export function song() {
   const lock = $('lock');
-  if (!lock) return;
+  // A song with no lock still has to let go of the last song's ending, or the wrong song gets the credit.
+  if (!lock) { const kept = document.querySelector('.song-audio'); if (kept) kept.onended = null; return; }
   const { slug, title, print: want, first, size } = lock.dataset;
   const form = lock.querySelector('form'), out = $('lock-out'), open = $('lock-open'), shut = $('lock-shut');
   const show = () => {
@@ -300,6 +301,9 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     if (d.glitch) by('glitch').forEach(find);
     if (d.ended) heard(slugOf(d.ended), d.ended);
   });
+  // Whatever was tapped before this was listening gets its credit now, once.
+  const early = window.__rbQueue || []; window.__rbQueue = null;
+  early.forEach((detail) => document.dispatchEvent(new CustomEvent('rb', { detail })));
   $('hunt-next').addEventListener('click', () => {
     const left = slugs.filter((s) => !get().songs.includes(s));
     location.href = '/' + left[Math.floor(Math.random() * left.length)] + '#lock';

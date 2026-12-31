@@ -21,7 +21,16 @@ const cover = (src, title, size) => {
 const twins = {}, versions = {}, worldByTitle = {}, playableByTitle = {}, full = {}, links = {}, titles = {}, bSides = new Set();
 
 // What the hunt listens for: a song heard to the end, a door opened, the timeline broken.
-const tell = (detail) => document.dispatchEvent(new CustomEvent('rb', { detail }));
+const tell = (detail) => { if (window.__rbQueue) window.__rbQueue.push(detail); document.dispatchEvent(new CustomEvent('rb', { detail })); };
+window.__rbQueue = [];
+// Section photographs wait until the section is close. Without this script they simply all load.
+if ('IntersectionObserver' in window) {
+  root.classList.add('lazy-scenes');
+  const near = new IntersectionObserver((seen) => seen.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('near'); near.unobserve(x.target); } }), { rootMargin: '600px' });
+  document.querySelectorAll('.scene').forEach((x) => near.observe(x));
+}
+// The level meter needs nothing from the network, so it paints at once.
+import('./hunt.js').then((m) => m.meter()).catch(() => {});
 
 /* ---------- Now playing ---------- */
 const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start'), music = $('music');
@@ -184,8 +193,8 @@ const playFirst = () => {
   else { wantsMusic = true; $('hud-title').textContent = 'Finding the first song'; }
 };
 music.addEventListener('click', () => (now ? toggle() : playFirst()));
-audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
-audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
+audio.addEventListener('play', () => { play.setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
+audio.addEventListener('pause', () => { play.setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
 audio.addEventListener('playing', () => { if (hud.classList.contains('trouble')) paintHud(); });
 audio.addEventListener('play', () => { if (now && !hud.classList.contains('trouble')) paintHud(); });
 // The bar shows that the tap landed: a turning ring while the song loads, then a line saying it is playing.
@@ -219,7 +228,9 @@ audio.addEventListener('error', () => {
 });
 // A video has its own sound, so the song stops when one opens.
 ['click', 'auxclick'].forEach((type) => document.addEventListener(type, (e) => { if (e.target.closest('a[href^="https://youtu.be/"]')) audio.pause(); }));
-seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration; });
+let seekTo = null;
+seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration; else { seekTo = seek.value / 100; audio.preload = 'metadata'; if (audio.getAttribute('src')) audio.load(); } });
+audio.addEventListener('loadedmetadata', () => { if (seekTo != null && audio.duration) { audio.currentTime = seekTo * audio.duration; seekTo = null; } });
 
 /* ---------- Worlds ---------- */
 // Each world you open is a door. The count is kept in this browser only, and the page works without it.
@@ -323,7 +334,7 @@ const indexSongs = (c) => {
   });
   firstPair = c.pairs[0];
   // At rest the bar already holds the first song, so it looks the same before and after the tap. Nothing loads but the cover.
-  if (!now && firstPair) { load(playableByTitle[key(firstPair.a.title)] || firstPair.a, {}); $('hud-side').textContent = 'Ready'; }
+  if (!now && firstPair) { const side = root.classList.contains('fractured') ? firstPair.b : firstPair.a; load(playableByTitle[key(side.title)] || side, {}); $('hud-side').textContent = 'Ready'; }
 };
 
 const worldAt = (c, hash) => c.worlds.find((w) => '#world-' + w.id === hash);

@@ -90,7 +90,8 @@ export function arrive() {
     // If the counter does not answer, the host's reading still lights the route.
     .then((n) => reading().then((log) => {
       const live = typeof n === 'number' ? { visits: n } : null, out = far(log, live);
-      if (section && out > 0) draw(out, parts(log, live));
+      // On the home page the scoreboard draws the dial too, with plays on this site in it. Two painters would race, so this one stands down there.
+      if (section && out > 0 && !$('counts')) draw(out, parts(log, live));
     }))
     .catch(() => {});
 }
