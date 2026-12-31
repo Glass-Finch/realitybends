@@ -423,6 +423,7 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
   const css = read('css/site.css'), hex = (name) => (css.match(new RegExp('--' + name + ':(#[0-9A-Fa-f]{6})')) || [])[1] || '#000000';
   const purple = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return b > r && r > g; };
   check('the curtains are purple, and the kit says the same colors', ['velvet', 'blood', 'wine'].every((n) => purple(hex(n)) && read('BRAND-KIT.md').toLowerCase().includes(hex(n).toLowerCase())) && !/red velvet|velvet red/i.test(read('BRAND-KIT.md') + read('docs/SPEC.md') + read('docs/HANDOFF.md')));
+  check('the curtains are textured folds, not flat stripes', /Royal purple velvet:/.test(css) && /\.stage::before,\.stage::after\{[^}]*repeating-linear-gradient\(90deg,rgba\(255,255,255,\.05\) 0 1px/.test(css));
   check('the sky is a nebula of at least five clouds behind the page', (css.match(/body::after\{[\s\S]*?\}/) || [''])[0].split('radial-gradient(').length > 14 && /The nebula:/.test(css));
   check('the stage buttons and status tiles get a menu pointer that holds still when motion is off', /:is\(\.stage \.btn,\.big-counts a\):is\(:hover,:focus-visible\)::before/.test(css) && /prefers-reduced-motion:reduce\)\{:is\(\.stage \.btn,\.big-counts a\)::before\{animation:none\}/.test(css));
 }
