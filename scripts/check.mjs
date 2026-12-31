@@ -81,7 +81,13 @@ check('a sorted photo page has every photo in a section, no empty section, and a
 check('a photo page never takes a song link', galleries.every((g) => !json('data/links.json')[g.slug]));
 check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && written.every((f) => read(f).includes('id="xp-lv"')));
 check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', ...written].every((f) => !/King Maki/i.test(read(f))));
-check('footer credits Glass Finch Studios and links to Maki', /Built by Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/"'));
+check('footer credits Glass Finch Studios and links to Maki', /Built by Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/?from=realitybends"'));
+// Every door to Maki's site says where it came from, so both logs can see who flips between us (issue #296).
+{
+  const pagesOut = ['index.html', ...written].filter((f) => /href="https:\/\/maki-lisk\.vercel\.app\/(?![^"]*\?from=realitybends)[^"]*"/.test(read(f)));
+  check('every link to Maki carries the tag', pagesOut.length === 0, pagesOut.slice(0, 5).join(', '));
+  check('a short link still opens with a tag on it', JSON.stringify(json('vercel.json').rewrites).includes('/:link([a-z0-9-]+)'));
+}
 const art = readdirSync('img/art').filter((f) => f.endsWith('.webp'));
 const unusedArt = art.filter((f) => !html.includes('img/art/' + f));
 check('every piece of art in img/art is on the page', unusedArt.length === 0, unusedArt.join(', '));
