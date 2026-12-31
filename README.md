@@ -33,7 +33,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All twenty-two stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All twenty-six stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 ## What is actually in this repo
 

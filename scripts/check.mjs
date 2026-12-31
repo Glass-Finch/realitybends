@@ -281,6 +281,16 @@ check('requests are never called visits or people on the stats page', !/\bvisits
 check('the stats page has one list for each thing counted and a place for every list the script fills', [...read('js/stats.js').matchAll(/(?:bars|\$)\('(st-[a-z]+)'/g)].every((m) => statsPageText.split('id="' + m[1] + '"').length === 2) && new Set([...statsPageText.matchAll(/<h2 id="[^"]+">([^<]+)</g)].map((m) => m[1])).size === (statsPageText.match(/<h2 /g) || []).length);
 check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
 
+// The house rules that keep the documents and the pull requests honest.
+const storyNumbers = [...read('docs/USER-STORIES.md').matchAll(/^### (\d+)\. /gm)].map((m) => Number(m[1])).sort((a, b) => a - b);
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const spell = (n) => (n < 20 ? WORDS[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + WORDS[n % 10] : ''));
+check('the user stories are numbered once each with no gap', storyNumbers.length > 0 && storyNumbers.every((n, i) => n === i + 1), storyNumbers.join(' '));
+check('the README counts the user stories right', read('README.md').toLowerCase().includes('all ' + spell(storyNumbers.length) + ' stories'), 'there are ' + storyNumbers.length);
+check('every user story says who it serves, when it is done and where it stands', read('docs/USER-STORIES.md').split(/^### \d+\. /m).slice(1).every((s) => ['- Served by:', '- Done when:', '- Status:'].every((k) => s.includes(k))));
+check('a pull request still has to close an issue', read('.github/pull_request_template.md').includes('Closes #') && /closes\|fixes\|resolves/.test(read('scripts/review.mjs')) && read('scripts/review.mjs').includes('blockers.push') && /Closes #N/.test(read('CLAUDE.md')) && read('CLAUDE.md').includes('No issue, no pull request'));
+
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {
   console.error('\n' + fails.map((n) => '  FAIL  ' + n).join('\n'));

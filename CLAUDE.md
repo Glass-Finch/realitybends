@@ -36,7 +36,9 @@ New feature ideas are welcome. Write them in `docs/WISHLIST.md` and keep going. 
 
 ## Shipping
 
-- Work on a branch. Never push straight to `main`.
+- Work on a branch. Never push straight to `main`. **This is a wall, and the repository holds it:** `main` refuses a direct push from anyone, and refuses a merge until **Page checks** and **Automatic review** are green. Maki set that on Thursday, December 31st, 2026. Do not look for a way around it, and do not ask for it to be turned off.
+- **No issue, no pull request. No pull request, no change.** That goes for a one word fix, a document, a data file and a hotfix at midnight. If the work is already done and has no issue, write the issue first, then open the pull request that closes it.
+- **The README and `docs/USER-STORIES.md` move in the same pull request as the change.** A new page, feature or script gets its row in the README and its numbered story before the merge. `npm test` fails if the README's count of stories is wrong.
 - Every pull request references an issue ("Closes #N"). Open or find the issue before the pull request. Search open and closed issues first; update an existing one instead of opening a duplicate.
 - **Claude may merge its own pull requests, without asking first, as long as an issue is attached to the pull request.** No issue, no merge.
 - Keep each change small and clearly described so it can be reverted on its own. Reverts are the safety net.
