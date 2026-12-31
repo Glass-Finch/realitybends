@@ -159,7 +159,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '<title>' + esc(title) + '</title>',
     '<meta name="description" content="' + esc(description) + '">',
     '<meta name="robots" content="index, follow, max-image-preview:large">',
-    '<link rel="canonical" href="' + url + '">',
+    '<link rel="canonical" href="' + url + '">', '<link rel="icon" href="/img/ui/favicon.svg" type="image/svg+xml">',
     '<meta name="theme-color" content="#07040D">',
     '<meta property="og:type" content="' + type + '">',
     '<meta property="og:site_name" content="Reality Bends">',
@@ -274,7 +274,7 @@ export function shareRow(url, title, cls = 'song-part') {
     '    </ul>', '  </section>'];
 }
 
-const STORE = 'https://n8iw-i8fccq-75.myshopify.com/products/';
+const STORE = JSON.parse(readFileSync('data/site.json', 'utf8')).storeUrl + '/products/';
 const forSale = (m, from) => ({ name: m.name, href: STORE + m.handle, alt: m.alt, from });
 const disc = (w, from) => ({ name: w.title + ' CD', href: w.cd, alt: 'The front cover of the ' + w.title + ' CD.', from });
 // What the store has for this song: its own things first, then its album's, then the CD. A single with nothing of its own gets no section.

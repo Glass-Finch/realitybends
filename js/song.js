@@ -89,7 +89,7 @@
     if (wired) wired.abort();
     wired = new AbortController();
     const { era } = document.body.dataset;
-    if (era) root.style.setProperty('--era', era); else root.style.removeProperty('--era');
+    import('./styles.js').then((m) => m.setEraColor(era || '')).catch(() => {});
     hunt.then((m) => m.song()).catch(() => {});
     plays.then((m) => m.show()).catch(() => {});
     document.querySelectorAll('.glitch-link[data-src]').forEach((a) => a.addEventListener('click', glitch));

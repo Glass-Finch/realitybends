@@ -1,4 +1,5 @@
 /* Reality Bends: the carnival at the edge of the multiverse. No libraries. */
+import { setEraColor } from './styles.js';
 import { $, el, key, away } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
@@ -7,7 +8,7 @@ import { draw as drawSignal, parts } from './signal.js';
 import { wireShare } from './share.js';
 
 const root = document.documentElement;
-const setEra = (color) => root.style.setProperty('--era', color);
+const setEra = (color) => setEraColor(color);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const cover = (src, title, size) => {
   const i = el('img');

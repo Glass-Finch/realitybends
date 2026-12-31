@@ -1,0 +1,33 @@
+{
+  "origin": "https://realitybends.vercel.app",
+  "storeUrl": "https://n8iw-i8fccq-75.myshopify.com",
+  "storeCollections": {
+    "cds": "/collections/cds"
+  },
+  "storeProducts": {
+    "hoodie": "/products/reality-bends-destiny-player-one-hoodie",
+    "tee": "/products/reality-bends-parallax-tee",
+    "pin": "/products/reality-bends-admit-one-eternity-pin"
+  },
+  "kairoSocials": [
+    { "id": "spotify", "label": "Spotify", "url": "https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ" },
+    { "id": "apple", "label": "Apple Music", "url": "https://music.apple.com/us/artist/reality-bends/1873613413" },
+    { "id": "youtube", "label": "YouTube", "url": "https://youtube.com/@realitybends1221" },
+    { "id": "tiktok", "label": "TikTok", "url": "https://www.tiktok.com/@reality.bends" },
+    { "id": "instagram", "label": "Instagram", "url": "https://www.instagram.com/realitybends1221" },
+    { "id": "facebook", "label": "Facebook", "url": "https://www.facebook.com/RealityBends1221" }
+  ],
+  "makiLinks": [
+    { "label": "The Book of Maki", "url": "https://maki-lisk.vercel.app/?from=realitybends" },
+    { "label": "Hotel Deadland", "url": "https://maki-lisk.vercel.app/hotel-deadland/?from=realitybends" },
+    { "label": "Music", "url": "https://maki-lisk.vercel.app/music/?from=realitybends" },
+    { "label": "Receipts", "url": "https://maki-lisk.vercel.app/receipts/?from=realitybends" },
+    { "label": "Giving", "url": "https://maki-lisk.vercel.app/giving/?from=realitybends" },
+    { "label": "Signal Log", "url": "https://maki-lisk.vercel.app/stats/?from=realitybends" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@MakiLisk" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@makilisk" },
+    { "label": "Instagram", "url": "https://www.instagram.com/makilisk" },
+    { "label": "Facebook", "url": "https://www.facebook.com/makilisk" },
+    { "label": "GitHub", "url": "https://github.com/Glass-Finch" }
+  ]
+}

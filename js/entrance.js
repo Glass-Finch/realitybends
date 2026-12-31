@@ -1,6 +1,7 @@
 /* The story entrance behind Press start: a boot, a transmission, a few questions, a door.
    The words and the doors live in data/entrance.json. Loaded by site.js, which plays music instead if this is missing. */
 import { $, el } from './shared.js';
+import { setEraColor, eraColor } from './styles.js';
 
 const BOOT = 2600, BEAT = 1300;
 
@@ -55,7 +56,7 @@ export function setup({ data, still, music, isPlaying, world, openWorld, focusPl
   const leave = () => { stop(); if (gate.open) gate.close(); };
   // A door looked at and not opened gives the page its own color back.
   let eraBefore = null;
-  gate.addEventListener('close', () => { stop(); box.textContent = ''; if (eraBefore != null) { if (eraBefore) document.documentElement.style.setProperty('--era', eraBefore); else document.documentElement.style.removeProperty('--era'); eraBefore = null; } });
+  gate.addEventListener('close', () => { stop(); box.textContent = ''; if (eraBefore != null) { setEraColor(eraBefore); eraBefore = null; } });
 
   const show = (title, ...rest) => {
     const h = el('h2', '', title); h.id = 'gate-h'; h.tabIndex = -1;
@@ -74,8 +75,8 @@ export function setup({ data, still, music, isPlaying, world, openWorld, focusPl
     const all = ['Show me all the worlds', () => { leave(); $('worlds').scrollIntoView(); $('worlds-h').focus({ preventScroll: true }); }];
     // The catalog can still be loading, or can have failed. The other doors are open either way.
     if (!w) { show('The door is stuck', el('p', 'vn-text', 'That world did not load. The music and the other doors still work.'), choices([['Try the door again', () => door(id)], all])); return; }
-    if (eraBefore == null) eraBefore = document.documentElement.style.getPropertyValue('--era');
-    document.documentElement.style.setProperty('--era', w.era);
+    if (eraBefore == null) eraBefore = eraColor();
+    setEraColor(w.era);
     const pic = el('img', 'gate-cover'); pic.src = w.cover; pic.alt = 'Cover art for ' + w.title; pic.width = 300; pic.height = 300;
     show(w.title, el('p', 'hud-label', 'Your door'), pic, ...(w.tagline ? [el('p', 'vn-text', w.tagline)] : []),
       choices([['Open the door and play', () => { eraBefore = null; leave(); openWorld(w); focusPlayer(); }], all]));
