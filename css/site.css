@@ -14,6 +14,8 @@
   --ink:#F6EEDF; --muted:#B9ABCB;
   --gold:#E8B95A; --gold-hi:#FFF0BF; --gold-lo:#8E621C;
   --velvet:#3B0F6E; --blood:#5A1FA8; --wine:#1A0533;
+  /* Jewel tones, averaged from the bright colors in his paintings and covers. */
+  --sapphire:#473AD8; --amethyst:#6E31B9; --orchid:#A334A8; --ruby:#A93829; --garnet:#AF3471; --topaz:#C17030; --lagoon:#1D9FB5;
   --violet:#8B3DFF; --magenta:#FF3D9A; --lime:#B6F24A; --kelp:#3FD6A6;
   --signal:#36F5FF; --fracture:#FF304F;
   --accent:var(--gold);
@@ -48,7 +50,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
   radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1px 1px at 78% 9%,rgba(255,255,255,.6),transparent 60%),radial-gradient(1.5px 1.5px at 36% 62%,rgba(255,240,191,.6),transparent 60%),radial-gradient(1px 1px at 91% 55%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 58% 84%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1.5px 1.5px at 6% 78%,rgba(255,61,154,.6),transparent 60%),
   radial-gradient(1px 1px at 24% 41%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1.5px 1.5px at 67% 33%,rgba(54,245,255,.6),transparent 60%),radial-gradient(1px 1px at 46% 8%,rgba(255,255,255,.6),transparent 60%),radial-gradient(1px 1px at 83% 79%,rgba(255,240,191,.55),transparent 60%),
   /* The nebula: one cloud in the world's color, then violet, magenta, teal and a deep indigo floor. */
-  radial-gradient(90% 55% at 85% 0%,color-mix(in srgb,var(--era) 38%,transparent),transparent 70%),radial-gradient(75% 50% at 8% 12%,rgba(139,61,255,.30),transparent 68%),radial-gradient(60% 40% at 96% 48%,rgba(255,61,154,.20),transparent 70%),radial-gradient(80% 45% at 30% 72%,rgba(54,245,255,.12),transparent 70%),radial-gradient(70% 45% at 0% 100%,color-mix(in srgb,var(--magenta) 20%,transparent),transparent 70%),linear-gradient(180deg,rgba(29,10,61,.55),transparent 35%,rgba(14,7,60,.5));transition:background .6s}
+  radial-gradient(90% 55% at 85% 0%,color-mix(in srgb,var(--era) 38%,transparent),transparent 70%),radial-gradient(75% 50% at 8% 12%,color-mix(in srgb,var(--amethyst) 46%,transparent),transparent 68%),radial-gradient(60% 40% at 96% 48%,color-mix(in srgb,var(--garnet) 34%,transparent),transparent 70%),radial-gradient(55% 35% at 60% 30%,color-mix(in srgb,var(--sapphire) 30%,transparent),transparent 70%),radial-gradient(80% 45% at 30% 72%,color-mix(in srgb,var(--lagoon) 24%,transparent),transparent 70%),radial-gradient(50% 30% at 88% 88%,color-mix(in srgb,var(--topaz) 18%,transparent),transparent 70%),radial-gradient(70% 45% at 0% 100%,color-mix(in srgb,var(--magenta) 20%,transparent),transparent 70%),linear-gradient(180deg,rgba(29,10,61,.55),transparent 35%,rgba(14,7,60,.5));transition:background .6s}
 header,main,footer,.diamonds,.pulse{position:relative;z-index:2}
 img{max-width:100%;display:block}
 a{color:var(--accent);text-underline-offset:.2em}
@@ -631,3 +633,18 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
   .pulse path{stroke-dasharray:none;stroke-dashoffset:0}
   .logo::before,.logo::after{opacity:0!important}
 }
+/* ---------- Scenery: his own photographs behind the sections ---------- */
+/* Each picture is one of Kairo's, named in data/galleries.json. It heads the section, no taller than one screen, fades in at the top and out at the bottom, sits under a jewel-colored wash so the words stay readable, and drifts a little as the section passes. With motion off it is there and still. */
+.scene{position:relative;isolation:isolate}
+.scene::before{content:"";position:absolute;z-index:-1;top:-3rem;height:min(calc(100% + 6rem),115vh);left:50%;width:100vw;translate:-50% 0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 30%,rgba(7,4,13,.56)),rgba(7,4,13,.72)),var(--shot) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent);mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.scene::before{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}}
+@keyframes drift{from{background-position:center,center 15%;opacity:.45}12%{opacity:1}88%{opacity:1}to{background-position:center,center 85%;opacity:.45}}
+.scene :is(h2,.hud-label){filter:drop-shadow(0 2px 5px rgba(0,0,0,.95))}.scene>p,.scene>div>p{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.fractured .scene::before{filter:hue-rotate(160deg) saturate(1.3)}
+@media (forced-colors:active){.scene::before{display:none}}
+#worlds.scene{--shot:url("../img/photos/sunset-purple.webp");--tint:var(--sapphire)}
+#side-quests.scene{--shot:url("../img/photos/pink-dusk.webp");--tint:var(--ruby)}
+#videos.scene{--shot:url("../img/photos/moon-dusk.webp");--tint:var(--amethyst)}
+#manifesto.scene{--shot:url("../img/kairo/violet-sky.webp");--tint:var(--amethyst)}
+#journal.scene{--shot:url("../img/photos/pink-woods.webp");--tint:var(--orchid)}
+#party.scene{--shot:url("../img/photos/moon-ring.webp");--tint:var(--sapphire)}

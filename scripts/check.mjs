@@ -427,6 +427,14 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
   check('the sky is a nebula of at least five clouds behind the page', (css.match(/body::after\{[\s\S]*?\}/) || [''])[0].split('radial-gradient(').length > 14 && /The nebula:/.test(css));
   check('the stage buttons and status tiles get a menu pointer that holds still when motion is off', /:is\(\.stage \.btn,\.big-counts a\):is\(:hover,:focus-visible\)::before/.test(css) && /prefers-reduced-motion:reduce\)\{:is\(\.stage \.btn,\.big-counts a\)::before\{animation:none\}/.test(css));
 }
+// Scenery and jewel tones (issue #263).
+{
+  const css = read('css/site.css'), shots = [...css.matchAll(/#([a-z-]+)\.scene\{--shot:url\("\.\.\/([^"]+)"\);--tint:var\(--([a-z]+)\)\}/g)].map((m) => ({ id: m[1], src: m[2], tint: m[3] }));
+  const his = galleries.flatMap((g) => g.photos.map((f) => f.src));
+  check('every picture behind a section exists and is one of his photographs', shots.length >= 6 && shots.every((x) => existsSync(x.src) && his.includes(x.src)), shots.filter((x) => !his.includes(x.src)).map((x) => x.src).join(', '));
+  check('every section with scenery is on the page, and every tint is a jewel in the kit', shots.every((x) => new RegExp('<section id="' + x.id + '" class="[^"]*\\bscene\\b').test(html) && css.includes('--' + x.tint + ':#') && read('BRAND-KIT.md').includes('`--' + x.tint + '`')));
+  check('the scenery stays still with motion off and steps aside in forced colors', /@supports \(animation-timeline:view\(\)\)\{@media \(prefers-reduced-motion:no-preference\)\{\.scene::before/.test(css) && /forced-colors:active\)\{\.scene::before\{display:none\}/.test(css));
+}
 // The documents count nothing by hand (issue #282).
 {
   const readme = read('README.md');
