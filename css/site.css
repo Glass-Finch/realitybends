@@ -2,6 +2,7 @@
    Violet cosmos, engraved gold and velvet on the A-side. Neon breaks through when the timeline fractures.
    Tokens first; components use tokens only. */
 @font-face{font-family:"Poiret One";src:url("../fonts/poiret-one-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Caveat";src:url("../fonts/caveat-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Cinzel";src:url("../fonts/cinzel-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"IM Fell English";src:url("../fonts/im-fell-english-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"IM Fell English";src:url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -25,12 +26,14 @@
   --display:"Poiret One","Cinzel",Georgia,serif;
   --label:"Cinzel",Georgia,serif;
   --voice:"IM Fell English",Georgia,serif;
+  --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --r:14px;
   --body:"Figtree",system-ui,sans-serif;
   --pixel:"Jersey 25","Courier New",monospace;
   --s-1:.875rem; --s0:1.0625rem; --s2:clamp(1.9rem,1.3rem + 2.6vw,3.25rem); --s3:clamp(2.9rem,1.2rem + 8vw,6.4rem);
   --gap:clamp(1rem,.6rem + 1.6vw,1.75rem);
-  --notch:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px));
-  --ticket:polygon(0 0,100% 0,100% 34%,calc(100% - 9px) 50%,100% 66%,100% 100%,0 100%,0 66%,9px 50%,0 34%);
+  --notch:inset(0 round 16px);
+  --ticket:inset(0 round 12px);
   --frame:inset 0 0 0 2px var(--gold),inset 0 0 0 6px var(--wine),inset 0 0 0 7px var(--gold-lo);
   --hud-h:88px;
 }
@@ -77,8 +80,7 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 .skip:focus{left:8px;top:8px}
 
 /* The level meter: fixed in the bottom left corner of every page, above the player where there is one. A tap opens the achievements. */
-.xp{position:fixed;z-index:35;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(var(--hud-h) + 10px + env(safe-area-inset-bottom,0px));display:grid;gap:.4rem;min-width:9.5rem;padding:.55rem .75rem .65rem;background:rgba(7,4,13,.94);border:1px solid var(--gold);color:var(--ink);text-decoration:none}
-.song-page .xp{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.xp{position:absolute;z-index:35;top:calc(1rem + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:grid;gap:.3rem;padding:.5rem .95rem .55rem;background:linear-gradient(180deg,var(--raise),var(--deep));border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--gold),inset 0 0 0 4px var(--deep),inset 0 0 0 5px var(--gold-lo);color:var(--ink);text-decoration:none}
 .xp:hover{background:var(--velvet)}
 .xp-lv{display:flex;justify-content:space-between;gap:.8rem;font:600 .95rem/1.1 var(--label);font-variant-numeric:tabular-nums}
 .xp-lv b{color:var(--gold-hi)}
@@ -126,13 +128,13 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 
 /* The stage: velvet curtains, a valance, and Player One in the spotlight */
 .stage{position:relative;overflow:hidden;padding-block:clamp(2.5rem,1.5rem + 4vw,5rem) 0;isolation:isolate}
-.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:clamp(26px,7vw,120px);z-index:3;pointer-events:none;/* Royal purple velvet: a fine thread texture, soft folds that catch the light, and a fall from lit to dark. */background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(255,240,191,.10),transparent 30%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#12052a 0,var(--wine) 5px,var(--velvet) 13px,var(--blood) 19px,var(--velvet) 25px,var(--wine) 32px,#12052a 38px);box-shadow:inset 0 -80px 60px -30px rgba(0,0,0,.75);transition:filter .6s}
-.stage::before{left:0;border-right:2px solid var(--gold-lo);border-bottom-right-radius:60% 8%}
-.stage::after{right:0;border-left:2px solid var(--gold-lo);border-bottom-left-radius:60% 8%}
-.valance{position:absolute;inset:0 0 auto 0;height:34px;z-index:4;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px) 0 0/100% 22px no-repeat,radial-gradient(circle at 50% 0,var(--blood) 0,var(--velvet) 12px,var(--wine) 21px,var(--gold-lo) 21px 23px,transparent 24px) 0 0/46px 34px repeat-x,linear-gradient(var(--velvet),var(--wine)) 0 0/100% 8px no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transition:filter .6s}
+.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:clamp(44px,13vw,150px);z-index:3;pointer-events:none;/* Royal purple velvet, drawn: pulled back to a gold tie and falling to a fringed hem. */background:url("../img/ui/drape.svg") 0 0/100% 100% no-repeat;filter:drop-shadow(4px 0 8px rgba(0,0,0,.6));transition:filter .6s}
+.stage::before{left:0}
+.stage::after{right:0;scale:-1 1}
+.valance{position:absolute;inset:0 0 auto 0;height:clamp(52px,11vw,96px);z-index:4;pointer-events:none;background:url("../img/ui/valance.svg") center top/auto 100% repeat-x;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transition:filter .6s}
 .fractured .stage::before,.fractured .stage::after,.fractured .valance{filter:hue-rotate(190deg) saturate(1.6) brightness(1.1)}
 /* Clear the curtains on small screens; on wide ones the centered column already clears them, so stay on its rail. */
-.stage>.wrap{position:relative;z-index:2;padding-inline:max(16px,env(safe-area-inset-left,0px),calc(clamp(26px,7vw,120px) + 14px - max(0px,(100vw - 74rem) / 2)))}
+.stage>.wrap{position:relative;z-index:2;padding-inline:max(16px,env(safe-area-inset-left,0px),calc(clamp(44px,13vw,150px) + 10px - max(0px,(100vw - 74rem) / 2)))}
 /* Spotlight on the A-side. The neon grid floor only shows once the timeline fractures. */
 .stage-grid::before{content:"";position:absolute;left:50%;top:-10%;width:140%;height:120%;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(42% 58% at 68% 42%,color-mix(in srgb,var(--era) 55%,transparent),transparent 70%),radial-gradient(30% 40% at 30% 30%,rgba(232,185,90,.18),transparent 70%)}
 .stage-grid::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:46%;z-index:-1;pointer-events:none;opacity:0;background:repeating-linear-gradient(90deg,var(--signal) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,var(--signal) 0 1px,transparent 1px 64px);transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%);transition:opacity .5s}
@@ -445,8 +447,8 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
     .posters .plate,.two .plate{animation:hang linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
   }
 }
-@keyframes part-left{to{transform:translateX(-100%)}}
-@keyframes part-right{to{transform:translateX(100%)}}
+@keyframes part-left{to{translate:-100% 0}}
+@keyframes part-right{to{translate:100% 0}}
 @keyframes drift{to{translate:0 -36px}}
 @keyframes hang{from{rotate:-3deg;scale:.96}to{rotate:0deg;scale:1}}
 
@@ -636,9 +638,9 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 /* ---------- Scenery: his own photographs behind the sections ---------- */
 /* Each picture is one of Kairo's, named in data/galleries.json. It heads the section, no taller than one screen, fades in at the top and out at the bottom, sits under a jewel-colored wash so the words stay readable, and drifts a little as the section passes. With motion off it is there and still. */
 .scene{position:relative;isolation:isolate}
-.scene::before{content:"";position:absolute;z-index:-1;top:-3rem;height:min(calc(100% + 6rem),115vh);left:50%;width:100vw;translate:-50% 0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 30%,rgba(7,4,13,.56)),rgba(7,4,13,.72)),var(--shot) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent);mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent)}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.scene::before{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}}
-@keyframes drift{from{background-position:center,center 15%;opacity:.45}12%{opacity:1}88%{opacity:1}to{background-position:center,center 85%;opacity:.45}}
+.scene::before{content:"";position:absolute;z-index:-1;top:-3rem;height:min(calc(100% + 6rem),115vh);left:50%;width:100vw;translate:-50% 0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 30%,rgba(7,4,13,.66)),rgba(7,4,13,.8)),var(--shot) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent);mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.scene::before{animation:scene-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}}
+@keyframes scene-drift{from{background-position:center,center 15%;opacity:.45}12%{opacity:1}88%{opacity:1}to{background-position:center,center 85%;opacity:.45}}
 .scene :is(h2,.hud-label){filter:drop-shadow(0 2px 5px rgba(0,0,0,.95))}.scene>p,.scene>div>p{text-shadow:0 1px 3px rgba(0,0,0,.85)}
 .fractured .scene::before{filter:hue-rotate(160deg) saturate(1.3)}
 @media (forced-colors:active){.scene::before{display:none}}
@@ -648,3 +650,38 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 #manifesto.scene{--shot:url("../img/kairo/violet-sky.webp");--tint:var(--amethyst)}
 #journal.scene{--shot:url("../img/photos/pink-woods.webp");--tint:var(--orchid)}
 #party.scene{--shot:url("../img/photos/moon-ring.webp");--tint:var(--sapphire)}
+/* ---------- The deco pass: Maki's pick of Thursday, December 31st, 2026 ---------- */
+/* Rounded frames instead of cut corners, a gilded frame around the stage, a plaque over the counts, and Kairo's own hand on the pages that are his own voice. */
+.plate,.video,.big-counts a,.gate-cover,.album-stage,.panel{border-radius:var(--r)}
+.plate img,.hud-cover{border-radius:calc(var(--r) - 6px)}
+.btn{border-radius:12px}
+.btn.start{-webkit-mask:radial-gradient(circle 8px at 0 50%,transparent 97%,#000) intersect,radial-gradient(circle 8px at 100% 50%,transparent 97%,#000);mask:radial-gradient(circle 8px at 0 50%,transparent 97%,#000) intersect,radial-gradient(circle 8px at 100% 50%,transparent 97%,#000)}
+.stage{margin:0 max(10px,env(safe-area-inset-left,0px)) 0 max(10px,env(safe-area-inset-right,0px));border-radius:22px;box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 6px var(--void),inset 0 0 0 7px var(--gold-lo)}
+.stage{padding-top:calc(clamp(52px,11vw,96px) + 1rem)}
+.counts{margin-top:1.6rem}
+.stage-copy{text-align:center}
+.stage-copy .lede{margin-inline:auto}
+.start-row{flex-direction:column;align-items:center}
+.start-row .btn{width:min(100%,21rem)}
+.stage-copy .sys{justify-content:center}
+/* The header: the emblem and the name on the left, the level on the right, the menu in one row under them with a star between the words. */
+.top{position:relative;padding-top:calc(1rem + env(safe-area-inset-top,0px))}
+.top .mark{display:inline-flex;align-items:center;min-height:48px;max-width:calc(100% - 9.5rem);padding-left:3.4rem;background:url("../img/ui/emblem.svg") left center/2.9rem no-repeat;font:700 clamp(.95rem,4.2vw,1.2rem)/1.1 var(--label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--gold-hi)}
+.top nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-top:.5rem;padding-inline:.2rem;border-block:1px solid var(--gold-lo);box-shadow:0 -3px 0 -2px var(--gold-lo),0 3px 0 -2px var(--gold-lo)}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none}
+.top nav a+a::before{content:"";flex:none;width:.7rem;height:.7rem;margin-right:clamp(.8rem,.2rem + 2vw,2rem);background:url("../img/ui/star.svg") center/contain no-repeat}
+@media (min-width:60rem){.top nav{justify-content:center}}
+/* The counts: a plaque, then three rounded status windows with the numbers in the middle. */
+.counts .hud-label{display:flex;align-items:center;gap:.8rem;text-align:center}
+.counts .hud-label::before,.counts .hud-label::after{content:"";flex:1;height:5px;border-block:1px solid var(--gold-lo)}
+.big-counts a{align-items:center;text-align:center}
+.big-counts b{font:700 clamp(1.5rem,7vw,3rem)/1 var(--label);text-shadow:0 0 14px color-mix(in srgb,var(--signal) 55%,transparent)}
+.glitch-switch{border-radius:999px;border-color:color-mix(in srgb,var(--amethyst) 70%,#fff);box-shadow:0 0 16px -6px var(--amethyst)}
+.fractured .glitch-switch{border-color:var(--signal);box-shadow:0 0 16px -6px var(--signal)}
+/* Kairo's own hand: the Manifesto and the Journal are him talking, so they are written, not typeset. */
+:is(#manifesto,#journal) :is(p,li):not(.hud-label,.vn-name,.vn-line,.note){font-family:var(--hand);font-size:1.45rem;line-height:1.35}
+/* A signal that will not hold still: every nine seconds the name tears for a blink, cyan one way and red the other. Hover and the fracture still take over. */
+@media (prefers-reduced-motion:no-preference){.logo::before{animation:blip-a 9s steps(1,end) infinite}.logo::after{animation:blip-b 9s steps(1,end) infinite}}
+@keyframes blip-a{0%,91%,96%,100%{opacity:0}92%{opacity:.85;clip-path:inset(10% 0 62% 0)}94%{opacity:.85;clip-path:inset(56% 0 16% 0)}}
+@keyframes blip-b{0%,92%,97%,100%{opacity:0}93%{opacity:.85;clip-path:inset(38% 0 40% 0)}95%{opacity:.85;clip-path:inset(72% 0 6% 0)}}

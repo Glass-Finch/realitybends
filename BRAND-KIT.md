@@ -25,7 +25,7 @@ This kit describes where the site is today. It is a starting point, not a fence.
 | Feeling | A velvet tent under a violet sky | The arcade behind the tent wall |
 | Accent | Gold | Neon cyan, with crimson |
 | Lettering | Engraved serif capitals | Pixel type |
-| Curtains | Dark royal purple velvet, in soft folds with a thread texture | Hue-shifted to cold neon |
+| Curtains | Dark royal purple velvet, drawn: side drapes pulled back to gold ties and a swagged valance with fringe and tassels (`img/ui/`) | Hue-shifted to cold neon |
 | Floor | A spotlight | A neon grid driving away |
 | Player One | As painted | Mirrored and hue-shifted |
 
@@ -62,6 +62,7 @@ Each world in `data/catalog.json` carries its own `era` color. Add a world, give
 
 | Role | Face | Notes |
 | --- | --- | --- |
+| Kairo's own voice (Manifesto, Journal) | **Caveat** | Handwriting, because those pages are him talking. |
 | Wordmark and headings | **Poiret One** | A thin art deco line, filled with `--gilt`. Maki picked it from eight on Thursday, December 31st, 2026. It has one weight, so headings are never set bold. |
 | Labels and buttons | **Cinzel** | Spaced capitals, like lettering on a ticket. |
 | Player One's voice | **IM Fell English** | An old book face, roman and italic. Everything he says in a dialogue box, and photo captions. |
