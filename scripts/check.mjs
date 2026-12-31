@@ -362,6 +362,9 @@ check('the smoke test opens the signal log and its numbers', read('scripts/smoke
   const { boring } = await import('./filth.mjs');
   const dull = ['Fix player', 'Update the stats page and the docs', 'Pitch the damn tent: The Fractured Carnival gets its own page, fourteen tickets, no refunds', 'Fix the fucking player'];
   check('a boring commit message fails: no real curse, too short, or a bare changelog line', dull.every((m) => boring(m) !== ''), dull.filter((m) => boring(m) === '').join(' / '));
+  const { stale } = await import('./filth.mjs');
+  const past = ['Stop the fucking player screaming at people, you walnut, admit one at the door', 'Teach the fucking tent to move with a sheen and some stars, loop twelve twenty one'];
+  check('a rerun fails: the same curse as the last five commits, or the same opening words', stale('Make the fucking dock quieter than a mime in a library, ticket seventeen', past) !== '' && stale('Teach the fucking tent a brand new shitty trick with the curtains, door nine', past) !== '' && stale('Bolt the Glitch switch open like a pissed off raccoon in a vending machine', past) === '');
   check('the example title in the guide is filthy enough to ship', boring((read('CLAUDE.md').match(/"Stop the player[^"]+"/) || [''])[0]) === '');
   check('the review fails a boring title and every boring commit on the branch', /boring\(PR_TITLE\)/.test(read('scripts/review.mjs')) && /git log --no-merges --format=%s/.test(read('scripts/review.mjs')));
 }
@@ -467,6 +470,8 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
 
 // What moves on the stage stands still for anyone who asked for less motion, and is hidden from screen readers.
 check('the stage effects respect reduced motion and say nothing to a screen reader', /<div class="sparks" aria-hidden="true">/.test(html) && /<div class="eq" aria-hidden="true">/.test(html) && !/^\.(sparks|eq) i\{[^}]*animation:/m.test(read('css/site.css')) && /prefers-reduced-motion: reduce\)'\)\.matches\) return;/.test(read('js/site.js')) && !/class="diamonds"[^>]*>[^<]/.test(html));
+
+check('the Glitch switch is never locked, in the page or in the script', !/id="flip"[^>]*disabled/.test(html) && !/flip\.disabled = !/.test(read('js/site.js')) && /if \(!alt\.length\) \{ const on = !root\.classList\.contains\('fractured'\); setSide\(on\)/.test(read('js/site.js')));
 
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.
 check('one painting, one frame: the hero painting hangs once above the plaque and no second face sits under it', html.split('player-one-signal.webp').length === 2 && !/vn-face/.test(html + read('css/site.css').split('Gemini pass three')[1]) && !existsSync('img/art/speaker.webp') && html.indexOf('class="hero-art"') > html.indexOf('class="wrap talk"') && html.indexOf('class="hero-art"') < html.indexOf('class="vn-box"'));

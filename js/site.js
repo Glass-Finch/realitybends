@@ -122,7 +122,8 @@ const swap = (t) => {
 function paintFlip(track, frac) {
   const alt = others(track), many = alt.length > 1, line = $('hud-twin');
   closePicker();
-  flip.disabled = !alt.length;
+  // Glitch is never locked. With no twin to switch to, it turns the page itself.
+  flip.disabled = false;
   root.classList.toggle('has-twin', !!alt.length);
   line.hidden = !alt.length;
   line.textContent = many ? 'Glitch: ' + alt.length + ' other versions' : alt.length ? (frac ? 'Glitch goes back to ' : 'Glitch opens ') + alt[0].title : '';
@@ -131,13 +132,15 @@ function paintFlip(track, frac) {
     flip.setAttribute('aria-expanded', 'false'); flip.setAttribute('aria-controls', 'versions');
     flip.setAttribute('aria-label', 'Glitch: pick from ' + alt.length + ' other versions');
   } else {
-    flip.setAttribute('role', 'switch'); flip.setAttribute('aria-checked', String(frac && !!alt.length));
+    flip.setAttribute('role', 'switch'); flip.setAttribute('aria-checked', String(alt.length ? frac : root.classList.contains('fractured')));
     flip.removeAttribute('aria-expanded'); flip.removeAttribute('aria-controls');
-    flip.setAttribute('aria-label', alt.length ? 'Glitch: switch to ' + alt[0].title : 'Glitch: this song has no Fractured twin');
+    flip.setAttribute('aria-label', alt.length ? 'Glitch: switch to ' + alt[0].title : 'Glitch: turn the page to its fractured side');
   }
 }
 flip.addEventListener('click', () => {
   const alt = now ? others(now) : [];
+  // Nothing playing, or a song with no twin: the page turns anyway, and turns back on the next tap.
+  if (!alt.length) { const on = !root.classList.contains('fractured'); setSide(on); flip.setAttribute('aria-checked', String(on)); tell({ glitch: true }); return; }
   if (alt.length === 1) swap(alt[0]);
   if (alt.length < 2) return;
   if (!picker.hidden) { closePicker(); return; }
