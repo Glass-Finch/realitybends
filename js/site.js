@@ -2,7 +2,8 @@
 import { $, el, key, away } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
-import { listen, fill, counts, played, reach, visits } from './plays.js';
+import { listen, fill, counts, played, reach, visits, here } from './plays.js';
+import { draw as drawSignal, parts } from './signal.js';
 import { wireShare } from './share.js';
 
 const root = document.documentElement;
@@ -483,6 +484,8 @@ Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : 
   $('c-plays').textContent = n(played(log, live));
   $('c-reach').textContent = n(reach(log, live));
   $('counts').hidden = false;
+  // The dial in Signal reach is the same number as the Total reach tile, plays on this site included.
+  if ($('signal') && reach(log, live) > 0) drawSignal(reach(log, live), parts(log, live, here(live)));
   // The tiles count up to the numbers already written above, once, for anyone who has not asked for less motion.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   [['c-visits', visits(log, live)], ['c-plays', played(log, live)], ['c-reach', reach(log, live)]].forEach(([id, to]) => {

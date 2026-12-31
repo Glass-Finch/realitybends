@@ -176,3 +176,7 @@ Maki's rule, Thursday, December 31st, 2026: controls are icons that explain them
 ## Gallery photographs open
 
 Every photograph in a gallery (`.shots`) is a link to its own full file. The river at dusk and the violet sky hang in the Journal gallery as well as behind the title, because behind the title they are too faint to be seen properly. Maki's order, Thursday, December 31st, 2026.
+
+## The signal dial
+
+The number in the middle is Total reach, the same sum as the tile on the scoreboard. Around it, one glowing ring for each source, widest share outermost, each in its own jewel color: visits, everything else the host served, plays on each outside service, plays on this site. A legend under the dial repeats each color with its name and number. The parts always add up to the middle; `npm test` fails if they do not.
