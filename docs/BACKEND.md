@@ -62,3 +62,7 @@ Maki ruled on Saturday, December 26th, 2026 that this site has no sign-in and st
 Kairo asked for a visit count on Wednesday, December 30th, 2026. It needs one exception to that ruling: a table with one row and one number. It keeps nothing about a visitor, no address, no time and no place, and the page adds to it once per sitting. The code hides the section until the database answers. It goes live only when Maki says yes and runs that part of `supabase/schema.sql`.
 
 **Visits from before the count.** The site never recorded them, so the page starts from zero unless Maki finds a real number in Vercel. If she does, she sets it once: `update public.realitybends_signal set visits = visits + <that number>;`. Never put a guess there.
+
+## Visits are one folded number
+
+The Visits tile on the home page, the signal's route of stars and the Visits tile on `/stats` all call `visits(log, live)` in `js/signal.js`: the pages my host's log counted at its last reading (`data/stats.json`, `pages`) plus what the counter on the page has counted since. If the database does not answer, the host's reading still stands, so the number is never a bare zero. `realitybends_visit` names its row (`where id`); Supabase refuses a public update with no WHERE, and that is what held the counter at zero until Thursday, December 31st, 2026.

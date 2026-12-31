@@ -2,7 +2,7 @@
 import { $, el, key, away } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
-import { listen, fill, counts, played, reach } from './plays.js';
+import { listen, fill, counts, played, reach, visits } from './plays.js';
 import { wireShare } from './share.js';
 
 const root = document.documentElement;
@@ -450,7 +450,7 @@ Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : 
   if (!live && !log) return;
   // If the database does not answer, the last daily reading stands in.
   const n = (x) => x.toLocaleString('en-US');
-  $('c-visits').textContent = n(live ? live.visits : (log.signal && log.signal.visits) || 0);
+  $('c-visits').textContent = n(visits(log, live));
   $('c-plays').textContent = n(played(live));
   $('c-reach').textContent = n(reach(log, live));
   $('counts').hidden = false;
