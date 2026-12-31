@@ -141,3 +141,18 @@ Maki: the fractured side is totally inverted. The A side is cool, royal violet a
 
 The cyan `--signal` stays as the one cold spark, because cyan is the complement of red-orange. The drapes have ember copies (`img/ui/drape-ember.svg`, `img/ui/valance-ember.svg`). Photographs and the painting turn 80 degrees round the wheel, violet to red and pink to orange. The two skies behind the title are not shown again further down the home page; the manifesto sits over `img/photos/moon-road.webp`.
 
+## The living portrait (Thursday, December 31st, 2026)
+
+Built from Gemini Frank's guide. No animated picture file: every border, star and letter is live, and the motion is layers of light over the one painting.
+
+| Layer | Class | What it does |
+|---|---|---|
+| Breathing | `.talk .hero-art` | Scales to 1.024 and back over 7.5 seconds from his chest |
+| Halo | `.ks-halo` | Blurred gold rays turning once every 64 seconds behind his head |
+| Violet surge | `.ks-violet` | Hotspots on the third eye, the RB patch and the forearm, 4.2 second pulse |
+| Palm light | `.ks-palm` | Warm flicker in the open hand |
+| Sparks | `.ks-sparks`, `js/portrait.js` | Twenty eight gold and violet motes rising from the palm on a canvas; rests off screen |
+| Vignette | `.talk .figure::after` | The foot of the painting melts into the void |
+
+The plaque is narrower than the frame and laps 54 pixels over it, so the frame's lower stars show past its shoulders. The nameplate is brass with cut corners and a sheen. Under the choices: Read the manifesto. On the fractured side the frame glows. The hotspots are placed by eye on this painting, not at Gemini's coordinates, which were measured on its own crop.
+

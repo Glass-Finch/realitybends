@@ -46,7 +46,8 @@ const SPEAKER = ['Player One', 'Parallel Self'];
 const setSide = (frac) => {
   root.classList.toggle('fractured', frac);
   Object.entries(SIDES).forEach(([id, words]) => { $(id).textContent = words[frac ? 1 : 0]; });
-  document.querySelectorAll('.vn-name').forEach((n) => { n.textContent = SPEAKER[frac ? 1 : 0]; });
+  // The plaque under the painting keeps his own name beside whichever self is speaking.
+  document.querySelectorAll('.vn-name').forEach((n) => { (n.querySelector('.vn-who') || n).textContent = SPEAKER[frac ? 1 : 0]; });
 };
 
 // The other versions of a song: usually one twin, sometimes several.

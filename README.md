@@ -48,6 +48,7 @@ All forty-six stories, with where the page serves each and how we know it worked
 | `js/plays.js` | Play counts. A song counts once thirty seconds of the full file have been heard, once a sitting. Fills in the count on every song page, every row and the stats page. The database keeps one number per song. |
 | `js/share.js` | The share row at the foot of every page: copy the link, the phone's own share sheet, and plain links to twelve places to post it. |
 | `js/shared.js`, `js/dialogue.js` | What every script shares (title matching, making an element), and the typing in the dialogue box. |
+| `js/portrait.js` | The sparks rising from Player One's open hand, on a canvas over the painting. Rests off screen, never runs under reduced motion. |
 | `js/hunt.js`, `js/song.js` | The locks, Easter eggs, achievements and level meter, and the small script on every page that is not the home page. |
 | `js/stats.js`, `data/stats.json` | The signal log at `/stats`: what the host counted, by day, page, country and road. The file holds every number and the page holds none. Requests, not people, and nothing about a visitor. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
