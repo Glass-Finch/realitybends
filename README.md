@@ -77,7 +77,7 @@ All forty-six stories, with where the page serves each and how we know it worked
 | `scripts/gate.mjs`, `scripts/review.mjs` | The two enforcers. The review fails a pull request that closes no real issue, adds a page or script the README does not mention, or breaks a wall. The gate runs on every push to `main` and before every release: a commit that did not come from a merged pull request with an issue gets a red check, no release, and an issue opened about it. |
 | `.github/` | The workflows, the issue forms, the pull request template and the labels. What each one does is in [docs/QA.md](docs/QA.md). |
 | `docs/WISHLIST.md` | Feature ideas for later. The real site comes first: music, lyrics, links, graphics, a phone pass. |
-| `docs/` | The handoff primer, the design notes, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits and the open questions. |
+| `docs/` | The handoff primer, the design notes, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits the open questions, and the guide for getting his play counts in through Metricool. |
 | `supabase/schema.sql` | The whole database: the sign-up list the public can add to and never read, the visit count, the plays by song, and the functions the page may call. [docs/BACKEND.md](docs/BACKEND.md) explains the keys and who holds what. |
 | `robots.txt` / `sitemap.xml` | The welcome mat. This site wants to be found. |
 
