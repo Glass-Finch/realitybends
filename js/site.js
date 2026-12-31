@@ -94,7 +94,7 @@ const load = (track, opts = {}) => {
   paintHud();
   const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
   // Some singles are on Apple Music and not on Spotify.
-  $('full').href = track.spotify || track.apple; $('full').textContent = track.spotify ? 'Spotify' : 'Apple Music';
+  $('full').href = track.spotify || track.apple; $('full').setAttribute('aria-label', track.spotify ? 'Hear it on Spotify' : 'Hear it on Apple Music');
   const slug = links[k];
   $('words').hidden = !slug;
   if (slug) $('words').href = '/' + slug;
@@ -180,17 +180,11 @@ const say = (text, ms) => { hint.textContent = text; hint.hidden = !text; if (ms
 ['loadstart', 'waiting'].forEach((type) => audio.addEventListener(type, () => { if (audio.getAttribute('src') && !audio.paused) { hud.classList.add('loading'); say('Tuning in'); } }));
 audio.addEventListener('play', () => { if (audio.readyState < 3) { hud.classList.add('loading'); say('Tuning in'); } });
 audio.addEventListener('playing', () => { hud.classList.remove('loading'); say(hinted ? 'Playing' : 'Playing. No sound? Check that your phone is not on silent.', hinted ? 2500 : 9000); hinted = true; });
-// Everything that is not play, seek or Glitch folds out of a small handle on the bar's top edge: lyrics, the full song, repeat, shuffle, help.
-const more = $('hud-more'), tray = $('hud-tray');
-const shut = () => { tray.hidden = true; more.setAttribute('aria-expanded', 'false'); };
-more.addEventListener('click', (e) => { e.stopPropagation(); const open = tray.hidden; tray.hidden = !open; more.setAttribute('aria-expanded', String(open)); });
-addEventListener('click', (e) => { if (!tray.hidden && !tray.contains(e.target)) shut(); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tray.hidden) { shut(); more.focus(); } });
 // What happens when a song ends: carry on through the album, loop this one, or stop. Shuffle picks any other full song.
-const MODES = [['through', 'Play through'], ['one', 'Repeat song'], ['once', 'Play once']];
+const MODES = [['through', 'play through'], ['one', 'repeat this song'], ['once', 'play once and stop']];
 let mode = 0, shuffled = false;
 const rep = $('hud-repeat'), shuf = $('hud-shuffle');
-rep.addEventListener('click', () => { mode = (mode + 1) % MODES.length; rep.dataset.mode = MODES[mode][0]; rep.textContent = MODES[mode][1]; });
+rep.addEventListener('click', () => { mode = (mode + 1) % MODES.length; rep.dataset.mode = MODES[mode][0]; rep.setAttribute('aria-label', 'When the song ends: ' + MODES[mode][1]); });
 shuf.addEventListener('click', () => { shuffled = !shuffled; shuf.setAttribute('aria-pressed', String(shuffled)); });
 export const afterEnd = (m, mixed, line, pool, pick = Math.random) => (m === 'one' ? 'again' : m === 'once' ? null : mixed && pool.length ? pool[Math.floor(pick() * pool.length)] : line[0] || null);
 ['pause', 'error', 'ended'].forEach((type) => audio.addEventListener(type, () => { hud.classList.remove('loading'); if (type !== 'error') say(''); }));
