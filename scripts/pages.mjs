@@ -233,13 +233,14 @@ export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achi
 // Where a song on this site links to another one.
 const linkTo = (s, title) => '/' + s.slugOf[key(title)];
 
-// The buttons under the player: where to hear it, then every other version of it.
-function hearOn(s) {
-  const [name, href] = s.spotify ? ['Spotify', s.spotify] : ['Apple Music', s.apple];
+// Every other version of a song. This is the Glitch switch of a song page, so it sits right under the player.
+function glitchRow(s) {
   const aSide = s.fractured && key(s.versionOf || s.twin);
   const others = s.versions || (s.twin && s.slugOf[key(s.twin)] ? [s.twin] : []);
-  return [...(href ? ['        <a class="btn start" href="' + esc(href) + '" rel="noopener">Hear it on ' + name + '</a>'] : []),
-    ...others.map((t) => '        <a class="btn glitch-link" href="' + linkTo(s, t) + '">' + (key(t) === aSide ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>')];
+  if (!others.length) return [];
+  return ['      <p class="start-row glitch-row">',
+    ...others.map((t) => '        <a class="btn glitch-link" href="' + linkTo(s, t) + '">' + (key(t) === aSide ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'),
+    '      </p>'];
 }
 
 function shareRow(url, title) {
@@ -291,9 +292,11 @@ export function page(s, notes) {
     '      <h1 class="song-title">' + esc(s.title) + '</h1>',
     '      <p class="song-by">' + esc(credit) + '</p>');
   if (s.file || s.preview) L.push('      <audio class="song-audio" controls controlslist="nodownload" preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
-  // The words sit right under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
+  L.push(...glitchRow(s));
+  // The words sit under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
   if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
-  L.push('      <p class="start-row">', ...hearOn(s), '      </p>');
+  const [store, href] = s.spotify ? ['Spotify', s.spotify] : ['Apple Music', s.apple];
+  if (href) L.push('      <p class="start-row">', '        <a class="btn start" href="' + esc(href) + '" rel="noopener">Hear it on ' + store + '</a>', '      </p>');
   if (s.file && s.lock) L.push(...lockOn(s));
   L.push('    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',

@@ -231,7 +231,8 @@ walkEntrance(ent.first, []);
 check('every entrance answer ends at a real world, with no loops', lost.length === 0, lost.join(', '));
 check('the entrance has at least two different doors', ends.size >= 2);
 check('Skip to music is on the first screen and in the entrance', /<button[^>]*id="music"[^>]*>Skip to music</.test(html) && /<dialog[\s\S]*id="gate-skip"[^>]*>Skip to music<[\s\S]*<\/dialog>/.test(html));
-check('song page lyrics sit right under the player', readdirSync(new URL('../s/', import.meta.url)).filter((f) => f.endsWith('.html')).every((f) => { const p = read('s/' + f); return !p.includes('id="lyrics"') || /<\/audio>\s*<h2 class="lyrics-h"/.test(p); }));
+// Kairo's call, December 31st, 2026: Glitch comes straight after the player, then the lyrics. Nothing else goes between.
+check('a song page goes player, Glitch, lyrics', readdirSync(new URL('../s/', import.meta.url)).filter((f) => f.endsWith('.html')).every((f) => { const p = read('s/' + f); return (!p.includes('glitch-link') || /<\/audio>\s*<p class="start-row glitch-row">/.test(p)) && (!p.includes('id="lyrics"') || /<\/audio>\s*(<p class="start-row glitch-row">(?:(?!<\/p>)[\s\S])*<\/p>\s*)?<h2 class="lyrics-h"/.test(p)); }));
 check('the entrance gives the visitor a player number', /\{n\}/.test(ent.player) && read('js/entrance.js').includes("'rb-player'"));
 // Search and versions
 const known = new Set(made.list.map((s) => pageKey(s.title)));
