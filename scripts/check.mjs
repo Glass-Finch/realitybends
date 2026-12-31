@@ -219,7 +219,8 @@ check('fractured song pages preload the pixel face', pagesHtml.filter(([, t]) =>
 check('scrolled and focused rows clear the player bar', /scroll-padding-bottom:calc\(var\(--hud-h\)/.test(css));
 check('long track rows wrap instead of widening the page', /\.quest li\{[^}]*flex-wrap:wrap/.test(css) && !/\.quest \.twin\{[^}]*nowrap/.test(css));
 check('sitemap lists every song page', made.list.every((s) => read('sitemap.xml').includes('/' + s.slug + '</loc>')));
-check('no sign-in: the site script never calls the login service', !/auth\/v1|signInWith|signUp\(|\/rest\/v1\/(?!realitybends_email_list)/.test(allJs));
+check('no sign-in: the site script never calls the login service', !/auth\/v1|signInWith|signUp\(/.test(allJs));
+check('the scripts use the database for the sign-up list and the visit count and nothing else', allJs.split('/rest/v1/').length === 2 && [...allJs.matchAll(/HOST \+ '([^']*)'/g)].map((m) => m[1]).sort().join() === 'realitybends_email_list,rpc/realitybends_visit' && allJs.split('HOST +').length === 3);
 // The entrance: every answer leads somewhere real, every path ends at a door, and the way out is always there.
 const ent = json('data/entrance.json');
 const ends = new Set(), lost = [];

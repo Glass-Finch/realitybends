@@ -2,6 +2,7 @@
 // and that nobody can read the sign-up list with the public key.
 // Runs in the weekly health check, where the network is open. `npm run test:links`.
 import { readFileSync } from 'node:fs';
+import { HOST, HEADERS } from '../js/signal.js';
 
 const c = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
 const rel = [...c.worlds, ...c.singles];
@@ -43,9 +44,8 @@ for (let i = 0; i < targets.length; i += 6) {
 }
 
 // Asks for one row the way a stranger could. A refusal or an empty answer is right. What comes back is never printed.
-const [api, pub] = ['API', 'KEY'].map((n) => readFileSync('js/site.js', 'utf8').match(new RegExp('const ' + n + " = '([^']+)'"))[1]);
 try {
-  const r = await fetch(api + '?select=source&limit=1', { headers: { apikey: pub, Authorization: 'Bearer ' + pub } });
+  const r = await fetch(HOST + 'realitybends_email_list?select=source&limit=1', { headers: HEADERS });
   const hidden = [401, 403].includes(r.status) || (r.status === 200 && (await r.json()).length === 0);
   console.log('sign-up list: ' + r.status + (hidden ? ', closed to the public' : ''));
   if (!hidden) fails.push('  FAIL  the sign-up list answered ' + r.status + ' to the public key. ' + (r.ok ? 'Strangers may be able to read it. Tell Maki now.' : 'The form may be down.'));

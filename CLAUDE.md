@@ -41,7 +41,7 @@ New feature ideas are welcome. Write them in `docs/WISHLIST.md` and keep going. 
 - If a task seems to need another repository, build it here instead, or have Kairo ask Maki. This is the one hard stop.
 - Put this rule in your memory the first time you read it, and keep it there.
 - Vercel and Supabase for this site are on Maki's accounts. Merging to `main` is how the site is published. Anything else there goes through Maki.
-- Kairo does not have Supabase or Vercel access. `docs/BACKEND.md` says what lives where, that the only key is the public one already in `js/site.js`, and how a move to his own accounts would go. Do not start that move without Maki.
+- Kairo does not have Supabase or Vercel access. `docs/BACKEND.md` says what lives where, that the only key is the public one already in `js/signal.js`, and how a move to his own accounts would go. Do not start that move without Maki.
 - If you are new here, read `docs/HANDOFF.md` first.
 
 ## Shipping
@@ -84,7 +84,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 - **The security header stays strict.** `script-src 'self'` and `style-src 'self'`, no `unsafe-inline`. No inline `<script>` (the structured data block is the one exception), no `style=""` attributes, no injected `<style>`. Setting a custom property from script with `el.style.setProperty` is fine. You can still use any library you like: download it into the repository and load it from there.
 - **No trackers, no analytics, no remote fonts.** Nothing loads from another host on page load except Spotify covers. Audio and video load only after a tap.
 - **No accounts, no sign-in, no visitor data.** Nobody wants another account. Nothing on this site sits behind a login, and the site stores nothing about a visitor on a server except an email address they chose to give the list. Player numbers, progress, doors opened and anything like them live in the visitor's own browser and nowhere else. Do not add sign-in, passwords, profiles or new database tables. Maki ruled this on Saturday, December 26th, 2026; the database is hers. She has allowed one thing since, on Thursday, December 31st, 2026: `realitybends_signal`, a table with one row and one number, the visit count, which holds nothing about who visited. Anything further is hers to allow, one table at a time.
-- **No secret keys in the repository.** The sign-up form only inserts, with the public key already in `js/site.js`.
+- **No secret keys in the repository.** The sign-up form only inserts, with the public key already in `js/signal.js`.
 - **Accessible, always.** Every image has real alt text and a width and height. Every control works by keyboard with a visible focus ring and has a name a screen reader can say. Text that animates is also available all at once. Motion respects `prefers-reduced-motion`. Gilded or gradient text has a `forced-colors` fallback. Sound never starts before a tap.
 - **Works everywhere.** Phone first: 48px tap targets, 16px minimum text, no sideways scroll, safe-area insets respected, the Glitch label visible. New CSS features go behind `@supports` so older browsers get a plain version that still works. Hover effects never hide something a touch screen needs.
 

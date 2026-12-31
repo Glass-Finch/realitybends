@@ -1,6 +1,7 @@
 /* Reality Bends: the carnival at the edge of the multiverse. No libraries. */
 import { $, el, key } from './shared.js';
 import { typeLines } from './dialogue.js';
+import { HOST, HEADERS, arrive } from './signal.js';
 
 const root = document.documentElement;
 const setEra = (color) => root.style.setProperty('--era', color);
@@ -420,9 +421,10 @@ ticket.addEventListener('click', () => {
   if (open) setEra('#AD50FF');
 });
 
+/* ---------- The signal ---------- */
+arrive();
+
 /* ---------- Sign-up ---------- */
-const API = 'https://qgyxffmvtnjgwdnrpvaz.supabase.co/rest/v1/realitybends_email_list';
-const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFneXhmZm12dG5qZ3dkbnJwdmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NTgyMzYsImV4cCI6MjA3MzAzNDIzNn0.2qfHYdLZq-MfgcMEZD7bJLuF8ofMvCue3loAVvXFS4U';
 const form = $('join'), out = $('join-out'), go = $('join-go');
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -435,9 +437,9 @@ form.addEventListener('submit', (e) => {
   }
   go.disabled = true;
   out.textContent = 'Sending.';
-  fetch(API, {
+  fetch(HOST + 'realitybends_email_list', {
     method: 'POST',
-    headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    headers: { ...HEADERS, Prefer: 'return=minimal' },
     body: JSON.stringify({ email, name: name || null, source: 'site' })
   }).then((r) => {
     if (r.ok) { out.textContent = 'Signal received. You are in the party.'; form.reset(); }

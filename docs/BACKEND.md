@@ -9,14 +9,14 @@ Everything this site depends on outside the repository, who holds it today, and 
 | **GitHub repository** `Glass-Finch/realitybends` | The site's files, issues, checks and history | Glass Finch. Kairo has access |
 | **Vercel project** `realitybends` | Publishes the site. Watches this repository and deploys every merge to `main` | Maki's Vercel team |
 | **Supabase table** `realitybends_email_list` | Stores email sign-ups from the Join the party form | Maki's Supabase project |
-| **Supabase table** `realitybends_signal` | One row with one number: the visit count. Nothing about who visited. The page can only call `realitybends_visit`, which adds one and answers with the total. Set up Thursday, December 31st, 2026; the page starts calling it when pull request #215 merges | Maki's Supabase project |
+| **Supabase table** `realitybends_signal` | One row with one number: the visit count. Nothing about who visited. The page can only call `realitybends_visit`, which adds one and answers with the total. Set up Thursday, December 31st, 2026; the page has called it since pull request #215 | Maki's Supabase project |
 | **Spotify** | Serves the covers and 30-second previews. No account or key is involved; they are public addresses in `data/catalog.json` | Spotify |
 
 ## Keys
 
 There is exactly one key, and it is not a secret.
 
-- **The public sign-up key** is in `js/site.js` as `KEY`, next to `API`, the address of the table. Supabase calls it the anon or publishable key. It is meant to be seen by every visitor's browser. The only thing it can do is add one row to the sign-up table. It cannot read the list, change it or delete from it, because the database refuses.
+- **The public sign-up key** is in `js/signal.js` as `KEY`, next to `HOST`, the address of the database. Supabase calls it the anon or publishable key. It is meant to be seen by every visitor's browser. The only thing it can do is add one row to the sign-up table. It cannot read the list, change it or delete from it, because the database refuses.
 - **There are no secret keys in this repository and there must never be.** No service-role key, no access token, no password. The automatic review fails any pull request that adds something shaped like one.
 - **GitHub Actions needs no secrets.** The workflows use the token GitHub hands them for each run.
 - **Vercel needs no environment variables.** The site is plain files.
@@ -42,7 +42,7 @@ When Kairo has his own Supabase account, the move is four steps, and Maki has sa
 1. In the new Supabase project, open the SQL editor, paste `supabase/schema.sql` and run it.
 2. In the project's API settings, copy two things: the **project URL** and the **anon (publishable) key**. Never the service-role key.
 3. In this repository, change three places and nothing else:
-   - `js/site.js`: `API` becomes `<project URL>/rest/v1/realitybends_email_list`, and `KEY` becomes the new anon key.
+   - `js/signal.js`: `HOST` becomes `<project URL>/rest/v1/`, and `KEY` becomes the new anon key.
    - `vercel.json`: in the security header, the address after `connect-src 'self'` becomes the new project URL.
    - `docs/SPEC.md` and this file: say where the list now lives.
 4. Ask Maki to export the existing sign-ups so they can be imported into the new table, then run `npm test` and send a test sign-up from the live page.
@@ -56,3 +56,7 @@ Kairo would create his own Vercel project, connect it to this repository with pr
 ## No accounts, no new tables
 
 Maki ruled on Saturday, December 26th, 2026 that this site has no sign-in and stores nothing about visitors beyond the email list. Features like a player number, a passport or saved progress are built in the browser (local storage), with a way to carry them to another device that needs no server, such as a code the visitor copies. No new tables and no login settings are added to the database.
+
+Kairo asked for a visit count on Wednesday, December 30th, 2026. It needs one exception to that ruling: a table with one row and one number. It keeps nothing about a visitor, no address, no time and no place, and the page adds to it once per sitting. The code hides the section until the database answers. It goes live only when Maki says yes and runs that part of `supabase/schema.sql`.
+
+**Visits from before the count.** The site never recorded them, so the page starts from zero unless Maki finds a real number in Vercel. If she does, she sets it once: `update public.realitybends_signal set visits = visits + <that number>;`. Never put a guess there.

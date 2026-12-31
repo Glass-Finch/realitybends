@@ -7,6 +7,8 @@
   // The meter and the lock are extra. If they do not load, the page still works.
   const hunt = import('./hunt.js');
   hunt.then((m) => { m.meter(); m.achievements(); }).catch(() => {});
+  // Count the visit when a song or photo page is where somebody came in.
+  import('./signal.js').then((m) => m.arrive()).catch(() => {});
 
   /* ---------- Glitch ---------- */
   // The same player carries on into the other version, from the same moment, and the page changes around it.
