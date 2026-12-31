@@ -454,6 +454,17 @@ Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : 
   $('c-plays').textContent = n(played(live));
   $('c-reach').textContent = n(reach(log, live));
   $('counts').hidden = false;
+  // The tiles count up to the numbers already written above, once, for anyone who has not asked for less motion.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [['c-visits', visits(log, live)], ['c-plays', played(live)], ['c-reach', reach(log, live)]].forEach(([id, to]) => {
+    const spot = $(id), t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / 1100);
+      spot.textContent = n(Math.round(to * (1 - (1 - p) ** 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    if (to > 0) requestAnimationFrame(tick);
+  });
 });
 
 /* ---------- The screen in the Transmission Room ---------- */

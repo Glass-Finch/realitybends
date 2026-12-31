@@ -61,7 +61,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 † Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting for his read.
 
 - The signal so far
-- Visits / Songs played here / Total reach
+- Visits / Songs played / Total reach
 
 ## Send it to someone (every page)
 
