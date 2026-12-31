@@ -42,7 +42,7 @@ New issues start from a form: New song or album, Change the words, New photo, So
 
 **Page.** Indexable; one title, one `<h1>`, a description, a canonical address, a share image; structured data parses; no inline styles or scripts; nothing loaded from another host; every image has alt text, a size and a file; every photo in `img/kairo` and every painting in `img/art` is on the page; no image over 220 KB; no duplicate ids; every in-page link has a target; every field has a label; Instagram is `realitybends1221`.
 
-**Stylesheet.** Fonts exist and are local; gilded text has a forced-colors fallback; reduced motion is respected; focus is visible; the Glitch label is not hidden on phones.
+**Stylesheet.** Fonts exist and are local; gilded text has a forced-colors fallback; reduced motion is respected; focus is visible; the Glitch is not hidden on phones.
 
 **Catalog.** Parses; has worlds and singles; every release has a Spotify link, cover and preview from the right host; world ids are unique; every world has a color; every Glitch pair points at a real release; no title is on both sides; every song button on the page is in the catalog.
 
@@ -68,7 +68,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Curtains on both sides, a valance on top, and Player One in the spotlight. No text is under a curtain.
 
 ### Player and Glitch
-- [ ] The bottom bar shows the cover, the title and the word Glitch.
+- [ ] The bottom bar shows the cover, the title and Metatron's cube turning slowly at the right.
 - [ ] Glitch flips to Parallax : Fractured at the same moment in the song, and keeps playing.
 - [ ] Gold turns to neon, headings turn to pixel type, the curtains go cold and the grid appears. Player One mirrors. The class reads Parallel Self. The Observer line changes. The clock runs backward. The heartbeat speeds up.
 - [ ] Glitch again returns everything to gold.
@@ -137,7 +137,7 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 
 ### Cross-platform
 - [ ] iPhone Safari, Android Chrome, and one desktop each of Chrome, Safari and Firefox.
-- [ ] 320px wide: nothing scrolls sideways, the Glitch label is readable.
+- [ ] 320px wide: nothing scrolls sideways, the Glitch cube is whole and tappable.
 - [ ] Phone turned sideways: the bottom bar and the curtains clear the notch.
 - [ ] Text zoomed to 200%: nothing overlaps or is cut off.
 - [ ] Windows high contrast (forced colors): every heading is readable.

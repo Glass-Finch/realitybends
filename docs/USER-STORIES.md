@@ -58,7 +58,7 @@ As the Scroller, I want sound right away, so I can decide whether to stay.
 ### 2. Flip the song
 As the Scroller or the Listener, I want to flip a song into its Fractured twin, so I can feel what "Reality Bends" means without reading about it.
 - Served by: the Glitch switch on the bottom bar; the hint under Press start.
-- Done when: the word Glitch is visible on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; an album keeps to the side I chose when the next song starts; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
+- Done when: Metatron's cube is on screen in the player on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; an album keeps to the side I chose when the next song starts; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
 - Status: Built. Needs a phone. The sky follows the song now; that was fixed.
 
 ### 3. Know which songs have a twin
@@ -340,5 +340,5 @@ As a listener, I want to repeat a song, play one and stop, or shuffle, so the mu
 ### 49. Flip the whole place into the carnival
 As a visitor, I want one obvious thing to tap that turns the site inside out, so the other side feels like another place and not a color change.
 - Served by: the Glitch switch in the player on the home page, and `data/carnival.json`.
-- Done when: the Glitch is in the player with its name on it and its square turns to a diamond; tapping it turns the colors, the skies and the words; every heading and label with a twin shows the twin; tapping again brings the straight words back exactly; it works by keyboard and has a spoken name.
+- Done when: the Glitch is in the player as Metatron's cube and its star shows on the other side; tapping it turns the colors, the skies and the words; every heading and label with a twin shows the twin; tapping again brings the straight words back exactly; it works by keyboard and has a spoken name.
 - Status: Built Thursday, December 31st, 2026. The twins are waiting for Kairo's read. Not yet tapped on a real phone.

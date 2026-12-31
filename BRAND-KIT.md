@@ -109,7 +109,7 @@ Taken from Gemini's animated mockup. All of it is CSS in the last block of `css/
 | Counting numbers | The signal so far | Each tile counts up once to the number already written (`js/site.js`) |
 | Lift and glow | Stage buttons, quest slips | Two pixels up, gold glow, and on quest slips an arrow slides in with a sheen |
 | Act break | Between sections | A gold hairline with one star. The harlequin band is gone |
-| Glitch switch | Player dock | A blue box with the word Glitch and a square that turns to a diamond on the other side. Kairo's own |
+| Glitch switch | Player dock | Metatron's cube, no word, no box. Lights and shows its star on the other side |
 
 ## The portrait, the plaque and the dock (Thursday, December 31st, 2026)
 
@@ -183,9 +183,9 @@ As built on Thursday, December 31st, 2026: one whole ring for each source, each 
 
 The number in the middle is Total reach, the same sum as the tile on the scoreboard. Around it, one glowing ring for each source, widest share outermost, each in its own jewel color: visits, everything else the host served, plays on each outside service, plays on this site. A legend under the dial repeats each color with its name and number. The parts always add up to the middle; `npm test` fails if they do not.
 
-## The Glitch is his switch, and the other side talks back
+## The Glitch is Metatron's cube, and the other side talks back
 
-The Glitch is the switch Kairo chose first: a black box with a blue edge, the word Glitch in pixel type and a square. On the fractured side the box fills blue and the square turns to a diamond. It was redrawn twice on Thursday, December 31st, 2026, as three bars and as a floating seed of life, and he asked for the original back the same day. It sits in the player and does not change without his say.
+The Glitch is Metatron's cube: the thirteen circles of the fruit of life and the seventy-eight straight lines that join every centre to every other. The figure is plain geometry and belongs to everyone; Wikimedia Commons carries it in the public domain. It sits in the player's right column with no word and no box behind it. At rest it is pale orchid and turns once in forty-eight seconds. On the fractured side it lights cyan, the two triangles of the star inside it show in the fracture red, and it turns the other way, faster. History, all on Thursday, December 31st, 2026: three bars, then a floating seed of life, then Kairo's original box with the word Glitch and a square that turns to a diamond, then this, by Maki's ruling at 5:35 AM Pacific.
 
 When the page fractures, the words fracture too. Headings, labels and lines swap for their twins in `data/carnival.json`: the straight version is the ringmaster sober, the twin is the same man at 3 AM with the keys to the funhouse. Riddles, dares, bad faith and jokes. A twin never explains itself. Add a pair to the file and the page picks it up.
 

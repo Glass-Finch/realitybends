@@ -420,9 +420,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .hud input[type=range]{width:100%;accent-color:var(--accent);height:48px;margin:-13px 0}/* 48px to touch, 22px of room. */
 .hud-time{font:400 1.2rem/1 var(--pixel);color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
 .glitch-switch{flex:none;display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 .7rem 0 .35rem;border:2px solid var(--signal);background:var(--void);color:var(--ink);cursor:pointer;font:400 1.3rem/1 var(--pixel);box-shadow:0 0 16px -6px var(--signal)}
-.glitch-switch .knob{width:26px;height:26px;background:var(--muted);transition:background-color .2s,transform .2s}
 .glitch-switch[aria-checked=true]{background:var(--signal);color:var(--void)}
-.glitch-switch[aria-checked=true] .knob{background:var(--fracture);transform:rotate(45deg)}
 .glitch-switch:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line);box-shadow:none}
 .hud-out{flex:none;font:600 .85rem/1 var(--label);letter-spacing:.08em;min-height:48px;display:inline-flex;align-items:center}
 /* On a phone the two links take a row of their own under the bar, so Lyrics and Spotify are always in reach. */
@@ -430,7 +428,6 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .hud.trouble #full{display:inline-flex}
 @media (max-width:30rem){.hud-time{display:none}.hud{column-gap:.45rem}/* No room for both: the artist's name stays, and the line above says which side this is. */.hud:not(.preview) .hud-side{display:none}.hud.trouble :is(.hud-twin,.glitch-switch){display:none}.gate-bar .btn{padding-inline:1rem;font-size:.9rem}.glitch-switch{padding:0 .5rem 0 .3rem}}
 @media (max-width:25rem){.hud-cover{display:none}}
-@media (max-width:22rem){.glitch-label{display:none}.glitch-switch{padding:0 .35rem}}
 
 /* Scroll-driven touches, only where the browser has them and the visitor has not asked for stillness.
    The curtains draw back as the stage leaves the screen, the hero drifts, and the posters straighten as they arrive. */
@@ -944,7 +941,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* The foot clears the level meter on the left. */
 .foot{padding-bottom:calc(3rem + 72px)}
 
-/* The Glitch switch is Kairo's own: a blue box with a square in it that turns to a diamond on the other side. It keeps its name and a column to itself in the player. */
+/* The Glitch keeps a column to itself in the player. What it looks like is at the foot of this file. */
 .hud{grid-template-columns:52px minmax(0,1fr) auto}
 .hud .glitch-switch{grid-column:3;grid-row:1 / 3}
 .hud .versions,.hud .hud-hint:not(.sr){grid-column:1 / -1}
@@ -955,3 +952,18 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* Small colored captions keep the era's hue and gain enough light to read on both sides (issue #12). */
 .world i{color:color-mix(in srgb,var(--c) 68%,#fff)}
 .slot i{color:color-mix(in srgb,var(--r) 72%,#fff)}
+
+/* ---------- The Glitch is Metatron's cube ---------- */
+/* Maki's ruling, Thursday, December 31st, 2026, 5:35 AM Pacific: the cube alone, no word and no box. Thirteen circles and the seventy-eight lines that join their centres,
+   a figure as old as the compass and free to everyone. At rest it turns slowly. On the fractured side it lights, the star inside it shows, and it turns the other way. */
+.hud .glitch-switch,.hud .glitch-switch[aria-checked=true]{width:56px;min-width:48px;height:56px;min-height:48px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;display:grid;place-items:center;color:color-mix(in srgb,var(--orchid) 55%,#fff);align-self:center}
+.hud .glitch-switch[aria-checked=true]{color:var(--signal)}
+.cube{width:52px;height:52px;overflow:visible;fill:none;stroke:currentColor;filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 60%,transparent))}
+.cube-rings{stroke-width:1.5}
+.cube-lines{stroke-width:.55;stroke-opacity:.8}
+.cube-star{stroke:var(--fracture);stroke-width:1.8;fill:color-mix(in srgb,var(--fracture) 16%,transparent);opacity:0;transition:opacity .35s}
+.glitch-switch[aria-checked=true] .cube-star{opacity:1}
+.glitch-switch:disabled .cube{filter:none}
+.glitch-switch:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.cube{animation:cubeturn 48s linear infinite}.glitch-switch[aria-checked=true] .cube{animation-direction:reverse;animation-duration:20s}@keyframes cubeturn{to{transform:rotate(360deg)}}}
+@media (forced-colors:active){.hud .glitch-switch{border:1px solid ButtonText}.cube-star{stroke:Highlight}}
