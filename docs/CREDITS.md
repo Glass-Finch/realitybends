@@ -30,6 +30,7 @@ What this site borrows, from whom, and under what terms. Nothing here is copied 
 All SIL Open Font License 1.1, served from `fonts/`, from the Fontsource packages.
 
 - **Poiret One** by Denis Masharov.
+- **Caveat** by Impallari Type.
 - **Cinzel** by Natanael Gama.
 - **IM Fell English** by Igino Marini.
 - **Figtree** by Erik Kennedy.
