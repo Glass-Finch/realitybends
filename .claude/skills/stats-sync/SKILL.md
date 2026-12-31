@@ -27,7 +27,7 @@ The counters live on Maki's Vercel and Supabase. A session with her connectors c
 
 ## Plays somewhere else
 
-`npm run plays` reads YouTube, Mureka and Suno from pages anyone can open and rewrites `plays_elsewhere` in the file: `service`, `plays`, `read`. Any session can run it, Kairo's Claude too. Instagram and Facebook come from Kairo's Metricool, through its connector in his Claude: the sum of views over every reel (`IGRE23`, `FBRE10`), asked for from before the first one. Spotify, Apple Music and anything else behind a sign-in are typed in from Kairo's own dashboards, with the day he read them. **When you rewrite the file, keep this key.** `docs/METRICOOL.md` has the rest.
+`npm run plays` reads YouTube, Mureka and Suno from pages anyone can open and rewrites `plays_elsewhere` in the file: `service`, `plays`, `read`. Any session can run it, Kairo's Claude too. Instagram and Facebook come from Kairo's Metricool, through its connector in his Claude: the sum of views over every reel (`IGRE23`, `FBRE10, TikTok TKPO07`), asked for from before the first one. Spotify, Apple Music and anything else behind a sign-in are typed in from Kairo's own dashboards, with the day he read them. **When you rewrite the file, keep this key.** `docs/METRICOOL.md` has the rest.
 
 ## The fold
 
