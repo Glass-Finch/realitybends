@@ -10,7 +10,7 @@
 
   /* ---------- Glitch ---------- */
   // The same player carries on into the other version, from the same moment, and the page changes around it.
-  let shown = location.pathname, spot = null, flipping = false;
+  let shown = location.pathname, spot = null, flipping = false, wired = null;
 
   if (song) {
     // The songs are here to be played, not saved, so the player has no right-click menu with "Save audio as".
@@ -28,6 +28,8 @@
     e.preventDefault();
     if (flipping) return;
     flipping = true;
+    // The sound changes first; until the words catch up, the page says it is on its way.
+    $('main').setAttribute('aria-busy', 'true');
     const link = e.currentTarget, { pathname } = link, top = link.getBoundingClientRect().top, wasPlaying = !song.paused;
     const nearEnd = song.ended || (song.duration && song.currentTime >= song.duration - 1.5);
     spot = nearEnd ? null : spot ?? (song.currentTime || null);
@@ -63,6 +65,9 @@
 
   /* ---------- Everything inside the page, set up again after each Glitch ---------- */
   function wire() {
+    // The player outlives a flip, so the listeners from the page before are let go first.
+    if (wired) wired.abort();
+    wired = new AbortController();
     const { era } = document.body.dataset;
     if (era) root.style.setProperty('--era', era); else root.style.removeProperty('--era');
     hunt.then((m) => m.song()).catch(() => {});
@@ -93,7 +98,7 @@
     // One sound at a time: opening the video stops the song, and playing the song puts the video away.
     document.querySelectorAll('.video[data-yt]').forEach((box) => {
       const a = box.querySelector('a');
-      if (song) song.addEventListener('play', () => { if (!box.contains(a)) { box.textContent = ''; box.append(a); } });
+      if (song) song.addEventListener('play', () => { if (!box.contains(a)) { box.textContent = ''; box.append(a); } }, { signal: wired.signal });
       a.addEventListener('auxclick', () => { if (song) song.pause(); });
       a.addEventListener('click', (e) => {
         if (song) song.pause();
