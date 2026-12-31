@@ -37,7 +37,36 @@ function isNew() {
   return true;
 }
 
-function draw(seen) {
+// How far the signal got, by where it came from. The parts always add up to the number in the middle, which is Total reach.
+export const parts = (log, live, plays = 0) => {
+  const seen = visits(log, live), total = (log && log.total) || 0, pages = Math.min((log && log.pages) || 0, total);
+  return [['Visits', seen], ['Everything else my host served', total - pages],
+    ...((log && log.plays_elsewhere) || []).map((r) => ['Plays on ' + r.service, r.plays]), ['Plays on this site', plays]].filter(([, n]) => n > 0);
+};
+export const far = (log, live, plays = 0) => parts(log, live, plays).reduce((n, [, x]) => n + x, 0);
+const NS = 'http://www.w3.org/2000/svg';
+// One ring for each source, widest share on the outside, and a legend under it in the same colors.
+function rings(list) {
+  const dish = document.querySelector('.dish'), key = $('signal-key');
+  if (!dish || !key) return;
+  const sum = list.reduce((n, [, x]) => n + x, 0) || 1, svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('class', 'rings'); svg.setAttribute('aria-hidden', 'true');
+  list.forEach(([, n], i) => {
+    const r = 96 - i * 7, round = 2 * Math.PI * r, arc = Math.max(round * 0.02, round * (n / sum));
+    [['track', round], ['arc', arc]].forEach(([kind, len]) => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', '100'); c.setAttribute('cy', '100'); c.setAttribute('r', String(r));
+      c.setAttribute('class', 'ring ' + kind + ' ring-' + (i % 6));
+      c.setAttribute('stroke-dasharray', len.toFixed(1) + ' ' + round.toFixed(1));
+      svg.append(c);
+    });
+  });
+  dish.querySelectorAll('.rings').forEach((x) => x.remove());
+  dish.prepend(svg); dish.classList.add('ringed');
+  key.replaceChildren(...list.map(([name, n], i) => { const li = el('li', 'key-' + (i % 6)); li.append(el('span', '', name), el('b', '', count(n))); return li; }));
+}
+export function draw(seen, list) {
+  if (list) rings(list);
   const next = PLACES.findIndex(([far]) => far > seen);
   $('signal-visits').textContent = count(seen);
   $('signal-route').replaceChildren(...PLACES.map(([far, name, what], i) => {
@@ -60,8 +89,8 @@ export function arrive() {
     .catch(() => null)
     // If the counter does not answer, the host's reading still lights the route.
     .then((n) => reading().then((log) => {
-      const far = visits(log, typeof n === 'number' ? { visits: n } : null);
-      if (section && far > 0) draw(far);
+      const live = typeof n === 'number' ? { visits: n } : null, out = far(log, live);
+      if (section && out > 0) draw(out, parts(log, live));
     }))
     .catch(() => {});
 }

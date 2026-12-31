@@ -248,8 +248,9 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 
 - Signal reach
 - How far my signal got
-- Every visit to this site pushes my signal one light-year deeper into space. Yours too.
-- (number) visits / and that many light-years from home
+- Every visit and every play pushes my signal one light-year deeper into space. Yours too. †
+- (number) light-years †
+- Legend under the dial: Visits / Everything else my host served / Plays on (service) / Plays on this site †
 - Reached. (distance) light-years out, (what it is).
 - (number) more light-years to go.
 - ??? / The signal has not made it this far.
