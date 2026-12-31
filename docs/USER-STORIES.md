@@ -318,3 +318,9 @@ As a listener, I want the store and Spotify to open beside the site, and a wrong
 - Served by: every link off the site, and the Wrong Door page.
 - Done when: every link off the site opens in a new tab and a screen reader is told; a wrong address still answers 404 and offers the music; a retired short link says it moved for good.
 - Status: Built Thursday, December 31st, 2026. Kairo chose always, not only while a song plays. Not yet tapped on a real phone.
+
+### 46. Turn the page to the other side in one tap
+As a visitor, I want to trigger the fractured, glitch, carnival side of the page easily, from the first second, so I am never left guessing how to get there.
+- Served by: the Glitch switch on the bottom bar, which is never locked.
+- Done when: the switch works before any song is chosen; with nothing playing, or a song with no twin, one tap turns the whole page and a second tap turns it back; with a twin, it still moves to the twin at the same moment; a screen reader hears what the tap will do.
+- Status: Built Thursday, December 31st, 2026, on Maki's order. Not yet tapped on a real phone.
