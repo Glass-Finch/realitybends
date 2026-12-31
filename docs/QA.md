@@ -217,6 +217,12 @@ Before a pull request merges.
 - [ ] Open `/timeline` from the Journal. Every stop on the spiral can be tapped, and jumps to its own line.
 - [ ] Six photos of Kairo show, and every album opens its page.
 
+### Lock screen and home screen
+- [ ] Play a song, lock the phone. The lock screen shows the song's name, Reality Bends and the cover.
+- [ ] On a song page, tap Glitch, lock the phone. The lock screen shows the other version's name.
+- [ ] Add the site to the home screen. The icon is the gold RB hexagon, not a screenshot.
+- [ ] On a song page, play, then tap Glitch. If the secret was not found yet, a card says it was.
+
 ## Screenshots, every change
 
 Before a pull request that touches the page or the stylesheet: a phone-width screenshot of each section changed, on the straight side and the fractured side, looked at by whoever made the change. Say in the pull request which screenshots were taken. If a photograph looks darker, tinted or covered compared with its file, that is a bug, not a mood.

@@ -149,7 +149,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - and its Fractured counterpart
 - Player One also stars in Hotel Deadland
 - Party formed
-- Fast travel unlocked
+- Fast travel open
 - Save point
 - The poster wall
 - Elephant in the Mainframe

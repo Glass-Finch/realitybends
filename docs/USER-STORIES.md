@@ -13,7 +13,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 | 1 | **His music, in full** | 111 songs play in full on the site. |
 | 2 | **His lyrics** | 111 songs have a words file in `data/songs/`. Nineteen Fractured sheets match their A-sides word for word and several have transcript typos; Kairo rules on those in issue #254. |
 | 3 | **The right links** | Spotify, Apple Music, YouTube, TikTok and Instagram are in, and the store is linked. The store's address still looks like a burner (issue #253). |
-| 4 | **His graphics** | His paintings and his photos, across the photo pages. There is no tab icon yet (issue #253). Anything custom he wants made is his to ask for. |
+| 4 | **His graphics** | His paintings and his photos, across the photo pages. The tab icon and the home screen icon are the gold RB hexagon. Anything custom he wants made is his to ask for. |
 | 5 | **A pass on a real phone** | Not done. Steps are in [QA.md](QA.md). |
 
 New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no until she says yes; she has said yes once, to the one-number visit count.
@@ -257,7 +257,7 @@ As a fan, I want to read what each album means to Kairo, what fed it, and his ow
 As a fan, I want to see his years laid out as a figure I can move through, with his photographs where a year has one, so the work and the music read as one life.
 - Served by: the list of jobs on `/work`.
 - Done when: a timeline drawn from `data/timeline.json` works by touch and keyboard, reads as a list to a screen reader, and holds still with motion off.
-- Status: Not built. Issue #264, waiting on Kairo for the years.
+- Status: Built as `/timeline` (story 47). The years are his to correct.
 
 ### 36. See how it all connects
 As a fan, I want a map of the themes, the twins facing each other and the character sheet as real stats, so I can see the shape of the whole multiverse.
@@ -279,7 +279,7 @@ As a fan, I want to see the design before I tap through to the store.
 
 ### 39. Have his pictures be the place
 As a visitor, I want his photographs and paintings to be the scenery of the sections, so the site looks like nobody else's.
-- Served by: six of his photographs behind Worlds, Singles, the videos, the Manifesto, the Journal and Join (`.scene` in `css/site.css`), plus the thumbnails and the photo pages.
+- Served by: thirty-two of his photographs, one for the straight side and one for the fractured side of each of sixteen sections (`.scene` in `css/site.css`), plus the thumbnails and the photo pages.
 - Done when: the sections named carry a picture of his with the chosen effect, still readable, still there with motion off.
 - Status: Built. Maki chose the pictures to be picked from his own on Thursday, December 31st, 2026. Needs a phone.
 

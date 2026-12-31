@@ -19,6 +19,18 @@
   ],
   "rewrites": [
     {
+      "source": "/favicon.ico",
+      "destination": "/img/ui/favicon.svg"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/img/ui/apple-touch-icon.png"
+    },
+    {
+      "source": "/apple-touch-icon-precomposed.png",
+      "destination": "/img/ui/apple-touch-icon.png"
+    },
+    {
       "source": "/:link([a-z0-9-]+)",
       "destination": "/s/:link"
     }

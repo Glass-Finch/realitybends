@@ -125,7 +125,6 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 
 /* The harlequin band between acts */
 .diamonds{height:30px;background-color:var(--wine);background-image:linear-gradient(135deg,var(--gold) 25%,transparent 25%),linear-gradient(225deg,var(--gold) 25%,transparent 25%),linear-gradient(315deg,var(--gold) 25%,transparent 25%),linear-gradient(45deg,var(--gold) 25%,transparent 25%);background-size:30px 30px;border-block:2px solid var(--gold-lo);opacity:.9}
-.fractured .diamonds{filter:hue-rotate(150deg) saturate(1.6)}
 
 /* The stage: velvet curtains, a valance, and Player One in the spotlight */
 .stage{position:relative;overflow:hidden;padding-block:clamp(2.5rem,1.5rem + 4vw,5rem) 0;isolation:isolate}
@@ -133,7 +132,6 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 .stage::before{left:0}
 .stage::after{right:0;scale:-1 1}
 .valance{position:absolute;inset:0 0 auto 0;height:clamp(52px,11vw,96px);z-index:4;pointer-events:none;background:url("../img/ui/valance.svg") center top/auto 100% repeat-x;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transition:filter .6s}
-.fractured .stage::before,.fractured .stage::after,.fractured .valance{filter:hue-rotate(190deg) saturate(1.6) brightness(1.1)}
 /* Clear the curtains on small screens; on wide ones the centered column already clears them, so stay on its rail. */
 .stage>.wrap{position:relative;z-index:2;padding-inline:max(16px,env(safe-area-inset-left,0px),calc(clamp(44px,13vw,150px) + 10px - max(0px,(100vw - 74rem) / 2)))}
 /* Spotlight on the A-side. The neon grid floor only shows once the timeline fractures. */
@@ -176,7 +174,7 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 @media (max-width:40rem){.vn{grid-template-columns:1fr;gap:0}.vn-face{width:68px;justify-self:end;margin:0 12px -1.7rem 0;position:relative;z-index:1}}
 .vn.small{grid-template-columns:1fr;max-width:44rem;margin:1.4rem 0 .4rem}
 .vn-face{width:clamp(64px,16vw,112px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 8px 8px;border:2px solid var(--gold);box-shadow:0 0 0 4px var(--wine),0 0 0 5px var(--gold-lo);transition:transform .5s,filter .5s}
-.fractured .vn-face{transform:scaleX(-1);filter:hue-rotate(150deg) saturate(1.4)}
+.fractured .vn-face{transform:scaleX(-1)}
 .vn-box{position:relative;background:rgba(14,7,24,.92);border:2px solid var(--gold);box-shadow:0 0 0 5px var(--wine),0 0 0 6px var(--gold-lo),0 18px 40px -18px #000;padding:1.6rem clamp(1rem,.6rem + 2vw,1.75rem) 1.1rem;margin-top:.9rem}
 /* A row of marquee bulbs along the top edge */
 .vn-box::before{content:"";position:absolute;left:10px;right:10px;top:5px;height:6px;background:radial-gradient(circle,var(--gold-hi) 0 2.5px,transparent 3px) 0 0/18px 6px repeat-x;animation:bulbs 1s steps(2,jump-none) infinite}
@@ -679,7 +677,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .big-counts b{font:700 clamp(1.5rem,7vw,3rem)/1 var(--label);text-shadow:0 0 14px color-mix(in srgb,var(--signal) 55%,transparent)}
 .fractured .glitch-switch{border-color:var(--signal);box-shadow:0 0 16px -6px var(--signal)}
 /* Kairo's own hand: the Manifesto and the Journal are him talking, so they are written, not typeset. */
-:is(#manifesto,#journal) :is(p,li):not(.hud-label,.vn-name,.vn-text,.note){font-family:var(--hand);font-size:1.45rem;line-height:1.48}
+:is(#manifesto,#journal) :is(p,li):not(.hud-label,.vn-name,.vn-text,.note,.start-row,.sheet):not(.shots li,.posters li){font-family:var(--hand);font-size:1.45rem;line-height:1.48}
 /* A signal that will not hold still: every nine seconds the name tears for a blink, cyan one way and red the other. Hover and the fracture still take over. */
 @media (prefers-reduced-motion:no-preference){.logo::before{animation:blip-a 9s steps(1,end) infinite}.logo::after{animation:blip-b 9s steps(1,end) infinite}}
 @keyframes blip-a{0%,91%,96%,100%{opacity:0}92%{opacity:.85;clip-path:inset(10% 0 62% 0)}94%{opacity:.85;clip-path:inset(56% 0 16% 0)}}
@@ -769,7 +767,8 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* ---------- The other side of the wheel ---------- */
 /* The A side is cool: royal violet and teal. The fractured side is its opposite: ember red, orange and hot pink, with the cyan signal left as the one cold spark against it. Same gradients, same drapes, other half of the color wheel. */
 :root.fractured{--velvet:#7A1020;--blood:#C23A1E;--wine:#2A0608;--deep:#160706;--surface:#22100C;--raise:#3A1810;--muted:#D9B8A6;
-  --sapphire:#D8702A;--amethyst:#C9342F;--orchid:#E0457A;--lagoon:#E8892B;--violet:#FF6A3D;--era:#FF6A3D}
+  --sapphire:#D8702A;--amethyst:#C9342F;--orchid:#E0457A;--lagoon:#E8892B;--violet:#FF6A3D;--era:#FF6A3D;
+  --ruby:#E5432B;--garnet:#E8456B;--topaz:#F29A2E;--magenta:#FF7A3D}
 .fractured .stage::before,.fractured .stage::after{background-image:url("../img/ui/drape-ember.svg");filter:drop-shadow(4px 0 8px rgba(0,0,0,.6))}
 .fractured .valance{background-image:url("../img/ui/valance-ember.svg");filter:drop-shadow(0 6px 6px rgba(0,0,0,.6))}
 .fractured .diamonds{filter:none}
@@ -893,21 +892,22 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .shots a.full:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* The signal dial: one glowing ring for each source, the total in the middle, and a legend in the same colors. */
-.dish.ringed{background:radial-gradient(circle,var(--deep) 30%,transparent 72%);box-shadow:none}
+.dish.ringed{background:radial-gradient(circle,#0B0718 0 58%,color-mix(in srgb,var(--signal) 9%,#0B0718) 100%);box-shadow:0 0 46px color-mix(in srgb,var(--signal) 34%,transparent),inset 0 0 30px rgba(0,0,0,.6)}
 .dish.ringed::after{display:none}
-.dish .rings{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring{fill:none;stroke-width:3.2;stroke-linecap:round}
-.ring.track{opacity:.16;stroke-width:1}
-.ring-0,.key-0{--c:var(--signal)}.ring-1,.key-1{--c:var(--gold)}.ring-2,.key-2{--c:var(--orchid)}.ring-3,.key-3{--c:var(--lagoon)}.ring-4,.key-4{--c:var(--amethyst)}.ring-5,.key-5{--c:var(--sapphire)}
+.dish .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring{fill:none;stroke-width:1.5}
+.bead{fill:var(--c);filter:drop-shadow(0 0 4px var(--c))}
+.ring-0,.key-0{--c:var(--signal)}.ring-1,.key-1{--c:var(--gold)}.ring-2,.key-2{--c:var(--orchid)}.ring-3,.key-3{--c:var(--lagoon)}.ring-4,.key-4{--c:var(--amethyst)}.ring-5,.key-5{--c:var(--sapphire)}.ring-6,.key-6{--c:var(--ruby)}.ring-7,.key-7{--c:var(--garnet)}.ring-8,.key-8{--c:var(--topaz)}.ring-9,.key-9{--c:var(--kelp)}
 .ring{stroke:var(--c)}
-.ring.arc{filter:drop-shadow(0 0 3px var(--c))}
+.ring{filter:drop-shadow(0 0 2.5px var(--c))}
 .dish.ringed b{font-size:clamp(2.2rem,1.4rem + 4vw,3.4rem);position:relative}
 .signal-key{list-style:none;margin:1rem auto 0;padding:0;display:grid;gap:.35rem;max-width:21rem}
 .signal-key li{display:flex;align-items:baseline;gap:.6rem;font:400 .95rem/1.3 var(--body);color:var(--ink)}
 .signal-key li::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);align-self:center}
 .signal-key span{flex:1}
 .signal-key b{font:400 1.2rem/1 var(--pixel);color:var(--c)}
-@media (prefers-reduced-motion:no-preference){.ring.arc{animation:ringin 1.4s ease-out both}@keyframes ringin{from{stroke-dashoffset:60;opacity:0}to{stroke-dashoffset:0;opacity:1}}}
+@media (prefers-reduced-motion:no-preference){.ring,.bead{animation:ringin 1.2s ease-out both}@keyframes ringin{from{opacity:0}to{opacity:1}}}
+@media (forced-colors:active){.ring{stroke:CanvasText}.bead{fill:CanvasText}}
 
 .hud-acts{gap:.9rem}
 .hud-mid{flex-wrap:wrap}.hud-mid .hud-title{flex:0 1 auto;min-width:0;max-width:62%}.hud-mid .hud-meta{flex:1 1 0;min-width:0}
@@ -938,8 +938,8 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 :root.playing .ico-pause{display:block}
 /* Every icon in the bar is a full 48 by 48, and the song sits clear under them. */
 .hud-chip{min-width:48px}
-.hud-acts{gap:.35rem;margin-block:-.2rem -.45rem}
-:root,:root.has-twin{--hud-h:92px}
+.hud-acts{gap:.35rem;margin-block:-4px 0}
+:root,:root.has-twin{--hud-h:96px}
 /* The foot clears the level meter on the left. */
 .foot{padding-bottom:calc(3rem + 72px)}
 
@@ -950,3 +950,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 @media (max-width:30rem){.hud-acts{gap:0}}
 /* The narrowest phones: four icons, the song and Glitch share the row, so the icons give up a little width and keep their height. */
 @media (max-width:25rem){.hud-chip{min-width:40px}}
+
+/* Small colored captions keep the era's hue and gain enough light to read on both sides (issue #12). */
+.world i{color:color-mix(in srgb,var(--c) 68%,#fff)}
+.slot i{color:color-mix(in srgb,var(--r) 72%,#fff)}

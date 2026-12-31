@@ -62,6 +62,8 @@
       document.body.dataset.era = next.body.dataset.era || '';
       shown = pathname;
       if (push) history.pushState(null, '', pathname);
+      // A tap on Glitch here counts the same as the switch on the home page.
+      if (push) hunt.then((m) => m.flipped()).catch(() => {});
       wire();
       const back = fresh.querySelector('.glitch-link');
       back.focus({ preventScroll: true });
@@ -95,6 +97,12 @@
     document.querySelectorAll('.glitch-link[data-src]').forEach((a) => a.addEventListener('click', glitch));
 
     import('./share.js').then((m) => m.wireShare()).catch(() => {});
+
+    // The lock screen, the headphones and the car show the song that is showing, and follow it through a flip.
+    if (song && 'mediaSession' in navigator && window.MediaMetadata) {
+      const text = (pick) => (document.querySelector(pick) || {}).textContent || '', art = document.querySelector('.song-cover img');
+      navigator.mediaSession.metadata = new MediaMetadata({ title: text('.song-title'), artist: text('.song-by'), album: text('.song-head .hud-label').replace(/, track \d+$/, ''), artwork: art ? [{ src: art.src, sizes: '300x300' }] : [] });
+    }
 
     // One sound at a time: opening the video stops the song, and playing the song puts the video away.
     document.querySelectorAll('.video[data-yt]').forEach((box) => {

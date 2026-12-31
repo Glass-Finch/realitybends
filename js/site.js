@@ -117,6 +117,11 @@ const load = (track, opts = {}) => {
   const era = worldByTitle[k] && worldByTitle[k].era;
   if (era) setEra(era);
   paintHud();
+  // The lock screen, the headphones and the car show the song that is loaded.
+  if ('mediaSession' in navigator && window.MediaMetadata) {
+    const art = track.cover;
+    navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: $('hud-by').textContent || 'Reality Bends', artwork: art ? [{ src: new URL(art, location.href).href }] : [] });
+  }
   const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
   // Some singles are on Apple Music and not on Spotify.
   $('full').href = track.spotify || track.apple; $('full').setAttribute('aria-label', track.spotify ? 'Hear it on Spotify' : 'Hear it on Apple Music');

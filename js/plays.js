@@ -18,7 +18,7 @@ export const counts = () => asked || (asked = Promise.all([post('rpc/realitybend
 // here is plays on this site, counted live. elsewhere is what every other service said the last time it was read.
 export const here = (live) => (live ? live.plays.reduce((n, p) => n + p.plays, 0) : 0);
 export const played = (log, live) => ((log && log.plays_elsewhere) || []).reduce((n, r) => n + r.plays, 0) + here(live);
-export const reach = (log, live) => (log ? log.total : 0) + (live ? live.visits : (log && log.signal && log.signal.visits) || 0) + played(log, live);
+export const reach = (log, live) => (log ? log.total : 0) + Math.max(0, (live ? live.visits || 0 : 0) - ((log && log.signal && log.signal.visits) || 0)) + played(log, live);
 
 const slugOf = (audio) => (decodeURIComponent(audio.currentSrc || audio.src || '').match(/\/audio\/([a-z0-9-]+)\.mp3$/) || [])[1];
 const said = (n) => (n === 1 ? 'Played once on this site.' : 'Played ' + n.toLocaleString('en-US') + ' times on this site.');

@@ -63,7 +63,7 @@ async function draw() {
     bars('st-sites', s.sites, (r) => r.host);
     bars('st-robots', s.robots, (r) => r.name);
     bars('st-answers', s.answers, (r) => ANSWERS[r.status] || String(r.status));
-    status.textContent = 'Counted by ' + s.counter + ', from ' + day(noon(s.since)) + '. Last read ' + when(s.read) + '.';
+    status.textContent = 'Counted by ' + s.counter + ', from ' + day(noon(s.since)) + '. Last read ' + when([s.read, ...(s.plays_elsewhere || []).map((r) => r.read)].filter(Boolean).sort().pop()) + '.';
   } catch {
     status.textContent = 'The numbers did not load. Refresh the page to try again. The music still works.';
   }
