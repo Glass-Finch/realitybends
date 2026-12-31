@@ -179,7 +179,7 @@ Every photograph in a gallery (`.shots`) is a link to its own full file. The riv
 
 ## The signal dial
 
-As built on Thursday, December 31st, 2026: one whole ring for each source, each in its own jewel color, drawn thin and dim so it reads as a glow and not a neon tube. A bright bead rides each ring. The legend under the dial gives each subtotal in the ring's color, and the total sits in the middle.
+As built on Thursday, December 31st, 2026: one whole ring for each source, each in its own jewel color, drawn thin and dim so it reads as a glow and not a neon tube. Each ring's color is washed most of the way toward a pale sea-glass mist, so the dial is a soft alien glow and never a rave. A bright bead rides each ring. The legend under the dial gives each subtotal in the ring's color, and the total sits in the middle.
 
 The number in the middle is Total reach, the same sum as the tile on the scoreboard. Around it, one glowing ring for each source, widest share outermost, each in its own jewel color: visits, everything else the host served, plays on each outside service, plays on this site. A legend under the dial repeats each color with its name and number. The parts always add up to the middle; `npm test` fails if they do not.
 
