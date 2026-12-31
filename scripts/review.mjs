@@ -11,7 +11,7 @@ const isBot = /\[bot\]$/.test(PR_AUTHOR);
 
 const files = sh(`git diff --name-only ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter(Boolean);
 // Content rules apply to the files a visitor's browser receives, not to scripts and docs that describe the rules.
-const SITE = "-- index.html css js data vercel.json";
+const SITE = "-- '*.html' s css js data vercel.json";
 const added = sh(`git diff --unified=0 ${BASE_SHA}...${HEAD_SHA} ${SITE}`).split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1));
 const stat = sh(`git diff --shortstat ${BASE_SHA}...${HEAD_SHA}`).trim();
 const touched = (re) => files.some((f) => re.test(f));
@@ -64,7 +64,8 @@ const body = [
   '<sub>' + files.length + ' files, ' + (stat || 'no line changes') + '. The page checks run separately as "Page checks". This review reads the diff; it does not open the page.</sub>'
 ].join('\n');
 
-const existing = JSON.parse(sh(`gh api repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments --paginate`)).find((c) => c.body.includes('realitybends-auto-review'));
+// --slurp wraps every page in one array. Without it a long thread comes back as two arrays glued together, which is not JSON.
+const existing = JSON.parse(sh(`gh api repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments --paginate --slurp`)).flat().find((c) => c.body.includes('realitybends-auto-review'));
 const payload = JSON.stringify({ body });
 if (existing) execSync(`gh api -X PATCH repos/${GITHUB_REPOSITORY}/issues/comments/${existing.id} --input -`, { input: payload });
 else execSync(`gh api -X POST repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments --input -`, { input: payload });

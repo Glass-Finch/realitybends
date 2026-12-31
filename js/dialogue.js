@@ -48,7 +48,8 @@ export function typeLines() {
       seen.disconnect();
       const run = (n) => { if (n < lines.length) typeOut(lines[n], () => run(n + 1)); };
       run(0);
-    }, { threshold: 0.25 });
+    // Any part in view starts it. A tall box on a short screen never shows a quarter of itself.
+    }, { threshold: 0 });
     seen.observe(box);
   });
 }

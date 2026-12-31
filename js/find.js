@@ -26,9 +26,9 @@ export function setup({ c, links, videos, songRow, isFrac, creditOf, play, openW
       kind: 'song', s, title: s.title, frac: s.frac, video: !!s.video,
       name: words(s.title), also: (aliases[key(s.title)] || []).flatMap(words),
       near: [s.twin, creditOf(s.title) && creditOf(s.title) + ' king', ...s.on.flatMap((o) => [o.w.title, o.w.saga]), s.single && 'single'].flatMap(words),
-      worlds: [...s.on.map((o) => o.w.id), ...(s.on.length ? [] : ['singles'])]
+      worlds: [...s.on.map((o) => o.w.id), ...(s.single || !s.on.length ? ['singles'] : [])]
     })),
-    ...videos.more.map((v) => ({ kind: 'video', v, title: v.title, frac: false, video: true, name: words(v.title), also: words(v.credit), near: ['video', ...(v.credit ? ['king'] : [])], worlds: [] }))
+    ...videos.more.map((v) => ({ kind: 'video', v, title: v.title, frac: isFrac({ title: v.title }), video: true, name: words(v.title), also: words(v.credit), near: ['video', ...(v.credit ? ['king'] : [])], worlds: [] }))
   ];
 
   /* ---------- Matching ---------- */

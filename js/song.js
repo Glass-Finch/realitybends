@@ -24,20 +24,19 @@
     });
   }
 
-  async function glitch(e) {
-    // Opening it in a new tab is the visitor's choice, so leave that alone.
-    if (!song || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
+  // push: a tap on Glitch writes a new entry in the history. Back and forward only follow the one already there.
+  async function flipTo(pathname, src, top, push) {
     if (flipping) return;
     flipping = true;
     // The sound changes first; until the words catch up, the page says it is on its way.
     $('main').setAttribute('aria-busy', 'true');
-    const link = e.currentTarget, { pathname } = link, top = link.getBoundingClientRect().top, wasPlaying = !song.paused;
+    // A song that ran to its end is paused as far as the browser knows. The other side still starts, from the top.
+    const wasPlaying = !song.paused || song.ended;
     const nearEnd = song.ended || (song.duration && song.currentTime >= song.duration - 1.5);
     spot = nearEnd ? null : spot ?? (song.currentTime || null);
     // Phones only let a song start during the tap itself, so the sound changes first and the page follows.
     song.preload = spot != null ? 'metadata' : 'none';
-    song.src = link.dataset.src;
+    song.src = src;
     const start = () => song.play().catch(() => { /* the player shows it is paused, and one tap starts it */ });
     if (wasPlaying) start();
     try {
@@ -54,16 +53,27 @@
       document.title = next.title;
       document.body.dataset.era = next.body.dataset.era || '';
       shown = pathname;
-      history.pushState(null, '', pathname);
+      if (push) history.pushState(null, '', pathname);
       wire();
       const back = fresh.querySelector('.glitch-link');
       back.focus({ preventScroll: true });
-      scrollBy({ top: back.getBoundingClientRect().top - top, behavior: 'instant' });
+      if (top != null) scrollBy({ top: back.getBoundingClientRect().top - top, behavior: 'instant' });
     } catch { location.assign(pathname); }
     flipping = false;
   }
-  // Back and forward between versions load the page they name. A jump inside the page is not one of those.
-  addEventListener('popstate', () => { if (location.pathname !== shown) location.reload(); });
+  function glitch(e) {
+    // Opening it in a new tab is the visitor's choice, so leave that alone.
+    if (!song || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const link = e.currentTarget;
+    flipTo(link.pathname, link.dataset.src, link.getBoundingClientRect().top, true);
+  }
+  // Back and forward between versions flip in place too, so the sound carries on. Any other page is loaded fresh.
+  addEventListener('popstate', () => {
+    if (location.pathname === shown) return;
+    const way = song && [...document.querySelectorAll('.glitch-link[data-src]')].find((a) => a.pathname === location.pathname);
+    if (way) flipTo(way.pathname, way.dataset.src, null, false); else location.reload();
+  });
 
   /* ---------- Everything inside the page, set up again after each Glitch ---------- */
   function wire() {
