@@ -70,7 +70,7 @@
   </div>
 </section>
 
-<section id="counts" class="wrap counts" aria-labelledby="counts-h" hidden>
+<section id="counts" class="wrap counts scene" aria-labelledby="counts-h" hidden>
   <h2 id="counts-h" class="hud-label"><span>The signal so far</span></h2>
   <ul class="big-counts">
     <li><a href="#signal"><span>Visits</span><b id="c-visits"></b></a></li>
@@ -97,7 +97,7 @@
   </div>
 </section>
 
-<section class="wrap talk" aria-label="Player One speaks">
+<section id="talk" class="wrap talk scene" aria-label="Player One speaks">
   <figure class="figure">
     <img class="hero-art" src="img/art/player-one-signal.webp" width="900" height="1200" alt="Player One, drawn: a man with dark curls, a third eye painted on his forehead and violet light in the cracks of his skin, reaching an open hand toward you. A golden star chart turns behind him." fetchpriority="high">
     <span class="ks-halo" aria-hidden="true"></span>
@@ -135,7 +135,7 @@
   <noscript><p class="note">The doors need JavaScript. <a href="#every-song">Every song still has its own page</a>, and everything is on <a href="https://open.spotify.com/artist/4Ii2kNdFLpy0gjJ98yofEJ" target="_blank" aria-describedby="nt" rel="noopener">Spotify</a>.</p></noscript>
 </section>
 
-<section id="find" class="wrap" aria-labelledby="find-h">
+<section id="find" class="wrap scene" aria-labelledby="find-h">
   <p class="hud-label">Lost and found</p>
   <h2 id="find-h">Find a song</h2>
   <p class="sub">Half a title is enough. Songs, worlds, versions and videos are all in here.</p>
@@ -153,7 +153,7 @@
   <p><a class="to-list" href="#every-song">Or read the whole list</a></p>
 </section>
 
-<section id="hunt" class="wrap" aria-labelledby="hunt-h">
+<section id="hunt" class="wrap scene" aria-labelledby="hunt-h">
   <p class="hud-label">The hunt</p>
   <h2 id="hunt-h" tabindex="-1">Every song is locked</h2>
   <div class="vn small">
@@ -183,7 +183,7 @@
   <p class="note" id="hunt-off" hidden>The locks did not load. Refresh the page to try again. The music still works.</p>
 </section>
 
-<section id="map" class="band" aria-labelledby="map-h">
+<section id="map" class="band scene" aria-labelledby="map-h">
   <div class="wrap">
     <p class="hud-label">The map</p>
     <h2 id="map-h">The RB Multiverse</h2>
@@ -286,7 +286,7 @@
 
 <div class="diamonds" aria-hidden="true"></div>
 
-<section id="co-op" class="band coop" aria-labelledby="coop-h">
+<section id="co-op" class="band coop scene" aria-labelledby="coop-h">
   <a class="plate wide flush" href="img/art/elephant-in-the-mainframe.webp"><img src="img/art/elephant-in-the-mainframe.webp" width="1500" height="844" loading="lazy" alt="Cover art for Elephant in the Mainframe by Reality Bends &amp; Maki: Kairo in a red-lit leather coat and Maki in a crown of pink crystals, with a jeweled elephant and glowing tentacles rising behind them over a neon city."><span>Elephant in the Mainframe</span></a>
   <div class="wrap coop-grid">
     <div>
@@ -482,7 +482,7 @@
 
 <div class="diamonds" aria-hidden="true"></div>
 
-<section id="inventory" class="wrap" aria-labelledby="inv-h">
+<section id="inventory" class="wrap scene" aria-labelledby="inv-h">
   <p class="hud-label">Inventory</p>
   <h2 id="inv-h">Wear your reality</h2>
   <p class="sub wide">Most artist merch just asks you to be a walking billboard for somebody else's name. Fuck that. Pick the artifact from the timeline you actually lived through.</p>
@@ -495,7 +495,7 @@
   <p class="note">What is on the shelf changes, so look inside for what you can get today.</p>
 </section>
 
-<section id="signal" class="wrap" aria-labelledby="signal-h" hidden>
+<section id="signal" class="wrap scene" aria-labelledby="signal-h" hidden>
   <p class="hud-label">Signal reach</p>
   <h2 id="signal-h">How far my signal got</h2>
   <p class="sub wide">Every visit to this site pushes my signal one light-year deeper into space. Yours too.</p>
@@ -506,7 +506,7 @@
 </section>
 
 <!-- share:start (written by scripts/seo.mjs) -->
-  <section class="wrap" id="share" aria-labelledby="share-h">
+  <section id="share" class="wrap scene" aria-labelledby="share-h">
     <h2 id="share-h">Send it to someone</h2>
     <p class="share-link"><span id="share-url">realitybends.vercel.app/</span> <button class="btn" type="button" id="copy" data-url="https://realitybends.vercel.app/">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="https://realitybends.vercel.app/" data-title="Reality Bends, the music of Kairo Sol" hidden>Share</button></p>
     <p class="note" id="copy-note" role="status"></p>
@@ -540,7 +540,7 @@
 </nav>
 
 <!-- releases:start (written by scripts/seo.mjs) -->
-<section id="every-song" class="wrap" aria-labelledby="index-h">
+<section id="every-song" class="wrap scene" aria-labelledby="index-h">
   <details class="index">
     <summary id="index-h">Every song, with its own page</summary>
     <div>
@@ -721,10 +721,11 @@
   <p class="hud-twin" id="hud-twin" hidden></p>
   <div class="versions" id="versions" role="group" aria-label="Pick a version" hidden></div>
   <img class="hud-cover" id="hud-cover" alt="" width="56" height="56" hidden>
-  <button type="button" id="play" class="hud-play" aria-label="Play" disabled><span id="play-ico" aria-hidden="true">&#9654;</span></button>
+  <button type="button" id="play" class="hud-play" aria-label="Play"><span id="play-ico" aria-hidden="true">&#9654;</span></button>
   <div class="hud-mid">
     <p class="hud-title"><strong id="hud-title">A-side standby</strong></p>
     <p class="hud-meta"><span class="hud-side" id="hud-side">Idle</span> <span id="hud-by">Reality Bends</span></p>
+    <p class="hud-hint" id="hud-hint" role="status" hidden></p>
     <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Position in the song" disabled>
   </div>
   <span class="hud-time" id="time">0:00</span>

@@ -2,13 +2,16 @@
 // A title or commit subject has to say what changed in a full sentence and curse like it means it.
 // "damn", "hell" and "crap" alone are church words here and do not count.
 export const STRONG = /fuck|shit|goddamn|\bass(hole|hat|es)?\b|bitch|bastard|piss|\bdick|\bcock|bollocks|bugger|twat|wank|prick|jackass|dipshit/i;
+// What counts as entertaining without a curse word: an emoji, or slang loud enough to hear from the parking lot.
+export const SILLY = /\p{Extended_Pictographic}|\b(skibidi|rizz|gyatt|sigma|no cap|bussin|yeet|sus|delulu|bruh|ohio|goblin|gremlin|walnut|clown|raccoon|wizard|yoink|bonk|feral|unhinged|cursed)\b/iu;
 const MIN_WORDS = 12;
 
 // Why a message is too boring to ship, or an empty string when it is filthy enough.
 export function boring(message) {
   const line = String(message || '').split('\n')[0].replace(/\s*\(#\d+\)\s*$/, '').trim();
   const words = line.split(/\s+/).filter(Boolean).length;
-  if (!STRONG.test(line)) return '"' + line + '" has no real curse word in it. Damn, hell and crap do not count. Say what changed, then swear at it.';
+  // Loosened by Maki, Thursday, December 31st, 2026, 4:10 AM Pacific: free association, slang, emoji and nonsense all count, as long as it entertains and says what happened.
+  if (!STRONG.test(line) && !SILLY.test(line)) return '"' + line + '" has no curse word, no emoji and no nonsense in it. Say what changed, then make it weird.';
   if (words < MIN_WORDS) return '"' + line + '" is ' + words + ' words. That is a label, not a message. Say what changed in a whole sentence of at least ' + MIN_WORDS + ' words, then insult something.';
   if (/^(fix|fixes|fixed|update|updates|updated|add|adds|added|change|changes|changed|remove|removes|removed|refactor|chore|docs|feat|wip|merge)\b[:\s]/i.test(line) && !/,|:|;| and | because | so | you /i.test(line)) return '"' + line + '" reads like a changelog. Give it a second clause: a joke, an insult, an Easter egg.';
   return '';

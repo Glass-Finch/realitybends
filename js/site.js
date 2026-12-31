@@ -103,7 +103,7 @@ const load = (track, opts = {}) => {
   // A paused song that is keeping its place needs its length now, so the bar can show where it is.
   audio.preload = pendingSeek != null ? 'metadata' : 'none';
   audio.src = track.src;
-  play.disabled = false; seek.disabled = false;
+  seek.disabled = false;
   if (opts.autoplay || (opts.keepTime && wasPlaying)) playNow();
   document.querySelectorAll('.tile,.world').forEach((b) => { if (b.dataset.track) b.setAttribute('aria-pressed', String(key(b.dataset.track) === k)); });
 };
@@ -158,7 +158,8 @@ flip.addEventListener('click', () => {
 hud.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !picker.hidden) { closePicker(); flip.focus(); } });
 document.addEventListener('click', (e) => { if (!picker.hidden && !hud.contains(e.target)) closePicker(); });
 
-play.addEventListener('click', toggle);
+// Play always answers. With no song chosen yet it starts the first one, the same as Skip to music.
+play.addEventListener('click', () => (now ? toggle() : playFirst()));
 // Straight to a song, no story. If the catalog is still on its way, the tap is remembered.
 const playFirst = () => {
   if (now) { if (audio.paused) playNow(); return; }
@@ -170,6 +171,15 @@ music.addEventListener('click', () => (now ? toggle() : playFirst()));
 audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
 audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
 audio.addEventListener('playing', () => { if (hud.classList.contains('trouble')) paintHud(); });
+// The bar shows that the tap landed: a turning ring while the song loads, then a line saying it is playing.
+// A phone on silent plays with no sound and no script can tell, so the first time, the line says to check.
+const hint = $('hud-hint');
+let hinted = false;
+const say = (text, ms) => { hint.textContent = text; hint.hidden = !text; if (ms) setTimeout(() => { if (hint.textContent === text) { hint.textContent = ''; hint.hidden = true; } }, ms); };
+['loadstart', 'waiting'].forEach((type) => audio.addEventListener(type, () => { if (audio.getAttribute('src') && !audio.paused) { hud.classList.add('loading'); say('Tuning in'); } }));
+audio.addEventListener('play', () => { if (audio.readyState < 3) { hud.classList.add('loading'); say('Tuning in'); } });
+audio.addEventListener('playing', () => { hud.classList.remove('loading'); say(hinted ? 'Playing' : 'Playing. No sound? Check that your phone is not on silent.', hinted ? 2500 : 9000); hinted = true; });
+['pause', 'error', 'ended'].forEach((type) => audio.addEventListener(type, () => { hud.classList.remove('loading'); if (type !== 'error') say(''); }));
 audio.addEventListener('ended', () => { if (now) tell({ ended: now.title }); if (queue.length) load(queue[0], { autoplay: true, queue: queue.slice(1) }); });
 audio.addEventListener('timeupdate', () => {
   $('time').textContent = fmt(audio.currentTime);
@@ -407,7 +417,7 @@ fetch('data/entrance.json').then((r) => { if (!r.ok) throw new Error(r.status); 
       data, still: calm.matches, music: playFirst, isPlaying: () => !audio.paused || !$('tv').hidden,
       world: (id) => catalog && catalog.worlds.find((w) => w.id === id),
       openWorld: (w) => { showQuest(w, true); playWorld(w); },
-      focusPlayer: () => (play.disabled ? hud : play).focus({ preventScroll: true })
+      focusPlayer: () => play.focus({ preventScroll: true })
     });
   })).catch(() => { enter = null; });
 start.addEventListener('click', () => { if (enter) enter(); else playFirst(); });

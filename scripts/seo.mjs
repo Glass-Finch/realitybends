@@ -32,7 +32,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   const li = (title) => '        <li><a href="' + page(title) + '">' + esc(title) + '</a></li>';
   const group = (name, titles) => ['      <h3>' + esc(name) + '</h3>', '      <ul>', ...titles.filter(page).map(li), '      </ul>'];
   const onAlbums = new Set(c.worlds.flatMap((w) => w.tracks.map((t) => key(t.title))));
-  const list = ['<!-- releases:start (written by scripts/seo.mjs) -->', '<section id="every-song" class="wrap" aria-labelledby="index-h">',
+  const list = ['<!-- releases:start (written by scripts/seo.mjs) -->', '<section id="every-song" class="wrap scene" aria-labelledby="index-h">',
     '  <details class="index">', '    <summary id="index-h">Every song, with its own page</summary>', '    <div>',
     ...c.worlds.flatMap((w) => group(w.title, w.tracks.map((t) => t.title))),
     ...group('Singles', c.singles.map((r) => r.title).filter((t) => !onAlbums.has(key(t)))),
@@ -55,7 +55,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => ld)
     .replace(/<!-- releases:start[\s\S]*?<!-- releases:end -->/, () => list)
     .replace(/<!-- videos:start[\s\S]*?<!-- videos:end -->/, () => vids)
-    .replace(/<!-- share:start[\s\S]*?<!-- share:end -->/, () => ['<!-- share:start (written by scripts/seo.mjs) -->', ...shareRow(SITE, 'Reality Bends, the music of Kairo Sol', 'wrap'), '<!-- share:end -->'].join('\n'));
+    .replace(/<!-- share:start[\s\S]*?<!-- share:end -->/, () => ['<!-- share:start (written by scripts/seo.mjs) -->', ...shareRow(SITE, 'Reality Bends, the music of Kairo Sol', 'wrap scene'), '<!-- share:end -->'].join('\n'));
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {

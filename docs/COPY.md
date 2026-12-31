@@ -312,6 +312,7 @@ The official links, near the foot of the page:
 - ▶
 - Idle
 - A-side standby
+- Tuning in / Playing / Playing. No sound? Check that your phone is not on silent.
 - Read the manifesto (under Player One's choices)
 - Reality Bends (or the joint credit)
 - Glitch opens The Observed / Glitch goes back to The Observer / Glitch: 3 other versions
