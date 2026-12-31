@@ -40,6 +40,7 @@ One scroll. A level meter is fixed in the bottom left corner of every page, abov
 | **Manifesto** | The Infinite Within the Infinite, Kairo's full manifesto. Manifesto in the top menu of every page leads straight to it. His call, December 30th, 2026. |
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
 | **Journal** | The bio, the character sheet, Player One in other timelines (six paintings), in this one (nine photos), and four pictures he took (Through my eyes). |
+| **The Road So Far** | Its own page, `/timeline`: his years and every album as stops on a spiral, then the same stops as a list. Written by `npm run pages` from `data/timeline.json` and the catalog. |
 | **Inventory** | Three merch artifacts and the door to the store. |
 | **Join the party** | Email sign-up, right after the stage and the counts, within two screens on a phone. The official links stay near the foot of the page. |
 | **Every song** | A fold-out list linking each song to its own page, grouped by album, so no page is an orphan. |

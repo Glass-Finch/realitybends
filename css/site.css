@@ -860,3 +860,19 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* One heading everywhere: a small gold label, then the gilded title under it. No section dresses its own. */
 :root:not(.fractured) .coop .hud-label{color:var(--gold)}
 .index{margin-top:.6rem}
+
+/* The road so far: a spiral with no last ring, and the same stops written out under it. Nothing in it moves. */
+.spiral{max-width:34rem;margin:1.5rem auto}
+.spiral svg{display:block;width:100%;height:auto;overflow:visible}
+.spiral path{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.7}
+.spiral circle{fill:var(--velvet);stroke:var(--gold);stroke-width:1.5}
+.spiral text{fill:var(--gold-hi);font:600 17px/1 var(--label);text-anchor:middle;dominant-baseline:central}
+.spiral a:is(:hover,:focus-visible)>circle{stroke:var(--signal);stroke-width:4}
+.spiral a:focus-visible{outline:none}
+.road{list-style:none;margin:2rem auto 0;padding:0 0 0 1.4rem;max-width:46rem;border-left:2px solid var(--gold-lo)}
+.road>li{position:relative;padding-bottom:2.4rem;scroll-margin-top:1.5rem}
+.road>li::before{content:"";position:absolute;left:-1.4rem;top:.35rem;width:.8rem;height:.8rem;background:var(--gold);transform:translateX(calc(-50% - 1px)) rotate(45deg)}
+.road h2{margin:0 0 .4rem}
+.road-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.7rem;margin:1rem 0}
+.road-shots img{width:100%;height:auto;box-shadow:0 0 0 1px var(--gold-lo)}
+@media (forced-colors:active){.spiral path,.spiral circle{stroke:CanvasText}.spiral text{fill:CanvasText}.road>li::before{background:CanvasText}}

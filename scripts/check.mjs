@@ -75,7 +75,7 @@ check('the home page and the sitemap lead to every photo page', galleries.every(
 // Kairo's call: only his photography says where it was taken, and never closer than the city. /wildlife is his photography too.
 check('only the photography and wildlife pages name places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (['photography', 'wildlife'].includes(g.slug) && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
 // Every page scripts/pages.mjs writes, as it is on disk.
-const written = ['404.html', 'achievements.html', 'stats.html', ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
+const written = ['404.html', 'achievements.html', 'stats.html', 'timeline.html', ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
 const sortedPages = galleries.filter((g) => g.sections);
 check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
@@ -522,6 +522,16 @@ const forSale = everyPage.flatMap((t) => (t.match(/<li class="slot[\s\S]*?<\/li>
 check('everything for sale shows its own picture', forSale.length > 100 && forSale.every(([a, b]) => a === b && existsSync('img/merch/' + a + '.webp')) && readdirSync('img/merch').every((f) => forSale.some(([a]) => a + '.webp' === f)));
 
 check('there is one sign-up form, and it comes before the worlds and every photo section', html.split('id="join"').length === 2 && ['worlds', 'journal', 'pets', 'photography'].every((id) => html.indexOf('id="join"') < html.indexOf('id="' + id + '"')));
+
+// The road so far. His years are his own words; the albums date themselves from the catalog.
+{
+  const own = json('data/timeline.json'), road = read('timeline.html'), pics = own.flatMap((s) => (s.photos || []).map((x) => x.src));
+  check('every stop he gave has a time, a title and a line', own.length > 0 && own.every((s) => s.id && s.when && s.title && s.line));
+  check('every picture on the timeline exists, is described, and none is left behind', pics.every((f) => existsSync(f)) && own.flatMap((s) => s.photos || []).every((x) => x.alt.length >= 8) && readdirSync('img/timeline').map((f) => 'img/timeline/' + f).sort().join() === [...pics].sort().join());
+  const ids = [...road.matchAll(/<li id="([^"]+)"/g)].map((m) => m[1]);
+  check('every stop on the spiral jumps to its own line, and every album is a stop', ids.length === own.length + albums.length && ids.every((id) => road.includes('<a href="#' + id + '" aria-label=')) && albums.every((w) => ids.includes('w-' + w.id)));
+  check('the timeline is linked from the journal and is in the sitemap', html.includes('href="/timeline"') && read('sitemap.xml').includes('/timeline</loc>'));
+}
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {

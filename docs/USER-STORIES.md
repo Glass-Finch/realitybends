@@ -324,3 +324,9 @@ As a visitor, I want to trigger the fractured, glitch, carnival side of the page
 - Served by: the Glitch switch on the bottom bar, which is never locked.
 - Done when: the switch works before any song is chosen; with nothing playing, or a song with no twin, one tap turns the whole page and a second tap turns it back; with a twin, it still moves to the twin at the same moment; a screen reader hears what the tap will do.
 - Status: Built Thursday, December 31st, 2026, on Maki's order. Not yet tapped on a real phone.
+
+### 47. See the road he took
+As someone who likes the music, I want to see how he got here, so the songs have a person behind them.
+- Served by: The Road So Far at `/timeline`, linked from the Journal.
+- Done when: his years and every album are stops on a spiral and in a plain list under it; each stop is a link that works by tap and keyboard; the albums take their dates from the catalog; nothing on it moves.
+- Status: Built Thursday, December 31st, 2026. Kairo chose where it starts and said yes to the six photos. Not yet tapped on a real phone.

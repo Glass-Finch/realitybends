@@ -212,3 +212,7 @@ Before a pull request merges.
 2. Read the changed file back from https://realitybends.vercel.app.
 3. If something is broken: revert first, then fix.
 4. Say plainly what was checked by script, what was checked by hand, and what was not checked.
+
+### The Road So Far
+- [ ] Open `/timeline` from the Journal. Every stop on the spiral can be tapped, and jumps to its own line.
+- [ ] Six photos of Kairo show, and every album opens its page.
