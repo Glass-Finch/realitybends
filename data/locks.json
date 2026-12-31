@@ -684,5 +684,96 @@
   "first": "m",
   "size": 7,
   "print": "c98c06e65e34c22dbe320bd23049bf5f0a0ba9eb365c9934c97e41b9045379fc"
+ },
+ "parallel-mirror": {
+  "from": "parallel-mirror",
+  "line": "Another version breathing just beyond my ____",
+  "first": "s",
+  "size": 5,
+  "print": "f61055085345309556d2d5ce39e5782dcdd17ee62bc37f4fb82cfe0dd23b14fe"
+ },
+ "parallel-mirror-fractured": {
+  "from": "parallel-mirror-fractured",
+  "line": "The weight that choices ____",
+  "first": "b",
+  "size": 5,
+  "print": "1fd96ae85a72c5e6c5a154b79967c231fccc81e5f0b763e0da9ec61d5cd29ae5"
+ },
+ "unknown-alternative": {
+  "from": "unknown-alternative",
+  "line": "I was standing at the edge with the dark ____",
+  "first": "b",
+  "size": 5,
+  "print": "4d5483a5ec347fa6ef7f70bc42d4c9070a5033c9126edc2b1ee05bf2e1c9561f"
+ },
+ "leap-to-suite": {
+  "from": "leap-to-suite",
+  "line": "No silver spoon, just rusted ____",
+  "first": "a",
+  "size": 8,
+  "print": "0be3994fee787c35ec8d7fe40ebd65578a871ed2dd906934b7188abaf7221505"
+ },
+ "a-year-ago": {
+  "from": "a-year-ago",
+  "line": "Every setback fed the ____",
+  "first": "f",
+  "size": 5,
+  "print": "ad94a43653024fa55a7a78a81d0f0771cb9d2a2e5366671cbff88821fe9d128b"
+ },
+ "manifest": {
+  "from": "manifest",
+  "line": "They sold me dreams in a plastic ____",
+  "first": "f",
+  "size": 5,
+  "print": "9ad7d73e733664871d9761350e0bd95f98a4ab5053a84e0759bceef111469ecf"
+ },
+ "rising-sun": {
+  "from": "rising-sun",
+  "line": "Turned me savage, I ____",
+  "first": "s",
+  "size": 8,
+  "print": "3a83b0b384a40e419f50bca781e024489285ff2e6078809563cab66c68453471"
+ },
+ "control": {
+  "from": "control",
+  "line": "Turning stories left ____",
+  "first": "u",
+  "size": 6,
+  "print": "702aa6cab9668d4ce23e7388866956399f09c83dcda6b4b8ea1794c76e86358d"
+ },
+ "fly": {
+  "from": "fly",
+  "line": "The horizon calls my name so ____",
+  "first": "b",
+  "size": 6,
+  "print": "de6b0182cbdf09031948d8032499ecf789d3696aaac6c64d9dc51dfa5663c0ed"
+ },
+ "change": {
+  "from": "change",
+  "line": "Watch me build my golden ____",
+  "first": "t",
+  "size": 6,
+  "print": "8113e8464172f54aaf75d7de002fe1a2909fff5e8f5d4addd2b53ac562a5dfdf"
+ },
+ "be-someone": {
+  "from": "be-someone",
+  "line": "I need space need to break from this ____",
+  "first": "p",
+  "size": 5,
+  "print": "b8685f56d2c7bac6be136a2551d9631963eeaabd0e0c79423813d3681baa9e1d"
+ },
+ "find-my-way": {
+  "from": "find-my-way",
+  "line": "Painting dreams with silent ____",
+  "first": "p",
+  "size": 5,
+  "print": "1503e7188a3ddb5d844fb9fecf7913ddf002d819ff6c6ce22b9f59370941bb23"
+ },
+ "free-me": {
+  "from": "free-me",
+  "line": "This life's a lesson pain is my ____",
+  "first": "w",
+  "size": 6,
+  "print": "8c110bb28b2c3528a2f6f768668457542483bd2284b476e246e81d4ddbb650ba"
  }
 }

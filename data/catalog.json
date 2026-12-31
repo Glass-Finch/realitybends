@@ -693,6 +693,99 @@
    "apple": "https://music.apple.com/us/album/1873753259",
    "cover": "/img/covers/my-way.webp",
    "id": "my-way"
+  },
+  {
+   "title": "Parallel Mirror",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6798520705",
+   "cover": "/img/covers/parallel-mirror.webp",
+   "id": "parallel-mirror"
+  },
+  {
+   "title": "Parallel Mirror (Fractured Version)",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6800679311",
+   "cover": "/img/covers/parallel-mirror-fractured.webp",
+   "id": "parallel-mirror-fractured"
+  },
+  {
+   "title": "Unknown (Alternative Version)",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/6786057329",
+   "cover": "/img/covers/unknown-alternative.webp",
+   "id": "unknown-alternative"
+  },
+  {
+   "title": "Leap To Suite",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1881483084",
+   "cover": "/img/covers/leap-to-suite.webp",
+   "id": "leap-to-suite"
+  },
+  {
+   "title": "A Year Ago",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873940572",
+   "cover": "/img/covers/a-year-ago.webp",
+   "id": "a-year-ago"
+  },
+  {
+   "title": "Manifest",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873760067",
+   "cover": "/img/covers/manifest.webp",
+   "id": "manifest"
+  },
+  {
+   "title": "Rising sun",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873870155",
+   "cover": "/img/covers/rising-sun.webp",
+   "id": "rising-sun"
+  },
+  {
+   "title": "Control",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873870668",
+   "cover": "/img/covers/control.webp",
+   "id": "control"
+  },
+  {
+   "title": "Fly",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873753007",
+   "cover": "/img/covers/fly.webp",
+   "id": "fly"
+  },
+  {
+   "title": "Change",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873714742",
+   "cover": "/img/covers/change.webp",
+   "id": "change"
+  },
+  {
+   "title": "Be Someone",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873714653",
+   "cover": "/img/covers/be-someone.webp",
+   "id": "be-someone"
+  },
+  {
+   "title": "Find My Way",
+   "type": "Single",
+   "apple": "https://music.apple.com/us/album/1873714630",
+   "cover": "/img/covers/find-my-way.webp",
+   "id": "find-my-way"
+  },
+  {
+   "title": "Free Me",
+   "type": "Single",
+   "spotify": "https://open.spotify.com/album/439csw5AAsZs1FHC6xEI3d",
+   "apple": "https://music.apple.com/us/album/1873759916",
+   "cover": "https://i.scdn.co/image/ab67616d00001e02ea739aba87feaa74190deb64",
+   "preview": "https://p.scdn.co/mp3-preview/e4f8a5d4a0568a649fd79aef9b3a6a12488daf96",
+   "id": "free-me"
   }
  ],
  "pairs": [
@@ -792,6 +885,20 @@
     "src": "/audio/the-angle-fractured.mp3",
     "cover": "/img/covers/the-angle-fractured.webp",
     "apple": "https://music.apple.com/us/album/6800681011"
+   }
+  },
+  {
+   "a": {
+    "title": "Parallel Mirror",
+    "src": "/audio/parallel-mirror.mp3",
+    "cover": "/img/covers/parallel-mirror.webp",
+    "apple": "https://music.apple.com/us/album/6798520705"
+   },
+   "b": {
+    "title": "Parallel Mirror (Fractured Version)",
+    "src": "/audio/parallel-mirror-fractured.mp3",
+    "cover": "/img/covers/parallel-mirror-fractured.webp",
+    "apple": "https://music.apple.com/us/album/6800679311"
    }
   }
  ]

@@ -678,5 +678,86 @@
   "src": "/audio/my-way.mp3",
   "cover": "/img/covers/my-way.webp",
   "apple": "https://music.apple.com/us/album/1873753259"
+ },
+ {
+  "title": "Parallel Mirror",
+  "src": "/audio/parallel-mirror.mp3",
+  "cover": "/img/covers/parallel-mirror.webp",
+  "apple": "https://music.apple.com/us/album/6798520705",
+  "twin": "Parallel Mirror (Fractured Version)"
+ },
+ {
+  "title": "Parallel Mirror (Fractured Version)",
+  "src": "/audio/parallel-mirror-fractured.mp3",
+  "cover": "/img/covers/parallel-mirror-fractured.webp",
+  "apple": "https://music.apple.com/us/album/6800679311",
+  "fractured": true,
+  "twin": "Parallel Mirror"
+ },
+ {
+  "title": "Unknown (Alternative Version)",
+  "src": "/audio/unknown-alternative.mp3",
+  "cover": "/img/covers/unknown-alternative.webp",
+  "apple": "https://music.apple.com/us/album/6786057329"
+ },
+ {
+  "title": "Leap To Suite",
+  "src": "/audio/leap-to-suite.mp3",
+  "cover": "/img/covers/leap-to-suite.webp",
+  "apple": "https://music.apple.com/us/album/1881483084"
+ },
+ {
+  "title": "A Year Ago",
+  "src": "/audio/a-year-ago.mp3",
+  "cover": "/img/covers/a-year-ago.webp",
+  "apple": "https://music.apple.com/us/album/1873940572"
+ },
+ {
+  "title": "Manifest",
+  "src": "/audio/manifest.mp3",
+  "cover": "/img/covers/manifest.webp",
+  "apple": "https://music.apple.com/us/album/1873760067"
+ },
+ {
+  "title": "Rising sun",
+  "src": "/audio/rising-sun.mp3",
+  "cover": "/img/covers/rising-sun.webp",
+  "apple": "https://music.apple.com/us/album/1873870155"
+ },
+ {
+  "title": "Control",
+  "src": "/audio/control.mp3",
+  "cover": "/img/covers/control.webp",
+  "apple": "https://music.apple.com/us/album/1873870668"
+ },
+ {
+  "title": "Fly",
+  "src": "/audio/fly.mp3",
+  "cover": "/img/covers/fly.webp",
+  "apple": "https://music.apple.com/us/album/1873753007"
+ },
+ {
+  "title": "Change",
+  "src": "/audio/change.mp3",
+  "cover": "/img/covers/change.webp",
+  "apple": "https://music.apple.com/us/album/1873714742"
+ },
+ {
+  "title": "Be Someone",
+  "src": "/audio/be-someone.mp3",
+  "cover": "/img/covers/be-someone.webp",
+  "apple": "https://music.apple.com/us/album/1873714653"
+ },
+ {
+  "title": "Find My Way",
+  "src": "/audio/find-my-way.mp3",
+  "cover": "/img/covers/find-my-way.webp",
+  "apple": "https://music.apple.com/us/album/1873714630"
+ },
+ {
+  "title": "Free Me",
+  "src": "/audio/free-me.mp3",
+  "cover": "https://i.scdn.co/image/ab67616d00001e02ea739aba87feaa74190deb64",
+  "spotify": "https://open.spotify.com/album/439csw5AAsZs1FHC6xEI3d"
  }
 ]

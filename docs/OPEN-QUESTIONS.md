@@ -56,4 +56,4 @@ Saturday, December 26th, 2026, from Maki:
 - **Security header.** Stays strict.
 - **Player audio.** Full songs stored in the repository, once Kairo sends them.
 - **The last full songs.** Kairo sent the released versions of The Milenko Mirror and Infinite Dawn on Monday, December 28th, 2026. Every released song on the site now plays in full.
-- **Lyrics.** Kairo said yes to lyrics on the song pages on Monday, December 28th, 2026, under the player. All 98 released songs have them. New songs get theirs when he sends the words.
+- **Lyrics.** Kairo said yes to lyrics on the song pages on Monday, December 28th, 2026, under the player. All 111 released songs have them. New songs get theirs when he sends the words.

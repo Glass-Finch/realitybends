@@ -87,7 +87,7 @@ const load = (track, opts = {}) => {
   if (era) setEra(era);
   paintHud();
   const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
-  // A few singles are on Apple Music and not on Spotify.
+  // Some singles are on Apple Music and not on Spotify.
   $('full').href = track.spotify || track.apple; $('full').textContent = track.spotify ? 'Spotify' : 'Apple Music';
   const slug = links[k];
   $('words').hidden = !slug;
