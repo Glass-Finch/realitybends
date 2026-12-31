@@ -309,7 +309,8 @@ export function page(s, notes) {
     '    <div class="song-head">',
     '      <p class="hud-label">' + (s.fractured ? 'Fractured / ' : '') + from + '</p>',
     '      <h1 class="song-title">' + esc(s.title) + '</h1>',
-    '      <p class="song-by">' + esc(credit) + '</p>');
+    '      <p class="song-by">' + esc(credit) + '</p>',
+    '      <p class="note plays" data-plays="' + s.slug + '" hidden></p>');
   if (s.file || s.preview) L.push('      <audio class="song-audio" controls controlslist="nodownload" preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
   L.push(...glitchRow(s));
   // The words sit under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
@@ -342,12 +343,13 @@ function withVideo(notes, id) {
 }
 
 // The signal log at /stats. It holds no number of its own: js/stats.js draws every one from data/stats.json.
-const STAT_LISTS = [['st-days', 'Day by day'], ['st-pages', 'Pages that got opened'], ['st-places', 'Where in the world'], ['st-roads', 'How they got here'],
+const STAT_LISTS = [['st-plays', 'Most played here'], ['st-days', 'Day by day'], ['st-pages', 'Pages that got opened'], ['st-places', 'Where in the world'], ['st-roads', 'How they got here'],
   ['st-sites', 'The websites that sent someone'], ['st-robots', 'Robots that signed the guest book'], ['st-answers', 'What my host answered']];
 export const STAT_NOTES = ['A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people.',
   'My host counts robots too. Link checkers and crawlers are most of this.',
   'The country comes from my host\'s own log. This site never sees an address and keeps nothing about you.',
-  'The numbers are read once a day. The time of the last reading is at the top.'];
+  'The numbers are read once a day. The time of the last reading is at the top.',
+  'A play is thirty seconds of a full song heard on this site. Plays, the signal and sign-ups are counted live, as numbers and nothing else. Plays on Spotify, Apple Music and YouTube are not in here.'];
 export const statsPage = () => shell({ slug: 'stats', title: 'How Far It Got', label: 'Signal log',
   description: 'How far the Reality Bends signal has travelled: requests by day, page, country and road, counted by the host with no trackers and nothing kept about a visitor.',
   lines: ['I count requests, not people. No cookies, no trackers, nothing kept about you.', 'These are the numbers my host hands me, robots and all.'],

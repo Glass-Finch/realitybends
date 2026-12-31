@@ -9,6 +9,9 @@
   hunt.then((m) => { m.meter(); m.achievements(); }).catch(() => {});
   // Count the visit when a song or photo page is where somebody came in.
   import('./signal.js').then((m) => m.arrive()).catch(() => {});
+  // Play counts are extra too.
+  const plays = import('./plays.js');
+  plays.then((m) => { if (song) m.listen(song); }).catch(() => {});
 
   /* ---------- Glitch ---------- */
   // The same player carries on into the other version, from the same moment, and the page changes around it.
@@ -83,6 +86,7 @@
     const { era } = document.body.dataset;
     if (era) root.style.setProperty('--era', era); else root.style.removeProperty('--era');
     hunt.then((m) => m.song()).catch(() => {});
+    plays.then((m) => m.show()).catch(() => {});
     document.querySelectorAll('.glitch-link[data-src]').forEach((a) => a.addEventListener('click', glitch));
 
     const copy = $('copy'), note = $('copy-note');

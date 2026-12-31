@@ -2,6 +2,7 @@
 import { $, el, key } from './shared.js';
 import { typeLines } from './dialogue.js';
 import { HOST, HEADERS, arrive } from './signal.js';
+import { listen, fill } from './plays.js';
 
 const root = document.documentElement;
 const setEra = (color) => root.style.setProperty('--era', color);
@@ -201,6 +202,7 @@ const songRow = ({ title, n }, onPlay) => {
   li.append(name);
   const slug = links[key(title)];
   if (slug) { const more = el('a', 't-page', 'lyrics and more'); more.href = '/' + slug; more.setAttribute('aria-label', title + ': lyrics and more'); li.append(more); }
+  if (slug) { const plays = el('span', 't-plays'); plays.dataset.plays = slug; plays.hidden = true; li.append(plays); fill(plays); }
   return li;
 };
 
@@ -424,6 +426,31 @@ ticket.addEventListener('click', () => {
 
 /* ---------- The signal ---------- */
 arrive();
+listen(audio);
+
+/* ---------- The screen in the Transmission Room ---------- */
+// Every video plays here, in the page, after a tap. Nothing loads from YouTube before that.
+const tv = $('tv'), tvNow = $('tv-now');
+document.querySelectorAll('#videos a[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
+  // Opening it in a new tab is the visitor's choice, so leave that alone.
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  audio.pause();
+  const f = el('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1';
+  f.title = 'Video: ' + a.dataset.title;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  tv.replaceChildren(f);
+  tv.hidden = false;
+  tvNow.textContent = 'Now showing: ' + a.dataset.title + '.';
+  document.querySelectorAll('#videos a[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
+  a.setAttribute('aria-current', 'true');
+  tv.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+  f.focus({ preventScroll: true });
+}));
+// One sound at a time: the music starting puts the video away.
+audio.addEventListener('play', () => { if (!tv.hidden) { tv.replaceChildren(); tv.hidden = true; tvNow.textContent = ''; } });
 
 /* ---------- Sign-up ---------- */
 const form = $('join'), out = $('join-out'), go = $('join-go');

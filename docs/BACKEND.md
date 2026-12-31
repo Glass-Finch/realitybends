@@ -10,6 +10,8 @@ Everything this site depends on outside the repository, who holds it today, and 
 | **Vercel project** `realitybends` | Publishes the site. Watches this repository and deploys every merge to `main` | Maki's Vercel team |
 | **Supabase table** `realitybends_email_list` | Stores email sign-ups from the Join the party form | Maki's Supabase project |
 | **Supabase table** `realitybends_signal` | One row with one number: the visit count. Nothing about who visited. The page can only call `realitybends_visit`, which adds one and answers with the total. Set up Thursday, December 31st, 2026; the page has called it since pull request #215 | Maki's Supabase project |
+| **Supabase table** `realitybends_plays` | One row per song with one number: how many times it was played on this site. Nothing about who played it. The page can only call `realitybends_play`, which adds one to one song. Set up Thursday, December 31st, 2026 | Maki's Supabase project |
+| **Supabase function** `realitybends_counts` | Answers with every count the site keeps, as numbers only: visits, sign-ups by day, plays by song. This is how the page, the stats page and Kairo's Claude read the numbers without anybody opening the database. It never answers with an address or a name | Maki's Supabase project |
 | **Spotify** | Serves the covers and 30-second previews. No account or key is involved; they are public addresses in `data/catalog.json` | Spotify |
 
 ## Keys
