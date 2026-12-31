@@ -222,7 +222,7 @@ Before a pull request merges.
 ### Lock screen and home screen
 - [ ] Play a song, lock the phone. The lock screen shows the song's name, Reality Bends and the cover.
 - [ ] On a song page, tap Glitch, lock the phone. The lock screen shows the other version's name.
-- [ ] Add the site to the home screen. The icon is the gold RB hexagon, not a screenshot.
+- [ ] Add the site to the home screen. The icon is the mirrored RB logo on black, not a screenshot.
 - [ ] On a song page, play, then tap Glitch. If the secret was not found yet, a card says it was.
 
 ## Screenshots, every change

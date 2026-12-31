@@ -189,7 +189,7 @@ The number in the middle is Total reach, the same sum as the tile on the scorebo
 
 ## The logo in the header
 
-The top left of every page wears Kairo's mirrored RB: silver letters back to back, the infinity loop in electric blue, the red heartbeat through it. The file is `img/ui/rb-logo.webp`, cut from his own logo with a clear background and without the words, because his name is set beside it.
+The top left of every page wears Kairo's mirrored RB: silver letters back to back, the infinity loop in electric blue, the red heartbeat through it. The file is `img/ui/rb-logo.webp`, cut from his own logo with a clear background and without the words, because his name is set beside it. The browser tab (`img/ui/rb-tab.png`) and the phone home screen (`img/ui/rb-home.png`) carry the same mark on near-black.
 
 ## The Glitch is Metatron's cube, and the other side talks back
 
