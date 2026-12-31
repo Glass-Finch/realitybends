@@ -294,3 +294,16 @@ As a visitor, I want every music video to play on the page, so I do not lose the
 - Served by: the screen at the top of The Transmission Room, and the video section of a song page.
 - Done when: tapping any title in The Transmission Room plays it on the screen in the page; nothing loads from YouTube before the tap; the music stops when a video starts and the video goes away when the music starts; with scripts off the link still goes to the video.
 - Status: Built Thursday, December 31st, 2026. Not yet watched on a real phone.
+
+### 42. See the numbers the moment I arrive
+As a visitor, I want the visits, the plays and the total reach at the top of the home page, so I know this place is alive.
+- Served by: the strip under the first screen, "The signal so far".
+- Done when: visits and plays are read live, the total reach adds the host's last reading to both, each number links to its detail, and nothing shows until the numbers have been read.
+- Status: Built Thursday, December 31st, 2026. Not yet seen on a real phone.
+
+### 43. Share any page anywhere
+As a fan, I want to send any page to any app I use, so I can pass a song on without hunting for a button.
+- Served by: "Send it to someone" at the foot of every page.
+- Done when: every page has the copy button, the phone's share button where the phone has one, and a link for X, Facebook, Threads, Bluesky, Reddit, LinkedIn, Pinterest, Tumblr, WhatsApp, Telegram, email and text message; nothing loads from any of them before a tap.
+- Status: Built Thursday, December 31st, 2026. Not yet tapped on a real phone.
+

@@ -56,6 +56,18 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Take me somewhere I should not go †
 - Who are you under the paint? †
 
+## The signal so far
+
+† Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting for his read.
+
+- The signal so far
+- Visits / Songs played here / Total reach
+
+## Send it to someone (every page)
+
+- Send it to someone / Copy the link / Share / Link copied. / The link is selected. Copy it from here.
+- X / Facebook / Threads / Bluesky / Reddit / LinkedIn / Pinterest / Tumblr / WhatsApp / Telegram / Email / Text message
+
 ## World select
 
 - World select
