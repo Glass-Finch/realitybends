@@ -1,4 +1,5 @@
 {
+  "buildCommand": "node scripts/check.mjs",
   "cleanUrls": true,
   "redirects": [
     {
