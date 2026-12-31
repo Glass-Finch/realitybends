@@ -355,6 +355,22 @@ check('leaving the worlds by keyboard puts the sky back', siteJs.includes("grid.
 // An album stays on the side the listener chose (issue #281).
 check('the next song follows a flip', siteJs.includes('const line = queue.map(') && siteJs.includes('autoplay: audio.ended, queue: line'));
 check('no lock line has a quote that never closes', Object.values(locks).every((l) => (l.line.match(/"/g) || []).length % 2 === 0), Object.keys(locks).filter((s) => (locks[s].line.match(/"/g) || []).length % 2).join(', '));
+// The documents count nothing by hand (issue #282).
+{
+  const readme = read('README.md');
+  const typed = ['README.md', 'docs/QA.md', 'docs/HANDOFF.md'].filter((f) => /\b\d+[ _]checks\b|checks-\d/.test(read(f)));
+  check('no document types a count of checks', typed.length === 0, typed.join(', '));
+  const dataFiles = readdirSync('data').filter((f) => f.endsWith('.json')).map((f) => 'data/' + f);
+  const unnamed = dataFiles.filter((f) => !readme.includes('`' + f + '`'));
+  check('the README names every data file', unnamed.length === 0, unnamed.join(', '));
+  const cells = (readme.match(/^\| `[^|]+\|/gm) || []).flatMap((c) => c.match(/`[^`]+`/g) || []);
+  const twice = [...new Set(cells.filter((c, i) => cells.indexOf(c) !== i))];
+  check('the README file table names nothing twice', twice.length === 0, twice.join(', '));
+  check('the README counts no paintings or photos by hand', !/\b(thirteen|seventeen|eighteen|nineteen|\d+) (of his )?(paintings|photos)\b/i.test(readme));
+  const stale = read('docs/USER-STORIES.md').split('\n').filter((l) => /^- Status:/.test(l) && /#(244|245|246|247|252)\b/.test(l));
+  check('no story reports a closed finding as open', stale.length === 0, stale.join(' / '));
+  check('the copy deck has no stray script fragment and lists the Lyrics link', !/^- <script/m.test(read('docs/COPY.md')) && /^- Lyrics$/m.test(read('docs/COPY.md')));
+}
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {

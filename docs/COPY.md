@@ -305,7 +305,7 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 - 0:00
 - Glitch
 - Spotify
-- <script
+- Lyrics
 
 ## Words that change when the timeline fractures
 

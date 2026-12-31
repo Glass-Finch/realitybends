@@ -41,7 +41,7 @@ One scroll. A level meter is fixed in the bottom left corner of every page, abov
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
 | **Journal** | The bio, the character sheet, Player One in other timelines (six paintings), in this one (nine photos), and four pictures he took (Through my eyes). |
 | **Inventory** | Three merch artifacts and the door to the store. |
-| **Join the party** | Email sign-up and the four official links. |
+| **Join the party** | Email sign-up and the official links. |
 | **Every song** | A fold-out list linking each song to its own page, grouped by album, so no page is an orphan. |
 | **Heartbeat and footer** | An ECG line, Continue?, Run the loop again, and the ADMIT ONE ticket. |
 | **Now playing bar** | Fixed to the bottom on every screen: cover, play, title, seek, time, Glitch, Spotify. |
@@ -158,7 +158,7 @@ Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short 
 
 ## 12. Search and sharing
 
-Indexable. Canonical address, meta description, share image, `MusicGroup` structured data with his four official profiles, `robots.txt` and `sitemap.xml`.
+Indexable. Canonical address, meta description, share image, `MusicGroup` structured data with his official profiles, `robots.txt` and `sitemap.xml`.
 
 ## 13. Hosting
 
@@ -166,7 +166,7 @@ Vercel project `realitybends` on Maki's team, connected to this repository. `mai
 
 ## 14. Out of scope for version 1
 
-Payments, accounts, comments, a blog, an unsubscribe flow (no mail is sent from the site yet), and video embeds until Kairo sends the list.
+Payments, accounts, comments, a blog, an unsubscribe flow (no mail is sent from the site yet).
 
 ## 15. Done means
 
