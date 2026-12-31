@@ -312,6 +312,7 @@ The official links, near the foot of the page:
 - ▶
 - Idle
 - A-side standby
+- Read the manifesto (under Player One's choices)
 - Reality Bends (or the joint credit)
 - Glitch opens The Observed / Glitch goes back to The Observer / Glitch: 3 other versions
 - 0:00
