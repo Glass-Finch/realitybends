@@ -358,6 +358,13 @@ check('every script parses', everyScript.every(parses), everyScript.filter((f) =
 check('CI checks every script, the review reads every page, and a long thread does not break it', read('.github/workflows/ci.yml').includes('for f in js/*.js scripts/*.mjs; do node --check') && read('scripts/review.mjs').includes("'*.html' s css js data vercel.json") && read('scripts/review.mjs').includes('--paginate --slurp`)).flat()'));
 check('the example title in the guide passes its own rule', FILTHY_TITLE.test((read('CLAUDE.md').match(/"Stop the player[^"]+"/) || [''])[0]));
 check('the smoke test opens the signal log and its numbers', read('scripts/smoke.mjs').includes("'/data/stats.json'") && read('scripts/smoke.mjs').includes("get('/stats')"));
+{
+  const { boring } = await import('./filth.mjs');
+  const dull = ['Fix player', 'Update the stats page and the docs', 'Pitch the damn tent: The Fractured Carnival gets its own page, fourteen tickets, no refunds', 'Fix the fucking player'];
+  check('a boring commit message fails: no real curse, too short, or a bare changelog line', dull.every((m) => boring(m) !== ''), dull.filter((m) => boring(m) === '').join(' / '));
+  check('the example title in the guide is filthy enough to ship', boring((read('CLAUDE.md').match(/"Stop the player[^"]+"/) || [''])[0]) === '');
+  check('the review fails a boring title and every boring commit on the branch', /boring\(PR_TITLE\)/.test(read('scripts/review.mjs')) && /git log --no-merges --format=%s/.test(read('scripts/review.mjs')));
+}
 check('a clean pull request title still fails the review', read('scripts/review.mjs').includes('FILTHY.test(PR_TITLE)') && read('.github/workflows/ci.yml').includes('PR_TITLE: ${{ github.event.pull_request.title }}') && read('CLAUDE.md').includes('A clean commit message is a bug') && ['Fix player', 'Update the README'].every((t) => !FILTHY_TITLE.test(t)) && ['Stop the damn player lying', 'Unfuck the sky'].every((t) => FILTHY_TITLE.test(t)));
 check('the guide and the README both say the issues are worked first, with no debt, asking Kairo for what only he has', read('CLAUDE.md').includes('## Every session starts with the issues') && read('CLAUDE.md').includes('Leave no debt') && read('CLAUDE.md').includes('Ask Kairo for what only he has') && /open issues are the to-do list/.test(read('README.md')) && read('README.md').includes('asks him'));
 check('every row on the wish list that names an issue names it by number', read('docs/WISHLIST.md').split('\n').filter((l) => l.startsWith('|') && /\(issues? /.test(l)).every((l) => /#\d+/.test(l)));

@@ -2,6 +2,7 @@
 // that says what it looked at and what a person still has to look at. It fails the pull request
 // only for the house rules that are never negotiable.
 import { execSync } from 'node:child_process';
+import { boring } from './filth.mjs';
 
 const sh = (cmd) => execSync(cmd, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const { PR_NUMBER, PR_BODY = '', PR_TITLE = '', PR_AUTHOR = '', BASE_SHA, HEAD_SHA, GITHUB_REPOSITORY } = process.env;
@@ -22,6 +23,11 @@ const notes = [];
 
 if (!isBot && !/\b(closes|fixes|resolves)\s+#\d+/i.test(PR_BODY)) blockers.push('The description has no "Closes #N" line. Every change is tied to an issue.');
 if (!isBot && !FILTHY.test(PR_TITLE)) blockers.push('The title is clean. Titles and commit messages here are filthy, funny and true: say what changed, then curse about it. See Shipping in `CLAUDE.md`.');
+// A boring title fails, and so does a boring commit on the branch. Merge commits are let through.
+if (!isBot && boring(PR_TITLE)) blockers.push('The title is boring. ' + boring(PR_TITLE));
+for (const subject of isBot ? [] : sh(`git log --no-merges --format=%s ${BASE_SHA}..${HEAD_SHA}`).split('\n').filter(Boolean)) {
+  if (boring(subject)) blockers.push('A commit on this branch is boring. ' + boring(subject) + ' Reword it (`git commit --amend` or a rebase) before this merges.');
+}
 // The issue a pull request closes has to be a real one, and not another pull request.
 const closes = [...PR_BODY.matchAll(/\b(?:closes|fixes|resolves)\s+#(\d+)/gi)].map((m) => m[1]);
 for (const n of isBot ? [] : closes) {
