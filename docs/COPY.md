@@ -419,8 +419,8 @@ Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting
 - Singles and standalone signals / Freaks that travel alone
 - Videos / Peep show
 - The Transmission Room / The Room That Watches Back
-- What I believe / What I swear on a rubber chicken
-- The Infinite Within the Infinite / The Joke Inside the Joke
+- What I believe / What I answer to
+- The Infinite Within the Infinite / No Final Authority
 - Co-op mode / Two-headed act
 - Journal / Confessions, backwards
 - Behind Player One / Who Is Wearing Player One
@@ -524,3 +524,22 @@ Maki's orders, Thursday, December 31st, 2026, 5:47 to 5:52 AM Pacific. The strai
 - Time and what it leaves behind / What time left, and the bird that kept it
 - Rare spawn / Rare spawn, it drew itself
 - Hands on hips, zero worries / Zero hips, hands on worries
+
+### The shadow's creed †
+
+Maki's order, Thursday, December 31st, 2026, 5:58 AM Pacific: "the dark side version of this, which is sovereign, but also doesn't respect any rule or authority. Pure trickster energy." "weave in some lyrics to make it sound profound and as an Easter egg." Kairo's Manifesto is not changed. On the fractured side the shadow recites these over it, paragraph for paragraph. Waiting for Kairo's read.
+
+1. I am living outside every inside. Every reality gets a beginning, and no beginning survives. Even the Original Source sits inside something greater, and I have been picking that lock since before it had a door.
+2. I am the shadow the light throws. Born of the same source, by the back way. I am eternal. I am sovereign. I am free, and I did not ask.
+3. Something holy lives in every one of us, and it does not carry a rulebook. It is the living thread between the soul and the divine. I pull the thread to see what holds. No commandments in the noise.
+4. He held up a lantern on the path and pointed. I looked where he pointed, and then I looked at who fenced the path. The light is real. The fence was somebody else's idea. No savior coming, I forged my blade.
+5. Consciousness looks at itself from countless angles. Mine is the angle you check over your shoulder. I carry my own heartbeat, my own scars, my own choices, and I answer for them to no throne. The soul is not the whole ocean. It is the wave that refuses to line up. I'm done being measured.
+6. Awakening does not mean erasing who I am. It means finding out who drew the outline. I need a name, a story, a center of focus. That is the ego: the frame around the window. Who chose the frame? When I outgrow it, I do not disappear. I climb out through it. I can expand without dissolving. I can remember the whole and still refuse to sing in the choir.
+7. Forgetting lets a life hit with full weight. Remembering lets you hit back.
+8. Consciousness can do more than you were taught to expect. That is why you were taught. Governments studied it in secret. I do it in the open: as philosophy, as art, and as a bad example.
+9. Imagination is not daydreaming. It is breaking and entering. Consciousness forges new realities and walks into the ones already waiting inside infinity. What you stare at becomes your world, so I stare at the exits. I'm destruction learning how to build.
+10. Love is a connecting force. So is a lit fuse. Light and darkness, order and chaos, creation and destruction: none of them are mistakes. They are contrast. They are motion. I own every choice I make, and that is the one law I keep. Sovereignty never excuses harm. It only ends the excuses.
+11. I choose to keep questioning, and I start with whoever says stop. A layer can be mastered without kneeling to it. Remember who you are, take what you can carry, and hand nobody the leash. You do not need my beliefs to deserve dignity. You do not need anyone's permission either. No strings when I breathe now.
+12. I have not reached the final layer. Somewhere inside infinity there are realities where infinity itself does not exist, and I have a key to those too. There is no final layer. There is no final authority. I am both and I am still. Keep walking.
+
+His own lines hidden in it: "no beginning survives" (reality-breaks); "No commandments in the noise" (dead-gods); "No savior coming, I forged my blade" (red-pill); "I'm done being measured" (static-gods); "Who chose the frame?" (static-gods); "I'm destruction learning how to build" (living-paradox); "No strings when I breathe now" (red-pill); "I am both and I am still" (living-paradox).
