@@ -287,7 +287,7 @@ As a visitor, I want his photographs and paintings to be the scenery of the sect
 As a fan, I want to see the play count on every song, so I know what other people are listening to.
 - Served by: a line under the title on every song page, a count on every row in a track list and in search, and "Most played here" on the signal log.
 - Done when: thirty seconds of a full song heard on this site adds one play to that song, once a sitting; a preview copy of the site adds nothing; the count shows wherever the song is named; the database keeps one number per song and nothing about the listener.
-- Status: Built Thursday, December 31st, 2026. Counting starts from zero that day. The Songs played tile adds plays on YouTube, Mureka and Suno, read from their public pages. Spotify and Apple Music join when Kairo reads them off his own dashboards. Not yet heard counting on a real phone.
+- Status: Built Thursday, December 31st, 2026. Counting starts from zero that day. The Songs played tile adds plays on YouTube, Mureka and Suno, read from their public pages. Reel views on Instagram and Facebook come from Kairo's Metricool. Spotify and Apple Music join when Kairo reads them off his own dashboards. Not yet heard counting on a real phone.
 
 ### 41. Watch every video without leaving
 As a visitor, I want every music video to play on the page, so I do not lose the site to watch one.
