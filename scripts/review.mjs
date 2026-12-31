@@ -19,6 +19,20 @@ const blockers = [];
 const notes = [];
 
 if (!isBot && !/\b(closes|fixes|resolves)\s+#\d+/i.test(PR_BODY)) blockers.push('The description has no "Closes #N" line. Every change is tied to an issue.');
+// The issue a pull request closes has to be a real one, and not another pull request.
+const closes = [...PR_BODY.matchAll(/\b(?:closes|fixes|resolves)\s+#(\d+)/gi)].map((m) => m[1]);
+for (const n of isBot ? [] : closes) {
+  let issue = null;
+  try { issue = JSON.parse(sh(`gh api repos/${GITHUB_REPOSITORY}/issues/${n}`)); } catch { /* no such issue */ }
+  if (!issue) blockers.push('The description closes #' + n + ', and there is no such issue.');
+  else if (issue.pull_request) blockers.push('The description closes #' + n + ', which is a pull request. Name the issue.');
+  else if (!/##\s*Tests/i.test(issue.body || '')) blockers.push('Issue #' + n + ' has no "Tests" list. Every issue names its tests before the work starts.');
+}
+// A new page, script or workflow is written into the README, and a new page into the user stories, in the same pull request.
+const born = sh(`git diff --name-only --diff-filter=A ${BASE_SHA}...${HEAD_SHA}`).split('\n').filter(Boolean);
+const newParts = born.filter((f) => /^[^/]+\.html$|^js\/[^/]+\.js$|^scripts\/[^/]+\.mjs$|^\.github\/workflows\//.test(f));
+if (!isBot && newParts.length && !touched(/^README\.md$/) && !touched(/^docs\/QA\.md$/)) blockers.push('New: ' + newParts.join(', ') + '. The README (or `docs/QA.md` for a workflow) has to say what it is, in this pull request.');
+if (!isBot && born.some((f) => /^[^/]+\.html$/.test(f)) && !touched(/^docs\/USER-STORIES\.md$/)) blockers.push('A new page was added with no story in `docs/USER-STORIES.md`.');
 if (touched(/^vercel\.json$/)) notes.push('**Security header changed.** `vercel.json` controls what the page is allowed to load. Check that the security header itself is still strict; a new rewrite or redirect is fine.');
 if (addedHas(/unsafe-inline|unsafe-eval/)) blockers.push('Something adds `unsafe-inline` or `unsafe-eval`. The security header stays strict.');
 if (addedHas(/service_role|sb_secret_|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}/)) blockers.push('Something that looks like a secret key was added. Remove it and tell Maki, because a key that reached GitHub has to be replaced.');
