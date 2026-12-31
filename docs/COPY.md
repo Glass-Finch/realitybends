@@ -308,7 +308,7 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 
 - ▶
 - Idle
-- Nothing yet
+- A-side standby
 - Reality Bends (or the joint credit)
 - Glitch opens The Observed / Glitch goes back to The Observer / Glitch: 3 other versions
 - 0:00
