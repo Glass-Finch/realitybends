@@ -82,8 +82,10 @@
     { "status": 308, "requests": 104 }
   ],
   "plays_elsewhere": [
-    { "service": "YouTube", "plays": 18010, "read": "2026-12-31T12:27:58Z" },
-    { "service": "Mureka", "plays": 4854, "read": "2026-12-31T12:27:58Z" },
-    { "service": "Suno", "plays": 1096, "read": "2026-12-31T12:27:58Z" }
+    { "service": "Instagram", "plays": 39903, "read": "2026-12-31T12:50:13Z" },
+    { "service": "YouTube", "plays": 18010, "read": "2026-12-31T12:50:13Z" },
+    { "service": "Mureka", "plays": 4854, "read": "2026-12-31T12:50:13Z" },
+    { "service": "Suno", "plays": 1096, "read": "2026-12-31T12:50:13Z" },
+    { "service": "Facebook", "plays": 870, "read": "2026-12-31T12:50:13Z" }
   ]
 }
