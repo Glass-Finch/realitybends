@@ -382,3 +382,13 @@ The official links, near the foot of the page:
 - The index (label) / Every song, with its own page / Open the list
 
 The three labels above (Scoreboard, Pass it on, The index) were written for Kairo on Thursday, December 31st, 2026, at Maki's order, and are waiting for his read.
+
+## The Road So Far (/timeline) †
+
+The stops are in `data/timeline.json`. Kairo chose the start and the order on December 31st, 2026. The lines are written from what he has said and wait for his read.
+
+- Timeline / The Road So Far
+- It does not go in a line. It goes around, and every time around is bigger. / Tap a stop on the spiral, or read it straight down.
+- Each album: its date, its title, Album or EP and how many songs, Go inside (title)
+- Back to the journal
+- On the home page, under the Journal: The road so far

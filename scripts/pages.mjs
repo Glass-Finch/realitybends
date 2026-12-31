@@ -15,7 +15,7 @@ export const SOCIAL = {
   Facebook: 'https://www.facebook.com/RealityBends1221'
 };
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album', 'timeline'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 // A cover is either a full address at Spotify or a file on this site. Search engines and link previews need the full address.
@@ -418,11 +418,41 @@ export const statsPage = () => shell({ slug: 'stats', title: 'How Far It Got', l
   '  <noscript><p class="note">The numbers need JavaScript. The music does not.</p></noscript>',
   '  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a></p>']);
 
+// The road so far, at /timeline. His own years are in data/timeline.json; every album comes from the catalog by its release date.
+// Drawn as a spiral that has no last ring, then written out under it as a plain list. Each stop on the spiral jumps to its line.
+export const stops = (own, albums) => [...own, ...albums.slice().sort((a, b) => (a.released < b.released ? -1 : 1)).map((w) => ({
+  id: 'w-' + w.id, when: LONG_DATE.format(new Date(w.released)), title: w.title, line: w.type + ', ' + w.tracks.length + ' songs.', cover: w.cover, link: albumLink(w), go: 'Go inside ' + w.title }))];
+function spiral(list) {
+  const turn = 2 * Math.PI, grow = 62 / turn, first = 3.3, last = 15.4, at = [];
+  const spot = (a) => [180 + grow * a * Math.cos(a), 180 + grow * a * Math.sin(a)].map((n) => n.toFixed(1));
+  // Even steps along the line, so no two stops touch.
+  const long = (a) => a * a, step = (long(last) - long(first)) / (list.length - 1);
+  list.forEach((s, i) => at.push(spot(Math.sqrt(long(first) + step * i))));
+  const line = Array.from({ length: 180 }, (_, i) => spot(i * (17.2 / 179)).join(' ')).join('L');
+  return ['  <nav class="spiral" aria-label="The road, as a spiral">', '    <svg viewBox="0 0 360 360" role="presentation">', '      <path d="M' + line + '"/>',
+    ...list.map((s, i) => { const [x, y] = at[i], pic = s.photos ? '/' + s.photos[0].src : s.cover;
+      return '      <a href="#' + s.id + '" aria-label="' + esc(s.when + ': ' + s.title) + '"><clipPath id="c-' + s.id + '"><circle cx="' + x + '" cy="' + y + '" r="22"/></clipPath><circle cx="' + x + '" cy="' + y + '" r="25"/>'
+        + (pic ? '<image href="' + esc(pic) + '" x="' + (x - 23).toFixed(1) + '" y="' + (y - 23).toFixed(1) + '" width="46" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-' + s.id + ')"/>' : '<text x="' + x + '" y="' + y + '">' + (i + 1) + '</text>') + '</a>'; }),
+    '    </svg>', '  </nav>'];
+}
+export function timelinePage(own, albums) {
+  const list = stops(own, albums);
+  return shell({ slug: 'timeline', title: 'The Road So Far', label: 'Timeline',
+    description: 'How Kairo Sol got here: horses, ladders, storms, the first song, and every Reality Bends album on the day it opened.',
+    lines: ['It does not go in a line. It goes around, and every time around is bigger.', 'Tap a stop on the spiral, or read it straight down.'] },
+  { src: own.find((s) => s.photos).photos[0].src, alt: own.find((s) => s.photos).photos[0].alt },
+  [...spiral(list), '  <ol class="road">',
+    ...list.flatMap((s) => ['    <li id="' + s.id + '">', '      <p class="hud-label">' + esc(s.when) + '</p>', '      <h2>' + esc(s.title) + '</h2>', '      <p>' + esc(s.line) + '</p>',
+      ...(s.photos ? ['      <div class="road-shots">', ...s.photos.map((x) => '        <img src="/' + esc(x.src) + '" width="' + x.w + '" height="' + x.h + '" loading="lazy" alt="' + esc(x.alt) + '">'), '      </div>'] : []),
+      ...(s.link ? ['      <p><a class="btn" href="' + s.link + '">' + esc(s.go) + '</a></p>'] : []), '    </li>']),
+    '  </ol>', '  <p class="start-row"><a class="btn start" href="/#journal">Back to the journal</a></p>']);
+}
+
 export function sitemap(list, today, art = [], galleries = [], albums = []) {
   const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
   const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'stats'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
+    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'stats'), one(SITE + 'timeline'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
 }
 
 const linksDoc = (list) => ['# Short links', '',
@@ -463,6 +493,7 @@ export function buildAll(read, exists) {
   albums.forEach((w) => { files['album/' + w.id + '.html'] = albumPage(w, list.filter((s) => s.on.some((o) => o.world.id === w.id)).sort((a, b) => a.on[0].n - b.on[0].n), merch); });
   files['achievements.html'] = achievementsPage();
   files['stats.html'] = statsPage();
+  files['timeline.html'] = timelinePage(JSON.parse(read('data/timeline.json')), albums);
   files['404.html'] = lostPage();
   files['docs/LINKS.md'] = linksDoc(list);
   return { files, list, links, galleries, albums };

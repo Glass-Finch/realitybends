@@ -33,7 +33,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All forty-six stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All forty-seven stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 **How the work gets done here.** The open issues are the to-do list. Kairo's Claude reads them at the start of every session and works them right away, oldest first, before anything new. When an issue needs something only Kairo has (a file, a screenshot, a ruling, a look on his phone) it asks him, in plain words, and writes down what he said. Nothing is left half done and nothing is pushed down the road. Every change is a pull request that closes an issue, with a title that swears. The rules are in [CLAUDE.md](CLAUDE.md).
 
@@ -51,6 +51,7 @@ All forty-six stories, with where the page serves each and how we know it worked
 | `js/portrait.js` | The sparks rising from Player One's open hand, on a canvas over the painting. Rests off screen, never runs under reduced motion. |
 | `js/hunt.js`, `js/song.js` | The locks, Easter eggs, achievements and level meter, and the small script on every page that is not the home page. |
 | `js/stats.js`, `data/stats.json` | The signal log at `/stats`: what the host counted, by day, page, country and road. The file holds every number and the page holds none. Requests, not people, and nothing about a visitor. |
+| `data/timeline.json` | His own stops on [The Road So Far](https://realitybends.vercel.app/timeline). The albums come from the catalog. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 38 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
 | `img/art/` | His paintings and posters, in gilded frames on the page. |

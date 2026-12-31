@@ -1,0 +1,74 @@
+[
+ {
+  "id": "horses",
+  "when": "Growing up",
+  "title": "The horses",
+  "line": "I tended horses for my neighbor, on and off for nine years."
+ },
+ {
+  "id": "snow",
+  "when": "2012",
+  "title": "The storms",
+  "line": "Snow removal, on and off until 2019. Machines, shovels, salt and a crew to look after."
+ },
+ {
+  "id": "ladder",
+  "when": "2019",
+  "title": "The ladder",
+  "line": "Ladders and rooflines, then the river. Look around my neck: headphones. The first song was still seven years off.",
+  "photos": [
+   {
+    "src": "img/timeline/off-the-ladder.webp",
+    "w": 640,
+    "h": 800,
+    "alt": "Kairo up on a ladder in a red shirt and work harness, headphones on his neck, tongue out, one hand up over a green yard."
+   },
+   {
+    "src": "img/timeline/river.webp",
+    "w": 640,
+    "h": 800,
+    "alt": "Kairo in a maroon hoodie with headphones around his neck, smiling beside a fast brown river."
+   },
+   {
+    "src": "img/timeline/blue-sky.webp",
+    "w": 640,
+    "h": 800,
+    "alt": "Kairo grinning under a bright blue sky with sunglasses on his head and headphones around his neck."
+   },
+   {
+    "src": "img/timeline/bare-trees.webp",
+    "w": 640,
+    "h": 800,
+    "alt": "Kairo in a black jacket zipped to the chin, looking down at the camera under bare trees."
+   }
+  ]
+ },
+ {
+  "id": "boss",
+  "when": "2021",
+  "title": "My own boss",
+  "line": "The year I started my own construction business.",
+  "photos": [
+   {
+    "src": "img/timeline/snow-hat.webp",
+    "w": 640,
+    "h": 800,
+    "alt": "Kairo in a blue hard hat with snow on the brim, an orange safety vest and a hoodie covered in paint."
+   },
+   {
+    "src": "img/timeline/knit-hat.webp",
+    "w": 640,
+    "h": 800,
+    "alt": "Kairo in a dark knit hat and a black shirt, looking straight into the camera with a small smile."
+   }
+  ]
+ },
+ {
+  "id": "first-song",
+  "when": "January 2026",
+  "title": "The first song",
+  "line": "Destiny. I wanted my life to be mine, so I said it out loud.",
+  "link": "/destiny",
+  "go": "Hear Destiny"
+ }
+]
