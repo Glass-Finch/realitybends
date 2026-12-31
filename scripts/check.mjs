@@ -412,6 +412,12 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
   check('no document repeats a line the site outgrew', stale.length === 0, stale.join(', '));
   check('no story counts the paintings by hand', !/\b(seventeen|eighteen|\d+) paintings\b/i.test(read('docs/USER-STORIES.md')));
 }
+// The heading face (issue #304): one name in the stylesheet, the kit, the credits and the preload, and its file is in the repository.
+{
+  const face = (read('css/site.css').match(/--display:"([^"]+)"/) || [])[1] || '', file = (html.match(/rel="preload" href="fonts\/([^"]+)"/) || [])[1] || '';
+  check('the heading face is one name everywhere and its file exists', face === 'Poiret One' && read('BRAND-KIT.md').includes('**' + face + '**') && read('docs/CREDITS.md').includes('**' + face + '**') && read('fonts/README.md').includes(face) && existsSync('fonts/' + file) && read('css/site.css').includes(file) && !/Cinzel Decorative|cinzel-decorative/.test(read('css/site.css') + html + read('scripts/pages.mjs')));
+  check('headings are not set bold in a face with one weight', /h1,h2,h3\{font-family:var\(--display\);font-weight:400;/.test(read('css/site.css')) && !/font:[5-9]00 [^;]*var\(--display\)/.test(read('css/site.css')));
+}
 // The documents count nothing by hand (issue #282).
 {
   const readme = read('README.md');

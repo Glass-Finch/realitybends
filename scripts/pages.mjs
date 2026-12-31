@@ -153,7 +153,7 @@ export const OUT = 'target="_blank" aria-describedby="nt" rel="noopener"';
 
 // Everything here is escaped on the way in. What goes in head and main has to be escaped already.
 function frame({ url, title, description, type = 'website', image, imageAlt, skip, isFractured, era, isAchievements, mainClass = '', head = [], main }) {
-  const font = isFractured ? 'jersey-25-latin-400-normal.woff2' : 'cinzel-decorative-latin-700-normal.woff2';
+  const font = isFractured ? 'jersey-25-latin-400-normal.woff2' : 'poiret-one-latin-400-normal.woff2';
   return ['<!doctype html>', '<html lang="en"' + (isFractured ? ' class="fractured"' : '') + '>', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     '<title>' + esc(title) + '</title>',
