@@ -14,7 +14,7 @@ export const SOCIAL = {
   Facebook: 'https://www.facebook.com/RealityBends1221'
 };
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 // A cover is either a full address at Spotify or a file on this site. Search engines and link previews need the full address.
@@ -186,7 +186,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     ...main,
     '</main>',
     '<footer class="foot">', '  <div class="wrap">',
-    '    <p class="fine">Kairo Sol / Player One / Reality Bends.</p>',
+    '    <p class="fine">Kairo Sol / Player One / Reality Bends. <a href="/stats">Signal log</a></p>',
     '    <p class="made">Built by Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/" rel="noopener">my Queen Maki at maki-lisk.vercel.app</a>.</p>',
     '  </div>', '</footer>',
     '<script src="/js/song.js" defer></script>', '</body>', '</html>', ''].join('\n');
@@ -195,7 +195,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
 // A page that is not a song: a title, a line from Player One, and whatever goes inside.
 const shell = (g, picture, inside) => frame({
   url: SITE + g.slug, title: g.title + ' / Reality Bends', description: g.description,
-  image: SITE + picture.src, imageAlt: picture.alt, skip: 'Skip to the page', isAchievements: g.slug === 'achievements',
+  image: SITE + picture.src, imageAlt: picture.alt, skip: 'Skip to the page', isAchievements: g.slug === 'achievements', head: g.head || [],
   main: ['  <p class="hud-label">' + esc(g.label) + '</p>', '  <h1 class="song-title">' + esc(g.title) + '</h1>',
     '  <div class="vn small"><div class="vn-box">', '    <p class="vn-name">Player One</p>', ...g.lines.map((l) => '    <p class="vn-text">' + esc(l) + '</p>'), '  </div></div>',
     ...inside]
@@ -341,11 +341,30 @@ function withVideo(notes, id) {
   return notes;
 }
 
+// The signal log at /stats. It holds no number of its own: js/stats.js draws every one from data/stats.json.
+const STAT_LISTS = [['st-days', 'Day by day'], ['st-pages', 'Pages that got opened'], ['st-places', 'Where in the world'], ['st-roads', 'How they got here'],
+  ['st-sites', 'The websites that sent someone'], ['st-robots', 'Robots that signed the guest book'], ['st-answers', 'What my host answered']];
+export const STAT_NOTES = ['A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people.',
+  'My host counts robots too. Link checkers and crawlers are most of this.',
+  'The country comes from my host\'s own log. This site never sees an address and keeps nothing about you.',
+  'The numbers are read once a day. The time of the last reading is at the top.'];
+export const statsPage = () => shell({ slug: 'stats', title: 'How Far It Got', label: 'Signal log',
+  description: 'How far the Reality Bends signal has travelled: requests by day, page, country and road, counted by the host with no trackers and nothing kept about a visitor.',
+  lines: ['I count requests, not people. No cookies, no trackers, nothing kept about you.', 'These are the numbers my host hands me, robots and all.'],
+  head: ['<script type="module" src="/js/stats.js"></script>'] },
+{ src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
+['  <p id="st-read" class="note" role="status">Loading the numbers.</p>',
+  '  <section class="panel" aria-labelledby="st-all">', '    <h2 id="st-all">All of it</h2>', '    <dl id="st-totals" class="st-tiles"></dl>', '  </section>',
+  ...STAT_LISTS.flatMap(([id, title]) => ['  <section aria-labelledby="' + id + '-h">', '    <h2 id="' + id + '-h">' + esc(title) + '</h2>', '    <ol id="' + id + '" class="st-bars"></ol>', '  </section>']),
+  '  <section aria-labelledby="st-notes-h">', '    <h2 id="st-notes-h">Notes</h2>', '    <ol class="st-notes">', ...STAT_NOTES.map((n) => '      <li>' + esc(n) + '</li>'), '    </ol>', '  </section>',
+  '  <noscript><p class="note">The numbers need JavaScript. The music does not.</p></noscript>',
+  '  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a></p>']);
+
 export function sitemap(list, today, art = [], galleries = []) {
   const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
   const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
+    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'stats'), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
 }
 
 const linksDoc = (list) => ['# Short links', '',
@@ -383,6 +402,7 @@ export function buildAll(read, exists) {
   const galleries = JSON.parse(read('data/galleries.json'));
   galleries.forEach((g) => { files[g.slug + '.html'] = gallery(g); });
   files['achievements.html'] = achievementsPage();
+  files['stats.html'] = statsPage();
   files['docs/LINKS.md'] = linksDoc(list);
   return { files, list, links, galleries };
 }

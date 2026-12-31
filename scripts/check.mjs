@@ -3,7 +3,7 @@
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
 import { key as pageKey } from '../js/shared.js';
-import { buildAll, playlist, RESERVED, videoId } from './pages.mjs';
+import { buildAll, playlist, RESERVED, STAT_NOTES, videoId } from './pages.mjs';
 import { answers, print } from './hunt.mjs';
 import { BADGES, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
@@ -72,7 +72,7 @@ check('the home page and the sitemap lead to every photo page', galleries.every(
 // Kairo's call: only his photography says where it was taken, and never closer than the city. /wildlife is his photography too.
 check('only the photography and wildlife pages name places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (['photography', 'wildlife'].includes(g.slug) && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
 // Every page scripts/pages.mjs writes, as it is on disk.
-const written = ['achievements.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
+const written = ['achievements.html', 'stats.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
 const sortedPages = galleries.filter((g) => g.sections);
 check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
@@ -261,6 +261,25 @@ check('a song page shows exactly the merch that matches it, and every album song
 }));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
+
+// The signal log. One file holds the numbers; the page and its script hold none, so they cannot disagree.
+const stats = json('data/stats.json');
+const statsPageText = read('stats.html');
+const sum = (rows) => rows.reduce((n, r) => n + r.requests, 0);
+const falling = (rows) => rows.every((r, i) => i === 0 || rows[i - 1].requests >= r.requests);
+const shownText = (h) => h.replace(/<head>[\s\S]*<\/head>/, '').replace(/<[^>]+>/g, ' ');
+check('the stats page types no number of its own', !/\d/.test(shownText(statsPageText)) && STAT_NOTES.every((n) => !/\d/.test(n)), (shownText(statsPageText).match(/\S*\d\S*/) || [''])[0]);
+check('the stats script types no count of its own', !/\d{4,}/.test(read('js/stats.js').replace(/\b(200|206|304|307|308|404)\b/g, '')) && read('js/stats.js').includes("fetch('/data/stats.json')"));
+check('the stats file says who counted, since when and when it was read', typeof stats.counter === 'string' && /^\d{4}-\d\d-\d\d$/.test(stats.since) && !Number.isNaN(Date.parse(stats.read)) && stats.days[0].day === stats.since && Date.parse(stats.read) >= Date.parse(stats.days[stats.days.length - 1].day));
+check('every breakdown in the stats file adds up to the same total', [stats.days, stats.countries, stats.roads, stats.answers].every((rows) => sum(rows) === stats.total), [stats.days, stats.countries, stats.roads, stats.answers].map(sum).join(' / ') + ' against ' + stats.total);
+check('the smaller stats lists stay inside their totals', stats.pages <= stats.total && sum(stats.top_pages) <= stats.pages && sum(stats.robots) <= stats.total && sum(stats.sites) === stats.roads.find((r) => r.road === 'outside').requests);
+check('the stats lists run biggest first, days oldest first, with no day or name twice', [stats.top_pages, stats.countries, stats.roads, stats.sites, stats.robots, stats.answers].every(falling)
+  && stats.days.every((d, i) => i === 0 || stats.days[i - 1].day < d.day)
+  && [stats.top_pages.map((r) => r.path), stats.countries.map((r) => r.code), stats.sites.map((r) => r.host), stats.robots.map((r) => r.name)].every((names) => new Set(names).size === names.length));
+check('the stats file holds counts only, nothing about a visitor', stats.countries.every((r) => /^[A-Z]{2}$/.test(r.code)) && !/\b\d{1,3}(\.\d{1,3}){3}\b|"(ip|agent|visitor|user|email)[^"]*"\s*:/i.test(read('data/stats.json')) && stats.sites.every((r) => /^[a-z0-9.-]+$/.test(r.host)) && stats.top_pages.every((r) => /^\/[a-z0-9-]*$/.test(r.path)));
+check('requests are never called visits or people on the stats page', !/\bvisits\b|\bvisitors\b|\blisteners\b|\bfans\b/i.test(shownText(statsPageText)) && statsPageText.includes('not people'));
+check('the stats page has one list for each thing counted and a place for every list the script fills', [...read('js/stats.js').matchAll(/(?:bars|\$)\('(st-[a-z]+)'/g)].every((m) => statsPageText.split('id="' + m[1] + '"').length === 2) && new Set([...statsPageText.matchAll(/<h2 id="[^"]+">([^<]+)</g)].map((m) => m[1])).size === (statsPageText.match(/<h2 /g) || []).length);
+check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {
