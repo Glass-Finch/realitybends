@@ -16,7 +16,7 @@ He may not have told you much about himself or his catalog. Do not guess. The ca
 
 ## What this is
 
-It is his website, live at https://realitybends.vercel.app. It is a carnival tent pitched at the edge of the multiverse, built from his own paintings: violet cosmos, gold lettering, red velvet curtains. Player One stands on the stage and talks to the visitor in a dialogue box, the way a character does in a visual novel, and offers doors. The doors are his albums. His posters hang in gilded frames. A bar pinned to the bottom plays the music, and its Glitch switch flips a song into its Fractured twin; when it does, the gold goes out, the headings turn to pixel type, the curtains go cold and a neon grid appears under the stage. That switch is the idea of the whole catalog in one tap.
+It is his website, live at https://realitybends.vercel.app. It is a carnival tent pitched at the edge of the multiverse, built from his own paintings: violet cosmos, gold lettering, purple velvet curtains. Player One stands on the stage and talks to the visitor in a dialogue box, the way a character does in a visual novel, and offers doors. The doors are his albums. His posters hang in gilded frames. A bar pinned to the bottom plays the music, and its Glitch switch flips a song into its Fractured twin; when it does, the gold goes out, the headings turn to pixel type, the curtains go cold and a neon grid appears under the stage. That switch is the idea of the whole catalog in one tap.
 
 It is three plain files, a catalog and two folders of pictures. There is no framework and nothing to install.
 

@@ -25,7 +25,7 @@ This kit describes where the site is today. It is a starting point, not a fence.
 | Feeling | A velvet tent under a violet sky | The arcade behind the tent wall |
 | Accent | Gold | Neon cyan, with crimson |
 | Lettering | Engraved serif capitals | Pixel type |
-| Curtains | Blood red velvet | Hue-shifted to cold neon |
+| Curtains | Purple velvet | Hue-shifted to cold neon |
 | Floor | A spotlight | A neon grid driving away |
 | Player One | As painted | Mirrored and hue-shifted |
 
@@ -44,7 +44,7 @@ These are the real tokens from `css/site.css`. Use the names, never raw hex.
 | `--ink` | `#F6EEDF` | text, the color of bone |
 | `--muted` | `#B9ABCB` | secondary text |
 | `--gold` / `--gold-hi` / `--gold-lo` | `#E8B95A` / `#FFF0BF` / `#8E621C` | the gilding: lettering, frames, tickets |
-| `--wine` / `--velvet` / `--blood` | `#3A0611` / `#5E0A1C` / `#A3122E` | curtains, ticket stock, the dark in a gold frame |
+| `--wine` / `--velvet` / `--blood` | `#1D0A3D` / `#3A1470` / `#7A2FD6` | curtains, ticket stock, the dark in a gold frame |
 | `--violet` | `#8B3DFF` | the cosmos, and the default glow |
 | `--magenta` | `#FF3D9A` | the heartbeat, twin marks |
 | `--signal` | `#36F5FF` | neon cyan: the accent once fractured |
