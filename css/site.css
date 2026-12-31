@@ -985,3 +985,15 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .fractured .shot::after{background:url("../img/ui/blood.svg") center/100% 100% no-repeat,radial-gradient(ellipse at center,transparent 46%,rgba(8,0,0,.55) 78%,rgba(4,0,0,.9) 100%)}
 .fractured .posters a.plate::before{bottom:2.2rem}
 @media (forced-colors:active){.fractured :is(.shot,.shots a.full)::after,.fractured .posters a.plate::before{display:none}}
+
+/* ---------- Two sets of icons ---------- */
+/* Maki, Thursday, December 31st, 2026, 6:06 AM Pacific: the links are icons, in two sets you cannot mix up. Sending the page on: dashed ticket stubs in cyan.
+   Where Kairo is: round gold coins. Each has a spoken name and a tooltip, and none is a company's logo. */
+.chip{display:inline-grid;place-items:center;width:52px;height:52px;min-height:48px;padding:0;background:none;cursor:pointer;color:var(--signal);border:1.5px dashed color-mix(in srgb,var(--signal) 70%,transparent);border-radius:12px;text-decoration:none}
+.chip .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chip:hover,.chip:focus-visible{background:color-mix(in srgb,currentColor 14%,transparent)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.links.share-to,.links.mine{gap:.6rem .7rem}
+.links.mine .chip{color:var(--gold-hi);border:1.5px solid var(--gold);border-radius:50%;box-shadow:0 0 14px -6px var(--gold)}
+.share-link .chip{flex:none}
+@media (forced-colors:active){.chip{border-color:ButtonText}}

@@ -67,6 +67,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `scripts/plays.mjs` | `npm run plays`: reads how many times his music got played on YouTube, Mureka and Suno and writes it into `data/stats.json`. |
 | `data/carnival.json` | The fractured side's own words: each straight heading, label and line paired with its madhouse twin. The Glitch swaps them on the home page. A line with no twin stays as it is. |
 | `data/mirror.json` | The fractured side's version of his own words: every dialogue line, Journal paragraph and photo caption paired with what his shadow says in his place. Read by `js/site.js`. Waiting for Kairo's read |
+| `data/icons.json` | The drawn icons for the two sets of links: twelve for sending a page on and seven for where Kairo is, plus copy and share. Read by `scripts/pages.mjs`. None is a company's logo |
 | `data/site.json`, `scripts/store.mjs` | The store's address, the site's own address, Kairo's links and Maki's links, in one file. `npm run pages` writes the store address into every data file and page, so a move to a new store is one line. |
 | `js/styles.js` | One stylesheet object for rules written at run time, such as the color of the world that is playing. |
 | `img/ui/favicon.svg`, `img/ui/touch-icon.png` | The tab icon, and the one a phone shows when somebody saves the site to the home screen. On every page. |

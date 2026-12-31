@@ -269,6 +269,9 @@ function glitchRow(s) {
 }
 
 // The share row at the foot of every page. Plain links to each site's own share page: nothing loads from them until a tap.
+// Drawn icons for the two sets of links: where a visitor can send the page, and where Kairo is. None is a company's logo.
+export const ICONS = JSON.parse(readFileSync(new URL('../data/icons.json', import.meta.url), 'utf8'));
+export const ico = (n) => '<svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + ICONS[n] + '</svg>';
 export function shareRow(url, title, cls = 'song-part') {
   const share = encodeURIComponent(url), say = encodeURIComponent(title);
   const to = [['X', 'https://twitter.com/intent/tweet?url=' + share + '&amp;text=' + say], ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + share],
@@ -278,10 +281,10 @@ export function shareRow(url, title, cls = 'song-part') {
     ['WhatsApp', 'https://wa.me/?text=' + say + '%20' + share], ['Telegram', 'https://t.me/share/url?url=' + share + '&amp;text=' + say],
     ['Email', 'mailto:?subject=' + say + '&amp;body=' + share], ['Text message', 'sms:?&amp;body=' + say + '%20' + share]];
   return ['  <section id="share" class="' + cls + '" aria-labelledby="share-h">', '    <p class="hud-label">Pass it on</p>', '    <h2 id="share-h">Send it to someone</h2>',
-    '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="btn" type="button" id="copy" data-url="' + url + '">Copy the link</button> <button class="btn" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" hidden>Share</button></p>',
+    '    <p class="share-link"><span id="share-url">' + url.replace(/^https:\/\//, '') + '</span> <button class="chip" type="button" id="copy" data-url="' + url + '" aria-label="Copy the link" title="Copy the link">' + ico('copy') + '</button> <button class="chip" type="button" id="native-share" data-url="' + url + '" data-title="' + esc(title) + '" aria-label="Share" title="Share" hidden>' + ico('share') + '</button></p>',
     '    <p class="note" id="copy-note" role="status"></p>',
     '    <ul class="links share-to">',
-    ...to.map(([name, href]) => '      <li><a href="' + href + '" ' + (href.startsWith('http') ? OUT : 'rel="noopener"') + '>' + name + '</a></li>'),
+    ...to.map(([name, href]) => '      <li><a href="' + href + '" ' + (href.startsWith('http') ? OUT : 'rel="noopener"') + ' class="chip" aria-label="Share: ' + name + '" title="' + name + '">' + ico(name) + '</a></li>'),
     '    </ul>', '  </section>'];
 }
 

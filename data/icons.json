@@ -1,0 +1,22 @@
+{
+ "X": "<path d=\"M5 5l14 14M19 5L5 19\"/>",
+ "Facebook": "<path d=\"M14.5 8.5H16V5.5h-2a3 3 0 0 0-3 3V11H9v3h2v6h3v-6h2l.5-3H14V9a.5.5 0 0 1 .5-.5z\"/>",
+ "Threads": "<circle cx=\"12\" cy=\"12\" r=\"3.2\"/><path d=\"M15.2 8.8v4.6a2.2 2.2 0 0 0 4.3.6 8 8 0 1 0-3 5\"/>",
+ "Bluesky": "<path d=\"M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5 4.25 4.25 0 0 1 17.5 18z\"/>",
+ "Reddit": "<path d=\"M12 5l5 6h-3v5h-4v-5H7z\"/><path d=\"M6 19.5h12\"/>",
+ "LinkedIn": "<path d=\"M4 8h16v11H4z\"/><path d=\"M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16\"/>",
+ "Pinterest": "<path d=\"M9 4h6l-1 5 3 3H7l3-3z\"/><path d=\"M12 12v8\"/>",
+ "Tumblr": "<path d=\"M10 4v4H7v3h3v5a3 3 0 0 0 3 3h3v-3h-2a1 1 0 0 1-1-1v-4h3V8h-3V4z\"/>",
+ "WhatsApp": "<path d=\"M4 20l1.3-4A8 8 0 1 1 8 18.7z\"/><path d=\"M9.5 9.5c0 3 2 5 5 5\"/>",
+ "Telegram": "<path d=\"M21 4L3 11l6 2 2 6 3-4 4 3z\"/><path d=\"M9 13l8-6\"/>",
+ "Email": "<path d=\"M4 6h16v12H4z\"/><path d=\"M4 7l8 6 8-6\"/>",
+ "Text message": "<path d=\"M5 5h14v10H10l-4 4v-4H5z\"/><path d=\"M9 10h.01M12 10h.01M15 10h.01\"/>",
+ "copy": "<path d=\"M9 9h10v11H9z\"/><path d=\"M5 15V4h10\"/>",
+ "share": "<path d=\"M12 15V4M8 8l4-4 4 4\"/><path d=\"M5 12v7h14v-7\"/>",
+ "Spotify": "<path d=\"M4 14v-2a8 8 0 0 1 16 0v2\"/><path d=\"M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z\"/>",
+ "Apple Music": "<path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\"/>",
+ "YouTube": "<path d=\"M3 6h18v12H3z\"/><path d=\"M10 9.5v5l4.5-2.5z\"/>",
+ "TikTok": "<path d=\"M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M11 14.5V9l3 1\"/><circle cx=\"9.8\" cy=\"14.5\" r=\"1.2\"/>",
+ "Instagram": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>",
+ "Store": "<path d=\"M6 8h12l1 12H5z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>"
+}
