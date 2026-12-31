@@ -560,3 +560,5 @@ Maki, Thursday, December 31st, 2026, 6:07 AM Pacific: "This copy should change o
 - (next stop) more light-years. I am in no hurry.
 - (not reached) Nothing has screamed this far yet.
 
+### Labels added Thursday, December 31st, 2026 †
+- Find me / Follow the tracks (the label over Kairo's seven links)

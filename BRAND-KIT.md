@@ -171,6 +171,8 @@ At rest the bar already holds the first song: cover, title, links and scrubber, 
 
 ## Icons, not words
 
+Links out are two sets of icons that cannot be mixed up. Sending the page on (the visitor's own apps): dashed cyan ticket stubs under "Send it to someone", with a copy icon and a share icon. Where Kairo is (his seven places): round gold coins under "Find me". Every icon is drawn for this site, has a spoken name and a tooltip, and none is a company's logo. The drawings live in `data/icons.json`.
+
 The icon row is centered over the title and has play in the middle: lyrics, headphones, play, what happens at the end, shuffle. The middle play is the same button as the one on the cover, in gold, and turns to pause while a song plays.
 
 Maki's rule, Thursday, December 31st, 2026: controls are icons that explain themselves. No written explanation goes inside the player or any other control. If a control needs a sentence to be understood, the icon is wrong; fix the icon. Every icon keeps a spoken name (`aria-label`) and a 48 pixel target, and no plate behind it that blots out what is under it.
