@@ -36,6 +36,7 @@ One scroll. A level meter is fixed in the bottom left corner of every page, abov
 | **The hunt** | The visitor's save file: level, XP, clues, the Easter egg log, achievements and the songs they have opened. |
 | **The map** | The painted RB Multiverse map, the posters for The First Reality, and three paintings of the worlds. |
 | **Side quests** | The singles in a sideways strip. Singles with a twin carry a Glitch mark. |
+| **Manifesto** | The Infinite Within the Infinite, Kairo's full manifesto. Manifesto in the top menu of every page leads straight to it. His call, December 30th, 2026. |
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
 | **Journal** | The bio, the character sheet, Player One in other timelines (six paintings), in this one (nine photos), and four pictures he took (Through my eyes). |
 | **Inventory** | Three merch artifacts and the door to the store. |

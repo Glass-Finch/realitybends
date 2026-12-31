@@ -28,7 +28,7 @@ Chaos goblin with a software engineering degree. Funny before kind, technical be
 
 ## The laws
 
-1. **No em dashes.** None. Use a comma, a period or a colon. `npm test` fails on one.
+1. **No em dashes.** None. Use a comma, a period or a colon. `npm test` fails on one. The one exception is the manifesto, which Kairo approved with its long dashes; they are written as `&mdash;` in `index.html`.
 2. **The name is Kairo, with a K.** `npm test` fails on the other spelling.
 3. **No AI tells.** Ban on sight: "dive in," "it's worth noting," "furthermore," "unlock," "leverage," "robust," "seamless," "game-changer," "journey," "elevate your."
 4. **No staccato fragments for drama.** The one exception on the page is "THUMP... THUMP...", which is a heartbeat and has earned it.
