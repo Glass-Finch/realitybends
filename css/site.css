@@ -564,6 +564,14 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .album .slots{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
 .album-stage .note{color:var(--ink)}
 .album:not(.album-fractured-carnival) .valance{display:none}
+/* Every album page has a painting of its own behind it. The two Parallax albums share one and stand on opposite sides of it. */
+.album-stage{background:linear-gradient(rgba(7,4,13,.55),rgba(7,4,13,.88)),var(--scene,none) var(--at,50% 30%)/cover,var(--deep)}
+.album-luminous-paradox{--scene:url("../img/art/neon-rain.webp");--at:50% 12%}
+.album-unknown{--scene:url("../img/art/infinity-portal.webp")}
+.album-resonance{--scene:url("../img/art/midnight-heartbeat.webp")}
+.album-fractured-destinies{--scene:url("../img/art/player-one-signal.webp");--at:50% 18%}
+.album-parallax,.album-parallax-fractured{--scene:url("../img/art/multiverse-map.webp");--at:50% 45%}
+.album-parallax-fractured .album-stage{background:linear-gradient(rgba(60,4,20,.62),rgba(7,4,13,.9)),var(--scene) 50% 45%/cover}
 .album-fractured-carnival .album-stage{padding-inline:calc(clamp(20px,6vw,90px) + clamp(.6rem,.2rem + 2vw,2rem))}
 .album-fractured-carnival .album-stage>.song-top{position:relative;z-index:2}
 .album-fractured-carnival .album-stage{background:linear-gradient(rgba(7,4,13,.35),rgba(7,4,13,.82)),url("../img/art/ticket-17.webp") 60% 30%/cover}
