@@ -18,7 +18,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 
 New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no until she says yes; she has said yes once, to the one-number visit count.
 
-A full audit of the code, the copy and the design is open as issue #227, with Gemini's fifteen findings filed under it as #244 to #258. A story below that an open finding touches says so in its status, and loses the line when the finding is closed.
+Everything still open is tracked on issue #227. A story below that an open finding touches says so in its status, and loses the line when the finding is closed.
 
 Status is as of Thursday, December 31st, 2026. **Built** means it is on the live page. **Needs a phone** means it is built and has not been tapped through on a real device yet. **Waiting** names what it is waiting on.
 

@@ -30,8 +30,9 @@ Nobody has to remember any of this. GitHub does it.
 | A pull request is opened | **Preview**: Vercel builds a private copy of the site with that change | Vercel's comment on the pull request |
 | A merge to `main` | **Deploy**: the live site updates | https://realitybends.vercel.app |
 | A merge to `main` | **Version tag**: a dated tag such as `v2026.12.27.1` with notes written from the merged pull requests | The Releases page |
-| A production deploy finishes | **Smoke test** of the live site | The Actions tab |
-| Every Monday, and on demand | **Health check**: the live site, and every Spotify link, cover and preview in the catalog. If anything fails it opens an issue labeled `health` | The Issues tab |
+| A merge to `main`, once the deploy lands | **Health check**, pages only: every page and short link opens, the headers are strict, one song answers. If anything fails it opens an issue labeled `health` | The Issues tab |
+| Every Monday, and on demand | **Health check**, whole: the same, and every photo and song file, and every Spotify link, cover and preview in the catalog. If anything fails it opens an issue labeled `health` | The Issues tab |
+| Every six hours | **Issue sweep**: Kairo's Claude goes through every open issue, closes what is finished, builds what it can and tells Kairo what is waiting on him. The steps are in `.claude/skills/issue-sweep/SKILL.md` | The chat |
 | Monthly | **Dependabot** offers updates to the workflow actions | A pull request |
 
 New issues start from a form: New song or album, Change the words, New photo, Something is broken. Each form carries its own "done when" list.

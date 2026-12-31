@@ -48,7 +48,7 @@ When you open a pull request, four things happen without being asked. The page c
 
 When you merge, the live site updates, a dated version tag is created with notes written from the pull request, and two and a half minutes later the health check reads the live site, opens every short link, and opens an issue labeled `health` if anything is wrong.
 
-Every Monday a health check visits the live site and every Spotify link, cover and preview in the catalog. If something has died, it opens an issue labeled `health` by itself. When you start a session, look at the open issues first; that is where a problem will be waiting.
+Every Monday a health check visits the live site and every Spotify link, cover and preview in the catalog. If something has died, it opens an issue labeled `health` by itself. Every session starts with the `issue-sweep` skill, which also runs by itself every six hours.
 
 Three labels are for waiting on people: `needs-kairo`, `needs-maki` and `needs-phone`. Use them, so the issue list always shows who has the next move.
 

@@ -1,7 +1,7 @@
 name: Weekly health check
 
-# After every merge to main (once the deploy has had time to land), once a week, and on demand: is the live site up, and does every Spotify link, cover and preview still answer?
-# If anything fails, an issue is opened so nobody has to remember to look.
+# After every merge: do the live pages open? Once a week and on demand: every photo and song file too, and every
+# link to Spotify, Apple Music and the store. If anything fails, an issue is opened so nobody has to remember to look.
 on:
   push:
     branches: [main]
@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Give the deploy time to land
@@ -30,9 +30,12 @@ jobs:
       - name: Live site
         id: smoke
         continue-on-error: true
+        env:
+          PAGES_ONLY: ${{ github.event_name == 'push' && '1' || '' }}
         run: npm run test:smoke 2>&1 | tee smoke.log
       - name: Catalog links
         id: links
+        if: github.event_name != 'push'
         continue-on-error: true
         run: npm run test:links 2>&1 | tee links.log
       - name: Open an issue if anything failed
