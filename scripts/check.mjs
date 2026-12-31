@@ -83,7 +83,7 @@ check('a photo page never takes a song link', galleries.every((g) => !json('data
 check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && written.every((f) => read(f).includes('id="xp-lv"')));
 check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', ...written].every((f) => !/King Maki/i.test(read(f))));
 check('every page ends with all of my Queen Maki\'s links, from data/site.json', json('data/site.json').makiLinks.length > 5 && ['index.html', ...readdirSync('s').map((f) => 's/' + f), ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('.').filter((f) => f.endsWith('.html'))].every((f) => { const foot = read(f).split('<footer')[1] || ''; return json('data/site.json').makiLinks.every((l) => foot.includes('href="' + l.url + '" target="_blank"')); }));
-check('footer credits Glass Finch Studios and links to Maki', /Built by Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/?from=realitybends"'));
+check('footer credits Kairo Sol and Glass Finch Studios, and links to Maki', /Built by Kairo Sol and Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/?from=realitybends"'));
 // Every door to Maki's site says where it came from, so both logs can see who flips between us (issue #296).
 {
   const pagesOut = ['index.html', ...written].filter((f) => /href="https:\/\/maki-lisk\.vercel\.app\/(?![^"]*\?from=realitybends)[^"]*"/.test(read(f)));
