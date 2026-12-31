@@ -68,6 +68,8 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Curtains on both sides, a valance on top, and Player One in the spotlight. No text is under a curtain.
 
 ### Player and Glitch
+- [ ] The top left shows the mirrored RB logo, sharp and not cut off, on both sides of the Glitch.
+- [ ] The resting cube is silver and blue; the word under it is still orchid.
 - [ ] The bottom bar shows the cover, the title and Metatron's cube turning slowly at the right.
 - [ ] Glitch flips to Parallax : Fractured at the same moment in the song, and keeps playing.
 - [ ] Gold turns to neon, headings turn to pixel type, the curtains go cold and the grid appears. Player One mirrors. The class reads Parallel Self. The Observer line changes. The clock runs backward. The heartbeat speeds up.
