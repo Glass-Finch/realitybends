@@ -7,7 +7,7 @@ const titleOf = (b) => b.querySelector('b').textContent;
 let at = 0;
 
 // The level meter, its save file and the play counts are extra. If they do not load, the album still plays.
-const hunt = import('./hunt.js').catch(() => null);
+const hunt = import('./hunt.js').then((m) => m.ready().then(() => m)).catch(() => null);
 import('./plays.js').then((m) => m.listen(audio)).catch(() => {});
 
 function show() {

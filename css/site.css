@@ -431,8 +431,10 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .glitch-switch[aria-checked=true]{background:var(--signal);color:var(--void)}
 .glitch-switch[aria-checked=true] .knob{background:var(--fracture);transform:rotate(45deg)}
 .glitch-switch:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line);box-shadow:none}
-.hud-out{flex:none;font:600 .85rem/1 var(--label);letter-spacing:.08em;min-height:48px;display:none;align-items:center}
-@media (min-width:44rem){.hud-out{display:inline-flex}}
+.hud-out{flex:none;font:600 .85rem/1 var(--label);letter-spacing:.08em;min-height:48px;display:inline-flex;align-items:center}
+/* On a phone the two links take a row of their own under the bar, so Lyrics and Spotify are always in reach. */
+@media (max-width:44rem){.hud::after{content:"";order:8;flex-basis:100%;height:0}.hud-out{order:9;font-size:.74rem;padding:0 .6rem;margin-left:auto}.hud-out + .hud-out{margin-left:0}:root{--hud-h:120px}:root.has-twin{--hud-h:158px}}
+.hud-out[hidden]{display:none}
 .hud.trouble #full{display:inline-flex}
 @media (max-width:30rem){.hud-time{display:none}.hud{column-gap:.45rem}/* No room for both: the artist's name stays, and the line above says which side this is. */.hud:not(.preview) .hud-side{display:none}.hud.trouble :is(.hud-twin,.glitch-switch){display:none}.gate-bar .btn{padding-inline:1rem;font-size:.9rem}.glitch-switch{padding:0 .5rem 0 .3rem}}
 @media (max-width:25rem){.hud-cover{display:none}}
