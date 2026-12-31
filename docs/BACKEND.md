@@ -24,6 +24,8 @@ There is exactly one key, and it is not a secret.
 
 The whole database is one table. Its exact definition is in [`supabase/schema.sql`](../supabase/schema.sql): the columns (`email`, optional `name`, `source`, `created_at`), a format check on the email, one sign-up per address, row level security on, and a single rule that lets the public insert and nothing else.
 
+The weekly health check asks for the list with the public key and raises an issue if anything comes back.
+
 ## What Kairo cannot do today, and who to ask
 
 - **See who signed up.** The list is in Maki's Supabase. Ask Maki for an export.
