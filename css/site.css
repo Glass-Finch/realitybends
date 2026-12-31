@@ -433,7 +433,6 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .glitch-switch:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line);box-shadow:none}
 .hud-out{flex:none;font:600 .85rem/1 var(--label);letter-spacing:.08em;min-height:48px;display:inline-flex;align-items:center}
 /* On a phone the two links take a row of their own under the bar, so Lyrics and Spotify are always in reach. */
-@media (max-width:44rem){.hud::after{content:"";order:8;flex-basis:100%;height:0}.hud-out{order:9;font-size:.74rem;padding:0 .6rem;margin-left:auto}.hud-out + .hud-out{margin-left:0}:root{--hud-h:120px}:root.has-twin{--hud-h:158px}}
 .hud-out[hidden]{display:none}
 .hud.trouble #full{display:inline-flex}
 @media (max-width:30rem){.hud-time{display:none}.hud{column-gap:.45rem}/* No room for both: the artist's name stays, and the line above says which side this is. */.hud:not(.preview) .hud-side{display:none}.hud.trouble :is(.hud-twin,.glitch-switch){display:none}.gate-bar .btn{padding-inline:1rem;font-size:.9rem}.glitch-switch{padding:0 .5rem 0 .3rem}}
@@ -876,3 +875,27 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .road-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.7rem;margin:1rem 0}
 .road-shots img{width:100%;height:auto;box-shadow:0 0 0 1px var(--gold-lo)}
 @media (forced-colors:active){.spiral path,.spiral circle{stroke:CanvasText}.spiral text{fill:CanvasText}.road>li::before{background:CanvasText}}
+/* The player keeps one face. At rest it already holds the first song; help hides behind a small question mark. */
+/* The whole player is one row, icons only: the cover is the play button, then the song, then lyrics, the full song, repeat, shuffle and Glitch. */
+:root,:root.has-twin{--hud-h:84px}
+.hud{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:.7rem;row-gap:0;min-height:var(--hud-h);padding-top:.2rem;padding-bottom:calc(.4rem + env(safe-area-inset-bottom,0px))}
+.hud-disc{grid-row:1 / 3;position:relative;width:52px;height:52px;display:grid;place-items:center;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--gold-lo),0 0 14px -4px var(--gold);background:radial-gradient(circle at 35% 30%,var(--gold-hi),var(--gold) 55%,var(--gold-lo))}
+.hud-disc .hud-cover{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hud-disc .hud-play{position:relative;width:52px;height:52px;min-height:48px;border-radius:0;box-shadow:none;background:none;color:var(--wine)}
+.hud-disc .hud-cover:not([hidden]) + .hud-play{color:#fff;text-shadow:0 0 3px #000,0 0 10px #000,0 0 18px #000}
+/* Icons ride a little above; the song sits under them. Nothing has a plate behind it. */
+.hud-acts{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin-block:-.2rem -.9rem}
+.hud-mid{grid-column:2;grid-row:2;padding:0;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;line-height:1.2}
+.hud-mid #seek{flex:0 0 100%;margin:-15px 0 -14px}
+.hud-mid .hud-title,.hud-mid .hud-meta{display:inline}
+.hud-mid .hud-meta{margin-left:.5rem}
+.hud-chip{flex:none;min-width:40px;min-height:48px;display:inline-grid;place-items:center;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
+.hud-chip svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hud-chip[hidden]{display:none}
+.hud-chip:hover,.hud-chip[aria-pressed="true"],.hud-chip[data-mode="one"],.hud-chip[data-mode="once"]{color:var(--gold)}
+#hud-repeat g{display:none}
+#hud-repeat[data-mode="through"] .m-through,#hud-repeat[data-mode="one"] .m-one,#hud-repeat[data-mode="once"] .m-once{display:inline}
+.hud .glitch-switch,.hud .glitch-switch[aria-checked=true]{min-width:40px;padding:0;justify-content:center;gap:0;border:0;background:none;box-shadow:none;color:var(--orchid)}
+.hud .glitch-switch[aria-checked=true]{color:var(--signal)}
+.hud .glitch-switch .knob{width:20px;height:20px}
+:root.has-twin{--hud-h:88px}

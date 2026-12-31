@@ -94,7 +94,7 @@ const load = (track, opts = {}) => {
   paintHud();
   const c = $('hud-cover'); c.src = track.cover; c.hidden = false;
   // Some singles are on Apple Music and not on Spotify.
-  $('full').href = track.spotify || track.apple; $('full').textContent = track.spotify ? 'Spotify' : 'Apple Music';
+  $('full').href = track.spotify || track.apple; $('full').setAttribute('aria-label', track.spotify ? 'Hear it on Spotify' : 'Hear it on Apple Music');
   const slug = links[k];
   $('words').hidden = !slug;
   if (slug) $('words').href = '/' + slug;
@@ -171,6 +171,7 @@ music.addEventListener('click', () => (now ? toggle() : playFirst()));
 audio.addEventListener('play', () => { $('play-ico').textContent = '\u275A\u275A'; play.setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
 audio.addEventListener('pause', () => { $('play-ico').textContent = '\u25B6'; play.setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
 audio.addEventListener('playing', () => { if (hud.classList.contains('trouble')) paintHud(); });
+audio.addEventListener('play', () => { if (now && !hud.classList.contains('trouble')) paintHud(); });
 // The bar shows that the tap landed: a turning ring while the song loads, then a line saying it is playing.
 // A phone on silent plays with no sound and no script can tell, so the first time, the line says to check.
 const hint = $('hud-hint');
@@ -179,8 +180,20 @@ const say = (text, ms) => { hint.textContent = text; hint.hidden = !text; if (ms
 ['loadstart', 'waiting'].forEach((type) => audio.addEventListener(type, () => { if (audio.getAttribute('src') && !audio.paused) { hud.classList.add('loading'); say('Tuning in'); } }));
 audio.addEventListener('play', () => { if (audio.readyState < 3) { hud.classList.add('loading'); say('Tuning in'); } });
 audio.addEventListener('playing', () => { hud.classList.remove('loading'); say(hinted ? 'Playing' : 'Playing. No sound? Check that your phone is not on silent.', hinted ? 2500 : 9000); hinted = true; });
+// What happens when a song ends: carry on through the album, loop this one, or stop. Shuffle picks any other full song.
+const MODES = [['through', 'play through'], ['one', 'repeat this song'], ['once', 'play once and stop']];
+let mode = 0, shuffled = false;
+const rep = $('hud-repeat'), shuf = $('hud-shuffle');
+rep.addEventListener('click', () => { mode = (mode + 1) % MODES.length; rep.dataset.mode = MODES[mode][0]; rep.setAttribute('aria-label', 'When the song ends: ' + MODES[mode][1]); });
+shuf.addEventListener('click', () => { shuffled = !shuffled; shuf.setAttribute('aria-pressed', String(shuffled)); });
+export const afterEnd = (m, mixed, line, pool, pick = Math.random) => (m === 'one' ? 'again' : m === 'once' ? null : mixed && pool.length ? pool[Math.floor(pick() * pool.length)] : line[0] || null);
 ['pause', 'error', 'ended'].forEach((type) => audio.addEventListener(type, () => { hud.classList.remove('loading'); if (type !== 'error') say(''); }));
-audio.addEventListener('ended', () => { if (now) tell({ ended: now.title }); if (queue.length) load(queue[0], { autoplay: true, queue: queue.slice(1) }); });
+audio.addEventListener('ended', () => {
+  if (now) tell({ ended: now.title });
+  const pool = shuffled ? [...new Set(Object.values(playableByTitle))].filter((t) => t !== now && !/^https:/.test(t.src)) : [];
+  const next = afterEnd(MODES[mode][0], shuffled, queue, pool);
+  if (next === 'again') { audio.currentTime = 0; playNow(); } else if (next) load(next, { autoplay: true, queue: next === queue[0] ? queue.slice(1) : [] });
+});
 audio.addEventListener('timeupdate', () => {
   $('time').textContent = fmt(audio.currentTime);
   if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
@@ -293,6 +306,8 @@ const indexSongs = (c) => {
     if (s.versions) versions[k] = s.versions.map((t) => full[key(t)]);
   });
   firstPair = c.pairs[0];
+  // At rest the bar already holds the first song, so it looks the same before and after the tap. Nothing loads but the cover.
+  if (!now && firstPair) { load(playableByTitle[key(firstPair.a.title)] || firstPair.a, {}); $('hud-side').textContent = 'Ready'; }
 };
 
 const worldAt = (c, hash) => c.worlds.find((w) => '#world-' + w.id === hash);

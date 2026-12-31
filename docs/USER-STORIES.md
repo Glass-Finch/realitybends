@@ -330,3 +330,9 @@ As someone who likes the music, I want to see how he got here, so the songs have
 - Served by: The Road So Far at `/timeline`, linked from the Journal.
 - Done when: his years and every album are stops on a spiral and in a plain list under it; each stop is a link that works by tap and keyboard; the albums take their dates from the catalog; nothing on it moves.
 - Status: Built Thursday, December 31st, 2026. Kairo chose where it starts and said yes to the six photos. Not yet tapped on a real phone.
+
+### 48. Choose what happens when a song ends
+As a listener, I want to repeat a song, play one and stop, or shuffle, so the music does what I am in the mood for.
+- Served by: the repeat and shuffle icons on the player bar.
+- Done when: the bar prints no words but the song and who made it; the repeat icon turns through play through, repeat one and play once; shuffle is a switch that picks any other full song; the bar has the same face at rest and playing and stays under 12 percent of a phone screen; every icon works by tap and keyboard and has a spoken name.
+- Status: Built Thursday, December 31st, 2026. Not yet tapped on a real phone or heard with real sound.
