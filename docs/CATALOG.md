@@ -11,6 +11,7 @@ What is on the site, where it came from, and how to add to it. The site renders 
 - **Only what Spotify shows is shown as released.** Unknown and Luminous Paradox are on Kairo's Spotify and were added on his word on Saturday, December 26th, 2026. Songs that are only on YouTube are not worlds here; their public videos are in the Transmission Room.
 - **Parallax : Fractured** follows Spotify's order: Echo Chamber is track 5 and The Observed is track 6. The Observer (Fractured) was in an older list and is not on Spotify. Its link, `/observer-fractured`, opens The Observed.
 - **Ten singles are on Apple Music and not on Spotify.** Kairo asked for them on Monday, December 28th, 2026. Each song file was compared with Apple's clip by sound and length.
+- **Thirteen more singles** from January to August 2026 went in the same way on Wednesday, December 30th, 2026, on Kairo's yes. Free Me is on Spotify too; the other twelve are only on Apple Music. Unknown (Alternative Version) is its own release and not the Fractured twin of Unknown.
 - **The albums run in story order**, not release order: Luminous Paradox, Unknown, Resonance Saga, Fractured Destinies, Parallax (with Parallax : Fractured beside it), The Fractured Carnival. The order comes from the `worlds` list. The first one is open when the page loads. For a new album, ask Kairo where it falls. Kairo's ruling, Monday, December 28th, 2026.
 - **Joint songs** are credited to Reality Bends & Maki, written exactly that way (Kairo's ruling, Saturday, December 26th, 2026), and carry their full bracketed titles.
 
@@ -179,6 +180,19 @@ The singles strip, in page order.
 | Starforged | not there | [open](https://music.apple.com/us/album/6776582509) |
 | Super Saiyan | not there | [open](https://music.apple.com/us/album/1877860261) |
 | My Way | not there | [open](https://music.apple.com/us/album/1873753259) |
+| Parallel Mirror | not there | [open](https://music.apple.com/us/album/6798520705) |
+| Parallel Mirror (Fractured Version) | not there | [open](https://music.apple.com/us/album/6800679311) |
+| Unknown (Alternative Version) | not there | [open](https://music.apple.com/us/album/6786057329) |
+| Leap To Suite | not there | [open](https://music.apple.com/us/album/1881483084) |
+| A Year Ago | not there | [open](https://music.apple.com/us/album/1873940572) |
+| Manifest | not there | [open](https://music.apple.com/us/album/1873760067) |
+| Rising sun | not there | [open](https://music.apple.com/us/album/1873870155) |
+| Control | not there | [open](https://music.apple.com/us/album/1873870668) |
+| Fly | not there | [open](https://music.apple.com/us/album/1873753007) |
+| Change | not there | [open](https://music.apple.com/us/album/1873714742) |
+| Be Someone | not there | [open](https://music.apple.com/us/album/1873714653) |
+| Find My Way | not there | [open](https://music.apple.com/us/album/1873714630) |
+| Free Me | [open](https://open.spotify.com/album/439csw5AAsZs1FHC6xEI3d) | [open](https://music.apple.com/us/album/1873759916) |
 
 ## Glitch pairs
 
@@ -193,6 +207,7 @@ The switch on the bottom bar works on these and only these. The B-side is what t
 | Fragmented Reality | Fragmented Reality (Fractured Version) |
 | Which One Remembers Me | Which One Remembers Me (Fractured Version) |
 | The Angle | The Angle (Fractured Version) |
+| Parallel Mirror | Parallel Mirror (Fractured Version) |
 
 The tracklists above name more twins than this (The Observer and The Observed, Quantum Heart and Ghost Heart, and others). Those became playable pairs on Sunday, December 27th, 2026, when Kairo's full songs went in. A track with a `twin` flips as soon as both halves have a file in `audio/`.
 

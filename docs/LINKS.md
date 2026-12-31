@@ -104,6 +104,19 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Starforged | realitybends.vercel.app/starforged | A-side |
 | Super Saiyan | realitybends.vercel.app/super-saiyan | A-side |
 | My Way | realitybends.vercel.app/my-way | A-side |
+| Parallel Mirror | realitybends.vercel.app/parallel-mirror | A-side |
+| Parallel Mirror (Fractured Version) | realitybends.vercel.app/parallel-mirror-fractured | Fractured |
+| Unknown (Alternative Version) | realitybends.vercel.app/unknown-alternative | A-side |
+| Leap To Suite | realitybends.vercel.app/leap-to-suite | A-side |
+| A Year Ago | realitybends.vercel.app/a-year-ago | A-side |
+| Manifest | realitybends.vercel.app/manifest | A-side |
+| Rising sun | realitybends.vercel.app/rising-sun | A-side |
+| Control | realitybends.vercel.app/control | A-side |
+| Fly | realitybends.vercel.app/fly | A-side |
+| Change | realitybends.vercel.app/change | A-side |
+| Be Someone | realitybends.vercel.app/be-someone | A-side |
+| Find My Way | realitybends.vercel.app/find-my-way | A-side |
+| Free Me | realitybends.vercel.app/free-me | A-side |
 
 ## The rules for a link
 

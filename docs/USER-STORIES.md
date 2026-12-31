@@ -10,7 +10,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 
 | # | What | Where it stands on Saturday, December 26th, 2026 |
 | --- | --- | --- |
-| 1 | **His music, in full** | 98 songs play in full on the site. |
+| 1 | **His music, in full** | 111 songs play in full on the site. |
 | 2 | **His lyrics** | No song has lyrics yet. Each one is a file in `data/songs/`. Waiting on Kairo. |
 | 3 | **The right links** | Spotify, YouTube, TikTok and Instagram are in. The store is linked. Apple Music is waiting on Kairo. |
 | 4 | **His graphics** | Seventeen paintings and seventeen photos are on the page. Anything custom he wants made is his to ask for. |
@@ -147,7 +147,7 @@ As a reader of Maki's book, or anyone sent a link, I want to land on that one so
 As a fan, I want the full song, not a clip.
 - Served by: the MP3s in `audio/`, the player bar, and the player on each song page.
 - Done when: every song Kairo has a finished file for plays in full from the page, and the page does not offer it as a download.
-- Status: Built for 98 songs. Needs a phone.
+- Status: Built for 111 songs. Needs a phone.
 
 ### 21. Never be asked to make an account
 As anyone, I want to listen, read and wander without signing up for anything.
