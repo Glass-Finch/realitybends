@@ -21,6 +21,11 @@ export const PLACES = [
 
 const count = (n) => n.toLocaleString('en-US');
 
+// One number for visits, everywhere: the pages my host's log counted at its last reading, plus what the counter on the page has counted.
+// log is data/stats.json, live is what the database answered. Either may be missing; the other still stands.
+export const visits = (log, live) => ((log && log.pages) || 0) + (live ? live.visits || 0 : (log && log.signal && log.signal.visits) || 0);
+const reading = () => fetch('/data/stats.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
 // One visit is one sitting: moving between pages does not count again, and neither does a preview copy of the site.
 function isNew() {
   const home = document.querySelector('link[rel="canonical"]');
@@ -32,15 +37,15 @@ function isNew() {
   return true;
 }
 
-function draw(visits) {
-  const next = PLACES.findIndex(([far]) => far > visits);
-  $('signal-visits').textContent = count(visits);
+function draw(seen) {
+  const next = PLACES.findIndex(([far]) => far > seen);
+  $('signal-visits').textContent = count(seen);
   $('signal-route').replaceChildren(...PLACES.map(([far, name, what], i) => {
     const row = el('li'), passed = next < 0 || i < next;
     row.className = passed ? 'passed' : i === next ? 'next' : 'dark';
     row.append(el('b', '', passed || i === next ? name : '???'));
     if (passed) row.append(el('span', '', 'Reached. ' + count(far) + ' light-years out, ' + what + '.'));
-    else if (i === next) row.append(el('span', '', count(Math.ceil(far - visits)) + ' more light-years to go.'));
+    else if (i === next) row.append(el('span', '', count(Math.ceil(far - seen)) + ' more light-years to go.'));
     else row.append(el('span', '', 'The signal has not made it this far.'));
     return row;
   }));
@@ -51,7 +56,12 @@ export function arrive() {
   const section = $('signal'), fresh = isNew();
   if (!fresh && !section) return;
   fetch(HOST + 'rpc/realitybends_visit', { method: 'POST', headers: HEADERS, body: JSON.stringify({ arrive: fresh }) })
-    .then((r) => (r.ok ? r.json() : 0))
-    .then((visits) => { if (section && visits > 0) draw(visits); })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null)
+    // If the counter does not answer, the host's reading still lights the route.
+    .then((n) => reading().then((log) => {
+      const far = visits(log, typeof n === 'number' ? { visits: n } : null);
+      if (section && far > 0) draw(far);
+    }))
     .catch(() => {});
 }

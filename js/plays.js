@@ -1,6 +1,7 @@
 /* Play counts. A song counts as played here once somebody has listened to thirty seconds of the full file.
    The database keeps one number per song and nothing about who pressed play. If it does not answer, the page says nothing. */
-import { HOST, HEADERS } from './signal.js';
+import { HOST, HEADERS, visits } from './signal.js';
+export { visits };
 
 const LISTENED = 30;
 const post = (name, body) => fetch(HOST + name, { method: 'POST', headers: HEADERS, body: JSON.stringify(body) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));

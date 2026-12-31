@@ -1,6 +1,6 @@
 /* The signal log at /stats. Every number on that page comes from data/stats.json; none is typed here or in the page. */
 import { $, el } from './shared.js';
-import { counts, played as sum, reach } from './plays.js';
+import { counts, played as sum, reach, visits } from './plays.js';
 
 const count = new Intl.NumberFormat('en-US');
 const place = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -35,12 +35,12 @@ function bars(id, rows, name) {
 function tiles(s, live) {
   const pair = (label, n) => { const d = el('div'); d.append(el('dt', '', label), el('dd', '', count.format(n))); return d; };
   // The fold: every counter added into one number, and the small type says what each one gave.
-  const visits = live ? live.visits : (s.signal && s.signal.visits) || 0;
+  const counted = live ? live.visits : (s.signal && s.signal.visits) || 0;
   const joined = live ? live.signups : (s.signups && s.signups.total) || 0;
   const played = sum(live);
   const outside = (s.roads.find((r) => r.road === 'outside') || { requests: 0 }).requests;
-  $('st-fold').textContent = count.format(s.total) + ' from my host’s log, plus ' + count.format(visits) + ' counted by the signal on the page, plus ' + count.format(played) + ' songs played here.';
-  $('st-totals').replaceChildren(pair('Everything counted', reach(s, live)), pair('Songs played here', played), pair('Joined the party', joined), pair('Of the requests, pages', s.pages),
+  $('st-fold').textContent = count.format(s.total) + ' from my host’s log, plus ' + count.format(counted) + ' counted by the signal on the page, plus ' + count.format(played) + ' songs played here.';
+  $('st-totals').replaceChildren(pair('Everything counted', reach(s, live)), pair('Visits', visits(s, live)), pair('Songs played here', played), pair('Joined the party', joined), pair('Of the requests, pages', s.pages),
     pair('Countries', s.countries.length), pair('From another website', outside));
 }
 

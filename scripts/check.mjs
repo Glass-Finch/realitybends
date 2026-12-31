@@ -439,6 +439,17 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
   check('every section with scenery is on the page, and every tint is a jewel in the kit', shots.every((x) => new RegExp('<section id="' + x.id + '" class="[^"]*\\bscene\\b').test(html) && css.includes('--' + x.tint + ':#') && read('BRAND-KIT.md').includes('`--' + x.tint + '`')));
   check('the scenery stays still with motion off and steps aside in forced colors', /@supports \(animation-timeline:view\(\)\)\{@media \(prefers-reduced-motion:no-preference\)\{\.scene::before/.test(css) && /forced-colors:active\)\{\.scene::before\{display:none\}/.test(css));
 }
+// Visits are never a bare zero while the host's log has pages in it (issue: the tile said 0 beside a reach of 51,674).
+{
+  const sig = read('js/signal.js'), fold = sig.match(/export const visits = (\(log, live\) => [^\n]+);/);
+  const visits = fold ? new Function('return ' + fold[1])() : () => NaN;
+  const log = JSON.parse(read('data/stats.json'));
+  check('the visits number folds the host log with the page counter', visits(log, { visits: 7 }) === log.pages + 7 && visits(log, null) === log.pages + ((log.signal && log.signal.visits) || 0) && visits(null, { visits: 7 }) === 7 && visits(null, null) === 0);
+  check('the host log has pages, so the visits tile cannot read zero', log.pages > 0 && visits(log, { visits: 0 }) > 0);
+  check('every page that prints visits uses the one fold', /c-visits'\)\.textContent = n\(visits\(log, live\)\)/.test(read('js/site.js')) && /pair\('Visits', visits\(s, live\)\)/.test(read('js/stats.js')) && /visits\(log, typeof n === 'number'/.test(sig) && !/live\.visits/.test(read('js/site.js')));
+  check('every update the public can reach names its rows, or Supabase refuses it and the counter sits at zero', (read('supabase/schema.sql').match(/^\s*update public\.\w+ set [^;]+;/gm) || []).every((u) => /\swhere\s/.test(u)) && /update public\.realitybends_signal set [^;]+;/.test(read('supabase/schema.sql')));
+}
+
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.
 check('the dialogue portrait is not a copy of the hero painting', /class="vn-face"[^>]*alt="Player One as a warrior/.test(html) && /class="hero-art" src="img\/art\/player-one-signal\.webp"/.test(html) && statSync('img/art/speaker.webp').size > 2000);
 // The documents count nothing by hand (issue #282).
