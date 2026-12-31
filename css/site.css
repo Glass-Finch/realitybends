@@ -994,6 +994,6 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .chip:hover,.chip:focus-visible{background:color-mix(in srgb,currentColor 14%,transparent)}
 .chip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .links.share-to,.links.mine{gap:.6rem .7rem}
-.links.mine .chip{color:var(--gold-hi);border:1.5px solid var(--gold);border-radius:50%;box-shadow:0 0 14px -6px var(--gold)}
+.links a.chip{display:inline-grid;place-items:center;justify-content:center}.links.mine .chip{color:var(--gold-hi);border:1.5px solid var(--gold);border-radius:50%;box-shadow:0 0 14px -6px var(--gold)}
 .share-link .chip{flex:none}
 @media (forced-colors:active){.chip{border-color:ButtonText}}
