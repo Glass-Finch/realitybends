@@ -399,13 +399,14 @@ function withVideo(notes, id) {
 }
 
 // The signal log at /stats. It holds no number of its own: js/stats.js draws every one from data/stats.json.
-const STAT_LISTS = [['st-plays', 'Most played here'], ['st-days', 'Day by day'], ['st-pages', 'Pages that got opened'], ['st-places', 'Where in the world'], ['st-roads', 'How they got here'],
+const STAT_LISTS = [['st-everywhere', 'Where the songs got played'], ['st-plays', 'Most played here'], ['st-days', 'Day by day'], ['st-pages', 'Pages that got opened'], ['st-places', 'Where in the world'], ['st-roads', 'How they got here'],
   ['st-sites', 'The websites that sent someone'], ['st-robots', 'Robots that signed the guest book'], ['st-answers', 'What my host answered']];
 export const STAT_NOTES = ['A request is one file asked for: a page, a song, a picture or a font. One visit makes many requests, so these are not people.',
   'My host counts robots too. Link checkers and crawlers are most of this.',
   'The country comes from my host\'s own log. This site never sees an address and keeps nothing about you.',
   'The numbers are read once a day. The time of the last reading is at the top.',
-  'A play is thirty seconds of a full song heard on this site. Plays, the signal and sign-ups are counted live, as numbers and nothing else. Plays on Spotify, Apple Music and YouTube are not in here.'];
+  'A play is thirty seconds of a full song heard on this site. Those, the signal and sign-ups are counted live, as numbers and nothing else.',
+  'Plays anywhere else are the number that service showed on the day it was read. YouTube counts views. A service that is not on the list has not been read yet, so the real number is bigger.'];
 export const statsPage = () => shell({ slug: 'stats', title: 'How Far It Got', label: 'Signal log',
   description: 'How far the Reality Bends signal has travelled: requests by day, page, country and road, counted by the host with no trackers and nothing kept about a visitor.',
   lines: ['I count requests, not people. No cookies, no trackers, nothing kept about you.', 'These are the numbers my host hands me, robots and all.'],

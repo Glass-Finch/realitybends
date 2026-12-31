@@ -15,8 +15,10 @@ export const counts = () => asked || (asked = Promise.all([post('rpc/realitybend
   .then(([c, links]) => ({ ...c, signup_days: (c.signup_days || []).map((d) => ({ day: d.day, joined: d.joined ?? d.n })), plays: c.plays.filter((p) => p.plays > 0 && Object.hasOwn(links, p.slug)) }))
   .catch(() => { asked = null; return null; }));
 // One sum, used by the home page and the stats page, so the two can never disagree.
-export const played = (live) => (live ? live.plays.reduce((n, p) => n + p.plays, 0) : 0);
-export const reach = (log, live) => (log ? log.total : 0) + (live ? live.visits : (log && log.signal && log.signal.visits) || 0) + played(live);
+// here is plays on this site, counted live. elsewhere is what every other service said the last time it was read.
+export const here = (live) => (live ? live.plays.reduce((n, p) => n + p.plays, 0) : 0);
+export const played = (log, live) => ((log && log.plays_elsewhere) || []).reduce((n, r) => n + r.plays, 0) + here(live);
+export const reach = (log, live) => (log ? log.total : 0) + (live ? live.visits : (log && log.signal && log.signal.visits) || 0) + played(log, live);
 
 const slugOf = (audio) => (decodeURIComponent(audio.currentSrc || audio.src || '').match(/\/audio\/([a-z0-9-]+)\.mp3$/) || [])[1];
 const said = (n) => (n === 1 ? 'Played once on this site.' : 'Played ' + n.toLocaleString('en-US') + ' times on this site.');

@@ -4,7 +4,10 @@
   "read": "2026-12-31T09:10:00Z",
   "total": 51674,
   "signal": { "visits": 0 },
-  "signups": { "total": 0, "days": [] },
+  "signups": {
+    "total": 0,
+    "days": []
+  },
   "pages": 15048,
   "days": [
     { "day": "2026-12-26", "requests": 2809 },
@@ -72,5 +75,10 @@
     { "status": 307, "requests": 305 },
     { "status": 404, "requests": 302 },
     { "status": 308, "requests": 2 }
+  ],
+  "plays_elsewhere": [
+    { "service": "YouTube", "plays": 18010, "read": "2026-12-31T12:27:58Z" },
+    { "service": "Mureka", "plays": 4854, "read": "2026-12-31T12:27:58Z" },
+    { "service": "Suno", "plays": 1096, "read": "2026-12-31T12:27:58Z" }
   ]
 }

@@ -465,12 +465,12 @@ Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : 
   // If the database does not answer, the last daily reading stands in.
   const n = (x) => x.toLocaleString('en-US');
   $('c-visits').textContent = n(visits(log, live));
-  $('c-plays').textContent = n(played(live));
+  $('c-plays').textContent = n(played(log, live));
   $('c-reach').textContent = n(reach(log, live));
   $('counts').hidden = false;
   // The tiles count up to the numbers already written above, once, for anyone who has not asked for less motion.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  [['c-visits', visits(log, live)], ['c-plays', played(live)], ['c-reach', reach(log, live)]].forEach(([id, to]) => {
+  [['c-visits', visits(log, live)], ['c-plays', played(log, live)], ['c-reach', reach(log, live)]].forEach(([id, to]) => {
     const spot = $(id), t0 = performance.now();
     const tick = (t) => {
       const p = Math.min(1, (t - t0) / 1100);
