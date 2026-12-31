@@ -234,12 +234,13 @@ export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achi
 const linkTo = (s, title) => '/' + s.slugOf[key(title)];
 
 // Every other version of a song. This is the Glitch switch of a song page, so it sits right under the player.
+// data-src lets js/song.js change the sound inside the tap. Without it, the button is a plain link to the other page.
 function glitchRow(s) {
   const aSide = s.fractured && key(s.versionOf || s.twin);
   const others = s.versions || (s.twin && s.slugOf[key(s.twin)] ? [s.twin] : []);
   if (!others.length) return [];
   return ['      <p class="start-row glitch-row">',
-    ...others.map((t) => '        <a class="btn glitch-link" href="' + linkTo(s, t) + '">' + (key(t) === aSide ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'),
+    ...others.map((t) => '        <a class="btn glitch-link" href="' + linkTo(s, t) + '"' + (s.fileOf[key(t)] ? ' data-src="' + s.fileOf[key(t)] + '"' : '') + '>' + (key(t) === aSide ? 'Back to the A-side: ' : 'Glitch: ') + esc(t) + '</a>'),
     '      </p>'];
 }
 
@@ -351,6 +352,8 @@ export function buildAll(read, exists) {
   const videos = JSON.parse(read('data/videos.json'));
   // A full song is a file in audio/ named after the song's short link. Nothing else has to be typed.
   list.forEach((s) => { if (exists('audio/' + s.slug + '.mp3')) s.file = '/audio/' + s.slug + '.mp3'; });
+  const fileOf = Object.fromEntries(list.filter((s) => s.file).map((s) => [key(s.title), s.file]));
+  list.forEach((s) => { s.fileOf = fileOf; });
   const locks = JSON.parse(read('data/locks.json'));
   list.forEach((s) => { if (locks[s.slug]) { s.lock = locks[s.slug]; s.from = list.find((x) => x.slug === s.lock.from); } });
   const notesOf = (s) => { const f = 'data/songs/' + s.slug + '.md'; return withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]); };
