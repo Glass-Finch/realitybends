@@ -33,7 +33,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All twenty-two stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All twenty-six stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 ## What is actually in this repo
 
@@ -62,6 +62,7 @@ All twenty-two stories, with where the page serves each and how we know it worke
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/review.mjs` | The automatic reviewer. Reads every pull request's diff and comments on it. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
+| `scripts/gate.mjs`, `scripts/review.mjs` | The two enforcers. The review fails a pull request that closes no real issue, adds a page or script the README does not mention, or breaks a wall. The gate runs on every push to `main` and before every release: a commit that did not come from a merged pull request with an issue gets a red check, no release, and an issue opened about it. |
 | `.github/` | The workflows, the issue forms, the pull request template and the labels. What each one does is in [docs/QA.md](docs/QA.md). |
 | `docs/WISHLIST.md` | Feature ideas for later. The real site comes first: music, lyrics, links, graphics, a phone pass. |
 | `docs/` | The handoff primer, the design notes, the spec, the user stories, the copy deck, the catalog, the QA plan, the credits and the open questions. |

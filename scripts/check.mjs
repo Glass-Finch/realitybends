@@ -7,6 +7,7 @@ import { buildAll, playlist, RESERVED, STAT_NOTES, videoId } from './pages.mjs';
 import { answers, print } from './hunt.mjs';
 import { BADGES, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
+import { verdict } from './gate.mjs';
 
 const fails = [];
 const ok = [];
@@ -280,6 +281,23 @@ check('the stats file holds counts only, nothing about a visitor', stats.countri
 check('requests are never called visits or people on the stats page', !/\bvisits\b|\bvisitors\b|\blisteners\b|\bfans\b/i.test(shownText(statsPageText)) && statsPageText.includes('not people'));
 check('the stats page has one list for each thing counted and a place for every list the script fills', [...read('js/stats.js').matchAll(/(?:bars|\$)\('(st-[a-z]+)'/g)].every((m) => statsPageText.split('id="' + m[1] + '"').length === 2) && new Set([...statsPageText.matchAll(/<h2 id="[^"]+">([^<]+)</g)].map((m) => m[1])).size === (statsPageText.match(/<h2 /g) || []).length);
 check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
+
+// The house rules that keep the documents and the pull requests honest.
+const FILTHY_TITLE = new RegExp(read('scripts/review.mjs').match(/export const FILTHY = \/(.+)\/i;/)[1], 'i');
+const gate = ({ merged, body }) => verdict([{ number: 1, merged_at: merged ? '2026-12-31T00:00:00Z' : null, base: { ref: 'main' }, body, user: { login: 'someone' } }]);
+const gateNone = verdict([]);
+const gateBot = verdict([], 'dependabot[bot]');
+const storyNumbers = [...read('docs/USER-STORIES.md').matchAll(/^### (\d+)\. /gm)].map((m) => Number(m[1])).sort((a, b) => a - b);
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const spell = (n) => (n < 20 ? WORDS[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + WORDS[n % 10] : ''));
+check('the user stories are numbered once each with no gap', storyNumbers.length > 0 && storyNumbers.every((n, i) => n === i + 1), storyNumbers.join(' '));
+check('the README counts the user stories right', read('README.md').toLowerCase().includes('all ' + spell(storyNumbers.length) + ' stories'), 'there are ' + storyNumbers.length);
+check('every user story says who it serves, when it is done and where it stands', read('docs/USER-STORIES.md').split(/^### \d+\. /m).slice(1).every((s) => ['- Served by:', '- Done when:', '- Status:'].every((k) => s.includes(k))));
+check('main is gated: CI and the release both refuse a change that skipped the pull request', /name: Came through a pull request[\s\S]*node scripts\/gate\.mjs/.test(read('.github/workflows/ci.yml')) && read('.github/workflows/release.yml').indexOf('node scripts/gate.mjs') > 0 && read('.github/workflows/release.yml').indexOf('node scripts/gate.mjs') < read('.github/workflows/release.yml').indexOf('gh release create'));
+check('the gate lets a merged pull request with an issue through and stops everything else', gate({ merged: true, body: 'Closes #1' }) === '' && gate({ merged: true, body: 'tidy' }).includes('closes no issue') && gate({ merged: false, body: 'Closes #1' }).includes('merged pull request') && gateNone.includes('merged pull request') && gateBot === '');
+check('a clean pull request title still fails the review', read('scripts/review.mjs').includes('FILTHY.test(PR_TITLE)') && read('.github/workflows/ci.yml').includes('PR_TITLE: ${{ github.event.pull_request.title }}') && read('CLAUDE.md').includes('A clean commit message is a bug') && ['Fix player', 'Update the README'].every((t) => !FILTHY_TITLE.test(t)) && ['Stop the damn player lying', 'Unfuck the sky'].every((t) => FILTHY_TITLE.test(t)));
+check('a pull request still has to close an issue', read('.github/pull_request_template.md').includes('Closes #') && /closes\|fixes\|resolves/.test(read('scripts/review.mjs')) && read('scripts/review.mjs').includes('blockers.push') && /Closes #N/.test(read('CLAUDE.md')) && read('CLAUDE.md').includes('No issue, no pull request'));
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {
