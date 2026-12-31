@@ -58,7 +58,7 @@ As the Scroller, I want sound right away, so I can decide whether to stay.
 ### 2. Flip the song
 As the Scroller or the Listener, I want to flip a song into its Fractured twin, so I can feel what "Reality Bends" means without reading about it.
 - Served by: the Glitch switch on the bottom bar; the hint under Press start.
-- Done when: the word Glitch is visible on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
+- Done when: the word Glitch is visible on a phone; tapping it moves to the twin at the same moment, and a paused song stays paused; an album keeps to the side I chose when the next song starts; the page turns crimson; tapping it after a preview ends starts the twin from 0:00; it works by keyboard and tells a screen reader which song it switches to.
 - Status: Built. Needs a phone. The sky does not always follow the song (issue #244).
 
 ### 3. Know which songs have a twin
@@ -118,7 +118,7 @@ As a new fan, I want to hear about the next release without following five accou
 ### 12. Poke at the weird stuff
 As the Explorer, I want the page to reward curiosity.
 - Served by: the dialogue choices; the doors counter; the system line and its clock; the Observer; the mirrored Player One; the paintings; the heartbeat; Run the loop again; the ADMIT ONE ticket.
-- Done when: flipping Glitch changes at least five things I can see; the clock runs backward; the doors counter climbs; the loop counts up; the ticket turns to #117 and opens the room.
+- Done when: flipping Glitch changes at least five things I can see; the clock runs backward; the doors counter climbs; the loop counts up, and its second press is on the same button as its first; the ticket turns to #117 and opens the room.
 - Status: Built.
 
 ### 13. Add a release without a developer

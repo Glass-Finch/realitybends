@@ -268,7 +268,7 @@ Shown only when the visit count answers. Every line was written for Kairo and wa
 - You reached the bottom of the page, or at least the bottom of this branch. Somewhere on a parallel tab, another version of you clicked a different track first and ended up in the Carnival. Glad we crossed paths in this one.
 - Reality isn't fixed. Keep moving.
 - THUMP... THUMP...
-- Run the loop again
+- Run the loop again (then, on the same button: Again? †)
 - ADMIT ONE: #017
 - Secret level found
 - You kept your ticket. Most people drop it on the midway. Page 17 is where the Carnival hides its history. Page 18 is next door, in a hotel where nobody can check out, and Player One is on the guest list.

@@ -86,7 +86,7 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 /* Menu: the name sits in the middle of the row */
 .top{padding:1.2rem max(16px,env(safe-area-inset-right,0px)) .4rem max(16px,env(safe-area-inset-left,0px))}
 .top nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 clamp(.8rem,.2rem + 2vw,2rem)}
-.top nav a{color:var(--muted);text-decoration:none;font:600 .9rem/1 var(--label);letter-spacing:.12em;min-height:44px;display:inline-flex;align-items:center}
+.top nav a{color:var(--muted);text-decoration:none;font:600 .9rem/1 var(--label);letter-spacing:.12em;min-height:48px;display:inline-flex;align-items:center}
 .top nav [aria-current]{color:var(--gold-hi);text-decoration:underline;text-underline-offset:.4em}
 .top nav a:hover{color:var(--accent)}
 .top nav .mark{font:700 1.15rem/1 var(--display);letter-spacing:.04em;color:var(--gold-hi);padding-inline:.4rem}
@@ -208,7 +208,7 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 .rows li::before,.quest li::before{content:"\25C6";color:var(--c);font-size:.6rem}
 .rows .n,.quest .n{font:600 .9rem/1 var(--label);color:var(--muted);min-width:1.6em;font-variant-numeric:tabular-nums}
 .quest .twin{margin-left:auto;font-size:.75rem;color:var(--magenta);padding-left:.75rem;min-width:0;overflow-wrap:anywhere}
-:is(.quest,.rows) .t-play,.joint .link-play{font:inherit;font-weight:inherit;background:none;border:0;padding:.2rem 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.2em}
+:is(.quest,.rows) .t-play,.joint .link-play{font:inherit;font-weight:inherit;background:none;border:0;padding:.2rem 0;min-height:48px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:.2em}
 :is(.quest,.rows) .t-play{color:var(--ink)}
 :is(.quest,.rows) .t-play:hover{color:var(--c)}
 .joint .link-play{color:var(--lime)}
@@ -221,7 +221,7 @@ section.talk{padding-block:clamp(1.5rem,1rem + 2vw,3rem)}
 .rows{margin:.4rem 0 1.4rem;padding:0;list-style:none}
 .rows .t{overflow-wrap:anywhere}
 .rows a.t{color:var(--ink);padding:.2rem 0}
-.rows .t-page,.rows .t{min-height:44px;display:inline-flex;align-items:center}
+.rows .t-page,.rows .t{min-height:48px;display:inline-flex;align-items:center}
 .where{font-size:var(--s-1);color:var(--muted)}
 .rows .where{margin-left:auto}
 .links .where{margin-left:.6rem;font-family:var(--body);font-weight:400;letter-spacing:0}
@@ -282,7 +282,7 @@ html:has(.gate[open]){overflow:hidden}
 .coop-grid>*{min-width:0}
 @media (min-width:58rem){.coop-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
 .joint{padding:0;margin:0 0 1.4rem;list-style:none}
-.joint li{padding:.35rem 0;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .45rem;border-bottom:1px solid var(--line);font-weight:600}
+.joint li{padding:.35rem 0;min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .45rem;border-bottom:1px solid var(--line);font-weight:600}
 .joint span{color:var(--kelp);font-weight:400}
 
 /* Photos from this timeline */
@@ -409,14 +409,14 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .hud-side{font:600 .78rem/1 var(--label);letter-spacing:.1em;color:var(--accent);margin-right:.3rem;transition:color .4s}
 .fractured .hud-title strong{font-size:1.35rem}
 .fractured .hud-side{font-size:1.1rem}
-.hud input[type=range]{width:100%;accent-color:var(--accent);height:22px;margin:0}
+.hud input[type=range]{width:100%;accent-color:var(--accent);height:48px;margin:-13px 0}/* 48px to touch, 22px of room. */
 .hud-time{font:400 1.2rem/1 var(--pixel);color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
 .glitch-switch{flex:none;display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 .7rem 0 .35rem;border:2px solid var(--signal);background:var(--void);color:var(--ink);cursor:pointer;font:400 1.3rem/1 var(--pixel);box-shadow:0 0 16px -6px var(--signal)}
 .glitch-switch .knob{width:26px;height:26px;background:var(--muted);transition:background-color .2s,transform .2s}
 .glitch-switch[aria-checked=true]{background:var(--signal);color:var(--void)}
 .glitch-switch[aria-checked=true] .knob{background:var(--fracture);transform:rotate(45deg)}
 .glitch-switch:disabled{opacity:.4;cursor:not-allowed;border-color:var(--line);box-shadow:none}
-.hud-out{flex:none;font:600 .85rem/1 var(--label);letter-spacing:.08em;min-height:44px;display:none;align-items:center}
+.hud-out{flex:none;font:600 .85rem/1 var(--label);letter-spacing:.08em;min-height:48px;display:none;align-items:center}
 @media (min-width:44rem){.hud-out{display:inline-flex}}
 .hud.trouble #full{display:inline-flex}
 @media (max-width:30rem){.hud-time{display:none}.hud{column-gap:.45rem}/* No room for both: the artist's name stays, and the line above says which side this is. */.hud:not(.preview) .hud-side{display:none}.hud.trouble :is(.hud-twin,.glitch-switch){display:none}.gate-bar .btn{padding-inline:1rem;font-size:.9rem}.glitch-switch{padding:0 .5rem 0 .3rem}}
@@ -496,7 +496,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 
 /* Links that jump to each section of a sorted photo page. */
 .jump{display:flex;flex-wrap:wrap;gap:.6rem;max-width:none;margin:var(--gap) 0}
-.jump a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.4rem 1rem;font:700 .95rem/1.1 var(--label);color:var(--ink);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 1px var(--gold-lo)}
+.jump a{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.4rem 1rem;font:700 .95rem/1.1 var(--label);color:var(--ink);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 1px var(--gold-lo)}
 .jump a:hover{background:var(--velvet)}
 .jump a span{color:var(--gold-hi)}
 
@@ -549,7 +549,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .song-nav a{display:block;min-height:48px;padding:.4rem 0;text-decoration:none;font:600 1rem/1.25 var(--label);color:var(--ink)}
 .song-nav a:hover{color:var(--accent)}
 .song-nav span{display:block;font-size:.8rem;letter-spacing:.12em;color:var(--accent)}
-.t-page{font-size:.8rem;white-space:nowrap;color:var(--muted);padding:.2rem 0 .2rem .6rem}
+.t-page{display:inline-flex;align-items:center;min-height:48px;font-size:.8rem;white-space:nowrap;color:var(--muted);padding:.2rem 0 .2rem .6rem}
 .t-page:hover{color:var(--accent)}
 
 /* A song page mid-flip: the old words dim until the new ones land. */
@@ -571,6 +571,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
   h2,.logo,.song-title{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText;filter:none}
   .btn,.ticket,.vn-name{clip-path:none;border:1px solid ButtonText}
   .st-bar{background:CanvasText}
+  .xp-fill,.bar::after{forced-color-adjust:none;background:Highlight}
   .stage::before,.stage::after,.valance,.diamonds{display:none}
 }
 

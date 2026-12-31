@@ -115,7 +115,8 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 
 ### Footer
 - [ ] The heartbeat is one spike crossing the screen, with no second piece, on a wide monitor too.
-- [ ] Run the loop again goes to the top; the system line says Loop 2.
+- [ ] Run the loop again asks "Again?"; the second press goes to the top, and the system line says Loop 3.
+- [ ] Play Parallax from its album, tap Glitch, let the song end: the next one is Fractured too.
 - [ ] The ticket turns to #117 and the hidden room opens. Tapping again closes it.
 
 ### Keyboard and screen reader
