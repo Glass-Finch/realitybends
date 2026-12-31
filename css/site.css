@@ -733,3 +733,32 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .glitch-switch[aria-checked=true]{background:var(--signal);color:var(--void);border-color:var(--signal)}
 .glitch-switch[aria-checked=true] .knob{background:currentColor;transform:none}
 .glitch-switch:disabled{opacity:.55;border-color:color-mix(in srgb,var(--amethyst) 60%,transparent);box-shadow:none}
+
+/* ---------- Gemini pass three: the portrait, the plaque and the dock ---------- */
+/* The stage is one centred column at every width now; the painting hangs in the next act, in a double gold frame with a star in each corner. */
+section.talk{display:grid;justify-items:center;padding-top:1.5rem}
+.talk .figure{position:relative;max-width:30rem;padding:7px;border:1.5px solid var(--gold);background:var(--void);box-shadow:0 24px 60px -30px #000}
+.talk .hero-art{display:block;-webkit-mask-image:none;mask-image:none;border:1px solid var(--gold-lo);animation:none}
+.talk .figure::after{content:"";position:absolute;inset:7px;pointer-events:none;background:linear-gradient(to bottom,transparent 62%,var(--void) 100%)}
+.talk .figure::before{content:"";position:absolute;inset:-9px;z-index:1;pointer-events:none;background:url("../img/ui/star.svg") 0 0/18px no-repeat,url("../img/ui/star.svg") 100% 0/18px no-repeat,url("../img/ui/star.svg") 0 100%/18px no-repeat,url("../img/ui/star.svg") 100% 100%/18px no-repeat}
+/* The plaque laps over the foot of the painting. No second face, no bulbs. */
+.talk .vn{display:block;position:relative;z-index:2;width:min(100% - 1rem,34rem);max-width:none;margin:-34px auto 0}
+.talk .vn-box{margin-top:0;padding:2rem clamp(1rem,.6rem + 2vw,1.75rem) 1.2rem;text-align:center;background:color-mix(in srgb,var(--deep) 95%,transparent);border:1px solid var(--gold);border-radius:4px;box-shadow:inset 0 0 0 4px var(--void),inset 0 0 0 5px color-mix(in srgb,var(--gold) 35%,transparent),0 18px 40px -18px #000}
+.talk .vn-box::before{content:none}
+.talk .vn-name{left:50%;translate:-50% 0;white-space:nowrap;clip-path:none;border-radius:5px;padding:.38rem 1rem;box-shadow:inset 0 0 0 1px var(--gold-lo),0 2px 8px -2px #000}
+.talk .vn-choices{text-align:left}
+@media (min-width:60rem){
+  section.talk{grid-template-columns:minmax(0,26rem) minmax(0,1fr);align-items:center;justify-items:stretch}
+  .talk .vn{width:auto;margin:0 0 0 -3rem}
+}
+/* The dock: a quiet standby line, a waveform to scrub, a gold orb. */
+.hud-play{width:48px;height:48px;background:radial-gradient(circle at 35% 30%,var(--gold-hi),var(--gold) 55%,var(--gold-lo));box-shadow:0 0 0 1px var(--gold-lo),0 0 14px -4px var(--gold)}
+.hud-title strong{font-size:.86rem;letter-spacing:.12em}
+@supports (-webkit-appearance:none) or (appearance:none){
+  .hud input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+  .hud input[type=range]::-webkit-slider-runnable-track{height:16px;background:linear-gradient(90deg,var(--gold),var(--gold-lo));-webkit-mask:url("../img/ui/wave.svg") 0 50%/auto 100% repeat-x;mask:url("../img/ui/wave.svg") 0 50%/auto 100% repeat-x}
+  .hud input[type=range]::-moz-range-track{height:16px;background:linear-gradient(90deg,var(--gold),var(--gold-lo));mask:url("../img/ui/wave.svg") 0 50%/auto 100% repeat-x}
+  .hud input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:16px;border-radius:2px;background:var(--ink)}
+  .hud input[type=range]::-moz-range-thumb{width:4px;height:16px;border:0;border-radius:2px;background:var(--ink)}
+  .hud input[type=range]:focus-visible{outline:2px solid var(--signal);outline-offset:-12px}
+}

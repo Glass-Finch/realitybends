@@ -110,3 +110,14 @@ Taken from Gemini's animated mockup. All of it is CSS in the last block of `css/
 | Lift and glow | Stage buttons, quest slips | Two pixels up, gold glow, and on quest slips an arrow slides in with a sheen |
 | Act break | Between sections | A gold hairline with one star. The harlequin band is gone |
 | Glitch switch | Player dock | Amethyst pill, three bars, no grey block |
+
+## The portrait, the plaque and the dock (Thursday, December 31st, 2026)
+
+From Gemini's second mockup. The rules are the last block of `css/site.css`.
+
+- **The stage is one centred column at every width.** The painting no longer hangs inside it.
+- **The portrait** hangs in the next act in a double gold frame with `img/ui/star.svg` in each corner and a fade to the void at its foot.
+- **The plaque** laps 34 pixels over the foot of the painting, with a centred gold nameplate reading Player One · Kairo Sol. No second face and no row of bulbs. One painting, one frame.
+- **The dock** waits on "A-side standby". The scrubber is a gold waveform cut with `img/ui/wave.svg`, the play button is a 48 pixel gold orb, the Glitch switch is an amethyst pill with three bars.
+- The Easter egg that lived on the small face now lives on the painting.
+

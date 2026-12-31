@@ -478,7 +478,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const old = existsSync('sitemap.xml') ? readFileSync('sitemap.xml', 'utf8') : '';
   const today = new Date().toISOString().slice(0, 10);
   const kept = (old.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || today;
-  const art = readdirSync('img/art').filter((f) => f.endsWith('.webp') && f !== 'speaker.webp').sort();
+  const art = readdirSync('img/art').filter((f) => f.endsWith('.webp')).sort();
   if (sitemap(list, kept, art, galleries, albums) !== old) writeFileSync('sitemap.xml', sitemap(list, today, art, galleries, albums));
   console.log(list.length + ' song pages written to s/, links kept in data/links.json');
 }

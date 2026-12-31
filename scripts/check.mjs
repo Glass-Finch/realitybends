@@ -469,7 +469,8 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
 check('the stage effects respect reduced motion and say nothing to a screen reader', /<div class="sparks" aria-hidden="true">/.test(html) && /<div class="eq" aria-hidden="true">/.test(html) && !/^\.(sparks|eq) i\{[^}]*animation:/m.test(read('css/site.css')) && /prefers-reduced-motion: reduce\)'\)\.matches\) return;/.test(read('js/site.js')) && !/class="diamonds"[^>]*>[^<]/.test(html));
 
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.
-check('the dialogue portrait is not a copy of the hero painting', /class="vn-face"[^>]*alt="Player One as a warrior/.test(html) && /class="hero-art" src="img\/art\/player-one-signal\.webp"/.test(html) && statSync('img/art/speaker.webp').size > 2000);
+check('one painting, one frame: the hero painting hangs once above the plaque and no second face sits under it', html.split('player-one-signal.webp').length === 2 && !/vn-face/.test(html + read('css/site.css').split('Gemini pass three')[1]) && !existsSync('img/art/speaker.webp') && html.indexOf('class="hero-art"') > html.indexOf('class="wrap talk"') && html.indexOf('class="hero-art"') < html.indexOf('class="vn-box"'));
+check('the plaque names him, and the dock waits quietly', /class="vn-name">Player One <span aria-hidden="true">&middot;<\/span> Kairo Sol</.test(html) && /id="hud-title">A-side standby</.test(html) && existsSync('img/ui/wave.svg'));
 // The documents count nothing by hand (issue #282).
 {
   const readme = read('README.md');
