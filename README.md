@@ -70,6 +70,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `data/icons.json` | The drawn icons: seven for where Kairo is, the share button, and the copy and twelve named places in its menu. Read by `scripts/pages.mjs`. None is a company's logo |
 | `data/site.json`, `scripts/store.mjs` | The store's address, the site's own address, Kairo's links and Maki's links, in one file. `npm run pages` writes the store address into every data file and page, so a move to a new store is one line. |
 | `js/styles.js` | One stylesheet object for rules written at run time, such as the color of the world that is playing. |
+| `img/ui/rb-logo.webp` | His mirrored RB logo, at the top left of every page. |
 | `img/ui/favicon.svg`, `img/ui/touch-icon.png` | The tab icon, and the one a phone shows when somebody saves the site to the home screen. On every page. |
 | `data/timeline.json` | His own stops on [The Road So Far](https://realitybends.vercel.app/timeline). The albums come from the catalog. |
 | `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |

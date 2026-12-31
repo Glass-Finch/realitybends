@@ -659,9 +659,9 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .start-row{flex-direction:column;align-items:center}
 .start-row .btn{width:min(100%,21rem)}
 .stage-copy .sys{justify-content:center}
-/* The header: the emblem and the name on the left, the level on the right, the menu in one row under them with a star between the words. */
+/* The header: his mirrored RB logo and the name on the left, the level on the right, the menu in one row under them with a star between the words. */
 .top{position:relative;padding-top:calc(1rem + env(safe-area-inset-top,0px))}
-.top .mark{display:inline-flex;align-items:center;min-height:48px;padding-left:3.4rem;background:url("../img/ui/emblem.svg") left center/2.9rem no-repeat;font:700 clamp(.95rem,4.2vw,1.2rem)/1.1 var(--label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--gold-hi)}
+.top .mark{display:inline-flex;align-items:center;min-height:48px;padding-left:4.9rem;background:url("../img/ui/rb-logo.webp") left center/4.2rem no-repeat;font:700 clamp(.95rem,4.2vw,1.2rem)/1.1 var(--label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--gold-hi)}
 .top nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-top:.5rem;padding-inline:.2rem;border-block:1px solid var(--gold-lo);box-shadow:0 -3px 0 -2px var(--gold-lo),0 3px 0 -2px var(--gold-lo)}
 .top nav::-webkit-scrollbar{display:none}
 .top nav a{flex:none}
@@ -955,6 +955,10 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .hud .glitch-switch,.hud .glitch-switch[aria-checked=true]{width:56px;min-width:48px;height:auto;min-height:48px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:grid;justify-items:center;align-content:center;gap:1px;color:color-mix(in srgb,var(--orchid) 55%,#fff);align-self:center}
 .hud .glitch-switch[aria-checked=true]{color:var(--signal)}
 .cube{width:52px;height:52px;overflow:visible;fill:none;stroke:currentColor;filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 60%,transparent))}
+/* At rest it wears the metal of his RB logo: silver circles, electric blue lines, a violet glow. Its name keeps the orchid. Kairo's ask, Thursday, December 31st, 2026. */
+.glitch-switch[aria-checked=false] .cube{filter:drop-shadow(0 0 5px var(--violet))}
+.glitch-switch[aria-checked=false] .cube-rings{stroke:#DCE4F5}
+.glitch-switch[aria-checked=false] .cube-lines{stroke:#5B93FF}
 .cube-rings{stroke-width:1.5}
 .cube-lines{stroke-width:.55;stroke-opacity:.8}
 .cube-star{stroke:var(--fracture);stroke-width:1.8;fill:color-mix(in srgb,var(--fracture) 16%,transparent);opacity:0;transition:opacity .35s}
