@@ -899,3 +899,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .hud .glitch-switch[aria-checked=true]{color:var(--signal)}
 .hud .glitch-switch .knob{width:20px;height:20px}
 :root.has-twin{--hud-h:88px}
+
+/* Every photograph in a gallery is a door to its full size. */
+.shots a.shot{display:block;min-height:48px;cursor:zoom-in}
+.shots a.shot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
