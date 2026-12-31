@@ -167,7 +167,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '<title>' + esc(title) + '</title>',
     '<meta name="description" content="' + esc(description) + '">',
     '<meta name="robots" content="index, follow, max-image-preview:large">',
-    '<link rel="canonical" href="' + url + '">', '<link rel="icon" href="/img/ui/favicon.svg" type="image/svg+xml">', '<link rel="apple-touch-icon" href="/img/ui/touch-icon.png">',
+    '<link rel="canonical" href="' + url + '">', '<link rel="icon" href="/img/ui/rb-tab.png" type="image/png">', '<link rel="apple-touch-icon" href="/img/ui/rb-home.png">',
     '<meta name="theme-color" content="#07040D">',
     '<meta property="og:type" content="' + type + '">',
     '<meta property="og:site_name" content="Reality Bends">',

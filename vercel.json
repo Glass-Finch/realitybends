@@ -22,15 +22,15 @@
   "rewrites": [
     {
       "source": "/favicon.ico",
-      "destination": "/img/ui/favicon.svg"
+      "destination": "/img/ui/rb-tab.png"
     },
     {
       "source": "/apple-touch-icon.png",
-      "destination": "/img/ui/apple-touch-icon.png"
+      "destination": "/img/ui/rb-home.png"
     },
     {
       "source": "/apple-touch-icon-precomposed.png",
-      "destination": "/img/ui/apple-touch-icon.png"
+      "destination": "/img/ui/rb-home.png"
     },
     {
       "source": "/:link([a-z0-9-]+)",

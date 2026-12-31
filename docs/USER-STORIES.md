@@ -13,7 +13,7 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 | 1 | **His music, in full** | 111 songs play in full on the site. |
 | 2 | **His lyrics** | 111 songs have a words file in `data/songs/`. Nineteen Fractured sheets match their A-sides word for word and several have transcript typos; Kairo rules on those in issue #254. |
 | 3 | **The right links** | Spotify, Apple Music, YouTube, TikTok and Instagram are in, and the store is linked. The store's address still looks like a burner (issue #253). |
-| 4 | **His graphics** | His paintings and his photos, across the photo pages. The tab icon and the home screen icon are the gold RB hexagon. Anything custom he wants made is his to ask for. |
+| 4 | **His graphics** | His paintings and his photos, across the photo pages. The tab icon and the home screen icon are his mirrored RB logo. Anything custom he wants made is his to ask for. |
 | 5 | **A pass on a real phone** | Not done. Steps are in [QA.md](QA.md). |
 
 New feature ideas go in [WISHLIST.md](WISHLIST.md), not into the build. Anything that needs a database change or Maki's hands is a no until she says yes; she has said yes once, to the one-number visit count.
