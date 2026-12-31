@@ -110,7 +110,7 @@ A few of these are walls. Most are defaults. The walls protect visitors and Kair
 - Titles are spelled as Kairo releases them. Rulings are logged in `docs/CATALOG.md`.
 - Kairo's Instagram is `realitybends1221`. `realitybendsover` is Maki's parody account; it does not go on this site.
 - Do not describe the music or art as AI-made in public copy unless Kairo asks.
-- Kairo's former name, birth details, home town, health and relationships stay out of the site and out of this repository unless he supplies them for the site.
+- Kairo's former name, birth details, home town, health and relationships stay out of the site and out of this repository unless he supplies them for the site. He has supplied these, and they stay as they are: the town and the injury in the Whisper lyric sheet, the employer and years on the work page, and the place names under his photographs. Kairo's ruling, relayed by Maki, Thursday, December 31st, 2026 (issue #249). Anything new still waits for his word.
 - Joint songs are credited to Reality Bends & Maki, exactly. Kairo's ruling, Saturday, December 26th, 2026.
 
 ## What went wrong on Maki's site, so it does not happen here
