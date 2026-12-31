@@ -71,21 +71,130 @@ create table if not exists public.realitybends_plays (
 alter table public.realitybends_plays enable row level security;
 revoke all on public.realitybends_plays from anon, authenticated;
 
--- The public can only call this: it adds one play to one song and answers with that song's total.
--- A name that is not shaped like a short link is refused, and the table stops taking new names at four hundred.
+-- Every song is listed here once, at zero. `npm test` fails if a song in data/links.json is missing from this list.
+insert into public.realitybends_plays (slug) values
+  ('infinity'),
+  ('feels-home'),
+  ('feels-home-fractured'),
+  ('feels-home-0'),
+  ('observers-laugh'),
+  ('freakshow'),
+  ('ringmaster'),
+  ('carousel'),
+  ('milenko'),
+  ('clown'),
+  ('static'),
+  ('find-you'),
+  ('whos-dreaming'),
+  ('parallax'),
+  ('parallax-fractured'),
+  ('echoes-tomorrow'),
+  ('echoes-tomorrow-fractured'),
+  ('static-gods'),
+  ('dead-gods'),
+  ('zero-point'),
+  ('ghost-frequency'),
+  ('observer'),
+  ('observed'),
+  ('event-horizon'),
+  ('false-dawn'),
+  ('quantum-heart'),
+  ('ghost-heart'),
+  ('reality-bends'),
+  ('reality-breaks'),
+  ('ascension-protocol'),
+  ('descent-protocol'),
+  ('last-parallax'),
+  ('loop'),
+  ('fracture-theory'),
+  ('parallel-self'),
+  ('hostages'),
+  ('first-signal'),
+  ('second-heartbeat'),
+  ('gates-open'),
+  ('carnival-fractures'),
+  ('riddle-dead'),
+  ('laughing-static'),
+  ('cotton-candy'),
+  ('midnight-massacre'),
+  ('last-laugh'),
+  ('admit-one'),
+  ('false-reality'),
+  ('false-reality-fractured'),
+  ('timeline-remembers'),
+  ('timeline-remembers-fractured'),
+  ('destiny'),
+  ('destiny-player'),
+  ('destiny-player-fractured'),
+  ('destiny-player-fractured-2'),
+  ('destiny-player-fractured-3'),
+  ('player-one'),
+  ('carnival-awakens'),
+  ('living-paradox'),
+  ('whisper'),
+  ('signal'),
+  ('beyond-infinity'),
+  ('unknown'),
+  ('unknown-fractured'),
+  ('reality-isnt-fixed'),
+  ('tunnel-vision'),
+  ('red-pill'),
+  ('wake-up'),
+  ('keep-moving'),
+  ('unbreakable'),
+  ('group-7'),
+  ('gravity'),
+  ('fractured-timeline'),
+  ('fractured-timeline-fractured'),
+  ('neon-souls'),
+  ('beyond-veil'),
+  ('singularity'),
+  ('infinite'),
+  ('electric-reverie'),
+  ('neon-alchemy'),
+  ('quantum-whispers'),
+  ('fractal-mirage'),
+  ('celestial-echo'),
+  ('astral-crucible'),
+  ('veil-echoes'),
+  ('chrome-serpent'),
+  ('hologram-heart'),
+  ('infinite-dawn'),
+  ('echo-chamber'),
+  ('fragmented-reality'),
+  ('fragmented-reality-fractured'),
+  ('remembers-me'),
+  ('remembers-me-fractured'),
+  ('half-halo'),
+  ('the-angle'),
+  ('the-angle-fractured'),
+  ('starforged'),
+  ('super-saiyan'),
+  ('my-way'),
+  ('parallel-mirror'),
+  ('parallel-mirror-fractured'),
+  ('unknown-alternative'),
+  ('leap-to-suite'),
+  ('a-year-ago'),
+  ('manifest'),
+  ('rising-sun'),
+  ('control'),
+  ('fly'),
+  ('change'),
+  ('be-someone'),
+  ('find-my-way'),
+  ('free-me')
+on conflict (slug) do nothing;
+
+-- The public can only call this: it adds one play to a song already on the list and answers with that song's total.
+-- Any other name changes nothing and answers with nothing, so nobody can add a row or fill the table.
 create or replace function public.realitybends_play(song text)
 returns bigint
 language sql
 security definer
 set search_path = ''
 as $$
-  insert into public.realitybends_plays (slug, plays)
-  select song, 1
-  where char_length(song) <= 60 and song ~ '^[a-z0-9]+(-[a-z0-9]+)*$'
-    and ((select count(*) from public.realitybends_plays) < 400
-      or exists (select 1 from public.realitybends_plays p where p.slug = song))
-  on conflict (slug) do update set plays = public.realitybends_plays.plays + 1
-  returning plays;
+  update public.realitybends_plays set plays = plays + 1 where slug = song returning plays;
 $$;
 revoke all on function public.realitybends_play(text) from public;
 grant execute on function public.realitybends_play(text) to anon, authenticated;

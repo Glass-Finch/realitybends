@@ -6,8 +6,15 @@ const LISTENED = 30;
 const post = (name, body) => fetch(HOST + name, { method: 'POST', headers: HEADERS, body: JSON.stringify(body) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
 
 // Every count the site keeps, asked for once per page. A failed read is forgotten so the next ask can try again.
+// Only songs with a short link of their own are counted or shown, so nobody can write a name onto the page through the counter.
 let asked = null;
-export const counts = () => asked || (asked = post('rpc/realitybends_counts', {}).catch(() => { asked = null; return null; }));
+const songs = () => fetch('/data/links.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+export const counts = () => asked || (asked = Promise.all([post('rpc/realitybends_counts', {}), songs()])
+  .then(([c, links]) => ({ ...c, plays: c.plays.filter((p) => p.plays > 0 && Object.hasOwn(links, p.slug)) }))
+  .catch(() => { asked = null; return null; }));
+// One sum, used by the home page and the stats page, so the two can never disagree.
+export const played = (live) => (live ? live.plays.reduce((n, p) => n + p.plays, 0) : 0);
+export const reach = (log, live) => (log ? log.total : 0) + (live ? live.visits : (log && log.signal && log.signal.visits) || 0) + played(live);
 
 const slugOf = (audio) => (decodeURIComponent(audio.currentSrc || audio.src || '').match(/\/audio\/([a-z0-9-]+)\.mp3$/) || [])[1];
 const said = (n) => (n === 1 ? 'Played once on this site.' : 'Played ' + n.toLocaleString('en-US') + ' times on this site.');
