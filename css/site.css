@@ -851,3 +851,9 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 }
 @keyframes tuning{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes beat{0%,100%{scale:1}50%{scale:1.06}}
+
+/* ---------- Straight frames ---------- */
+/* Maki, Thursday, December 31st, 2026: nothing is tilted just to look edgy. Photographs, world cards and covers hang level. A card still lifts under a pointer. */
+.shots li:nth-child(odd),.shots li:nth-child(even),.world:nth-child(odd),.world:nth-child(even),.song-cover{transform:none}
+.world:hover,.world[aria-pressed=true]{transform:translateY(-5px)}
+.fractured .song-cover{transform:scaleX(-1)}
