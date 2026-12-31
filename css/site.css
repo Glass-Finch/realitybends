@@ -687,3 +687,49 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 @media (prefers-reduced-motion:no-preference){.logo::before{animation:blip-a 9s steps(1,end) infinite}.logo::after{animation:blip-b 9s steps(1,end) infinite}}
 @keyframes blip-a{0%,91%,96%,100%{opacity:0}92%{opacity:.85;clip-path:inset(10% 0 62% 0)}94%{opacity:.85;clip-path:inset(56% 0 16% 0)}}
 @keyframes blip-b{0%,92%,97%,100%{opacity:0}93%{opacity:.85;clip-path:inset(38% 0 40% 0)}95%{opacity:.85;clip-path:inset(72% 0 6% 0)}}
+
+/* ---------- Gemini pass two: what moves ---------- */
+/* Between acts: a gold hairline with one star, instead of the harlequin band. */
+.diamonds{height:1.5rem;margin-block:1.25rem;border:0;opacity:1;background:url("../img/ui/star.svg") center/15px no-repeat,linear-gradient(90deg,transparent 4%,var(--gold-lo) 24%,var(--gold) 45%,transparent 45%,transparent 55%,var(--gold) 55%,var(--gold-lo) 76%,transparent 96%) center/100% 1px no-repeat}
+/* Stars that come and go behind the title. */
+.stage-copy{position:relative}
+.sparks,.eq{position:absolute;pointer-events:none}
+.sparks{inset:0;z-index:0}
+.sparks i{position:absolute;width:12px;height:12px;background:url("../img/ui/star.svg") center/contain no-repeat;opacity:.15}
+.sparks i:nth-child(1){left:9%;top:34%}.sparks i:nth-child(2){left:86%;top:28%;width:9px;height:9px}.sparks i:nth-child(3){left:16%;top:68%;width:8px;height:8px}.sparks i:nth-child(4){left:80%;top:62%}.sparks i:nth-child(5){left:48%;top:18%;width:7px;height:7px}.sparks i:nth-child(6){left:30%;top:86%;width:9px;height:9px}.sparks i:nth-child(7){left:66%;top:84%;width:7px;height:7px}
+/* The little meter along the foot of the stage. It idles low and wakes up when a song is playing. */
+.eq{left:8%;right:8%;bottom:.55rem;height:26px;z-index:0;display:flex;align-items:flex-end;gap:2px;opacity:.5}
+.eq i{flex:1;height:100%;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--signal),var(--lagoon));transform-origin:50% 100%;transform:scaleY(.12)}
+.stage-copy > :not(.sparks,.eq){position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  .sparks i{animation:twinkle 4.2s ease-in-out infinite}
+  .sparks i:nth-child(2n){animation-duration:5.6s;animation-delay:-1.3s}.sparks i:nth-child(3n){animation-duration:3.4s;animation-delay:-2.1s}.sparks i:nth-child(5){animation-delay:-3s}
+  .eq i{animation:meter 1.9s ease-in-out infinite}
+  .eq i:nth-child(2n){animation-duration:1.3s;animation-delay:-.4s}.eq i:nth-child(3n){animation-duration:2.3s;animation-delay:-.9s}.eq i:nth-child(5n){animation-duration:1.1s;animation-delay:-.2s}.eq i:nth-child(7n){animation-duration:2.7s;animation-delay:-1.6s}
+  :root.playing .eq{opacity:.95}
+  :root.playing .eq i{animation-name:meter-live}
+  /* A sheen crosses the gold ticket every few seconds. */
+  .btn.start{background:linear-gradient(105deg,transparent 42%,color-mix(in srgb,var(--ink) 70%,transparent) 50%,transparent 58%) 160% 0/260% 100% no-repeat,var(--gilt);animation:sheen 4.8s ease-in-out infinite}
+  .vn-choices :is(a,button){transition:translate .2s,box-shadow .2s,border-color .2s,background-position .6s}
+}
+@keyframes twinkle{0%,100%{opacity:.12;scale:.7}50%{opacity:.9;scale:1.15}}
+@keyframes meter{0%,100%{transform:scaleY(.1)}50%{transform:scaleY(.3)}}
+@keyframes meter-live{0%,100%{transform:scaleY(.18)}35%{transform:scaleY(1)}70%{transform:scaleY(.45)}}
+@keyframes sheen{0%,62%{background-position:160% 0,0 0}90%,100%{background-position:-60% 0,0 0}}
+/* The other two buttons on the stage: velvet with a hairline, then glass. Both lift and glow under a finger or a pointer. */
+.stage .btn:not(.start){transition:box-shadow .25s,translate .2s,color .2s}
+.stage .btn:not(.start):is(:hover,:focus-visible){translate:0 -2px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold-hi),inset 0 0 0 4px var(--wine),inset 0 0 0 5px var(--gold-lo),0 0 22px -4px var(--gold)}
+/* The three numbers share one baseline whatever the label wraps to. */
+.big-counts a{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+/* Quest choices: gilded slips with a star, an arrow that slides in and a sheen under the pointer. */
+.vn-choices :is(a,button){position:relative;gap:.7rem;padding:.6rem 2.2rem .6rem 1rem;border:1px solid var(--gold-lo);border-radius:12px;background:linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--gold-hi) 16%,transparent) 50%,transparent 60%) 180% 0/240% 100% no-repeat,linear-gradient(180deg,color-mix(in srgb,var(--velvet) 60%,transparent),color-mix(in srgb,var(--wine) 85%,transparent));box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--void) 70%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--gold-lo) 45%,transparent)}
+.vn-choices :is(a,button)::before{content:"";flex:none;width:14px;height:14px;background:url("../img/ui/star.svg") center/contain no-repeat}
+.vn-choices :is(a,button)::after{content:"\203A";position:absolute;right:.9rem;top:50%;translate:-6px -54%;font:400 1.5rem/1 var(--label);font-style:normal;color:var(--gold-hi);opacity:0;transition:opacity .2s,translate .2s}
+.vn-choices :is(a,button):is(:hover,:focus-visible){padding-left:1rem;translate:0 -2px;border-color:var(--gold-hi);background-position:-80% 0,0 0;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--void) 70%,transparent),inset 0 0 0 4px var(--gold-lo),0 6px 22px -8px var(--gold)}
+.vn-choices :is(a,button):is(:hover,:focus-visible)::after{opacity:1;translate:0 -54%}
+/* The Glitch switch: three bars instead of a grey block. */
+.glitch-switch{gap:.45rem;padding:0 .85rem;border:1px solid var(--amethyst);border-radius:999px;background:color-mix(in srgb,var(--amethyst) 28%,var(--void));color:var(--ink);font:700 .78rem/1 var(--label);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 14px -4px var(--amethyst)}
+.glitch-switch .knob{width:14px;height:14px;background:currentColor;clip-path:polygon(0 45%,22% 45%,22% 100%,0 100%,0 45%,39% 100%,39% 0,61% 0,61% 100%,39% 100%,78% 100%,78% 30%,100% 30%,100% 100%,78% 100%);transform:none}
+.glitch-switch[aria-checked=true]{background:var(--signal);color:var(--void);border-color:var(--signal)}
+.glitch-switch[aria-checked=true] .knob{background:currentColor;transform:none}
+.glitch-switch:disabled{opacity:.55;border-color:color-mix(in srgb,var(--amethyst) 60%,transparent);box-shadow:none}

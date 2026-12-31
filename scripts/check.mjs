@@ -450,6 +450,24 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
   check('every update the public can reach names its rows, or Supabase refuses it and the counter sits at zero', (read('supabase/schema.sql').match(/^\s*update public\.\w+ set [^;]+;/gm) || []).every((u) => /\swhere\s/.test(u)) && /update public\.realitybends_signal set [^;]+;/.test(read('supabase/schema.sql')));
 }
 
+// The numbers always pass a sanity check, whatever the database or the daily reading says (Maki, Thursday, December 31st, 2026).
+{
+  const sig = read('js/signal.js'), pl = read('js/plays.js'), log = JSON.parse(read('data/stats.json'));
+  const visits = new Function('return ' + sig.match(/export const visits = (\(log, live\) => [^\n]+);/)[1])();
+  const played = new Function('return ' + pl.match(/export const played = (\(live\) => [^\n]+);/)[1])();
+  const reach = new Function('visits', 'played', 'return ' + pl.match(/export const reach = (\(log, live\) => [^\n]+);/)[1])(visits, played);
+  const whole = (x) => Number.isInteger(x) && x >= 0;
+  const lives = [null, { visits: 0, plays: [] }, { visits: 7, plays: [{ slug: 'a', plays: 3 }, { slug: 'b', plays: 2 }] }, { visits: 1e6, plays: [{ slug: 'a', plays: 1e5 }] }];
+  check('every folded number is a whole number that is never negative', [log, null].every((l) => lives.every((v) => [visits(l, v), played(v), reach(l, v)].every(whole))));
+  check('total reach is never smaller than visits plus songs played', lives.every((v) => reach(log, v) >= visits(log, v) + played(v) && reach(log, v) >= log.total));
+  check('one more visit or one more play moves the totals by exactly one', reach(log, { visits: 8, plays: [] }) - reach(log, { visits: 7, plays: [] }) === 1 && visits(log, { visits: 8 }) - visits(log, { visits: 7 }) === 1 && played({ plays: [{ plays: 4 }] }) - played({ plays: [{ plays: 3 }] }) === 1);
+  const add = (rows) => rows.reduce((n, r) => n + r.requests, 0);
+  check('the daily reading agrees with itself: pages inside the total, days, countries and answers each add up to it or less', whole(log.total) && whole(log.pages) && log.pages <= log.total && add(log.days) === log.total && add(log.answers) === log.total && add(log.countries) <= log.total && add(log.top_pages) <= log.pages && !Number.isNaN(Date.parse(log.read)) && Date.parse(log.read) >= Date.parse(log.since));
+}
+
+// What moves on the stage stands still for anyone who asked for less motion, and is hidden from screen readers.
+check('the stage effects respect reduced motion and say nothing to a screen reader', /<div class="sparks" aria-hidden="true">/.test(html) && /<div class="eq" aria-hidden="true">/.test(html) && !/^\.(sparks|eq) i\{[^}]*animation:/m.test(read('css/site.css')) && /prefers-reduced-motion: reduce\)'\)\.matches\) return;/.test(read('js/site.js')) && !/class="diamonds"[^>]*>[^<]/.test(html));
+
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.
 check('the dialogue portrait is not a copy of the hero painting', /class="vn-face"[^>]*alt="Player One as a warrior/.test(html) && /class="hero-art" src="img\/art\/player-one-signal\.webp"/.test(html) && statSync('img/art/speaker.webp').size > 2000);
 // The documents count nothing by hand (issue #282).

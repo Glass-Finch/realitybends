@@ -96,3 +96,17 @@ All five are self-hosted in `fonts/` under the SIL Open Font License.
 ## Room to grow
 
 Ideas that fit the world and have not been built: a world page per album with its own palette; a visualizer that reacts to the music; the map as something you can click into; tarot-style cards for the tracks with twins; a route through the dialogue that remembers your choices; a hidden ending when every door is open. Build them. Keep the tokens, the alt text and the keyboard path, and write the new look down here.
+
+## What moves (Thursday, December 31st, 2026)
+
+Taken from Gemini's animated mockup. All of it is CSS in the last block of `css/site.css`, all of it stands still under `prefers-reduced-motion`, and none of it is read out.
+
+| Effect | Where | How |
+|---|---|---|
+| Gold sheen | Press start | A light band crosses the ticket every 4.8 seconds (`sheen`) |
+| Twinkling stars | Behind the title | Seven `img/ui/star.svg` marks on staggered timers (`.sparks`, `twinkle`) |
+| Signal meter | Foot of the stage copy | Thirty six bars that idle low and jump when a song plays (`.eq`, `meter`, `meter-live`, `:root.playing`) |
+| Counting numbers | The signal so far | Each tile counts up once to the number already written (`js/site.js`) |
+| Lift and glow | Stage buttons, quest slips | Two pixels up, gold glow, and on quest slips an arrow slides in with a sheen |
+| Act break | Between sections | A gold hairline with one star. The harlequin band is gone |
+| Glitch switch | Player dock | Amethyst pill, three bars, no grey block |
