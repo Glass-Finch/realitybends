@@ -288,7 +288,7 @@ The official links, near the foot of the page:
 - Take the stairs to Hotel Deadland
 - Wear your reality: the store
 - Kairo Sol / Player One / Reality Bends.
-- Built by Glass Finch Studios. Visit my Queen Maki at maki-lisk.vercel.app.
+- Built by Kairo Sol and Glass Finch Studios. Visit my Queen Maki at maki-lisk.vercel.app.
 - Her links, on every page, from `data/site.json`: The Book of Maki / Hotel Deadland / Music / Receipts / Giving / Signal Log / YouTube / TikTok / Instagram / Facebook / GitHub
 
 ## The hunt
