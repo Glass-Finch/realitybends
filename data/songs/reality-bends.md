@@ -113,7 +113,7 @@ Just the next heartbeat...
 and who I am
 
 [Whisper:]
-II remember
+I remember
 Not everything
 Parallax // 10 // Angle confirmed
 THE OBSERVER IS NOT OUTSIDE THE SYSTEM

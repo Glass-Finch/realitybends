@@ -44,13 +44,12 @@ I am the fracture
 I am the proof
 I am the one Inside the loop
 
-Static Gods tried writing the code, Zero
-Point showed nowhere to go
+Static Gods tried writing the code,
+Zero Point showed nowhere to go
 Ghost Frequency whispered my name
-The Observer watched while the False
-Dawn came
-Event Horizon swallowed the light, Quantum
-Heart kept beating inside
+The Observer watched while the False Dawn came
+Event Horizon swallowed the light,
+Quantum Heart kept beating inside
 Reality Bent when I stopped asking why
 Ascension opened something behind my eyes
 Beyond Infinity, nothing was gone

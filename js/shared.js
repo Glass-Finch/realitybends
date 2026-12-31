@@ -14,3 +14,11 @@ export const el = (tag, cls, text) => {
   if (text != null) n.textContent = text;
   return n;
 };
+
+/* Numbers and Pacific dates, written one way everywhere. */
+export const count = new Intl.NumberFormat('en-US');
+const TH = { one: 'st', two: 'nd', few: 'rd', other: 'th' };
+const nth = new Intl.PluralRules('en-US', { type: 'ordinal' });
+const PACIFIC = 'America/Los_Angeles';
+export const part = (date, opts) => new Intl.DateTimeFormat('en-US', { timeZone: PACIFIC, ...opts }).format(date);
+export const day = (date) => { const d = Number(part(date, { day: 'numeric' })); return part(date, { weekday: 'long' }) + ', ' + part(date, { month: 'long' }) + ' ' + d + TH[nth.select(d)] + ', ' + part(date, { year: 'numeric' }); };

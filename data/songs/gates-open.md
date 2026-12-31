@@ -59,8 +59,8 @@ LET THE MADNESS SPIN!
 YOU AIN'T WALKING INTO HELL...
 YOU'RE COMING HOME AGAIN!
 
-Got a clown named
-Chuck with a rusty meat hook
+Got a clown named Chuck
+with a rusty meat hook
 Said, "Sign right here in the visitor book!"
 I said, "What's the catch?"
 He said, "Read the fine print!"

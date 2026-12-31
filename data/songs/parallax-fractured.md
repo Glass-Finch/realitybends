@@ -45,8 +45,8 @@ Not this cycle
 
 Streetlight flickers, seven then three
 Someone keeps leaving signals for me
-Frequency buried under the sound, Zero
-Point calling from underground
+Frequency buried under the sound,
+Zero Point calling from underground
 Clock says twelve but the seconds reverse
 Words disappear when I finish the verse
 There's another pulse buried deep in the kick

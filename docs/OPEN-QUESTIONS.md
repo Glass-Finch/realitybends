@@ -4,25 +4,17 @@ What we still need, who can answer it and which issue it blocks. When a question
 
 ## For Kairo
 
-These are in the order the site needs them. The first five are what stands between today and a finished site.
+Everything waiting on him carries the `needs-kairo` label, and the issue sweep puts it in front of him in plain words. These are the ones with no issue of their own:
 
-1. **The copy.** Read [COPY.md](COPY.md). It is in your voice and it swears. Change anything that does not sound like you. Blocks [#8](https://github.com/Glass-Finch/realitybends/issues/8).
-2. **New releases.** When a song or album goes live on one of your platforms, say so and it goes on the page. Until then it is not named here. Blocks [#3](https://github.com/Glass-Finch/realitybends/issues/3).
-3. **Doubled songs and sharing.** Settled on Monday, December 28th, 2026: Kairo asked for no duplicates, so each recording has one page, under the name the stores use (The Fracture That Feels Like Home 0, and Destiny Player 1). Kairo also asked, the same day, for the site to stop offering downloads.
-4. **Taglines.** Answered Monday, December 28th, 2026: every world has one.
-5. **Store.** Is the infinity-and-heartbeat coin coming? And which collection should each album open? Today: Parallax opens The Observer, The Fractured Carnival opens Nightmare Saga, Resonance Saga opens Resonance, Fractured Destinies opens Player One, and the other three open the Cosmic Collection.
-6. **Other apps.** Answered Monday, December 28th, 2026: Apple Music links came from his website brief, and every one was opened and matched its album.
-7. **Videos.** The site lists the music videos named in your website brief, and no lyric videos. If any other video on your channel is a real music video, which one? Blocks [#7](https://github.com/Glass-Finch/realitybends/issues/7).
-8. **The joint songs.** Answered Sunday, December 27th, 2026: only the ones that are live on a platform are listed.
-9. **Reaching you.** Do you want a booking or contact address shown?
-10. **About you.** Anything about your life you want on the site, or kept off it? By default it says nothing beyond your name, your music and the bio.
-
+1. **Store.** Is the infinity-and-heartbeat coin coming? And which collection should each album open? Today: Parallax opens The Observer, The Fractured Carnival opens Nightmare Saga, Resonance Saga opens Resonance, Fractured Destinies opens Player One, and the other three open the Cosmic Collection.
+2. **Reaching you.** Do you want a booking or contact address shown?
 
 ## For Maki
 
-1. **Domain.** Does this get its own domain, or stay on the Vercel address? Blocks [#13](https://github.com/Glass-Finch/realitybends/issues/13).
-2. **Your footer links.** [#14](https://github.com/Glass-Finch/realitybends/issues/14) says your site and social links go at the bottom of this page. Which ones, on his site?
-3. **The repo's website field.** It can only be set in GitHub's settings by you: paste https://realitybends.vercel.app into the About box.
+Everything waiting on her carries the `needs-maki` label. These are the ones with no issue of their own:
+
+1. **Domain.** Does this get its own domain, or stay on the Vercel address?
+2. **The repo's website field.** It can only be set in GitHub's settings by you: paste https://realitybends.vercel.app into the About box.
 
 ## Needs a person with a phone
 
@@ -57,3 +49,7 @@ Saturday, December 26th, 2026, from Maki:
 - **Player audio.** Full songs stored in the repository, once Kairo sends them.
 - **The last full songs.** Kairo sent the released versions of The Milenko Mirror and Infinite Dawn on Monday, December 28th, 2026. Every released song on the site now plays in full.
 - **Lyrics.** Kairo said yes to lyrics on the song pages on Monday, December 28th, 2026, under the player. All 111 released songs have them. New songs get theirs when he sends the words.
+- **Doubled songs and sharing.** Settled on Monday, December 28th, 2026: Kairo asked for no duplicates, so each recording has one page, under the name the stores use (The Fracture That Feels Like Home 0, and Destiny Player 1). Kairo also asked, the same day, for the site to stop offering downloads.
+- **Taglines.** Answered Monday, December 28th, 2026: every world has one.
+- **Other apps.** Answered Monday, December 28th, 2026: Apple Music links came from his website brief, and every one was opened and matched its album.
+- **The joint songs.** Answered Sunday, December 27th, 2026: only the ones that are live on a platform are listed.

@@ -1,14 +1,8 @@
 /* The signal log at /stats. Every number on that page comes from data/stats.json; none is typed here or in the page. */
-import { $, el } from './shared.js';
+import { $, count, day, el, part } from './shared.js';
 import { counts, here, played, reach, visits } from './plays.js';
 
-const count = new Intl.NumberFormat('en-US');
 const place = new Intl.DisplayNames(['en'], { type: 'region' });
-const TH = { one: 'st', two: 'nd', few: 'rd', other: 'th' };
-const nth = new Intl.PluralRules('en-US', { type: 'ordinal' });
-const PACIFIC = 'America/Los_Angeles';
-const part = (date, opts) => new Intl.DateTimeFormat('en-US', { timeZone: PACIFIC, ...opts }).format(date);
-const day = (date) => { const d = Number(part(date, { day: 'numeric' })); return part(date, { weekday: 'long' }) + ', ' + part(date, { month: 'long' }) + ' ' + d + TH[nth.select(d)] + ', ' + part(date, { year: 'numeric' }); };
 const when = (iso) => { const d = new Date(iso); return day(d) + ' at ' + part(d, { hour: 'numeric', minute: '2-digit' }) + ' Pacific'; };
 // A day in the file is a Pacific calendar day. Noon keeps it on that day whatever the season.
 const noon = (ymd) => new Date(ymd + 'T20:00:00Z');

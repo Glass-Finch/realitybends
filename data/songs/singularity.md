@@ -77,7 +77,8 @@ I become the singularity
 We’re more than flesh, more than machine
 We’re the glitch between the unseen
 And in the silence after the fall
-We were the code behind it allA signal fading into lightless air
+We were the code behind it all
+A signal fading into lightless air
 A thought that was never really there
 And the universe, in quiet tone
 Remembers it was never alone

@@ -231,7 +231,7 @@ As Kairo, as his Claude, or as anybody Maki sends, I want the rules to be the sa
 
 ### 31. Trust that the numbers were not made up
 As anybody reading `/stats` or the digest, I want every number to say who counted it and when, so I can tell a fresh number from a stale one.
-- Served by: `data/stats.json`, which carries the counter and the time of the reading, and the `stats-sync` skill that rewrites it.
+- Served by: `data/stats.json`, which carries the counter and the time of the reading, the `stats-sync` skill that rewrites it, and `js/tally.js`, which puts the total and the day it was read at the foot of every page.
 - Done when: no number is typed into a page; each breakdown adds up to its total; a number that could not be read is left out and named.
 - Status: Built, and held by checks.
 
