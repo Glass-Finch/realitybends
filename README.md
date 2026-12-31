@@ -59,7 +59,7 @@ All forty-five stories, with where the page serves each and how we know it worke
 | `img/covers/` | Covers for the singles that are not on Spotify |
 | `audio/` | The full songs, 111 MP3s, named after each song's short link. They play on the site and are not offered as downloads. |
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
-| `album/`, `js/album.js` | A page per album at `/album/fractured-carnival`: its bio, the whole album in one player from first song to last, every song's page, its merch. An album gets one when it has a `bio` in the catalog. Written by a script; do not edit by hand. |
+| `album/`, `js/album.js` | A page per album, like `/album/fractured-carnival` and `/album/parallax`: its bio, the whole album in one player from first song to last, every song's page, its merch. An album gets one when it has a `bio` in the catalog. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
 | `data/audio.json`, `data/entrance.json` | Which songs have a full file to play, and the lines the entrance boots with. |
 | `data/locks.json`, `data/secrets.json` | The lock on every song page and the Easter eggs on the home page: clues, answers and what each one opens. |

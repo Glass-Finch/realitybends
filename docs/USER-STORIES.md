@@ -311,7 +311,7 @@ As a fan, I want to send any page to any app I use, so I can pass a song on with
 As a fan, I want a page for the album I love that plays it front to back and tells me about it, so I can send somebody the whole thing with one link.
 - Served by: `/album/fractured-carnival`, and "Go inside" on that album in the worlds.
 - Done when: every album has a page with its bio, one player that runs from the first song to the last, a link to every song's page, and its own merch.
-- Status: Built for The Fractured Carnival. The other six wait on Kairo's yes to their bios. Not yet heard on a real phone.
+- Status: Built for all seven albums. Kairo said yes to every bio on Thursday, December 31st, 2026. Not yet heard on a real phone.
 
 ### 45. Leave without stopping the music
 As a listener, I want the store and Spotify to open beside the site, and a wrong address to lead me back, so the song never cuts off and I never hit a dead end.

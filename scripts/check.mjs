@@ -307,6 +307,7 @@ check('an album page plays every song on the album in order, and links to each o
   const p = read('album/' + w.id + '.html'), slugs = json('data/links.json'), rows = [...p.matchAll(/data-src="\/audio\/([\w-]+)\.mp3" data-slug="([\w-]+)"/g)];
   return rows.length === w.tracks.length && rows.every((m, i) => m[1] === m[2] && existsSync('audio/' + m[1] + '.mp3') && pageKey(slugs[m[2]]) === pageKey(w.tracks[i].title) && p.includes('<a href="/' + m[2] + '"'));
 }));
+check('all seven albums have a page and a painting behind it', albums.length === 7 && albums.every((w) => css.includes('.album-' + w.id)));
 const bios = albums.flatMap((w) => w.bio);
 check('no album bio repeats another one or the home page', new Set(bios).size === bios.length && bios.every((t) => !html.includes(t)));
 
