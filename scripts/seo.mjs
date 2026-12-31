@@ -33,7 +33,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   const group = (name, titles) => ['      <h3>' + esc(name) + '</h3>', '      <ul>', ...titles.filter(page).map(li), '      </ul>'];
   const onAlbums = new Set(c.worlds.flatMap((w) => w.tracks.map((t) => key(t.title))));
   const list = ['<!-- releases:start (written by scripts/seo.mjs) -->', '<section id="every-song" class="wrap scene" aria-labelledby="index-h">',
-    '  <details class="index">', '    <summary id="index-h">Every song, with its own page</summary>', '    <div>',
+    '  <p class="hud-label">The index</p>', '  <h2 id="index-h">Every song, with its own page</h2>', '  <details class="index">', '    <summary>Open the list</summary>', '    <div>',
     ...c.worlds.flatMap((w) => group(w.title, w.tracks.map((t) => t.title))),
     ...group('Singles', c.singles.map((r) => r.title).filter((t) => !onAlbums.has(key(t)))),
     '    </div>', '  </details>', '</section>', '<!-- releases:end -->'].join('\n');
