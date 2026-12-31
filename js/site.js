@@ -75,6 +75,8 @@ const toggle = () => (audio.paused ? playNow() : audio.pause());
 
 const load = (track, opts = {}) => {
   const k = key(track.title);
+  // A song with nothing to play is never handed to the player. Say where it does play, by its right name.
+  if (!track.src) { trouble('That one is not on the site yet. Hear it on ' + (track.spotify ? 'Spotify' : 'Apple Music') + '.'); return; }
   const nearEnd = audio.ended || (audio.duration && audio.currentTime >= audio.duration - 1.5);
   // Between two quick flips the new song has not found its place yet, so carry the place it was heading for.
   const was = nearEnd ? 0 : pendingSeek ?? audio.currentTime, wasPlaying = !audio.paused;
@@ -176,6 +178,8 @@ const openDoor = (id) => {
   try { localStorage.setItem('rb-doors', JSON.stringify([...doors])); } catch { /* nothing to do */ }
   tell({ door: true });
 };
+// Start over in the hunt empties the doors here as well, so every one can be opened again.
+addEventListener('rb-reset', () => { doors = new Set(); });
 
 // The full song when we have it, Spotify's 30-second preview when we do not.
 const asTrack = (r) => full[key(r.title)] || { title: r.title, src: r.preview, cover: r.cover, spotify: r.spotify, apple: r.apple };
@@ -206,9 +210,10 @@ const outLink = (text, href, label) => {
   return a;
 };
 
-const showQuest = (w, scroll) => {
+// quiet: the page showing its first world by itself is not the visitor opening a door.
+const showQuest = (w, scroll, quiet) => {
   activeWorld = w;
-  openDoor(w.id);
+  if (!quiet) openDoor(w.id);
   const q = $('quest');
   q.textContent = '';
   q.hidden = false;
@@ -250,6 +255,8 @@ const indexSongs = (c) => {
   // A track can also be marked as a B-side in the catalog itself.
   c.worlds.forEach((w) => w.tracks.forEach((t) => { if (t.fractured) bSides.add(key(t.title)); }));
   c.worlds.forEach((w) => { worldByTitle[key(w.title)] = w; });
+  // Every track knows its world too, so the sky follows the song wherever it was started from.
+  c.worlds.forEach((w) => w.tracks.forEach((t) => { worldByTitle[key(t.title)] = w; }));
   c.singles.forEach((s) => { playableByTitle[key(s.title)] = asTrack(s); });
   // A track with no full song can carry its own Spotify preview.
   c.worlds.forEach((w) => w.tracks.forEach((t) => { if (t.preview) playableByTitle[key(t.title)] = asTrack({ ...t, cover: w.cover, spotify: w.spotify }); }));
@@ -343,7 +350,7 @@ const render = (c) => {
     if (w) showQuest(w, true);
   };
   addEventListener('hashchange', fromHash);
-  showQuest(c.worlds[0], false);
+  showQuest(c.worlds[0], false, true);
   fromHash();
   if (wantsMusic) playFirst();
   loadExtras(c);

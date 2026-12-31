@@ -520,6 +520,9 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .t-page{font-size:.8rem;white-space:nowrap;color:var(--muted);padding:.2rem 0 .2rem .6rem}
 .t-page:hover{color:var(--accent)}
 
+/* A song page mid-flip: the old words dim until the new ones land. */
+.song-page main[aria-busy="true"]{opacity:.55}
+
 /* The signal log at /stats: totals as tiles, then one bar list per thing counted. The bar length is set from script as --w. */
 .st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--gap);margin:0}
 .st-tiles dt{font:600 var(--s-1)/1.2 var(--label);letter-spacing:.1em;color:var(--muted)}

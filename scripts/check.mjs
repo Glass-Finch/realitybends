@@ -282,6 +282,19 @@ check('requests are never called visits or people on the stats page', !/\bvisits
 check('the stats page has one list for each thing counted and a place for every list the script fills', [...read('js/stats.js').matchAll(/(?:bars|\$)\('(st-[a-z]+)'/g)].every((m) => statsPageText.split('id="' + m[1] + '"').length === 2) && new Set([...statsPageText.matchAll(/<h2 id="[^"]+">([^<]+)</g)].map((m) => m[1])).size === (statsPageText.match(/<h2 /g) || []).length);
 check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
 
+// Four bugs Gemini found on Thursday, December 31st, 2026, and the checks that keep them dead.
+{
+  const cat = json('data/catalog.json'), lk = json('data/links.json'), site = read('js/site.js'), huntJs = read('js/hunt.js'), songJs = read('js/song.js');
+  const worldsOf = {};
+  cat.worlds.forEach((w) => w.tracks.forEach((t) => { (worldsOf[pageKey(t.title)] ??= new Set()).add(w.id); }));
+  check('every album track knows its world, so the sky follows the song', site.includes('w.tracks.forEach((t) => { worldByTitle[key(t.title)] = w; })') && Object.values(worldsOf).every((v) => v.size === 1) && cat.worlds.every((w) => !worldsOf[pageKey(w.title)] || worldsOf[pageKey(w.title)].has(w.id)));
+  check('starting over empties the doors too, and loading the page opens none', huntJs.includes("localStorage.removeItem('rb-doors')") && huntJs.includes("new Event('rb-reset')") && site.includes("addEventListener('rb-reset'") && site.includes('showQuest(c.worlds[0], false, true)') && site.includes('if (!quiet) openDoor(w.id)'));
+  check('a song page asks for the catalog once and keeps one set of listeners through a flip', /if \(known\) return known;/.test(huntJs) && songJs.includes('if (wired) wired.abort()') && songJs.includes('{ signal: wired.signal }') && songJs.includes("setAttribute('aria-busy', 'true')"));
+  const slugOf = Object.fromEntries(Object.entries(lk).map(([sl, t]) => [pageKey(t), sl]));
+  const sides = cat.pairs.flatMap((p) => [p.a, p.b]);
+  check('no song reaches the player without an address, and every pair plays the full song when there is one', site.includes('if (!track.src)') && sides.every((x) => x.src && (!existsSync('audio/' + slugOf[pageKey(x.title)] + '.mp3') || x.src === '/audio/' + slugOf[pageKey(x.title)] + '.mp3')), sides.filter((x) => !x.src || !x.src.startsWith('/audio/')).map((x) => x.title).join(', '));
+}
+
 // The house rules that keep the documents and the pull requests honest.
 const FILTHY_TITLE = new RegExp(read('scripts/review.mjs').match(/export const FILTHY = \/(.+)\/i;/)[1], 'i');
 const gate = ({ merged, body }) => verdict([{ number: 1, merged_at: merged ? '2026-12-31T00:00:00Z' : null, base: { ref: 'main' }, body, user: { login: 'someone' } }]);

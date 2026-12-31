@@ -37,6 +37,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Open the door and play / Show me all the worlds
 - Heartbeat: off / Heartbeat: on
 - Skip to music (Back to the music if a song is already on)
+- That one is not on the site yet. Hear it on Spotify. (or: Apple Music, whichever has it) †
 - The door is stuck. That world did not load. The music and the other doors still work. / Try the door again
 
 | Question | Answer | Goes to |
