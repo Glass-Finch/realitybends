@@ -192,7 +192,8 @@ export function song() {
     form.code.select();
   });
   const audio = document.querySelector('.song-audio');
-  if (audio) audio.addEventListener('ended', () => heard(slug, title));
+  // Set, not added: Glitch keeps this player for the next version, and only the song that ended counts.
+  if (audio) audio.onended = () => heard(slug, title);
   if (location.hash === '#lock') lock.scrollIntoView({ block: 'center' });
 }
 
