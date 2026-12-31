@@ -74,7 +74,7 @@ check('the home page and the sitemap lead to every photo page', galleries.every(
 // Kairo's call: only his photography says where it was taken, and never closer than the city. /wildlife is his photography too.
 check('only the photography and wildlife pages name places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (['photography', 'wildlife'].includes(g.slug) && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
 // Every page scripts/pages.mjs writes, as it is on disk.
-const written = ['achievements.html', 'stats.html', ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
+const written = ['achievements.html', 'stats.html', ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
 const sortedPages = galleries.filter((g) => g.sections);
 check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
@@ -294,6 +294,16 @@ check('requests are never called visits or people on the stats page', !/\bvisits
 check('the stats page has one list for each thing counted and a place for every list the script fills', [...read('js/stats.js').matchAll(/(?:bars|\$)\('(st-[a-z]+)'/g)].every((m) => statsPageText.split('id="' + m[1] + '"').length === 2) && new Set([...statsPageText.matchAll(/<h2 id="[^"]+">([^<]+)</g)].map((m) => m[1])).size === (statsPageText.match(/<h2 /g) || []).length);
 check('the stats page loads nothing from another host and is in the sitemap and the home page', !/(src|href)="https?:\/\/(?!realitybends\.vercel\.app|maki-lisk\.vercel\.app)/.test(statsPageText.replace(/<section class="song-part" id="share"[\s\S]*?<\/section>/, '')) && read('sitemap.xml').includes('/stats</loc>') && html.includes('href="/stats"'));
 
+// Album pages: a world with a `bio` in the catalog has one.
+const albums = json('data/catalog.json').worlds.filter((w) => w.bio);
+check('every album with a bio has its own page, in the sitemap, and no page is left behind', albums.length > 0 && readdirSync('album').sort().join() === albums.map((w) => w.id + '.html').sort().join() && albums.every((w) => /^\d{4}-\d\d-\d\d$/.test(w.released) && read('sitemap.xml').includes('/album/' + w.id + '</loc>')));
+check('an album page plays every song on the album in order, and links to each one', albums.every((w) => {
+  const p = read('album/' + w.id + '.html'), slugs = json('data/links.json'), rows = [...p.matchAll(/data-src="\/audio\/([\w-]+)\.mp3" data-slug="([\w-]+)"/g)];
+  return rows.length === w.tracks.length && rows.every((m, i) => m[1] === m[2] && existsSync('audio/' + m[1] + '.mp3') && pageKey(slugs[m[2]]) === pageKey(w.tracks[i].title) && p.includes('<a href="/' + m[2] + '"'));
+}));
+const bios = albums.flatMap((w) => w.bio);
+check('no album bio repeats another one or the home page', new Set(bios).size === bios.length && bios.every((t) => !html.includes(t)));
+
 // Four bugs Gemini found on Thursday, December 31st, 2026, and the checks that keep them dead.
 {
   const cat = json('data/catalog.json'), lk = json('data/links.json'), site = read('js/site.js'), huntJs = read('js/hunt.js'), songJs = read('js/song.js');
@@ -371,6 +381,8 @@ check('no lock line has a quote that never closes', Object.values(locks).every((
   check('no story reports a closed finding as open', stale.length === 0, stale.join(' / '));
   check('the copy deck has no stray script fragment and lists the Lyrics link', !/^- <script/m.test(read('docs/COPY.md')) && /^- Lyrics$/m.test(read('docs/COPY.md')));
 }
+
+check('an album page counts plays like every other player', read('js/album.js').includes('m.listen(audio)') && written.filter((f) => f.startsWith('album/')).every((f) => read(f).includes('data-plays=')));
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {

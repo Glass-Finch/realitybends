@@ -30,6 +30,10 @@ for (const g of galleries) {
   const { r, body } = await get('/' + g.slug);
   check('photo page /' + g.slug, r.status === 200 && body.includes('class="gallery"'), String(r.status));
 }
+for (const w of (await (await fetch(SITE + '/data/catalog.json')).json()).worlds.filter((w) => w.bio)) {
+  const { r, body } = await get('/album/' + w.id);
+  check('album page /album/' + w.id, r.status === 200 && body.split('class="admit-play"').length === w.tracks.length + 1, String(r.status));
+}
 const log = await get('/stats');
 check('the signal log opens', log.r.status === 200 && log.body.includes('id="st-totals"'), String(log.r.status));
 const feats = await get('/achievements');

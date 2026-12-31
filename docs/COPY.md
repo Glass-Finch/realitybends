@@ -75,6 +75,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Player One
 - The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
 - Taglines Kairo approved December 28th, 2026: The Fractured Carnival, "Every ride remembers your name." Resonance Saga, "Follow the heartbeat under the static." Fractured Destinies, "Every choice leaves another me behind."
+- Album pages: buttons "Go inside" (home page), "Play the album" / "Pause"; headings "About this album", "The songs"; "Up first:" before the first tap; "That was the whole album." at the end.
+- The Fractured Carnival, album bio (approved by Kairo, December 31st, 2026): This is my wicked clown record. Calliope, distorted guitars, 808s, and a WHOOP WHOOP for anybody who needs to shout one. / There are two of me in most rooms. One stays up asking who built all this. The other has a chaotic, dark sense of humor and thinks a preacher in a birdcage is funny. For fourteen songs, the second one has the keys. / Under the clowns there is a man who says he owns you. The Ringmaster swears you signed his contract before your first breath, and every ride is built to make you believe him. I have spent years questioning the rules I was handed, so I am not taking his word for it. You should not either. / Walk it in order the first time. Count the horses on the carousel, then count them again. Keep an eye on what Page 17 does. And when the last door opens, do not be so sure it was the last door.
 - Loading worlds.
 - The doors need JavaScript. Every song still has its own page, and everything is on Spotify.
 

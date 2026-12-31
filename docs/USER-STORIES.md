@@ -307,3 +307,8 @@ As a fan, I want to send any page to any app I use, so I can pass a song on with
 - Done when: every page has the copy button, the phone's share button where the phone has one, and a link for X, Facebook, Threads, Bluesky, Reddit, LinkedIn, Pinterest, Tumblr, WhatsApp, Telegram, email and text message; nothing loads from any of them before a tap.
 - Status: Built Thursday, December 31st, 2026. Not yet tapped on a real phone.
 
+### 44. Walk into one album and stay there
+As a fan, I want a page for the album I love that plays it front to back and tells me about it, so I can send somebody the whole thing with one link.
+- Served by: `/album/fractured-carnival`, and "Go inside" on that album in the worlds.
+- Done when: every album has a page with its bio, one player that runs from the first song to the last, a link to every song's page, and its own merch.
+- Status: Built for The Fractured Carnival. The other six wait on Kairo's yes to their bios. Not yet heard on a real phone.
