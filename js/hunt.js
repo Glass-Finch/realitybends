@@ -245,11 +245,18 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     $('hunt-reset').hidden = !at.xp;
     $('hunt-next').hidden = s.songs.length >= slugs.length;
   };
+  // A secret still hidden blinks, and a picture holding one is a button. Once it is found, the picture is a picture again.
+  const hide = (x, on) => {
+    const n = document.querySelector(x.at);
+    if (!n) return;
+    n.classList.toggle('egg', on);
+    if (n.matches('a')) return;
+    if (on) { n.setAttribute('role', 'button'); n.tabIndex = 0; } else { n.removeAttribute('role'); n.removeAttribute('tabindex'); }
+  };
   const find = (x) => {
     const line = earn((s) => { add(s.secrets, x.id); add(s.songs, x.song); });
     if (line) say('Secret found', x.found + ' ' + line, ['It opened ' + titles[x.song], '/' + x.song + '#lock']);
-    // A found secret stops blinking.
-    if (x.on === 'tap') { const n = document.querySelector(x.at); if (n) n.classList.remove('egg'); }
+    if (x.on === 'tap') hide(x, false);
   };
   const missing = (x) => !get().secrets.includes(x.id);
   const by = (on) => secrets.filter((x) => x.on === on);
@@ -257,13 +264,12 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   by('tap').forEach((x) => {
     const n = document.querySelector(x.at);
     if (!n) return;
-    if (missing(x)) n.classList.add('egg');
+    if (missing(x)) hide(x, true);
     if (n.matches('a')) {
       // The first tap on a painting finds the secret. After that it opens the painting, like the others.
       n.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || !missing(x)) return; e.preventDefault(); find(x); });
       return;
     }
-    n.setAttribute('role', 'button'); n.tabIndex = 0;
     n.addEventListener('click', () => find(x));
     n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); find(x); } });
   });
@@ -304,7 +310,7 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     // The doors are part of the save. Empty them in storage and tell the page to forget them.
     try { localStorage.removeItem('rb-doors'); } catch { /* nothing to clear */ }
     openDoors = 0;
-    by('tap').forEach((x) => { const n = document.querySelector(x.at); if (n) n.classList.add('egg'); });
+    by('tap').forEach((x) => hide(x, true));
     dispatchEvent(new Event('rb-reset'));
     paint();
     $('hunt-h').focus();

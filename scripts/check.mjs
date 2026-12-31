@@ -118,7 +118,8 @@ if (c) {
   check('every release has a Spotify link, or an Apple Music link if it is not on Spotify', rel.every((r) => (r.spotify ? /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify) : !!r.apple)));
   check('every cover comes from Spotify, or from img/covers for a release that is not there', rel.every((r) => (r.spotify ? /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover) : /^\/img\/covers\/[\w-]+\.webp$/.test(r.cover) && existsSync(r.cover.slice(1)))));
   check('every file in img/covers is a cover in use', readdirSync('img/covers').every((f) => rel.some((r) => r.cover === '/img/covers/' + f)));
-  check('every preview comes from Spotify, and a release without one has its full song', rel.every((r) => (r.spotify ? /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview) : !r.preview && c.singles.includes(r) && existsSync('audio/' + r.id + '.mp3'))));
+  const linkOf = Object.fromEntries(Object.entries(JSON.parse(read('data/links.json'))).map(([slug, title]) => [title, slug]));
+  check('every preview comes from Spotify, and a release without one has its full song', rel.every((r) => (r.spotify ? /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview) : !r.preview && c.singles.includes(r) && existsSync('audio/' + linkOf[r.title] + '.mp3'))));
   check('every track preview comes from Spotify', c.worlds.every((w) => w.tracks.every((t, i) => t.n === i + 1 && (!t.preview || /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(t.preview)))));
   const wid = c.worlds.map((w) => w.id);
   check('world ids are unique and the Carnival door resolves', new Set(wid).size === wid.length && wid.includes('fractured-carnival') && html.includes('#world-fractured-carnival'));
@@ -306,7 +307,7 @@ check('the stats page loads nothing from another host and is in the sitemap and 
   check('every single is found under Singles, even one that is also on an album', findJs.includes("s.single || !s.on.length ? ['singles'] : []") && findJs.includes('frac: isFrac({ title: v.title })'));
   check('a song that ended still starts its other side, and Back flips in place', songJs.includes('!song.paused || song.ended') && /addEventListener\('popstate'[\s\S]*flipTo\(way\.pathname, way\.dataset\.src, null, false\)/.test(songJs) && songJs.includes('if (push) history.pushState'));
   check('one dropped connection does not end the hunt, and every extra version counts as the other side', /\.catch\(\(e\) => \{ known = null; throw e; \}\)/.test(huntJs) && huntJs.includes('t.twin || t.versionOf'));
-  check('a private window can still open every door, found eggs stop blinking, and the loop count survives a song page', site.includes('doors: doors.size') && huntJs.includes('openDoors ?? list(') && huntJs.includes("n.classList.remove('egg')") && huntJs.includes("'rb-loops'"));
+  check('a private window can still open every door, found eggs stop blinking, and the loop count survives a song page', site.includes('doors: doors.size') && huntJs.includes('openDoors ?? list(') && huntJs.includes("n.classList.toggle('egg', on)") && huntJs.includes("'rb-loops'"));
   check('a door looked at gives the color back, the boot shows with motion off, and the heartbeat survives a phone', entJs.includes('eraBefore') && entJs.includes("choices([['Continue', transmission]])") && entJs.includes("ctx.state === 'suspended'") && entJs.includes('if (!Audio)') && site.includes('else if (activeWorld) setEra(activeWorld.era)') && read('js/dialogue.js').includes('threshold: 0 }'));
   const slugOf = Object.fromEntries(Object.entries(lk).map(([sl, t]) => [pageKey(t), sl]));
   const sides = cat.pairs.flatMap((p) => [p.a, p.b]);
@@ -344,6 +345,16 @@ check('a clean pull request title still fails the review', read('scripts/review.
 check('the guide and the README both say the issues are worked first, with no debt, asking Kairo for what only he has', read('CLAUDE.md').includes('## Every session starts with the issues') && read('CLAUDE.md').includes('Leave no debt') && read('CLAUDE.md').includes('Ask Kairo for what only he has') && /open issues are the to-do list/.test(read('README.md')) && read('README.md').includes('asks him'));
 check('every row on the wish list that names an issue names it by number', read('docs/WISHLIST.md').split('\n').filter((l) => l.startsWith('|') && /\(issues? /.test(l)).every((l) => /#\d+/.test(l)));
 check('a pull request still has to close an issue', read('.github/pull_request_template.md').includes('Closes #') && /closes\|fixes\|resolves/.test(read('scripts/review.mjs')) && read('scripts/review.mjs').includes('blockers.push') && /Closes #N/.test(read('CLAUDE.md')) && read('CLAUDE.md').includes('No issue, no pull request'));
+
+// Touch, keyboard and high contrast (issues #252 and #279).
+const sheet = read('css/site.css'), siteJs = read('js/site.js'), huntJs = read('js/hunt.js');
+check('no control in the stylesheet is under 48 pixels tall', [...sheet.matchAll(/min-height:([\d.]+)px/g)].every((m) => Number(m[1]) >= 48) && ['.top nav a', '.hud-out', '.jump a', '.t-page', '.t-play', 'input[type=range]'].every((s) => sheet.split('}').some((rule) => rule.includes(s) && /height:48px/.test(rule))));
+check('both bars show in high contrast', /\.xp-fill,\.bar::after\{forced-color-adjust:none/.test(sheet));
+check('a picture stops being a button once its secret is found', huntJs.includes("n.removeAttribute('role'); n.removeAttribute('tabindex')") && huntJs.includes("if (x.on === 'tap') hide(x, false)"));
+check('leaving the worlds by keyboard puts the sky back', siteJs.includes("grid.addEventListener('focusout'"));
+// An album stays on the side the listener chose (issue #281).
+check('the next song follows a flip', siteJs.includes('const line = queue.map(') && siteJs.includes('autoplay: audio.ended, queue: line'));
+check('no lock line has a quote that never closes', Object.values(locks).every((l) => (l.line.match(/"/g) || []).length % 2 === 0), Object.keys(locks).filter((s) => (locks[s].line.match(/"/g) || []).length % 2).join(', '));
 
 console.log(ok.map((n) => '  pass  ' + n).join('\n'));
 if (fails.length) {

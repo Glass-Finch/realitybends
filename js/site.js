@@ -84,8 +84,8 @@ const load = (track, opts = {}) => {
   // Between two quick flips the new song has not found its place yet, so carry the place it was heading for.
   const was = nearEnd ? 0 : pendingSeek ?? audio.currentTime, wasPlaying = !audio.paused;
   now = track;
-  // Playing from an album lines up the rest of it. Glitch keeps the line; anything else clears it.
-  queue = opts.queue || (opts.keepTime ? queue : []);
+  // Playing from an album lines up the rest of it, and Glitch turns that line. Anything else clears it.
+  queue = opts.queue || [];
   const frac = isFrac(track);
   setSide(frac);
   const era = opts.era || (worldByTitle[k] && worldByTitle[k].era);
@@ -111,7 +111,14 @@ const load = (track, opts = {}) => {
 const picker = $('versions');
 const closePicker = () => { picker.hidden = true; if (flip.hasAttribute('aria-expanded')) flip.setAttribute('aria-expanded', 'false'); };
 // A paused song stays paused on the other side. One that had just finished starts its twin from the top.
-const swap = (t) => { load(t, { keepTime: true, autoplay: audio.ended }); tell({ glitch: true }); };
+// The rest of the album turns with it. Some albums hold both sides of a song, so nothing is lined up twice.
+const swap = (t) => {
+  const frac = isFrac(t), seen = new Set([key(t.title)]);
+  const line = queue.map((q) => (isFrac(q) === frac ? q : others(q).find((o) => isFrac(o) === frac) || q))
+    .filter((q) => !seen.has(key(q.title)) && seen.add(key(q.title)));
+  load(t, { keepTime: true, autoplay: audio.ended, queue: line });
+  tell({ glitch: true });
+};
 function paintFlip(track, frac) {
   const alt = others(track), many = alt.length > 1, line = $('hud-twin');
   closePicker();
@@ -295,7 +302,9 @@ const drawWorlds = (c) => {
     grid.append(b);
   });
 
-  grid.addEventListener('pointerleave', () => { if (activeWorld) setEra(activeWorld.era); });
+  const settle = () => { if (activeWorld) setEra(activeWorld.era); };
+  grid.addEventListener('pointerleave', settle);
+  grid.addEventListener('focusout', (e) => { if (!grid.contains(e.relatedTarget)) settle(); });
   document.querySelectorAll('a[href^="#world-"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       const w = worldAt(c, a.getAttribute('href'));
@@ -410,6 +419,10 @@ setInterval(() => {
 $('loop').addEventListener('click', () => {
   loops += 1;
   $('loopn').textContent = 'Loop ' + loops;
+  // The first press only asks. The second goes back to the top, so nobody walks the whole page twice to loop twice.
+  const again = loops % 2 === 0;
+  $('loop').textContent = again ? 'Again?' : 'Run the loop again';
+  if (again) return;
   scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
   start.focus({ preventScroll: true });
 });

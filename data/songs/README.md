@@ -26,3 +26,4 @@ A blank line starts a new verse.
 - `video` must be a full YouTube address (youtu.be or youtube.com). Anything else is ignored. It loads only after the visitor taps Play the video.
 - `credit` replaces the line under the title. Leave it out and it says Reality Bends. Joint songs say `Reality Bends & Maki`, exactly.
 - Only post lyrics Kairo has approved for the site.
+- Every song has a lock that opens with one word from a lyric. When a sheet with a lock line in it changes, `npm test` says so; set the lock again with `npm run lock` in the same pull request.
