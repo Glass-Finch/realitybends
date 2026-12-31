@@ -333,6 +333,6 @@ As someone who likes the music, I want to see how he got here, so the songs have
 
 ### 48. Choose what happens when a song ends
 As a listener, I want to repeat a song, play one and stop, or shuffle, so the music does what I am in the mood for.
-- Served by: the fold-out tray on the player bar (the small gold handle on its top edge).
-- Done when: the repeat chip turns through Play through, Repeat song and Play once; Shuffle is a switch that picks any other full song; the bar itself stays one row with the same face at rest and playing; Lyrics and the full song are in the tray; the tray opens and closes by tap and keyboard.
+- Served by: the repeat and shuffle icons on the player bar.
+- Done when: the bar prints no words but the song and who made it; the repeat icon turns through play through, repeat one and play once; shuffle is a switch that picks any other full song; the bar has the same face at rest and playing and stays under 12 percent of a phone screen; every icon works by tap and keyboard and has a spoken name.
 - Status: Built Thursday, December 31st, 2026. Not yet tapped on a real phone or heard with real sound.

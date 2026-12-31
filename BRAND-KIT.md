@@ -167,4 +167,8 @@ Every section opens the same way: a small gold label (`.hud-label`), then the gi
 
 ## The player keeps one face
 
-At rest the bar already holds the first song: cover, title, links and scrubber, the same as when it plays. Only the play glyph and the moving meter change. The bar is one row: cover, play, title and scrubber, Glitch. Status words (Tuning in, Playing) and the line naming where Glitch leads are spoken to screen readers and not printed. Everything else folds out of a small gold handle on the bar's top edge: Lyrics, the full song on Spotify or Apple Music, the repeat chip (Play through, Repeat song, Play once), Shuffle and one line of help. The tray closes on a tap outside or Escape.
+At rest the bar already holds the first song: cover, title, links and scrubber, the same as when it plays. Only the play glyph and the moving meter change. The bar is about 84 pixels and never more than 12 percent of a phone screen. The cover sits at the left and is the play button. Beside it, five icons ride a little above with nothing written on them and no plate behind them: a page for lyrics, headphones for the full song, one chip that turns through play through, repeat one and play once, crossed arrows for shuffle, and the three bars of the Glitch. Under them: the song, who made it and the scrubber. Status words and the line naming where Glitch leads are spoken to screen readers and not printed. There is no tray and no help text.
+
+## Icons, not words
+
+Maki's rule, Thursday, December 31st, 2026: controls are icons that explain themselves. No written explanation goes inside the player or any other control. If a control needs a sentence to be understood, the icon is wrong; fix the icon. Every icon keeps a spoken name (`aria-label`) and a 48 pixel target, and no plate behind it that blots out what is under it.

@@ -312,9 +312,7 @@ The official links, near the foot of the page:
 - ▶
 - Idle / Ready
 - Parallax (the first song, already in the bar before any tap)
-- In the fold-out tray: Lyrics / Spotify or Apple Music / Play through, Repeat song, Play once / Shuffle
-- Help line in the tray, ending: Play through runs the album, Repeat song loops this one, Play once stops when it ends. †
-- Help line in the tray: The gold button plays and pauses. A turning ring means the song is on its way. No sound? Check that your phone is not on silent. Glitch flips the song to its other side. †
+- The bar prints no words but the song and who made it. Its icons are named for screen readers only: Lyrics / Hear it on Spotify or Apple Music / When the song ends: play through, repeat this song, play once and stop / Shuffle / Glitch
 - Tuning in / Playing / Playing. No sound? Check that your phone is not on silent.
 - Read the manifesto (under Player One's choices)
 - Reality Bends (or the joint credit)
