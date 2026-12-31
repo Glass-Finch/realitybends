@@ -187,6 +187,24 @@ The Glitch is the switch Kairo chose first: a black box with a blue edge, the wo
 
 When the page fractures, the words fracture too. Headings, labels and lines swap for their twins in `data/carnival.json`: the straight version is the ringmaster sober, the twin is the same man at 3 AM with the keys to the funhouse. Riddles, dares, bad faith and jokes. A twin never explains itself. Add a pair to the file and the page picks it up.
 
+## Every jewel has an opposite
+
+The fracture swaps tokens. It never runs a hue filter over the page.
+
+| Token | Straight side | Fractured side |
+|---|---|---|
+| `--sapphire` | #473AD8 | #D8702A |
+| `--amethyst` | #6E31B9 | #C9342F |
+| `--orchid` | #A334A8 | #E0457A |
+| `--ruby` | #A93829 | #E5432B |
+| `--garnet` | #AF3471 | #E8456B |
+| `--topaz` | #C17030 | #F29A2E |
+| `--lagoon` | #1D9FB5 | #E8892B |
+| `--violet` | #8B3DFF | #FF6A3D |
+| `--magenta` | #FF3D9A | #FF7A3D |
+
+The straight side is cool: violet, sapphire and teal, with three warm jewels as sparks. The fractured side is the other half of the wheel: ember, orange and hot pink, and the warm jewels turn up to full flame. The cyan signal stays as the one cold spark. Curtains and valance swap to the ember drapes. Photo pages do not fracture; they are his real life.
+
 ## Two sets of photographs
 
 Every section has two photographs of his: one for the straight side, one for the fractured side. Flipping the Glitch swaps the picture itself. Nothing is hue-rotated to pretend to be another picture, and Kairo's painting and portrait keep their own colors on both sides. A photograph is used once across both sets.

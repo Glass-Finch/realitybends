@@ -21,9 +21,10 @@ export const PLACES = [
 
 const count = (n) => n.toLocaleString('en-US');
 
-// One number for visits, everywhere: the pages my host's log counted at its last reading, plus what the counter on the page has counted.
+// One number for visits, everywhere: the pages my host's log counted at its last reading, plus what the counter on the page has counted since that reading.
+// The counter's number at the reading is in the log as signal.visits. Those visits are already inside the host's pages, so only the ones after it are added.
 // log is data/stats.json, live is what the database answered. Either may be missing; the other still stands.
-export const visits = (log, live) => ((log && log.pages) || 0) + (live ? live.visits || 0 : (log && log.signal && log.signal.visits) || 0);
+export const visits = (log, live) => ((log && log.pages) || 0) + Math.max(0, (live ? live.visits || 0 : 0) - ((log && log.signal && log.signal.visits) || 0));
 const reading = () => fetch('/data/stats.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 // One visit is one sitting: moving between pages does not count again, and neither does a preview copy of the site.
@@ -45,25 +46,29 @@ export const parts = (log, live, plays = 0) => {
 };
 export const far = (log, live, plays = 0) => parts(log, live, plays).reduce((n, [, x]) => n + x, 0);
 const NS = 'http://www.w3.org/2000/svg';
-// One ring for each source, widest share on the outside, and a legend under it in the same colors.
+// One whole ring for each source, biggest share on the outside, and a legend under it in the same colors with each subtotal.
 function rings(list) {
   const dish = document.querySelector('.dish'), key = $('signal-key');
   if (!dish || !key) return;
   const sum = list.reduce((n, [, x]) => n + x, 0) || 1, svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('class', 'rings'); svg.setAttribute('aria-hidden', 'true');
+  // A whole ring for each source, each in its own color, with a bead on it. The beads sit where a clock hand would be
+  // after sweeping every share so far, so the bigger the share, the further the bead has travelled round.
+  const step = Math.min(10, 52 / Math.max(1, list.length - 1));
+  let turn = 0;
   list.forEach(([, n], i) => {
-    const r = 96 - i * 7, round = 2 * Math.PI * r, arc = Math.max(round * 0.02, round * (n / sum));
-    [['track', round], ['arc', arc]].forEach(([kind, len]) => {
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', '100'); c.setAttribute('cy', '100'); c.setAttribute('r', String(r));
-      c.setAttribute('class', 'ring ' + kind + ' ring-' + (i % 6));
-      c.setAttribute('stroke-dasharray', len.toFixed(1) + ' ' + round.toFixed(1));
-      svg.append(c);
-    });
+    const r = 96 - i * step, ring = document.createElementNS(NS, 'circle'), bead = document.createElementNS(NS, 'circle');
+    turn += n / sum;
+    const at = 2 * Math.PI * turn;
+    ring.setAttribute('cx', '100'); ring.setAttribute('cy', '100'); ring.setAttribute('r', r.toFixed(1));
+    ring.setAttribute('class', 'ring ring-' + (i % 10));
+    bead.setAttribute('cx', (100 + r * Math.sin(at)).toFixed(1)); bead.setAttribute('cy', (100 - r * Math.cos(at)).toFixed(1)); bead.setAttribute('r', '3.4');
+    bead.setAttribute('class', 'bead ring-' + (i % 10));
+    svg.append(ring, bead);
   });
   dish.querySelectorAll('.rings').forEach((x) => x.remove());
   dish.prepend(svg); dish.classList.add('ringed');
-  key.replaceChildren(...list.map(([name, n], i) => { const li = el('li', 'key-' + (i % 6)); li.append(el('span', '', name), el('b', '', count(n))); return li; }));
+  key.replaceChildren(...list.map(([name, n], i) => { const li = el('li', 'key-' + (i % 10)); li.append(el('span', '', name), el('b', '', count(n))); return li; }));
 }
 export function draw(seen, list) {
   if (list) rings(list);

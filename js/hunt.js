@@ -122,7 +122,7 @@ export const ready = () => know().then(() => { meter(); catchUp(); }).catch(() =
 const catchUp = () => { const got = earn(() => {}); if (got) say('Save loaded', got); };
 
 // Away from the home page, the catalog has to be fetched before anything can be awarded.
-let known = null;
+let known = null, book = [];
 const know = () => {
   // Asked once a page. A flip of the song asks again and gets the same answer.
   if (known) return known;
@@ -130,9 +130,16 @@ const know = () => {
   return known = Promise.all([json('catalog'), json('links'), json('secrets')]).then(([catalog, links, secrets]) => {
     const ids = Object.fromEntries(Object.entries(links).map(([s, t]) => [key(t), s]));
     ctx = context(catalog, (t) => ids[key(t)], Object.keys(links).length, secrets.length, links);
+    book = secrets;
     // One dropped connection must not end the hunt for the rest of the visit: forget the failure and ask again next time.
   }).catch((e) => { known = null; throw e; });
 };
+
+// A flip on a song page is the same break as the switch on the home page, so it finds the same secret.
+export const flipped = () => know().then(() => book.filter((x) => x.on === 'glitch').forEach((x) => {
+  const line = earn((s) => { add(s.secrets, x.id); add(s.songs, x.song); });
+  if (line) say('Secret found', x.found + ' ' + line, ['It opened ' + ctx.titles[x.song], '/' + x.song + '#lock']);
+})).catch(() => {});
 
 /* ---------- The achievements page ---------- */
 // A locked one says ??? and nothing else. An earned one says what was done and what it opened.
@@ -144,14 +151,14 @@ export function achievements() {
     const s = get(), at = standing(s), titles = ctx.titles;
     $('a-rank').textContent = at.name;
     $('a-xp').textContent = at.line;
-    $('a-count').textContent = s.badges.length + ' of ' + BADGES.length + ' achievements unlocked.';
+    $('a-count').textContent = s.badges.length + ' of ' + BADGES.length + ' achievements earned.';
     box.textContent = '';
     BADGES.forEach(([id, name, did, , opens]) => {
       const has = s.badges.includes(id), li = el('li', has ? 'won' : 'shut');
       if (!has) { const q = el('b', '', '???'); q.setAttribute('aria-hidden', 'true'); li.append(q, el('span', 'sr', 'Locked achievement')); box.append(li); return; }
       li.append(el('b', '', name), el('span', '', did));
-      if (opens && titles[opens]) li.append(songLink(opens, 'Unlocked: ' + titles[opens]));
-      else li.append(el('span', '', 'Unlocked: everything. There is nothing left to open.'));
+      if (opens && titles[opens]) li.append(songLink(opens, 'Opened: ' + titles[opens]));
+      else li.append(el('span', '', 'Opened: everything. There is nothing left to open.'));
       box.append(li);
     });
   };
