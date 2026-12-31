@@ -45,8 +45,22 @@ const SIDES = {
   'sheet-class': ['Player One', 'Parallel Self']
 };
 const SPEAKER = ['Player One', 'Parallel Self'];
+// The fractured side talks differently. data/carnival.json pairs each straight line with its madhouse twin; a line with no twin stays as it is.
+let carnival = null;
+const straight = new WeakMap();
+const speak = (frac) => {
+  if (!carnival) return;
+  document.querySelectorAll('.hud-label, h2, .sub, .lede, #start').forEach((e) => {
+    if (e.children.length) return;
+    if (!straight.has(e)) straight.set(e, e.textContent);
+    const a = straight.get(e), b = carnival[a.trim()];
+    if (b) e.textContent = frac ? b : a;
+  });
+};
+fetch('/data/carnival.json').then((r) => (r.ok ? r.json() : null)).then((j) => { carnival = j; if (j && root.classList.contains('fractured')) speak(true); }).catch(() => {});
 const setSide = (frac) => {
   root.classList.toggle('fractured', frac);
+  speak(frac);
   Object.entries(SIDES).forEach(([id, words]) => { $(id).textContent = words[frac ? 1 : 0]; });
   // The plaque under the painting keeps his own name beside whichever self is speaking.
   document.querySelectorAll('.vn-name').forEach((n) => { (n.querySelector('.vn-who') || n).textContent = SPEAKER[frac ? 1 : 0]; });
@@ -157,7 +171,7 @@ flip.addEventListener('click', () => {
   flip.setAttribute('aria-expanded', 'true');
   picker.firstChild.focus();
 });
-hud.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !picker.hidden) { closePicker(); flip.focus(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !picker.hidden) { closePicker(); flip.focus(); } });
 document.addEventListener('click', (e) => { if (!picker.hidden && !hud.contains(e.target)) closePicker(); });
 
 // Play always answers. With no song chosen yet it starts the first one, the same as Skip to music.

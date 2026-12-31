@@ -336,3 +336,9 @@ As a listener, I want to repeat a song, play one and stop, or shuffle, so the mu
 - Served by: the repeat and shuffle icons on the player bar.
 - Done when: the bar prints no words but the song and who made it; the repeat icon turns through play through, repeat one and play once; shuffle is a switch that picks any other full song; the bar has the same face at rest and playing and stays under 12 percent of a phone screen; every icon works by tap and keyboard and has a spoken name.
 - Status: Built Thursday, December 31st, 2026. Not yet tapped on a real phone or heard with real sound.
+
+### 49. Flip the whole place into the carnival
+As a visitor, I want one obvious thing to tap that turns the site inside out, so the other side feels like another place and not a color change.
+- Served by: the floating seed of life at the bottom right of the home page, and `data/carnival.json`.
+- Done when: the Glitch floats on its own outside the player with no words on it; tapping it turns the colors, the skies and the words; every heading and label with a twin shows the twin; tapping again brings the straight words back exactly; it works by keyboard and has a spoken name.
+- Status: Built Thursday, December 31st, 2026. The twins are waiting for Kairo's read. Not yet tapped on a real phone.

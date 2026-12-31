@@ -394,3 +394,44 @@ The stops are in `data/timeline.json`. Kairo chose the start and the order on De
 - Each album: its date, its title, Album or EP and how many songs, Go inside (title)
 - Back to the journal
 - On the home page, under the Journal: The road so far
+
+## The fractured side's words (data/carnival.json)
+
+Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting for his read. Straight line, then its twin.
+
+- Scoreboard / The tally of fools
+- The signal so far / How loud the madhouse got
+- Join the party / Sign the guest book, sucker
+- Keep the signal alive / Feed the machine your name
+- Leave me an address and I will send up a signal when a new door opens. / Leave an address. Something will write back. I never said it would be me.
+- World select / Pick a door, any door
+- Choose your reality / They all lead to the same clown
+- Lost and found / Lost and never found
+- Find a song / Guess which one bites
+- Half a title is enough. Songs, worlds, versions and videos are all in here. / Half a title is plenty. The other half was lying anyway.
+- The hunt / The rigged game
+- Every song is locked / Every lock is laughing at you
+- The map / The map is upside down
+- The RB Multiverse / The Funhouse, All Mirrors
+- All realities. All versions. All outcomes. No rules. / All realities. All versions. All outcomes. The rules ran off with the bearded lady.
+- Side quests / Sideshows
+- Singles and standalone signals / Freaks that travel alone
+- Videos / Peep show
+- The Transmission Room / The Room That Watches Back
+- What I believe / What I swear on a rubber chicken
+- The Infinite Within the Infinite / The Joke Inside the Joke
+- Co-op mode / Two-headed act
+- Journal / Confessions, backwards
+- Behind Player One / Who Is Wearing Player One
+- Inventory / Prizes nobody wins
+- Wear your reality / Wear somebody else's face
+- Most artist merch just asks you to be a walking billboard for somebody else's name. Fuck that. Pick the artifact from the timeline you actually lived through. / Most merch makes you a billboard. This makes you an accomplice. Pick your disguise.
+- Signal reach / How far the laugh carried
+- How far my signal got / How far the scream got
+- Every visit and every play pushes my signal one light-year deeper into space. Yours too. / Every visit and every play shoves my signal one light-year further off the map. You pushed too. Admit it.
+- Pass it on / Infect a friend
+- Send it to someone / Hand somebody the ticket
+- The index / The full roster
+- Every song, with its own page / Every song, in its own padded room
+- What if the life you are standing in is only the A‑side? / What if you were the B‑side all along, and somebody flipped the record?
+- Press start / Pull the lever

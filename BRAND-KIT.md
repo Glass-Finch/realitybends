@@ -180,3 +180,9 @@ Every photograph in a gallery (`.shots`) is a link to its own full file. The riv
 ## The signal dial
 
 The number in the middle is Total reach, the same sum as the tile on the scoreboard. Around it, one glowing ring for each source, widest share outermost, each in its own jewel color: visits, everything else the host served, plays on each outside service, plays on this site. A legend under the dial repeats each color with its name and number. The parts always add up to the middle; `npm test` fails if they do not.
+
+## The Glitch floats, and the other side talks back
+
+The Glitch is no longer in the player. It floats over the bottom right corner as a seed of life, seven circles in a ring, turning slowly; on the fractured side it spins the other way, faster. It has no words on it and a spoken name.
+
+When the page fractures, the words fracture too. Headings, labels and lines swap for their twins in `data/carnival.json`: the straight version is the ringmaster sober, the twin is the same man at 3 AM with the keys to the funhouse. Riddles, dares, bad faith and jokes. A twin never explains itself. Add a pair to the file and the page picks it up.
