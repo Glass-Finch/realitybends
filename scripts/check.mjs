@@ -268,7 +268,8 @@ for (const f of ['find', 'entrance']) check('js/' + f + '.js loads and has a set
 const joint = [...made.list.map((s) => s.credit), ...vids.more.map((x) => x.credit)].filter(Boolean);
 check('joint work is credited Reality Bends & Maki, exactly', joint.length >= 5 && joint.every((x) => x === 'Reality Bends & Maki') && ![html, ...pagesHtml.map(([, t]) => t)].some((t) => /Reality Bends and ((King|Queen) )?Maki/.test(t)));
 const shop = [...html.matchAll(/href="(https:\/\/[^"]*myshopify\.com[^"]*)"/g)].map((m) => m[1]);
-const door = 'https://n8iw-i8fccq-75.myshopify.com/';
+const siteFile = JSON.parse(read('data/site.json'));
+const door = siteFile.storeUrl + '/';
 check('the store opens from the title screen, the inventory, the links row and the footer, at one address', shop.filter((u) => u === door).length === 4 && shop.every((u) => u.startsWith(door)));
 check('every world has its own CD', c.worlds.every((w) => (w.cd || '').startsWith(door + 'products/') && w.cd.endsWith('-cd')) && new Set(c.worlds.map((w) => w.cd)).size === c.worlds.length);
 const artifacts = html.match(/<li class="slot[\s\S]*?<\/li>/g) || [];
@@ -513,7 +514,6 @@ check('the signal dial is the same sum as Total reach, and its rings and legend 
 const { execFileSync: runNode } = await import('node:child_process');
 const { readdirSync: ls } = await import('node:fs');
 check('every browser script and build script parses', [...ls('js').filter((f) => f.endsWith('.js')).map((f) => 'js/' + f), ...ls('scripts').filter((f) => f.endsWith('.mjs')).map((f) => 'scripts/' + f)].every((f) => { try { runNode(process.execPath, ['--check', f], { stdio: 'pipe' }); return true; } catch { console.error('    does not parse: ' + f); return false; } }));
-const siteFile = JSON.parse(read('data/site.json'));
 const allPages = [...ls('.').filter((f) => f.endsWith('.html')), ...ls('s').map((f) => 's/' + f), ...ls('album').map((f) => 'album/' + f)].filter((f) => f.endsWith('.html'));
 check('the store has one address, kept in data/site.json, and no build script types it', /^https:\/\/[a-z0-9-]+\.myshopify\.com$/.test(siteFile.storeUrl) && [...allPages, 'data/catalog.json', 'data/merch.json'].every((f) => (read(f).match(/https:\/\/[a-z0-9-]+\.myshopify\.com/g) || []).every((u) => u === siteFile.storeUrl)) && ls('scripts').filter((f) => f !== 'check.mjs').every((f) => !/[a-z0-9]\.myshopify\.com/.test(read('scripts/' + f))) && ls('js').every((f) => !read('js/' + f).includes('myshopify.com')));
 check('every page has the tab icon, and the icon is a file of ours', existsSync('img/ui/rb-tab.png') && allPages.every((f) => read(f).includes('<link rel="icon" href="/img/ui/rb-tab.png" type="image/png">')));
