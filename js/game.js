@@ -12,13 +12,19 @@ const box = $('gb'), canvas = $('gb-screen'), sound = $('gb-sound'), audio = $('
 const wait = (ms) => new Promise((done) => { setTimeout(done, still.matches ? 0 : ms); });
 const picture = painter(canvas, still);
 
-let game, titles, songs, save, place, map, me, tail = null, busy = true, held = '', walking = null, fight = null, wipeAt = 0, cameIn = 0, hearts = new Set();
+let game, titles, songs, save, place, map, me, line = [], busy = true, held = '', walking = null, fight = null, wipeAt = 0, backdrop = '', store = '', cameIn = 0, hearts = new Set();
+// What is done in here counts on the rest of the site too. If that part does not load, the game does not care.
+const hunt = import('./hunt.js');
+const brag = (marks, songList) => hunt.then((m) => m.mark(marks, songList)).catch(() => {});
 const keep = () => { try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch { /* a private window keeps it until the page closes */ } };
 const isHub = () => place === game.hub;
 const spot = (ch) => place.id + ':' + ch;
 const nameOf = (where) => where.name || titles[where.id];
 const levels = () => [...game.worlds, game.under];
 const isHome = (w) => save.cores.includes(w.id) || save.extra.includes(w.id);
+const shirt = () => game.closet.wear.findIndex((w) => w.id === save.wear);
+// Who is walking behind, in order: the other player, then the pet.
+const crew = () => { me.who = save.two ? save.lead : 0; line = [...(save.two ? [1 - save.lead] : []), ...(save.pet ? [save.pet] : [])].map((who) => ({ ...me, from: null, who })); };
 const unread = () => place.clues.filter((c, i) => !save.clues.includes(spot(i + 1))).length;
 
 /* ---------- Sound ---------- */
@@ -45,7 +51,8 @@ const beep = (from, to, ms = 120, type = 'square') => {
 
 /* ---------- The words under the screen ---------- */
 const buttons = (list) => new Promise((done) => {
-  $('gb-acts').replaceChildren(...list.map(({ text, value, isOff, note }) => {
+  $('gb-acts').replaceChildren(...list.map(({ text, value, isOff, note, href }) => {
+    if (href) { const a = el('a', 'btn', text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-describedby', 'nt'); return a; }
     const b = el('button', 'btn', text);
     b.type = 'button'; b.disabled = Boolean(isOff);
     if (note) b.append(el('small', '', note));
@@ -66,6 +73,8 @@ const thing = (ch) => {
   if (isHub()) {
     if (ch === 'F') return { what: 'last', name: 'The last door' };
     if (ch === 'Q') return save.two ? null : { what: 'maki', name: game.maki.name };
+    if (ch === 'W') return { what: 'mirror', name: game.closet.name };
+    if (ch === save.pet) return null;
     if (petAt(ch)) return { what: 'pet', name: petAt(ch).name };
     const w = game.worlds[Number(ch) - 1];
     return w ? { what: 'door', id: w.id, isDone: isHome(w), name: titles[w.id] + (isHome(w) ? ', done' : '') } : null;
@@ -84,6 +93,7 @@ const blocked = (ch) => Boolean(thing(ch));
 function board() {
   $('gb-place').textContent = nameOf(place);
   $('gb-switch').hidden = !save.two;
+  $('gb-card-go').hidden = !save.run;
   $('gb-stats').textContent = 'Level ' + levelOf(save.xp) + ' / Life ' + save.hp + ' of ' + maxHp(save) + ' / Selves ' + save.cores.length + ' of 9' + (isHome(game.under) ? ' and Page 17' : '') + (save.run ? ' / Loop ' + (save.run + 1) : '') + (save.saw ? ' / Both endings' : '');
   const go = [];
   map.forEach((row, y) => [...row].forEach((ch, x) => {
@@ -105,7 +115,7 @@ function enter(where, from) {
   me = { ...(from ? find(map, from) : find(map, 'P')), way: 'down', from: null, at: 0 };
   // Coming out of a door puts you on the open tile next to it.
   if (from) { const [dx, dy] = Object.values(WAYS).find(([x, y]) => { const c = at(map, me.x + x, me.y + y); return !SOLID.has(c) && !blocked(c); }); me.x += dx; me.y += dy; }
-  tail = save.two ? { ...me } : null;
+  crew();
   hearts = new Set(); held = ''; walking = null;
   play(where.song); board(); keep();
 }
@@ -131,14 +141,20 @@ const told = (e, foe, tries) => ({
   'call-hit': () => e.who + '. That one is worth ' + e.n + '.',
   hurt: () => foe.name + ' hits back for ' + e.n + '.',
   flip: () => foe.flip + ' The circle runs backward now: what lost, wins.',
-  rewrite: () => foe.flip
+  rewrite: () => foe.flip,
+  'pet-heal': () => 'Miko purrs. ' + e.n + ' life back.',
+  'pet-bite': () => 'Emiko bites it for ' + e.n + '.',
+  'pet-dodge': () => 'Nyx trips it. It misses you.',
+  'pet-tell': () => 'Bella saw that one coming.',
+  'pet-wake': () => 'You went down. Azura sat on your chest until you got up.'
 }[e.what] || (() => ''))();
 const SOUNDS = { strong: [520, 130], even: [300, 120], weak: [150, 90], heart: [330, 660], hurt: [110, 50], flip: [900, 60], rewrite: [900, 60], heard: [220, 440], won: [440, 880], lost: [200, 40] };
 
+const petOf = (ch) => game.pets.find((p) => p.ch === ch);
 async function battle(foe, kind, song) {
   picture.scene(foe.art); beep(700, 90, 420, 'sawtooth');
   wipeAt = performance.now(); await wait(460); wipeAt = 0; cameIn = performance.now();
-  fight = { ...startFight(save, makeFoe(kind, save)), art: foe.art, isWild: kind === 'wild', lead: save.lead, hitAt: -1e6 };
+  fight = { ...startFight(save, makeFoe(kind, save), Math.random, save.pet ? petOf(save.pet).power : ''), pet: kind === 'last' ? '' : save.pet, wear: shirt(), art: foe.art, isWild: kind === 'wild', lead: save.lead, hitAt: -1e6 };
   let tries = 0, over;
   box.classList.add('fighting'); $('gb-foe').textContent = foe.name; $('gb-bars').hidden = false; bars();
   if (song) play(song);
@@ -162,7 +178,7 @@ async function battle(foe, kind, song) {
     const was = fight, r = turn(fight, move);
     fight = { ...was, ...r.fight }; over = r.over;
     line = r.said.map((e) => told(e, foe, tries)).filter(Boolean).join(' ');
-    isNamed = r.said.some((e) => e.what === 'listen');
+    isNamed = r.said.some((e) => e.what === 'listen' || e.what === 'pet-tell');
     if (r.said.some((e) => e.what === 'mirror')) tries += 1;
     r.said.forEach((e) => { if (SOUNDS[e.what]) beep(...SOUNDS[e.what]); });
     Object.assign(fight, { hitAt: performance.now(), move, landed: r.said.some((e) => ['strong', 'even', 'weak', 'call-hit'].includes(e.what)), hurt: r.said.some((e) => ['hurt', 'mirror'].includes(e.what)) });
@@ -188,11 +204,25 @@ async function battle(foe, kind, song) {
 
 /* ---------- Touching something ---------- */
 const meet = {
-  pet: async (ch) => { const p = petAt(ch); if (p.heal) save.hp = maxHp(save); await talk(p.name, save.run && p.later ? p.later : p.say); },
+  pet: async (ch) => { const p = petAt(ch); if (p.heal) save.hp = maxHp(save); await talk(p.name, save.run && p.later ? p.later : p.say);
+    say(p.name, p.does);
+    if (await buttons([{ text: 'Bring ' + p.name, value: true }, { text: 'Not now', value: false }])) { save.pet = ch; crew(); brag(['pet:' + ch]); }
+  },
+  mirror: async () => {
+    const { closet } = game, has = (w) => (w.need === 'two' ? save.two : [...save.cores, ...save.extra, ...save.worn].includes(w.need)), open = closet.wear.filter(has);
+    if (!open.length) return talk(closet.name, closet.empty);
+    say(closet.name, closet.ask);
+    const id = await buttons([...open.map((w) => ({ text: w.name, value: w.id })), { text: closet.none, value: '' }]), got = open.find((w) => w.id === id);
+    save.wear = id;
+    if (!got) return;
+    brag(['wear:' + id]);
+    say(closet.name, closet.on + ' ' + closet.real);
+    await buttons([{ text: 'Next' }, { text: 'See the real one', href: store + '/products/' + got.handle }]);
+  },
   maki: async () => {
     const { maki } = game; say(maki.name, maki.meet);
     if (await buttons(maki.ask.map((text, i) => ({ text, value: i })))) return talk(maki.name, maki.no);
-    save.two = true; tail = { ...me }; beep(440, 880, 250); await talk(maki.name, maki.join);
+    save.two = true; crew(); brag(['two']); beep(440, 880, 250); await talk(maki.name, maki.join);
   },
   trap: async () => { beep(300, 70, 400); enter(game.under); await talk('Page 17', isHome(place) ? 'The page is finished down here. It is still warm.' : 'Somebody tore this floor out of the book. Seven scraps of it are still lying around.'); },
   door: async (ch) => { const w = game.worlds[Number(ch) - 1]; beep(200, 500, 250); enter(w); await talk(titles[w.id], isHome(w) ? 'It is quiet in here now. Whoever this was, he is walking with you.' : 'Three memories are lying around in here. Somebody at the far end does not want you reading them.'); },
@@ -212,8 +242,11 @@ const meet = {
     const { boss, song, bossSong, id } = place;
     if (unread()) return talk(boss.name, 'Not yet. You do not even know whose memories you are stepping on. Go read every one of them.');
     if (!await battle(boss, 'boss', bossSong)) return;
-    (place === game.under ? save.extra : save.cores).push(id); save.hp = maxHp(save); play(song);
-    await talk('He is walking with you now', boss.name + ' was you. He gives you ' + boss.gift + ', once in every fight.', place.done || (save.cores.length === 9 ? 'That is all nine. Back in The Loop, the last door is humming.' : 9 - save.cores.length + ' more of you are still out there.'));
+    (place === game.under ? save.extra : save.cores).push(id);
+    // Once a shirt fits, it still fits after the loop starts over.
+    if (!save.worn.includes(id)) save.worn.push(id);
+    brag(['boss:' + id], [bossSong]); save.hp = maxHp(save); play(song);
+    await talk('He is walking with you now', boss.name + ' was you. He gives you ' + boss.gift + ', once in every fight. His song, ' + songs[bossSong] + ', is yours to download.', place.done || (save.cores.length === 9 ? 'That is all nine. Back in The Loop, the last door is humming.' : 9 - save.cores.length + ' more of you are still out there.'));
   },
   last: async () => {
     const { last, coder } = game;
@@ -225,14 +258,26 @@ const meet = {
     if (said === last.answers.length) return secret(coder);
     if (said !== last.right) return talk('The last door', last.wrong);
     if (!await battle(last, 'last', last.song)) return;
+    brag(['end']);
     await talk('Player One', ...last.end);
     await around(last.again);
   }
 };
-async function around(line) { save = loopOn(save); await talk('The Loop', line); enter(game.hub); }
+async function around(words) { save = loopOn(save); await talk('The Loop', words); enter(game.hub); showCard(); }
+async function showCard() {
+  const out = $('gb-card');
+  try {
+    const { card } = await import('./game-card.js');
+    out.replaceChildren(...await card(picture, { words: game.card, level: levelOf(save.xp), run: save.run, saw: save.saw, two: save.two, pet: save.pet, wear: shirt() }));
+  } catch { out.replaceChildren(el('p', '', 'The card did not come out. Try again.')); }
+}
 async function secret(coder) {
   if (!await battle(coder, 'coder', coder.song)) return;
-  await talk(coder.name, ...coder.end);
+  brag(['coder'], [coder.song]);
+  // He is right there while he talks, and then the mask comes off.
+  backdrop = coder.art; await talk(coder.name, coder.after);
+  backdrop = game.last.art; await talk(coder.name, ...coder.end);
+  backdrop = '';
   say('The screen', coder.question);
   await talk('The screen', await buttons(coder.answers.map((text, i) => ({ text, value: i }))) ? coder.no : coder.yes, coder.sure);
   save.saw = true;
@@ -257,8 +302,12 @@ function step(way) {
   if (thing(c)) return touch(x, y);
   if (SOLID.has(c)) { walking = null; return; }
   const was = { x: me.x, y: me.y }, now = performance.now();
-  // Whoever is second steps onto the tile the first one just left.
-  if (tail) tail = { ...was, way: (Object.entries(WAYS).find(([, [a, b]]) => tail.x + a === was.x && tail.y + b === was.y) || [way])[0], from: { x: tail.x, y: tail.y }, at: now };
+  // Everybody behind steps onto the tile the one in front just left.
+  let free = was;
+  line = line.map((p) => {
+    const to = free; free = { x: p.x, y: p.y };
+    return { ...to, who: p.who, way: (Object.entries(WAYS).find(([, [a, b]]) => p.x + a === to.x && p.y + b === to.y) || [p.way])[0], from: free, at: now };
+  });
   Object.assign(me, { from: was, at: now, x, y });
   if (c === '*' && Math.random() < 0.13) {
     busy = true; held = ''; walking = null;
@@ -271,8 +320,9 @@ function tick(now) {
   if (!place) return picture.title(now);
   const isMoving = me.from && now - me.at < PACE;
   if (!busy && !isMoving) { const way = held || (walking && walking.shift()); if (way) step(way); }
-  if (fight) picture.fight(now, fight);
-  else picture.world(now, { id: place.id || 'hub', map, air: place.air, me, tail, lead: save.lead, thing, pace: PACE });
+  if (backdrop) picture.painting(now, backdrop);
+  else if (fight) picture.fight(now, fight);
+  else picture.world(now, { id: place.id || 'hub', map, air: place.air, me, line, wear: shirt(), thing, pace: PACE });
   if (still.matches) return;
   if (wipeAt) picture.wipe((now - wipeAt) / 420);
   else if (now - cameIn < 260) picture.fade(1 - (now - cameIn) / 260);
@@ -297,14 +347,15 @@ document.querySelectorAll('[data-way-to]').forEach((b) => {
   b.addEventListener('click', (e) => { if (!e.detail && !busy) walking = [b.dataset.wayTo]; });
   b.addEventListener('contextmenu', (e) => e.preventDefault());
 });
-$('gb-switch').addEventListener('click', () => { if (busy) return; save.lead = 1 - save.lead; if (tail) [me, tail] = [{ ...tail, from: null }, { ...me, from: null }]; keep(); canvas.focus({ preventScroll: true }); });
+$('gb-switch').addEventListener('click', () => { if (busy) return; save.lead = 1 - save.lead; crew(); keep(); canvas.focus({ preventScroll: true }); });
+$('gb-card-go').addEventListener('click', showCard);
 sound.addEventListener('click', () => setSound(sound.getAttribute('aria-pressed') !== 'true'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else if (sound.getAttribute('aria-pressed') === 'true' && audio.src) audio.play().catch(() => {}); });
 
 /* ---------- Press start ---------- */
 const read = (file) => fetch('/data/' + file + '.json').then((r) => { if (!r.ok) throw new Error(file); return r.json(); });
-Promise.all([read('game'), read('catalog'), read('links')]).then(async ([data, catalog, links]) => {
-  game = data; songs = links; titles = Object.fromEntries(catalog.worlds.map((w) => [w.id, w.title]));
+Promise.all([read('game'), read('catalog'), read('links'), read('site')]).then(async ([data, catalog, links, site]) => {
+  game = data; songs = links; store = site.storeUrl; titles = Object.fromEntries(catalog.worlds.map((w) => [w.id, w.title]));
   let old = null;
   try { old = JSON.parse(localStorage.getItem(SAVE)); } catch { /* no save to read */ }
   const has = Boolean(old && old.cores);
@@ -313,6 +364,10 @@ Promise.all([read('game'), read('catalog'), read('links')]).then(async ([data, c
   const how = await buttons([...(has ? [{ text: 'Keep going', value: [true, true] }, { text: 'Keep going, quiet', value: [true, false] }] : [{ text: 'Start with sound', value: [false, true] }, { text: 'Start quiet', value: [false, false] }]),
     ...(has ? [{ text: 'Start over', value: [false, true] }] : [])]);
   save = { ...structuredClone(START), ...(how[0] ? old : {}) };
+  // A game played before the rest of the site was counting gets its credit now.
+  save.worn = [...new Set([...save.worn, ...save.cores, ...save.extra, ...(save.run ? game.worlds.map((w) => w.id) : [])])];
+  const won = levels().filter((w) => save.worn.includes(w.id));
+  if (won.length || save.two) brag([...won.map((w) => 'boss:' + w.id), ...(save.two ? ['two'] : []), ...(save.run ? ['end'] : []), ...(save.saw ? ['coder'] : []), ...(save.pet ? ['pet:' + save.pet] : [])], [...won.map((w) => w.bossSong), ...(save.saw ? [game.coder.song] : [])]);
   setSound(how[1]);
   box.classList.add('on'); $('gb-title').hidden = true;
   enter(game.hub);

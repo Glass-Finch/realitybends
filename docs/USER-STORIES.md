@@ -360,4 +360,10 @@ As someone who likes the music, I want to walk through his realities and face th
 As someone who already finished the game, I want a second player and something I missed, so there is a reason to go around again.
 - Served by: `/game`. Queen Maki waits in The Loop and walks along as Player Two. Switch puts either one in front, and in a fight the two take turns. A trapdoor opens in the Carnival once the Ringmaster is beaten: Page 17, seven scraps, one more boss. On the second loop the last door has a fourth answer for anybody who read Page 17, and behind it is the Programmer.
 - Done when: an older save still opens; the second player is never needed to finish; Page 17 survives the loop; the fourth answer shows only on a later loop with Page 17 read; the Programmer can be beaten by reading him and hardly ever by mashing; the other ending is kept in the save.
-- Status: Built Friday, January 1st, 2027. Queen Maki has not read her lines yet, and Kairo has not read the other ending. The Programmer is shown with the cover of his own song until his character art is handed over. Not yet played on a real phone.
+- Status: Built Friday, January 1st, 2027. Queen Maki has not read her lines yet, and Kairo has not read the other ending. The Programmer wears the art Kairo handed over, January 1st, 2027. Not yet played on a real phone.
+
+### 53. Take something home from the game
+As someone who beat a boss, I want what I did in there to count on the rest of the site, so the game and the music are one thing.
+- Served by: `/game`. A boss beaten opens his song for download and lands in the save file, with eight achievements for the game. A pet can come along with a power of its own, the mirror holds seven shirts from the real store, and the end hands over a card to save or send.
+- Done when: a boss's song page shows its download without its lock; a game played before this existed gets its credit; every pet helps and none is needed; every shirt is a real product and links to it; the card says which ending it was and is made without sending anything anywhere; no notice covers a button.
+- Status: Built Friday, January 1st, 2027. The new lines are waiting for Kairo's read. Not yet played on a real phone.

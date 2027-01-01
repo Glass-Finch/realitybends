@@ -4,12 +4,15 @@ import { $, el, key } from './shared.js';
 
 const SAVE = 'rb-hunt';
 const RANKS = ['Unknown', 'Wake Up', 'Red Pill', 'Tunnel Vision', 'Keep Moving', 'Living Paradox', 'Gravity', 'Parallel Self', 'The Observed', 'Echo Chamber', 'The Observer', 'Unbreakable', 'Event Horizon', 'Singularity', 'Beyond Infinity', 'Super Saiyan', 'Reality Bends'];
-export const XP = { song: 100, secret: 50, badge: 50, heard: 25, door: 10 };
+export const XP = { song: 100, secret: 50, badge: 50, heard: 25, door: 10, mark: 25 };
 const TOP = 13500; // XP for the last rank. Slightly under everything there is, so new songs never take a rank away.
 
 // Achievements. Each one is a name, what was done to earn it, how far along a save is ([so far, needed]), and the song it opens.
 // The last one is for opening every song, so there is nothing left for it to open.
 const most = (groups, has) => groups.reduce((best, g) => { const n = g.filter((x) => has.includes(x)).length; return n / g.length > best[0] / best[1] ? [n, g.length] : best; }, [0, groups.length ? groups[0].length : 1]);
+const marked = (s, start) => s.marks.filter((m) => m.startsWith(start)).length;
+const bosses = (s) => marked(s, 'boss:');
+export const REALMS = ['luminous-paradox', 'unknown', 'resonance', 'fractured-destinies', 'parallax', 'parallax-fractured', 'fractured-carnival', 'first-reality', 'blood-in-the-mirror'];
 export const BADGES = [
   ['listen-1', 'Needle drop', 'You heard a song to the end.', (s) => [s.heard.length, 1], 'first-signal'],
   ['listen-10', 'Ten deep', 'You heard 10 songs to the end.', (s) => [s.heard.length, 10], 'echoes-tomorrow'],
@@ -27,6 +30,15 @@ export const BADGES = [
   ['open-10', 'Locksmith', 'You opened 10 songs.', (s) => [s.songs.length, 10], 'fracture-theory'],
   ['open-25', 'Skeleton key', 'You opened 25 songs.', (s) => [s.songs.length, 25], 'beyond-veil'],
   ['world', 'World cleared', 'You opened every song on one album.', (s, c) => most(c.worlds, s.songs), 'false-reality'],
+  // The game. `marks` is what the game at /game says was done there: boss:<reality>, two, end, coder, pet:<letter>, wear:<shirt>.
+  ['game-1', 'First one home', 'You beat a boss in the game.', (s) => [bosses(s), 1], 'parallel-mirror'],
+  ['game-two', 'Player Two has entered', 'You brought Queen Maki along.', (s) => [marked(s, 'two'), 1], 'find-you'],
+  ['game-pets', 'Good company', 'You took every pet for a walk.', (s) => [marked(s, 'pet:'), 5], 'my-way'],
+  ['game-9', 'Everybody in one room', 'You brought all nine selves home.', (s) => [REALMS.filter((id) => s.marks.includes('boss:' + id)).length, 9], 'be-someone'],
+  ['game-end', 'You put your hands down', 'You finished the game.', (s) => [marked(s, 'end'), 1], 'find-my-way'],
+  ['game-17', 'The fine print', 'You beat what is under the Carnival.', (s) => [marked(s, 'boss:page-17'), 1], 'original-sin'],
+  ['game-wear', 'Dressed for it', 'You wore every shirt in the mirror.', (s) => [marked(s, 'wear:'), 7], 'super-saiyan'],
+  ['game-coder', 'The one asking', 'You beat the one who wrote it.', (s) => [marked(s, 'coder'), 1], 'computer-code'],
   ['open-all', 'Master key', 'You opened every song.', (s, c) => [s.songs.length, c.songs], null]
 ];
 // What the achievements need to know about the catalog. Without it, nothing is awarded until the next visit.
@@ -40,14 +52,14 @@ export const context = (catalog, idOf, songs, secrets, titles) => ({
 
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 const stored = (name) => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } };
-const load = () => { const s = stored(SAVE) || {}; return { songs: list(s.songs), secrets: list(s.secrets), heard: list(s.heard), badges: list(s.badges) }; };
+const load = () => { const s = stored(SAVE) || {}; return { songs: list(s.songs), secrets: list(s.secrets), heard: list(s.heard), badges: list(s.badges), marks: list(s.marks) }; };
 let memory = null; // A private window may refuse to save. The hunt still works until the page closes.
 const get = () => memory || load();
 const put = (s) => { try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch { memory = s; } };
 // The page tells the hunt how many doors are open. A private window cannot save them, so storage alone would always say none.
 const doors = () => list(stored('rb-doors')).length;
 
-export const points = (s, d = 0) => s.songs.length * XP.song + s.secrets.length * XP.secret + s.heard.length * XP.heard + (s.badges || []).length * XP.badge + d * XP.door;
+export const points = (s, d = 0) => s.songs.length * XP.song + s.secrets.length * XP.secret + s.heard.length * XP.heard + (s.badges || []).length * XP.badge + (s.marks || []).length * XP.mark + d * XP.door;
 export const level = (xp) => Math.min(RANKS.length, 1 + Math.floor((RANKS.length - 1) * Math.sqrt(xp / TOP)));
 const floorOf = (lv) => Math.ceil(TOP * ((lv - 1) / (RANKS.length - 1)) ** 2);
 export const plain = (text) => String(text).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
@@ -73,7 +85,7 @@ export const meter = () => {
 };
 let paint = meter, box = null, timer = 0;
 const say = (title, text, link) => {
-  if (!box) { box = el('div', 'toast'); box.setAttribute('role', 'status'); document.body.append(box); }
+  if (!box) { box = el('div', 'toast'); box.setAttribute('role', 'status'); ($('gb-note') || document.body).append(box); }
   box.textContent = '';
   const card = el('div', 'toast-card');
   card.append(el('b', '', title), el('p', '', text));
@@ -140,6 +152,14 @@ const find = (x, link = ['It opened ' + ctx.titles[x.song], '/' + x.song + '#loc
   const line = earn((s) => { add(s.secrets, x.id); add(s.songs, x.song); });
   if (line) say('Secret found', x.found + ' ' + line, link);
 };
+// The game at /game calls this with what was just done there and the songs it opens.
+export const mark = (marks, slugs = []) => know().then(() => {
+  const songs = slugs.filter((x) => ctx.titles[x]), line = earn((s) => { marks.forEach((m) => add(s.marks, m)); songs.forEach((x) => add(s.songs, x)); });
+  // A few XP on their own are shown by the meter. A notice is for a song, an achievement or a new level.
+  if (!line || (!songs.length && /^\+\d+ XP\.$/.test(line))) return;
+  const last = songs[songs.length - 1];
+  say('From the game', (songs.length === 1 ? ctx.titles[last] + ' is yours to download. ' : songs.length ? songs.length + ' songs are yours to download. ' : '') + line, last ? ['Go get it', '/' + last + '#lock'] : ['See my achievements', '/achievements']);
+}).catch(() => {});
 // Away from the home page, a secret is found by what the visitor did there: a flip, or the whole mirror.
 const did = (on) => know().then(() => book.filter((x) => x.on === on).forEach((x) => find(x))).catch(() => {});
 // A flip on a song page is the same break as the switch on the home page, so it finds the same secret.
@@ -352,7 +372,7 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   reset.addEventListener('click', () => {
     if (!sure) { sure = true; reset.textContent = 'Erase my XP and songs? Tap again'; return; }
     sure = false; reset.textContent = 'Start over';
-    put({ songs: [], secrets: [], heard: [], badges: [] });
+    put({ songs: [], secrets: [], heard: [], badges: [], marks: [] });
     // The doors are part of the save.
     try { localStorage.removeItem('rb-doors'); } catch { /* nothing to clear */ }
     // A reset save starts the loop count over too, or the loop egg could never be earned again this sitting.

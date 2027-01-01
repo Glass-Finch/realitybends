@@ -21,7 +21,7 @@
    "#...A........#",
    "##..~..B.~..##",
    "#1..~~..~~N.8#",
-   "#............#",
+   "#...W........#",
    "######9#######",
    "##############"
   ]
@@ -31,28 +31,38 @@
    "ch": "M",
    "name": "Miko",
    "say": "Miko headbutts your shin. Whatever was wrong, it is fixed.",
-   "heal": true
+   "heal": true,
+   "power": "heal",
+   "does": "Every turn of a fight, Miko purrs and a little life comes back."
   },
   {
    "ch": "B",
    "name": "Bella",
    "say": "Bella looks at the last door, then at you, then at the last door. She knows.",
-   "later": "Bella scratches the last door. Seventeen times, then she stops and looks at the floor."
+   "later": "Bella scratches the last door. Seventeen times, then she stops and looks at the floor.",
+   "power": "tell",
+   "does": "Every other turn, Bella looks right at what is coming next."
   },
   {
    "ch": "E",
    "name": "Emiko",
-   "say": "Emiko has never met a version of you she did not like."
+   "say": "Emiko has never met a version of you she did not like.",
+   "power": "bite",
+   "does": "Every turn, Emiko bites it. She is very sorry. She is not sorry."
   },
   {
    "ch": "N",
    "name": "Nyx",
-   "say": "Nyx blinks slowly. Signal cuts static. Static drowns echo. Echo answers signal. Cats know this."
+   "say": "Nyx blinks slowly. Signal cuts static. Static drowns echo. Echo answers signal. Cats know this.",
+   "power": "dodge",
+   "does": "Every third turn, Nyx trips whoever is swinging at you."
   },
   {
    "ch": "A",
    "name": "Azura",
-   "say": "Azura is asleep. In one of these realities you are allowed to be, too."
+   "say": "Azura is asleep. In one of these realities you are allowed to be, too.",
+   "power": "wake",
+   "does": "Once a fight, when you go down, Azura sits on your chest until you get back up."
   }
  ],
  "tells": {
@@ -99,6 +109,63 @@
    "THUMP. THUMP."
   ],
   "again": "The Loop starts over. It always does. But this time they remember you, and they have been practicing."
+ },
+ "closet": {
+  "name": "The mirror",
+  "ask": "The mirror has better taste than you do. What are we wearing?",
+  "none": "The black hoodie",
+  "empty": "Nothing else in here fits yet. The good stuff is on the people you have not beaten.",
+  "on": "You put it on backward so whoever is behind you can read it.",
+  "real": "That one is real. It is in my store.",
+  "wear": [
+   {
+    "id": "hologram-heart",
+    "handle": "reality-bends-hologram-heart-tee",
+    "name": "Hologram Heart Tee",
+    "need": "two"
+   },
+   {
+    "id": "luminous-paradox",
+    "handle": "reality-bends-luminous-paradox-tee",
+    "name": "Luminous Paradox Tee",
+    "need": "luminous-paradox"
+   },
+   {
+    "id": "neon-souls",
+    "handle": "reality-bends-neon-souls-tee",
+    "name": "Neon Souls Tee",
+    "need": "unknown"
+   },
+   {
+    "id": "destiny",
+    "handle": "reality-bends-destiny-player-one-hoodie",
+    "name": "Destiny Player One Hoodie",
+    "need": "fractured-destinies"
+   },
+   {
+    "id": "parallax",
+    "handle": "reality-bends-parallax-tee",
+    "name": "Parallax Tee",
+    "need": "parallax"
+   },
+   {
+    "id": "carnival",
+    "handle": "reality-bends-fractured-carnival-tee",
+    "name": "Fractured Carnival Tee",
+    "need": "fractured-carnival"
+   },
+   {
+    "id": "ticket-17",
+    "handle": "reality-bends-ticket-17-tee",
+    "name": "Ticket 17 Tee",
+    "need": "page-17"
+   }
+  ]
+ },
+ "card": {
+  "title": "I met every version of me",
+  "both": "I asked who was asking",
+  "line": "Nine realities. One heartbeat. Your turn."
  },
  "maki": {
   "name": "Queen Maki",

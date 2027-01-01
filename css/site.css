@@ -1163,7 +1163,14 @@ html:has(.way[open]){overflow:hidden}
 .fighting .gb-acts .btn{flex-wrap:wrap;justify-content:center;gap:0 .4em;padding:.4rem .2rem;letter-spacing:.02em;font-size:.76rem;text-align:center}
 .fighting .gb-acts small{margin:0}
 .fighting details{display:none}
+.gb-cardbox:empty{display:none}
+.gb-card{display:block;width:min(100%,22rem);height:auto;margin:1rem auto;border-radius:.6rem}
 .gb-acts:empty{display:none}
+/* A long list, like the mirror's, sits in two columns so it fits a phone. */
+.gb:not(.fighting) .gb-acts:has(:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gb:not(.fighting) .gb-acts:has(:nth-child(6)) .btn{padding:.4rem .3rem;font-size:.76rem;letter-spacing:.02em;text-align:center}
+/* In the game a notice sits under the words, never over the buttons. */
+.gb .toast{position:static;margin-top:.6rem}
 .gb-pad{display:none;grid-template:repeat(3,3.4rem)/repeat(3,3.4rem);justify-content:center;margin:.8rem auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .gb.on:not(.fighting) .gb-pad{display:grid}
 .gb-pad button{display:grid;place-items:center;border:1px solid #000;border-radius:.6rem;background:#2b1d45;color:var(--gold-hi);cursor:pointer;touch-action:none}

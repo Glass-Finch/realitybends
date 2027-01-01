@@ -6,7 +6,7 @@ import { build } from './seo.mjs';
 import { key as pageKey } from '../js/shared.js';
 import { buildAll, playlist, RESERVED, STAT_NOTES, videoId } from './pages.mjs';
 import { answers, print } from './hunt.mjs';
-import { BADGES, level, points } from '../js/hunt.js';
+import { BADGES, REALMS, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
 import { verdict } from './gate.mjs';
 import { FREQS, START, SOLID, at, find, levelOf, loopOn, makeFoe, match, maxHp, route, startFight, turn } from '../js/game-rules.js';
@@ -652,7 +652,7 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
   check('the game has a door, a map, three memories, two selves and a boss for every album', game.worlds.map((w) => w.id).sort().join() === ids.join() && game.worlds.every((w, i) => w.clues.length === 3 && w.foes.length === 2 && w.boss.gift && game.hub.map.join('').includes(String(i + 1))));
   check('everything in every reality of the game can be walked to', [game.hub.map, ...levels.map((w) => w.map)].every(reach) && levels.every((w) => ['P', 'a', 'b', 'B', 's', 'h', ...w.clues.map((l, i) => String(i + 1))].every((ch) => find(w.map, ch)) && w.map.every((r) => r.length === w.map[0].length)));
   check('every memory in the game is a real line from that song', levels.every((w) => w.clues.every((l) => read('data/songs/' + l.song + '.md').split('\n').includes(l.line))));
-  const art = [...levels.flatMap((w) => ['tiles-' + w.id, w.boss.art, ...w.foes.map((f) => f.art)]), game.last.art, game.coder.art, 'people', 'tiles-hub'];
+  const art = [...levels.flatMap((w) => ['tiles-' + w.id, w.boss.art, ...w.foes.map((f) => f.art)]), game.last.art, game.coder.art, 'people', 'wear', 'tiles-hub'];
   check('every picture in the game is there, and every song it plays', art.every((f) => existsSync('img/game/' + f + '.webp')) && [game.hub, game.last, game.coder, ...levels].every((w) => existsSync('audio/' + w.song + '.mp3')) && levels.every((w) => existsSync('audio/' + w.bossSong + '.mp3')));
   check('each frequency beats one, loses to one and ties itself, and a fractured boss turns that around', FREQS.every((a) => [false, true].every((flip) => FREQS.map((b) => match(a, b, flip)).sort().join() === '0.5,1,2')) && match('signal', 'static', false) === 2 && match('signal', 'static', true) === 0.5);
   // skill is how often the right answer is picked. 1 reads every clue, 0 picks at random.
@@ -690,6 +690,12 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
   const done = { ...START, xp: 500, cores: ids, extra: ['page-17'], clues: ['page-17:1', 'unknown:1'], beaten: ['unknown:a', 'page-17:b'] };
   check('a new loop keeps Page 17 and clears the nine', loopOn(done).run === 1 && !loopOn(done).cores.length && loopOn(done).clues.join() === 'page-17:1' && loopOn(done).beaten.join() === 'page-17:b' && loopOn(done).extra.length === 1);
   check('Page 17 is under the Carnival and nowhere else, with seven scraps of it', game.worlds.filter((w) => find(w.map, 'T')).map((w) => w.id).join() === 'fractured-carnival' && game.under.clues.length === 7);
+  // The same fights with each pet along. Played by somebody who guesses, so there is room for help to show.
+  const lost = (power) => { const roll = dice(99), save = { ...START, xp: 300 }; let n = 0; for (let i = 0; i < 400; i += 1) { let f = startFight({ ...save, hp: maxHp(save) }, makeFoe('boss', save), roll, power), over; while (!over) { const r = turn(f, power === 'tell' && f.isTold ? FREQS.find((q) => match(q, f.next, f.flipped) === 2) : FREQS[Math.floor(roll() * 3)], roll); f = { ...r.fight, isTold: r.said.some((e) => e.what === 'pet-tell') }; over = r.over; } n += over === 'lost' ? 1 : 0; } return n; };
+  const alone = lost(''), helped = game.pets.map((p) => lost(p.power));
+  check('every pet says what it does, does it, and it helps', game.pets.every((p) => p.does && p.power) && new Set(game.pets.map((p) => p.power)).size === 5 && helped.every((n) => n < alone), alone + ' losses alone, ' + helped.join(', ') + ' with a pet');
+  check('every shirt in the mirror is real merch with somebody to earn it from', game.closet.wear.length === 7 && game.closet.wear.every((w) => merch.some((m) => m.handle === w.handle) && ['two', ...levels.map((l) => l.id)].includes(w.need)) && Boolean(find(game.hub.map, 'W')));
+  check('the site counts the same nine realities the game has', REALMS.slice().sort().join() === ids.join() && levels.every((w) => slugs.includes(w.bossSong)) && slugs.includes(game.coder.song));
   const last = (move) => turn(startFight(START, makeFoe('last', START), dice(5)), move, dice(5));
   check('in the last fight a hit lands on you and listening does not', last('signal').fight.hp < START.hp && last('signal').fight.foe.hp === 3 && last('listen').fight.hp === START.hp && last('listen').fight.foe.hp === 2 && at(['#'], 9, 9) === '#');
 }
