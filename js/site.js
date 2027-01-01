@@ -34,7 +34,7 @@ import('./hunt.js').then((m) => m.meter()).catch(() => {});
 
 /* ---------- Now playing ---------- */
 const audio = $('audio'), play = $('play'), seek = $('seek'), flip = $('flip'), start = $('start'), music = $('music');
-let now = null, firstPair = null, pendingSeek = null, queue = [], wantsMusic = false, catalogFailed = false;
+let now = null, firstPair = null, pendingSeek = null, queue = [], wanted = null, catalogFailed = false;
 const fmt = (s) => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
 const isFrac = (t) => bSides.has(key(t.title));
 
@@ -227,7 +227,7 @@ const playFirst = () => {
   if (now) { if (audio.paused) playNow(); return; }
   if (firstPair) load(playableByTitle[key(firstPair.a.title)] || firstPair.a, { autoplay: true });
   else if (catalogFailed) trouble('The songs did not load. Refresh the page, or hear them on Spotify.');
-  else { wantsMusic = true; $('hud-title').textContent = 'Finding the first song'; }
+  else { wanted = playFirst; $('hud-title').textContent = 'Finding the first song'; }
 };
 music.addEventListener('click', () => (now ? toggle() : playFirst()));
 audio.addEventListener('play', () => { play.setAttribute('aria-label', 'Pause'); $('play-mid').setAttribute('aria-label', 'Pause'); music.textContent = 'Pause the music'; root.classList.add('playing'); });
@@ -250,14 +250,36 @@ audio.addEventListener('playing', () => { hud.classList.remove('loading'); say(h
 const MODES = [['through', 'play through'], ['one', 'repeat this song'], ['once', 'play once and stop']];
 let mode = 0, shuffled = false;
 const rep = $('hud-repeat'), shuf = $('hud-shuffle');
-rep.addEventListener('click', () => { mode = (mode + 1) % MODES.length; rep.dataset.mode = MODES[mode][0]; rep.setAttribute('aria-label', 'When the song ends: ' + MODES[mode][1]); });
-shuf.addEventListener('click', () => { shuffled = !shuffled; shuf.setAttribute('aria-pressed', String(shuffled)); });
+const setMode = (m) => { mode = m; rep.dataset.mode = MODES[mode][0]; rep.setAttribute('aria-label', 'When the song ends: ' + MODES[mode][1]); };
+rep.addEventListener('click', () => setMode((mode + 1) % MODES.length));
+const setShuffle = (on) => { shuffled = on; shuf.setAttribute('aria-pressed', String(on)); };
+shuf.addEventListener('click', () => setShuffle(!shuffled));
 export const afterEnd = (m, mixed, line, pool, pick = Math.random) => (m === 'one' ? 'again' : m === 'once' ? null : mixed && pool.length ? pool[Math.floor(pick() * pool.length)] : line[0] || null);
+// Every full song but the one that is on. Nothing comes around twice until all of them have had a turn.
+const heard = new Set();
+const unheard = () => {
+  if (now && (!audio.paused || audio.ended)) heard.add(now);
+  const all = [...new Set(Object.values(playableByTitle))].filter((t) => t !== now && !/^https:/.test(t.src)), left = all.filter((t) => !heard.has(t));
+  if (left.length) return left;
+  heard.clear();
+  return all;
+};
+// A hop: any song from any world, and shuffle stays on so the next one is a surprise too.
+const hop = () => {
+  const pool = unheard();
+  if (!pool.length) {
+    if (catalogFailed) trouble('The songs did not load. Refresh the page, or hear them on Spotify.');
+    else { wanted = hop; $('hud-title').textContent = 'Spinning the multiverse'; }
+    return;
+  }
+  setMode(0); setShuffle(true);
+  load(afterEnd('through', true, [], pool), { autoplay: true, queue: [] });
+};
+$('hop').addEventListener('click', hop);
 ['pause', 'error', 'ended'].forEach((type) => audio.addEventListener(type, () => { hud.classList.remove('loading'); if (type !== 'error') say(''); }));
 audio.addEventListener('ended', () => {
   if (now) tell({ ended: now.title });
-  const pool = shuffled ? [...new Set(Object.values(playableByTitle))].filter((t) => t !== now && !/^https:/.test(t.src)) : [];
-  const next = afterEnd(MODES[mode][0], shuffled, queue, pool);
+  const next = afterEnd(MODES[mode][0], shuffled, queue, shuffled ? unheard() : []);
   if (next === 'again') { audio.currentTime = 0; playNow(); } else if (next) load(next, { autoplay: true, queue: next === queue[0] ? queue.slice(1) : [] });
 });
 audio.addEventListener('timeupdate', () => {
@@ -388,7 +410,7 @@ const render = (c) => {
   // An old link straight to a world still lands on it.
   const asked = c.worlds.find((w) => location.hash === '#world-' + w.id);
   if (asked) { location.replace('/album/' + asked.id); return; }
-  if (wantsMusic) playFirst();
+  if (wanted) wanted();
   loadExtras(c);
 };
 
@@ -405,7 +427,7 @@ fetch('data/catalog.json')
   .then((c) => Promise.all([getLinks, getFull]).then(() => render(c)))
   .catch(() => {
     catalogFailed = true;
-    if (wantsMusic) playFirst();
+    if (wanted) wanted();
     searchOff();
     $('world-grid').textContent = '';
     $('world-grid').append(el('p', 'note', 'The catalog did not load. Refresh the page, or hear everything on Spotify.'));

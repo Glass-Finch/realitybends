@@ -14,6 +14,9 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Reality Bends
 - What if the life you are standing in is only the A-side?
 - Press start
+- Wanna hop worlds blind? Hit this and let the multiverse pick. †
+- Hop worlds †
+- Spinning the multiverse (on the player, only if the songs are still on their way) †
 - Skip to music (Pause the music and Play the music once a song is on)
 - Pick a world
 - Enter the Carnival
@@ -462,6 +465,7 @@ Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting
 - Every visit and every play pushes my signal one light-year deeper into space. Yours too. / Every visit and every play shoves my signal one light-year further off the map. You pushed too. Admit it.
 - The index / The full roster
 - Every song, with its own page / Every song, in its own padded room
+- Wanna hop worlds blind? Hit this and let the multiverse pick. / Close your eyes and spin. The carnival already knows which tent you land in. †
 - What if the life you are standing in is only the A‑side? / What if you were the B‑side all along, and somebody flipped the record?
 - Press start / Pull the lever
 
