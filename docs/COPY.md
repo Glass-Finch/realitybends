@@ -90,15 +90,17 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 - Lost and found †
 - Find a song
-- Half a title is enough. Songs, worlds, versions and videos are all in here. †
-- Title, world or version / World / Version
+- Half a title or one line of the words is enough. †
+- Title, lyric, world or page / World / Version
 - Every world, Singles / Every version, A-side, Fractured, Has a video
 - 3 matches.
 - Nothing spelled quite like that. Closest signals: 3.
 - Nothing by that name in this timeline. Clear the search, or try one word of it.
 - Clear the search
-- Or read the whole list
-- Search did not load. Every song is in the list below.
+- Search did not load. The whole list still works.
+- The map / Every door / You are here: (the section or page you opened it from)
+- The front gate, (the seven albums), The singles / Join the party, Every song, Videos, Merch, Manifesto, Achievements, Signal log, The road so far, and one link for each photo page
+- Find a song, or your way around / Close (names for screen readers)
 
 ## The map
 
@@ -413,7 +415,8 @@ Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting
 - Choose your reality / They all lead to the same clown
 - Lost and found / Lost and never found
 - Find a song / Guess which one bites
-- Half a title is enough. Songs, worlds, versions and videos are all in here. / Half a title is plenty. The other half was lying anyway.
+- Every door / Every door bites back
+- Half a title or one line of the words is enough. / Half a title is plenty. The other half was lying anyway.
 - The hunt / The rigged game
 - Every song is locked / Every lock is laughing at you
 - The map / The map is upside down

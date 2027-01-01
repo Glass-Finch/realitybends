@@ -2,6 +2,7 @@
 import { setEraColor } from './styles.js';
 import { $, el, key, away } from './shared.js';
 import { typeLines, say as sayLine } from './dialogue.js';
+import { atHome } from './way.js';
 import { HOST, HEADERS, arrive, shade } from './signal.js';
 import { listen, fill, counts, played, reach, visits, here } from './plays.js';
 import { draw as drawSignal, parts } from './signal.js';
@@ -363,21 +364,14 @@ const drawSingles = (c) => {
   });
 };
 
-// The hunt and the search are extra. The page works without either.
-const searchOff = () => { $('find-note').textContent = 'Search did not load. Every song is in the list below.'; };
+// The hunt is extra. The page works without it.
 const loadExtras = (c) => {
   fetch('data/secrets.json').then((r) => r.json()).then((secrets) => import('./hunt.js').then((m) => m.home({
     secrets, titles, doorCount: c.worlds.length, catalog: c, slugOf: (title) => links[key(title)]
   }))).catch(() => { $('hunt-game').hidden = true; $('hunt-off').hidden = false; });
-
-  // Without search, the whole list is still on the page.
-  fetch('data/videos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
-    .then((videos) => import('./find.js').then((m) => m.setup({
-      c, links, videos: videos || { songs: {}, more: [] }, songRow, isFrac,
-      creditOf: (title) => (full[key(title)] || {}).credit,
-      play: (title) => { const t = playableByTitle[key(title)]; return t && (() => load(t, { autoplay: true })); }
-    }))).catch(searchOff);
 };
+// A song found through the magnifying glass plays in the bar here.
+atHome({ row: songRow, play: (title) => { const t = playableByTitle[key(title)]; return t && (() => load(t, { autoplay: true })); } });
 
 let catalog = null;
 const render = (c) => {

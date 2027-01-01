@@ -283,7 +283,7 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     n.addEventListener('click', () => find(x));
     n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); find(x); } });
   });
-  by('search').forEach((x) => $('find-q').addEventListener('input', (e) => { if (plain(e.target.value) === plain(x.at)) find(x); }));
+  by('search').forEach((x) => $('find-q').addEventListener('input', (e) => { if (plain(e.target.value) === plain(x.at)) { $('way').close(); find(x); } }));
   $('hunt-say').addEventListener('submit', async (e) => {
     e.preventDefault();
     const box = e.target.word, out = $('hunt-say-out'), word = plain(box.value);

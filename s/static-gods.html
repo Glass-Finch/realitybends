@@ -29,7 +29,7 @@
   <a class="mark" href="/">Reality Bends</a>
   <nav aria-label="Menu">
     <a href="/#worlds">Worlds</a>
-    <a href="/#find">Find</a>
+    <a href="/#every-song" data-way>Find</a>
     <a href="/#side-quests">Singles</a>
     <a href="/achievements">Achievements</a>
     <a href="/#manifesto">Manifesto</a>
@@ -153,6 +153,60 @@
   </div>
 </footer>
 <p class="sr" id="nt" hidden>Opens in a new tab.</p>
+<button type="button" class="way-open" id="way-open" data-way aria-label="Find a song, or your way around" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+<dialog class="way" id="way" aria-labelledby="find-h">
+  <div class="way-in">
+    <button type="button" class="way-close" id="way-close" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <p class="hud-label">Lost and found</p>
+    <h2 id="find-h">Find a song</h2>
+    <p class="sub">Half a title or one line of the words is enough.</p>
+    <form id="find-form" class="find" role="search" hidden>
+      <div class="find-q"><label for="find-q">Title, lyric, world or page</label>
+        <input id="find-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="player 1"></div>
+      <div><label for="find-world">World</label>
+        <select id="find-world" name="world"><option value="">Every world</option></select></div>
+      <div><label for="find-side">Version</label>
+        <select id="find-side" name="side"><option value="">Every version</option><option value="a">A-side</option><option value="b">Fractured</option><option value="video">Has a video</option></select></div>
+    </form>
+    <p class="note" id="find-note" role="status"></p>
+    <button type="button" id="find-clear" class="btn" hidden>Clear the search</button>
+    <ol id="find-list" class="rows" hidden></ol>
+    <nav id="way-map" aria-labelledby="way-h">
+    <p class="hud-label">The map</p>
+    <h2 id="way-h">Every door</h2>
+    <p class="note">You are here: <b id="way-here"></b></p>
+    <ol class="way-to way-worlds">
+      <li><a href="/"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#F5D58A"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#F5D58A" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>The front gate</a></li>
+      <li><a href="/album/luminous-paradox"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#32EBD0"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#32EBD0" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>Luminous Paradox</a></li>
+      <li><a href="/album/unknown"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#FF65B8"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#FF65B8" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>Unknown</a></li>
+      <li><a href="/album/resonance"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#F5BE61"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#F5BE61" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>Resonance Saga</a></li>
+      <li><a href="/album/fractured-destinies"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#36F5FF"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#36F5FF" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>Fractured Destinies</a></li>
+      <li><a href="/album/parallax"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#008CFF"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#008CFF" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>Parallax</a></li>
+      <li><a href="/album/parallax-fractured"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#DC163F"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#DC163F" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>Parallax : Fractured</a></li>
+      <li><a href="/album/fractured-carnival"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#AD50FF"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#AD50FF" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>The Fractured Carnival</a></li>
+      <li><a href="/#side-quests"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="#DCE4F5"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="#DCE4F5" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>The singles</a></li>
+    </ol>
+    <ul class="way-to">
+      <li><a href="/#party">Join the party</a></li>
+      <li><a href="/#every-song">Every song</a></li>
+      <li><a href="/#videos">Videos</a></li>
+      <li><a href="/#inventory">Merch</a></li>
+      <li><a href="/#manifesto">Manifesto</a></li>
+      <li><a href="/achievements">Achievements</a></li>
+      <li><a href="/stats">Signal log</a></li>
+      <li><a href="/timeline">The road so far</a></li>
+      <li><a href="/photography">Photography</a></li>
+      <li><a href="/wildlife">Nature and animals</a></li>
+      <li><a href="/fishing">Gone fishing</a></li>
+      <li><a href="/work">My work</a></li>
+      <li><a href="/off-the-map">My adventures</a></li>
+      <li><a href="/pets">My pets</a></li>
+      <li><a href="/kairo-and-maki">Me and my Queen Maki</a></li>
+    </ul>
+    </nav>
+  </div>
+</dialog>
+<script type="module" src="/js/way.js"></script>
 <script src="/js/song.js" defer></script>
 <script type="module" src="/js/tally.js"></script>
 </body>

@@ -68,7 +68,8 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `img/ui/rb-logo.webp` | His mirrored RB logo, at the top left of every page. |
 | `img/ui/rb-tab.png`, `img/ui/rb-home.png` | The tab icon, and the one a phone shows when somebody saves the site to the home screen. On every page. |
 | `data/timeline.json` | His own stops on [The Road So Far](https://realitybends.vercel.app/timeline). The albums come from the catalog. |
-| `js/find.js`, `js/entrance.js` | Two pieces the main script loads when it can: the song search, and the story behind Press start (its words are in `data/entrance.json`). The page works without either. |
+| `js/way.js`, `js/find.js` | The magnifying glass on every page: the dialog with the map in it, and the search it loads the first time it opens. |
+| `js/entrance.js` | The story behind Press start, loaded when it can be (its words are in `data/entrance.json`). The page works without it. |
 | `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 38 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
 | `img/art/` | His paintings and posters, in gilded frames on the page. |
 | `img/kairo/` | Photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
@@ -80,6 +81,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `album/`, `js/album.js` | A page per album, like `/album/fractured-carnival` and `/album/parallax`: its bio, the whole album in one player from first song to last, every song's page, its merch. An album gets one when it has a `bio` in the catalog. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
+| `data/find.json`, `data/lines.json` | What the search can find, and the words to every song. `npm run pages` writes both. |
 | `data/audio.json`, `data/entrance.json` | Which songs have a full file to play, and the lines the entrance boots with. |
 | `data/locks.json`, `data/secrets.json` | The lock on every song page and the Easter eggs on the home page: clues, answers and what each one opens. |
 | `data/merch.json` | What is live in the store, matched to a song or an album. |
