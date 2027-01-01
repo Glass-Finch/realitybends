@@ -129,7 +129,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 
 ## Where the decisions are written down
 
-Every change rides a pull request that closes an issue, and the issue carries the acceptance criteria. What is still open is tracked in [#227](https://github.com/Glass-Finch/realitybends/issues/227). What we are waiting on, and from whom, is in [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md).
+Every change rides a pull request that closes an issue, and the issue carries the acceptance criteria. What is still open is in [the issues](https://github.com/Glass-Finch/realitybends/issues). What we are waiting on, and from whom, is in [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md).
 
 ## Changing it
 

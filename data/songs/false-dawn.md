@@ -44,8 +44,7 @@ Looked away, looked back...
 People smiled but their eyes stayed still
 Every voice had a synthetic feel
 Then somebody passed and whispered my name
-With a voice I'd heard beyond
-Event Horizon's frame
+With a voice I'd heard beyond Event Horizon's frame
 I followed the sound through an empty hall
 Found my reflection against the wall
 I raised my hand

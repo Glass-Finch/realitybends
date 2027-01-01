@@ -65,8 +65,7 @@ You wanted truth, Now watch what it takes
 Reality bends...
 UNTIL REALITY BREAKS
 
-Every Zero Point, every Ghost
-Frequency
+Every Zero Point, every Ghost Frequency
 Every dead god buried inside the machinery
 Every echo, hostage, parallel self
 Every truth you pulled from somebody else
