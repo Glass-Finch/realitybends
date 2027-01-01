@@ -355,3 +355,9 @@ As someone who likes the music, I want to walk through his realities and face th
 - Served by: Every Version of Me at `/game`, linked from the title screen.
 - Done when: it plays from the first tap to the ending by thumb, by keyboard and by screen reader; nothing makes a sound before a tap, and Sound turns it off; the save survives closing the page; every memory is a real line from a song and links to it; with motion off nothing slides or flickers; the art is his own.
 - Status: Built Friday, January 1st, 2027. The story, the ending and every line are waiting for Kairo's read. Not yet played on a real phone.
+
+### 52. Play it with somebody, and find what is under it
+As someone who already finished the game, I want a second player and something I missed, so there is a reason to go around again.
+- Served by: `/game`. Queen Maki waits in The Loop and walks along as Player Two. Switch puts either one in front, and in a fight the two take turns. A trapdoor opens in the Carnival once the Ringmaster is beaten: Page 17, seven scraps, one more boss. On the second loop the last door has a fourth answer for anybody who read Page 17, and behind it is the Programmer.
+- Done when: an older save still opens; the second player is never needed to finish; Page 17 survives the loop; the fourth answer shows only on a later loop with Page 17 read; the Programmer can be beaten by reading him and hardly ever by mashing; the other ending is kept in the save.
+- Status: Built Friday, January 1st, 2027. Queen Maki has not read her lines yet, and Kairo has not read the other ending. The Programmer is shown with the cover of his own song until his character art is handed over. Not yet played on a real phone.

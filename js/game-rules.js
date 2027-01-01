@@ -1,8 +1,16 @@
 /* The rules of Every Version of Me: maps, fights and levels, with no page and no drawing in them, so npm test can play the whole game.
-   Three frequencies go in a circle. Each one beats the next. In the second half of a boss fight the circle turns around. */
+   Three frequencies go in a circle. Each one beats the next. In the second half of a boss fight the circle turns around.
+   The Programmer turns it around every other move. */
 export const FREQS = ['signal', 'static', 'echo'];
 export const BEATS = { signal: 'static', static: 'echo', echo: 'signal' };
-export const START = { x: 0, xp: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0 };
+// `extra` is a level under the nine that is finished, `two` is Queen Maki walking with you, `lead` is who is in front, `saw` is the other ending.
+export const START = { xp: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0, extra: [], two: false, lead: 0, saw: false };
+// Around again: what you learned stays, and so does anything under the nine.
+export const loopOn = (save) => {
+  const isExtra = (id) => save.extra.includes(id.split(':')[0]);
+  const next = { ...save, run: save.run + 1, cores: [], clues: save.clues.filter(isExtra), beaten: save.beaten.filter(isExtra) };
+  return { ...next, hp: maxHp(next) };
+};
 export const LISTENS = 3, HEARTS = 3;
 
 export const levelOf = (xp) => 1 + Math.floor(Math.sqrt(xp / 12));
@@ -15,6 +23,7 @@ export const makeFoe = (kind, { cores, run }) => {
   const tier = cores.length + run * 4, due = { xp: 12 * tier * tier }, life = maxHp(due), hit = power(due);
   const made = (hits, bite, xp) => ({ kind, hp: Math.round(hit * hits), max: Math.round(hit * hits), atk: life * bite, xp: Math.round(xp) });
   if (kind === 'boss') return made(8 + tier * 0.3, 0.28 + tier * 0.012, 6 + 12 * tier);
+  if (kind === 'coder') return made(20, 0.33, 300);
   if (kind === 'last') return { ...made(1, 0.2, 200), hp: LISTENS, max: LISTENS };
   return kind === 'wild' ? made(2, 0.12, 2 + 2 * tier) : made(4, 0.22, 3 + 6 * tier);
 };
@@ -57,6 +66,7 @@ export function turn(fight, move, roll = Math.random) {
   if (guard && f.hp > 0) { const d = Math.max(1, Math.round(f.foe.atk * guard * (0.85 + roll() * 0.3))); f.hp = Math.max(0, f.hp - d); said.push({ what: 'hurt', n: d }); }
   if (f.hp <= 0) { said.push({ what: 'lost' }); return { fight: f, said, over: 'lost' }; }
   if (f.foe.kind === 'boss' && !f.flipped && f.foe.hp <= f.foe.max / 2) { f.flipped = true; said.push({ what: 'flip' }); }
+  if (f.foe.kind === 'coder' && f.turn % 2 === 0) { f.flipped = !f.flipped; said.push({ what: 'rewrite' }); }
   f.next = pick(FREQS, roll);
   return { fight: f, said };
 }

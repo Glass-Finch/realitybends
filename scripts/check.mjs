@@ -9,7 +9,7 @@ import { answers, print } from './hunt.mjs';
 import { BADGES, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
 import { verdict } from './gate.mjs';
-import { FREQS, START, SOLID, at, find, levelOf, makeFoe, match, maxHp, route, startFight, turn } from '../js/game-rules.js';
+import { FREQS, START, SOLID, at, find, levelOf, loopOn, makeFoe, match, maxHp, route, startFight, turn } from '../js/game-rules.js';
 
 const fails = [];
 const ok = [];
@@ -646,13 +646,14 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
 {
   const game = json('data/game.json'), ids = c.worlds.map((w) => w.id).sort();
   const dice = (seed) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const levels = [...game.worlds, game.under];
   const isThing = (ch) => ch !== '.' && ch !== '*' && !SOLID.has(ch);
   const reach = (map) => [...new Set(map.join('').replace(/[.*#~]/g, ''))].every((ch) => route(map, find(map, 'P'), find(map, ch), isThing));
   check('the game has a door, a map, three memories, two selves and a boss for every album', game.worlds.map((w) => w.id).sort().join() === ids.join() && game.worlds.every((w, i) => w.clues.length === 3 && w.foes.length === 2 && w.boss.gift && game.hub.map.join('').includes(String(i + 1))));
-  check('everything in every reality of the game can be walked to', [game.hub.map, ...game.worlds.map((w) => w.map)].every(reach) && game.worlds.every((w) => [...'P123abBsh'].every((ch) => find(w.map, ch)) && w.map.every((r) => r.length === w.map[0].length)));
-  check('every memory in the game is a real line from that song', game.worlds.every((w) => w.clues.every((l) => read('data/songs/' + l.song + '.md').split('\n').includes(l.line))));
-  const art = [...game.worlds.flatMap((w) => ['tiles-' + w.id, w.boss.art, ...w.foes.map((f) => f.art)]), game.last.art, 'people', 'tiles-hub'];
-  check('every picture in the game is there, and every song it plays', art.every((f) => existsSync('img/game/' + f + '.webp')) && [game.hub, game.last, ...game.worlds].every((w) => existsSync('audio/' + w.song + '.mp3')) && game.worlds.every((w) => existsSync('audio/' + w.bossSong + '.mp3')));
+  check('everything in every reality of the game can be walked to', [game.hub.map, ...levels.map((w) => w.map)].every(reach) && levels.every((w) => ['P', 'a', 'b', 'B', 's', 'h', ...w.clues.map((l, i) => String(i + 1))].every((ch) => find(w.map, ch)) && w.map.every((r) => r.length === w.map[0].length)));
+  check('every memory in the game is a real line from that song', levels.every((w) => w.clues.every((l) => read('data/songs/' + l.song + '.md').split('\n').includes(l.line))));
+  const art = [...levels.flatMap((w) => ['tiles-' + w.id, w.boss.art, ...w.foes.map((f) => f.art)]), game.last.art, game.coder.art, 'people', 'tiles-hub'];
+  check('every picture in the game is there, and every song it plays', art.every((f) => existsSync('img/game/' + f + '.webp')) && [game.hub, game.last, game.coder, ...levels].every((w) => existsSync('audio/' + w.song + '.mp3')) && levels.every((w) => existsSync('audio/' + w.bossSong + '.mp3')));
   check('each frequency beats one, loses to one and ties itself, and a fractured boss turns that around', FREQS.every((a) => [false, true].every((flip) => FREQS.map((b) => match(a, b, flip)).sort().join() === '0.5,1,2')) && match('signal', 'static', false) === 2 && match('signal', 'static', true) === 0.5);
   // skill is how often the right answer is picked. 1 reads every clue, 0 picks at random.
   const fightOut = (save, kind, skill, roll) => {
@@ -664,17 +665,31 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
     }
     return { over, xp: f.foe.xp };
   };
-  const playAll = (seed, skill) => {
-    const roll = dice(seed), save = { ...START, cores: [] }; let losses = 0;
+  // One trip around all nine. Gives back how many fights were lost, or -1 when somebody cannot be beaten at all.
+  const around = (save, skill, roll) => {
+    let losses = 0;
     for (const id of ids) for (const kind of ['echo', 'echo', 'boss']) {
-      for (let tries = 0; tries < 50; tries += 1) { const r = fightOut(save, kind, skill, roll); if (r.over === 'won') { save.xp += r.xp; break; } losses += 1; if (tries === 49) return null; }
+      for (let tries = 0; tries < 50; tries += 1) { const r = fightOut(save, kind, skill, roll); if (r.over === 'won') { save.xp += r.xp; break; } losses += 1; if (tries === 49) return -1; const w = fightOut(save, 'wild', skill, roll); if (w.over === 'won') save.xp += w.xp; }
       if (kind === 'boss') save.cores = [...save.cores, id];
     }
-    return fightOut(save, 'last', skill, roll).over === 'won' ? { losses, level: levelOf(save.xp) } : null;
+    return fightOut(save, 'last', skill, roll).over === 'won' ? losses : -1;
+  };
+  const playAll = (seed, skill) => {
+    const roll = dice(seed), first = { ...START }, losses = around(first, skill, roll), again = loopOn(first);
+    // The other ending waits at the last door of the second loop. Reading him wins it. Mashing mostly does not, and that is the point of him.
+    if (losses < 0 || around(again, skill, roll) < 0) return null;
+    let asked = 0;
+    while (asked < 20 && fightOut(again, 'coder', skill, roll).over !== 'won') asked += 1;
+    return { losses, asked };
   };
   const sharp = Array.from({ length: 20 }, (_, i) => playAll(i * 7919 + 1, 1)), blind = Array.from({ length: 20 }, (_, i) => playAll(i * 7919 + 1, 0));
   const sum = (list) => list.reduce((n, r) => n + r.losses, 0);
   check('the game can be finished, reading it pays and guessing costs', [...sharp, ...blind].every(Boolean) && sum(sharp) <= 10 && sum(blind) > sum(sharp) * 3, sharp.every(Boolean) && blind.every(Boolean) ? sum(sharp) + ' and ' + sum(blind) + ' losses in 20 games' : 'a game never ended');
+  const asked = (list) => list.reduce((n, r) => n + (r ? r.asked : 0), 0);
+  check('the Programmer can be beaten by somebody who keeps up with him, and not by mashing', asked(sharp) <= 20 && asked(blind) > asked(sharp) * 3 + 20, asked(sharp) + ' and ' + asked(blind) + ' losses in 20 games');
+  const done = { ...START, xp: 500, cores: ids, extra: ['page-17'], clues: ['page-17:1', 'unknown:1'], beaten: ['unknown:a', 'page-17:b'] };
+  check('a new loop keeps Page 17 and clears the nine', loopOn(done).run === 1 && !loopOn(done).cores.length && loopOn(done).clues.join() === 'page-17:1' && loopOn(done).beaten.join() === 'page-17:b' && loopOn(done).extra.length === 1);
+  check('Page 17 is under the Carnival and nowhere else, with seven scraps of it', game.worlds.filter((w) => find(w.map, 'T')).map((w) => w.id).join() === 'fractured-carnival' && game.under.clues.length === 7);
   const last = (move) => turn(startFight(START, makeFoe('last', START), dice(5)), move, dice(5));
   check('in the last fight a hit lands on you and listening does not', last('signal').fight.hp < START.hp && last('signal').fight.foe.hp === 3 && last('listen').fight.hp === START.hp && last('listen').fight.foe.hp === 2 && at(['#'], 9, 9) === '#');
 }
