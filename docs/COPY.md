@@ -17,6 +17,7 @@ Search description: Reality Bends is the music of Kairo Sol: cinematic rap-rock,
 - Skip to music (Pause the music and Play the music once a song is on)
 - Pick a world
 - Enter the Carnival
+- Play the game †
 - Shop the merch
 - Signal acquired
 - Timeline 1221-A
@@ -314,6 +315,7 @@ The official links, near the foot of the page:
 - The achievements page: Seventeen of these. I am not telling you what they are. Listen, tap things, pick locks. When you earn one, it tells you what you did and what it opened. † / ??? / Unlocked: (song) / Go hunting
 - The names of the achievements are in `BADGES` in `js/hunt.js`. †
 - Page 17, at `/page-17`: Torn out / Page 17 / Somebody tore a page out of my Carnival and hid the pieces on the songs it was about. Find one and it lands here. Find them all and the page puts itself back together. † / (number) of 7 pieces found. / ??? / The chapter is closed. Not the book. / Back to the Carnival
+- The game, at `/game`: Every Version of Me. Every word in it is in `data/game.json`, and the short fight lines are in `js/game.js`. † The memories are real lines from his songs, and the tests hold them to the lyrics.
 - The words on the seven pieces are Kairo's own, from his public Suno pages for those songs. They are the `page` lines in `data/secrets.json`.
 - Open a song: 100 / Find an Easter egg: 50, and the song it opens / Earn an achievement: 50 / Hear a full song to the end: 25 / Open a world: 10
 - The save lives in this browser on this device. Clear the browser and it is gone. / Start over / Erase my XP and songs? Tap again
