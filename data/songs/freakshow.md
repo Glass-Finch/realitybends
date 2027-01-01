@@ -42,8 +42,7 @@ Got a man made of mirrors with a thousand cracked eyes
 Every shard shows a future where another version dies!
 Got a kid drawing doorways underneath the wooden floor
 Every door becomes a cage when the crowd demands one more!
-There's a clown named
-Tomorrow with his yesterday sewn shut
+There's a clown named Tomorrow with his yesterday sewn shut
 Keeps a heartbeat in a bottle and a contract in his gut!
 Got a judge without a face holding scales of broken glass
 Says, "You ain't what they called you, you're the choices of your past!"

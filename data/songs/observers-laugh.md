@@ -25,8 +25,7 @@ Every road I called a choice led 'em back to this place!
 Got a ledger full of names and a throne made of lies
 Got a thousand little timelines hanging over my eyes
 Thought I held the strings, thought I controlled the show
-Till the ink on Page
-Seventeen started moving on its own!
+Till the ink on Page Seventeen started moving on its own!
 
 [Whisper:]
 Read it again

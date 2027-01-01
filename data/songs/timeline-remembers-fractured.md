@@ -113,8 +113,7 @@ There was never one beginning
 There may never be forever
 You don't belong to one reality...
 THE TIMELINE REMEMBERS!
-BREAK
-THE CLOCK!
+BREAK THE CLOCK!
 BREAK THE MIRROR!
 LET THE ORIGIN DISAPPEAR!
 You don't need to find the timeline that explains why you are here!

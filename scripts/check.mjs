@@ -582,6 +582,10 @@ check('the plaque names him, and the dock waits quietly', /class="vn-name"><span
 
 check('an album page counts plays like every other player', read('js/album.js').includes('m.listen(audio)') && written.filter((f) => f.startsWith('album/')).every((f) => read(f).includes('data-plays=')));
 
+const sheets = readdirSync('data/songs').filter((f) => f.endsWith('.md') && f !== 'README.md').map((f) => [f, read('data/songs/' + f)]);
+const torn = sheets.filter(([, t]) => /^[A-Z'\u2019 ]{6,} [A-Z][a-z]+(?: [A-Z]+)*!?$/m.test(t) || /^break\n(?:all|the) /im.test(t) || /\S {2,}\S/.test(t.split('---').pop())).map(([f]) => f);
+check('no lyric sheet has a shout that drops to small letters for a word, a line torn after Break, or a double space', torn.length === 0, torn.join(', '));
+
 // Ways out, wrong doors and store pictures (issues #266 and #280).
 const waysOut = everyPage.flatMap((t) => t.match(/<a [^>]*href="https?:\/\/[^>]*>/g) || []);
 check('every link off the site opens in a new tab and says so', waysOut.length > 500 && waysOut.every((a) => a.includes('target="_blank"') && /rel="noopener[" ]/.test(a) && a.includes('aria-describedby="nt"')) && everyPage.every((t) => t.split('id="nt"').length === 2) && !/https?:\/\//.test(read('js/find.js')));

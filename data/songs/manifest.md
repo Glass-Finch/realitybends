@@ -24,8 +24,7 @@ They said stay small, stay quiet, stay bent
 I shattered the glass, that’s my ascent
 I manifest what I see in my head
 Turn pain to fuel, turn doubt to lead
-Break
-the illusion they fed to the mass
+Break the illusion they fed to the mass
 I bend reality till the future cracks
 
 They paint success like a lottery win
@@ -48,8 +47,7 @@ They said stay small, stay quiet, stay bent
 I shattered the glass, that’s my ascent
 I manifest what I see in my head
 Turn pain to fuel, turn doubt to lead
-Break
-the illusion they fed to the mass
+Break the illusion they fed to the mass
 I bend reality till the future cracks
 
 They tried to sell me comfort over fire
@@ -80,8 +78,7 @@ They said stay small, stay quiet, stay bent
 I shattered the glass, that’s my ascent
 I manifest what I see in my head
 Turn pain to fuel, turn doubt to lead
-Break
-the illusion they fed to the mass
+Break the illusion they fed to the mass
 I bend reality till the future cracks
 No chains
 no script, no borrowed past

@@ -48,8 +48,7 @@ WELCOME TO THE SHOW!
 THE SWEETER THAT IT TASTES
 THE LESS YOU EVER KNOW!
 
-Got a clown named
-Grin with a needle-tooth smile
+Got a clown named Grin with a needle-tooth smile
 Says he's been serving happiness a million miles!
 Got a jar full of laughter, a barrel of screams
 And a meat-hook chandelier made of broken dreams!

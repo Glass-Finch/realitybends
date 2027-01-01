@@ -22,8 +22,7 @@ Muddy hands break every chain to free me
 People like sheep follow so easy
 Don't sleep while they scheme so sleazy
 Stand up tall when they try to fight me
-Break
-all chains when they come to bind me
+Break all chains when they come to bind me
 Searching for someone who could save him
 Instead of finding the strength within
 Strong will strong mind brings mayhem

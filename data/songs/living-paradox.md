@@ -122,7 +122,7 @@ THEY BOTH EXIST IN THIS!
 I'M A LIVING PARADOX!
 Neither ending, neither origin!
 If reality demands I choose a side...
-THEN I'LL Bend Reality AGAIN!
+THEN I'LL BEND REALITY AGAIN!
 
 I thought integration
 would silence the other voice
