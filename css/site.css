@@ -22,7 +22,8 @@
   --accent:var(--gold);
   --era:var(--violet);
   --line:rgba(246,238,223,.16);
-  --gilt:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 38%,var(--gold-lo) 52%,var(--gold) 64%,var(--gold-hi) 100%);
+  --gold-mid:#AB8036; /* the dark line through the gilding, as dark as it can be under dark letters */
+  --gilt:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 38%,var(--gold-mid) 52%,var(--gold) 64%,var(--gold-hi) 100%);
   --display:"Poiret One","Cinzel",Georgia,serif;
   --label:"Cinzel",Georgia,serif;
   --voice:"IM Fell English",Georgia,serif;
@@ -151,7 +152,7 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 @keyframes slice-a{0%{clip-path:inset(8% 0 78% 0)}12%{clip-path:inset(54% 0 30% 0)}24%{clip-path:inset(0 0 100% 0)}55%{clip-path:inset(70% 0 12% 0)}62%{clip-path:inset(0 0 100% 0)}84%{clip-path:inset(30% 0 58% 0)}92%,100%{clip-path:inset(0 0 100% 0)}}
 @keyframes slice-b{0%{clip-path:inset(0 0 100% 0)}18%{clip-path:inset(62% 0 20% 0)}26%{clip-path:inset(0 0 100% 0)}48%{clip-path:inset(14% 0 70% 0)}57%{clip-path:inset(86% 0 2% 0)}66%,100%{clip-path:inset(0 0 100% 0)}}
 @keyframes glitch{0%{transform:translate(0)}20%{transform:translate(-6px,2px) skewX(-6deg)}40%{transform:translate(6px,-2px) skewX(4deg)}60%{transform:translate(-3px,0)}100%{transform:translate(0)}}
-.lede{font:italic 400 clamp(1.45rem,1.1rem + 1.4vw,2.1rem)/1.2 var(--voice);color:var(--ink);max-width:24ch}
+.lede{font:italic 400 clamp(1.45rem,1.1rem + 1.4vw,2.1rem)/1.2 var(--voice);color:var(--ink);max-width:24ch;text-shadow:0 0 3px var(--void),0 0 14px var(--void)}
 .start-row{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 .6rem;max-width:none}
 .start{animation:glow 1.6s ease-in-out infinite alternate}
 .start:hover,.start:focus-visible,.playing .start{animation:none}
@@ -348,7 +349,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .vids a::before{content:"";flex:none;width:.7rem;height:.8rem;background:var(--accent);clip-path:polygon(0 0,100% 50%,0 100%)}
 .vids a>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vids a:hover>span:first-child,.vids a:focus-visible>span:first-child{text-decoration:underline;text-underline-offset:.2em}
-.vids .where{flex:none;margin-left:auto;padding:.15rem .6rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.8rem;font-weight:400}
+.vids .where{flex:none;margin-left:auto;padding:.15rem .6rem;border:1px solid var(--line);border-radius:99px;color:var(--ink);font-size:.8rem;font-weight:400}
 @media (forced-colors:active){.vids a::before{background:LinkText;forced-color-adjust:none}}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding:0;margin:2rem 0 0;list-style:none}
 .links a{display:inline-flex;align-items:center;min-height:48px;font:700 1.15rem/1 var(--label);letter-spacing:.08em}
@@ -632,7 +633,7 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 /* ---------- Scenery: his own photographs behind the sections ---------- */
 /* Each picture is one of Kairo's, named in data/galleries.json. It heads the section, no taller than one screen, fades in at the top and out at the bottom, sits under a jewel-colored wash so the words stay readable, and drifts a little as the section passes. With motion off it is there and still. */
 .scene{position:relative;isolation:isolate}
-.scene::before{content:"";position:absolute;z-index:-1;top:-3rem;height:min(calc(100% + 6rem),115vh);left:50%;width:100vw;translate:-50% 0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 30%,rgba(7,4,13,.66)),rgba(7,4,13,.8)),var(--shot) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent);mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent)}
+.scene::before{content:"";position:absolute;z-index:-1;top:-3rem;height:min(calc(100% + 6rem),115vh);left:50%;width:100vw;translate:-50% 0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 24%,rgba(7,4,13,.74)),rgba(7,4,13,.84)),var(--shot) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent);mask-image:linear-gradient(180deg,transparent,#000 6rem,#000 calc(100% - 11rem),transparent)}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.scene::before{animation:scene-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}}
 @keyframes scene-drift{from{background-position:center,center 15%;opacity:.45}12%{opacity:1}88%{opacity:1}to{background-position:center,center 85%;opacity:.45}}
 .scene :is(h2,.hud-label){filter:drop-shadow(0 2px 5px rgba(0,0,0,.95))}.scene>p,.scene>div>p{text-shadow:0 1px 3px rgba(0,0,0,.85)}
@@ -747,7 +748,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 
 /* ---------- Two skies over the stage ---------- */
 /* His river at last light hangs faint behind the title. Flip the Glitch and it fades out while his violet sky fades in. Both dissolve at the edges. */
-.stage-copy::before,.stage-copy::after{content:"";position:absolute;inset:-1.5rem -2rem -.5rem;z-index:0;pointer-events:none;background:center 40%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mix-blend-mode:screen;transition:opacity 1.2s ease,filter 1.2s ease}
+.stage-copy::before,.stage-copy::after{content:"";filter:brightness(.72);position:absolute;inset:-1.5rem -2rem -.5rem;z-index:0;pointer-events:none;background:center 40%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mix-blend-mode:screen;transition:opacity 1.2s ease,filter 1.2s ease}
 .stage-copy::before{background-image:url("../img/kairo/river-dusk.webp");opacity:.5}
 .stage-copy::after{opacity:0}
 :root.fractured .stage-copy::after{background-image:url("../img/kairo/violet-sky.webp")}
@@ -799,7 +800,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 .talk .vn-box::before{top:8px;border-top:1px solid rgba(207,166,87,.65)}
 .talk .vn-box::after{bottom:8px;border-bottom:1px solid rgba(207,166,87,.65)}
 /* The nameplate: brushed brass with its corners cut, and a sheen that crosses it. */
-.talk .vn-name{top:-15px;padding:6px 18px;overflow:hidden;border-radius:0;box-shadow:none;background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 54%,var(--gold-lo) 100%);font-size:.72rem;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.talk .vn-name{top:-15px;padding:6px 18px;overflow:hidden;border-radius:0;box-shadow:none;background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 54%,var(--gold-mid) 100%);font-size:.72rem;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
 .talk .vn-name::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.52) 50%,transparent 65%);translate:-140% 0}
 .vn-more{margin:1rem 0 0;max-width:none;text-align:center}
 .vn-more a{display:inline-flex;align-items:center;gap:.45rem;min-height:48px;padding:0 .6rem;font:700 .74rem/1 var(--label);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--gold);transition:color .18s,text-shadow .18s}
@@ -917,7 +918,7 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 :root.fractured #signal.scene{--shot:url("../img/photos/elbow-tree.webp")}
 :root.fractured #every-song.scene{--shot:url("../img/photos/cut-log.webp")}
 /* Photographs behind sections load as you get near them, so the first screen stays light. */
-.lazy-scenes .scene:not(.near)::before{background-image:none}
+@media (scripting:enabled){.scene:not(.near)::before{background-image:none}}
 /* Drawn play and pause, so no phone swaps in its own emoji. */
 #play-ico{display:grid;place-items:center}
 #play-ico svg{fill:currentColor;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 8px #000)}
@@ -1044,7 +1045,7 @@ html:has(.way[open]){overflow:hidden}
 /* A photograph of his behind every world card. It takes the color of the world, and its own colors come back under a finger or a pointer. */
 .world{overflow:hidden;isolation:isolate;padding:14px 14px 0;background:linear-gradient(200deg,var(--c),color-mix(in srgb,var(--c) 45%,var(--void)))}
 .world .sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%;background:none;mix-blend-mode:luminosity;transition:scale .9s}
-.world .cap{min-height:6.4rem;margin:0 -14px;padding:.8rem 16px .9rem;background:linear-gradient(rgba(7,4,13,.15),rgba(7,4,13,.72) 40%,rgba(7,4,13,.86));text-shadow:0 1px 3px #000}
+.world .cap{min-height:6.4rem;margin:0 -14px;padding:.8rem 16px .9rem;background:linear-gradient(rgba(7,4,13,.15),rgba(7,4,13,.78) .8rem,rgba(7,4,13,.86));text-shadow:0 1px 3px #000}
 .world::after{z-index:2;box-shadow:inset 0 0 0 2px var(--gold-lo)}
 .world:is(:hover,:focus-visible) .sky{scale:1.12;mix-blend-mode:normal}
 @media (prefers-reduced-motion:reduce){.world .sky{transition:none}.world:is(:hover,:focus-visible) .sky{scale:1}}

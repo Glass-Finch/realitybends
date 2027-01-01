@@ -239,8 +239,10 @@ story([38], 'every design has its picture and a real description', async (p) => 
   const alts = await p.locator('#inventory img').evaluateAll((all) => all.map((i) => i.alt));
   assert(alts.length >= 3 && alts.every((a) => a.length > 15));
 });
-story([39], 'his photographs sit behind the worlds', async (p) => {
+story([39], 'his photographs sit behind the worlds, and the far ones wait to be scrolled to', async (p) => {
   await home(p);
+  const early = await p.evaluate(() => performance.getEntriesByType('resource').filter((r) => r.initiatorType === 'css' && r.name.includes('/img/photos/')).length);
+  assert(early < 6, early + ' section photographs loaded before anyone scrolled');
   assert.equal(await p.locator('.world .sky[src^="/img/photos/"]').count(), catalog.worlds.length);
 });
 story([40], 'a song that has been played says so', async (p) => {

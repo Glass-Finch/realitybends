@@ -24,9 +24,8 @@ const twins = {}, versions = {}, worldByTitle = {}, playableByTitle = {}, full =
 // What the hunt listens for: a song heard to the end, a door opened, the timeline broken.
 const tell = (detail) => { if (window.__rbQueue) window.__rbQueue.push(detail); document.dispatchEvent(new CustomEvent('rb', { detail })); };
 window.__rbQueue = [];
-// Section photographs wait until the section is close. Without this script they simply all load.
-if ('IntersectionObserver' in window) {
-  root.classList.add('lazy-scenes');
+// Section photographs wait until the section is close. The stylesheet holds them back from the first moment; this lets them in.
+{
   const near = new IntersectionObserver((seen) => seen.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('near'); near.unobserve(x.target); } }), { rootMargin: '600px' });
   document.querySelectorAll('.scene').forEach((x) => near.observe(x));
 }
