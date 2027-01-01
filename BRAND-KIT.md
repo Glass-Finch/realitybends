@@ -171,6 +171,8 @@ At rest the bar already holds the first song: cover, title, links and scrubber, 
 
 ## Icons, not words
 
+Behind every world card is one of his photographs (`photo` in `data/catalog.json`), drawn in the world's own color; its real colors come back on hover and focus. No photograph is used twice on the home page.
+
 Links out are Kairo's seven places and one share button. Where Kairo is: round gold coins under "Find me". The row is centered, four and four on a phone. The share button is the one cyan circle at the end of that row (on a song or album page it sits on the same line as "Send it to someone", at the right). On a phone it opens the phone's own share sheet. Anywhere else it folds out a menu: the link, Copy link, and twelve places by name with their icons. Maki's order, Thursday, December 31st, 2026: twelve unnamed share icons in a row were riddles. Every icon is drawn for this site, has a spoken name and a tooltip, and none is a company's logo. The drawings live in `data/icons.json`.
 
 The icon row is centered over the title and has play in the middle: lyrics, headphones, play, what happens at the end, shuffle. The middle play is the same button as the one on the cover, in gold, and turns to pause while a song plays.

@@ -333,7 +333,9 @@ const drawWorlds = (c) => {
     b.style.setProperty('--c', w.era);
     const cap = el('span', 'cap');
     cap.append(el('b', '', w.title), el('i', '', w.type + (w.tracks.length ? ' / ' + w.tracks.length + ' tracks' : '')));
-    b.append(cover(w.cover, w.title, 300), cap);
+    // One of his photographs behind the card, in the color of the world. It waits until the card is near.
+    const sky = el('img', 'sky'); sky.loading = 'lazy'; sky.alt = ''; sky.src = w.photo;
+    b.append(sky, cover(w.cover, w.title, 300), cap);
     b.addEventListener('pointerenter', () => setEra(w.era));
     b.addEventListener('focus', () => setEra(w.era));
     grid.append(b);

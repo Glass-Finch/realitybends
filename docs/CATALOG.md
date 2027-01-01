@@ -246,7 +246,7 @@ Only I Found You in the Static is on Kairo's Spotify, so it is the one that play
 
 ```json
 {
-  "worlds":  [ { "id", "title", "type", "spotify", "apple?", "cover", "preview", "era", "saga", "tagline", "tracks": [ { "n", "title", "twin?" } ] } ],
+  "worlds":  [ { "id", "title", "type", "spotify", "apple?", "cover", "preview", "era", "photo", "saga", "tagline", "tracks": [ { "n", "title", "twin?" } ] } ],
   "singles": [ { "id", "title", "type", "spotify", "apple?", "cover", "preview" } ],
   "pairs":   [ { "a": { "title", "src", "cover", "spotify" }, "b": { ... } } ]
 }
