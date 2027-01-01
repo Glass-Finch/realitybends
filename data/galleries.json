@@ -1376,7 +1376,7 @@
     "src": "img/photos/frosted-pines.webp",
     "w": 1200,
     "h": 527,
-    "caption": "Winter level unlocked",
+    "caption": "Winter level",
     "alt": "Three tall evergreens and a tangle of bare branches dusted with snow, with a pink glow low behind them.",
     "section": "snow",
     "place": "Middleport, New York"
@@ -2237,7 +2237,7 @@
     "src": "img/quests/over-fields.webp",
     "w": 1200,
     "h": 675,
-    "caption": "The whole map unlocked",
+    "caption": "The whole map, open",
     "alt": "Kairo in a Batman shirt under a parachute, looking down at farm fields far below, with the instructor's hand on the strap beside him.",
     "section": "sky"
    },
@@ -2579,7 +2579,7 @@
     "src": "img/kairo/gala-booth.webp",
     "w": 640,
     "h": 800,
-    "caption": "Fast travel unlocked",
+    "caption": "Fast travel open",
     "alt": "Queen Maki in a tiara and sequin jacket and Kairo in a paint-splash shirt, sitting inside a robotaxi photo booth at the GeekWire Gala 2026."
    },
    {

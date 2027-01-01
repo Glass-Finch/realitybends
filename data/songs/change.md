@@ -13,7 +13,7 @@ Gonna shine so bright like stars at night
 Gonna make the change bend destiny
 Watch me rise just wait and see
 
-Im building this life to make it mine
+I'm building this life to make it mine
 Everything I want will shine so bright
 Standing tall I feel the magic grow
 Watch it bloom just like a rose
@@ -32,7 +32,7 @@ Gonna shine so bright like stars at night
 Gonna make the change bend destiny
 Watch me rise just wait and see
 
-Im making changes every day
+I'm making changes every day
 Choosing what comes in my way
 Focus on what makes me strong
 In this life where I belong

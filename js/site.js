@@ -1,6 +1,6 @@
 /* Reality Bends: the carnival at the edge of the multiverse. No libraries. */
 import { setEraColor } from './styles.js';
-import { $, el, key, away } from './shared.js';
+import { $, el, key } from './shared.js';
 import { typeLines, say as sayLine } from './dialogue.js';
 import { atHome } from './way.js';
 import { HOST, HEADERS, arrive, shade } from './signal.js';
@@ -300,13 +300,6 @@ const songRow = ({ title, n, where }, onPlay) => {
     li.append(plays, more);
   }
   return li;
-};
-
-const outLink = (text, href, label) => {
-  const a = el('a', 'btn', text);
-  a.href = href; away(a);
-  if (label) a.setAttribute('aria-label', label);
-  return a;
 };
 
 // Which songs can play, which are Fractured, and what each one flips to.

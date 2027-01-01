@@ -91,10 +91,10 @@ Kairo asked for it on Monday, December 28th, 2026: each song is unlocked on its 
 
 | Thing | A-side | Fractured |
 | --- | --- | --- |
-| Accent | gold | neon cyan with crimson |
+| Accent | gold | neon cyan over ember red, orange and hot pink |
 | Headings and labels | engraved serif | pixel type |
 | Wordmark | gilded | torn into colored slices |
-| Curtains, valance, diamonds | purple velvet and gold | hue-shifted to cold neon |
+| Curtains, valance, diamonds | purple velvet and gold | ember velvet |
 | Stage floor | spotlight | a neon grid driving away |
 | Player One, hero and dialogue face | as painted | mirrored and hue-shifted |
 | Character sheet | Player 1, class Player One | Player 1, mirrored; class Parallel Self |
@@ -122,7 +122,7 @@ Each piece is taken from the music, and each one is small.
 
 ## 7. Design system
 
-Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short version: a violet-black night, gold gilding, purple velvet, and two neon colors held back for the fracture; Cinzel Decorative for headings, IM Fell English for Player One's voice, Figtree for reading, Jersey 25 for the glitch.
+Tokens, type, shapes and trim are in [BRAND-KIT.md](../BRAND-KIT.md). The short version: a violet-black night, gold gilding, purple velvet, and two neon colors held back for the fracture; Poiret One for headings, IM Fell English for Player One's voice, Figtree for reading, Jersey 25 for the glitch.
 
 ## 8. Content and data
 

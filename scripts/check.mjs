@@ -409,6 +409,8 @@ check('a pull request still has to close an issue', read('.github/pull_request_t
 // Touch, keyboard and high contrast (issues #252 and #279).
 const sheet = read('css/site.css'), siteJs = read('js/site.js'), huntJs = read('js/hunt.js');
 check('no control in the stylesheet is under 48 pixels tall', [...sheet.matchAll(/min-height:([\d.]+)px/g)].every((m) => Number(m[1]) >= 48) && ['.top nav a', '.hud-out', '.jump a', '.t-page', '.t-play', 'input[type=range]'].every((s) => sheet.split('}').some((rule) => rule.includes(s) && /height:48px/.test(rule))));
+const frames = [...sheet.matchAll(/@keyframes ([\w-]+)/g)].map((m) => m[1]);
+check('no two animations share a name, because the second would quietly cancel the first', new Set(frames).size === frames.length);
 check('both bars show in high contrast', /\.xp-fill,\.bar::after\{forced-color-adjust:none/.test(sheet));
 check('a picture stops being a button once its secret is found', huntJs.includes("n.removeAttribute('role'); n.removeAttribute('tabindex')") && huntJs.includes("if (x.on === 'tap') hide(x, false)"));
 check('leaving the worlds by keyboard puts the sky back', siteJs.includes("grid.addEventListener('focusout'"));
@@ -582,7 +584,7 @@ check('an album page counts plays like every other player', read('js/album.js').
 
 // Ways out, wrong doors and store pictures (issues #266 and #280).
 const waysOut = everyPage.flatMap((t) => t.match(/<a [^>]*href="https?:\/\/[^>]*>/g) || []);
-check('every link off the site opens in a new tab and says so', waysOut.length > 500 && waysOut.every((a) => a.includes('target="_blank"') && /rel="noopener[" ]/.test(a) && a.includes('aria-describedby="nt"')) && everyPage.every((t) => t.split('id="nt"').length === 2) && siteJs.includes('away(a)') && !/https?:\/\//.test(read('js/find.js')));
+check('every link off the site opens in a new tab and says so', waysOut.length > 500 && waysOut.every((a) => a.includes('target="_blank"') && /rel="noopener[" ]/.test(a) && a.includes('aria-describedby="nt"')) && everyPage.every((t) => t.split('id="nt"').length === 2) && !/https?:\/\//.test(read('js/find.js')));
 check('a retired link says it moved for good', v.redirects.every((r) => r.permanent === true));
 check('a wrong address has a page of its own that leads back to the music', read('404.html').includes('href="/#worlds"') && !read('sitemap.xml').includes('404'));
 const forSale = everyPage.flatMap((t) => (t.match(/<li class="slot[\s\S]*?<\/li>/g) || []).map((li) => [(li.match(/products\/([\w-]+)"/) || [])[1], (li.match(/src="\/?img\/merch\/([\w-]+)\.webp" width="480" height="480" loading="lazy" alt="[^"]{15,}"/) || [])[1]]));

@@ -23,9 +23,9 @@ This kit describes where the site is today. It is a starting point, not a fence.
 | | A-side | Fractured |
 | --- | --- | --- |
 | Feeling | A velvet tent under a violet sky | The arcade behind the tent wall |
-| Accent | Gold | Neon cyan, with crimson |
+| Accent | Gold | Ember red, orange and hot pink, with neon cyan as the one cold spark |
 | Lettering | Engraved serif capitals | Pixel type |
-| Curtains | Dark royal purple velvet, drawn: side drapes pulled back to gold ties and a swagged valance with fringe and tassels (`img/ui/`) | Hue-shifted to cold neon |
+| Curtains | Dark royal purple velvet, drawn: side drapes pulled back to gold ties and a swagged valance with fringe and tassels (`img/ui/`) | The same velvet in ember (`drape-ember.svg`, `valance-ember.svg`) |
 | Floor | A spotlight | A neon grid driving away |
 | Player One | As painted | Mirrored and hue-shifted |
 
@@ -69,7 +69,7 @@ Each world in `data/catalog.json` carries its own `era` color. Add a world, give
 | Reading text | **Figtree** | Body copy at 17px, lines under 62 characters. |
 | The fracture, the clock, the Glitch switch | **Jersey 25** | Pixel type. It only takes over the headings when the timeline fractures. |
 
-All five are self-hosted in `fonts/` under the SIL Open Font License.
+All six are self-hosted in `fonts/` under the SIL Open Font License.
 
 ## Shapes and trim
 
