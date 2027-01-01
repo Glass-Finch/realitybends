@@ -132,7 +132,7 @@ watch.addEventListener('click', () => film.click());
 const load = (track, opts = {}) => {
   const k = key(track.title);
   // A song with nothing to play is never handed to the player. Say where it does play, by its right name.
-  if (!track.src) { trouble('That one is not on the site yet. Hear it on ' + (track.spotify ? 'Spotify' : 'Apple Music') + '.'); return; }
+  if (!track.src) { trouble('That one is not on the site yet.' + (track.spotify || track.apple ? ' Hear it on ' + (track.spotify ? 'Spotify' : 'Apple Music') + '.' : '')); return; }
   const nearEnd = audio.ended || (audio.duration && audio.currentTime >= audio.duration - 1.5);
   // Between two quick flips the new song has not found its place yet, so carry the place it was heading for.
   const was = nearEnd ? 0 : pendingSeek ?? audio.currentTime, wasPlaying = !audio.paused;
@@ -150,8 +150,9 @@ const load = (track, opts = {}) => {
     navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: $('hud-by').textContent || 'Reality Bends', artwork: art ? [{ src: new URL(art, location.href).href }] : [] });
   }
   const c = $('hud-cover'); c.onerror = () => { c.hidden = true; }; c.src = track.cover; c.hidden = false;
-  // Some singles are on Apple Music and not on Spotify.
-  $('full').href = track.spotify || track.apple; $('full').setAttribute('aria-label', track.spotify ? 'Hear it on Spotify' : 'Hear it on Apple Music');
+  // Some singles are on Apple Music and not on Spotify, and some songs are in neither.
+  $('full').hidden = !(track.spotify || track.apple);
+  $('full').href = track.spotify || track.apple || '/'; $('full').setAttribute('aria-label', track.spotify ? 'Hear it on Spotify' : 'Hear it on Apple Music');
   const slug = links[k];
   $('words').hidden = !slug;
   if (slug) $('words').href = '/' + slug;

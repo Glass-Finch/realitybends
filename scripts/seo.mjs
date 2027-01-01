@@ -2,7 +2,7 @@
 // so a release is typed once. Run `npm run seo` after changing the catalog. `npm test` fails if they drift.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { key } from '../js/shared.js';
-import { songs, assign, absolute, esc, SITE, SOCIAL, shareMenu, MAKI_LINKS, withWay } from './pages.mjs';
+import { songs, assign, absolute, albumLink, esc, SITE, SOCIAL, shareMenu, MAKI_LINKS, withWay } from './pages.mjs';
 
 export function build(html, c, links = {}, videos = { more: [] }) {
   const all = songs(c, assign(c, links));
@@ -10,7 +10,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   const artist = { '@id': SITE + '#artist' };
   const release = (r, type) => ({
     '@type': 'MusicAlbum', name: r.title, albumReleaseType: 'https://schema.org/' + type,
-    byArtist: artist, url: r.spotify || r.apple, ...(r.apple && r.spotify ? { sameAs: r.apple } : {}), ...(r.cover ? { image: absolute(r.cover) } : {}),
+    byArtist: artist, url: r.spotify || r.apple || absolute(r.tracks ? albumLink(r) : page(r.title)), ...(r.apple && r.spotify ? { sameAs: r.apple } : {}), ...(r.cover ? { image: absolute(r.cover) } : {}),
     ...(r.tracks ? { numTracks: r.tracks.length } : {}),
   });
   const kind = (w) => (/^ep$/i.test(w.type) ? 'EPRelease' : 'AlbumRelease');

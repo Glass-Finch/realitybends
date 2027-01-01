@@ -169,6 +169,8 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 - [ ] Type a wrong word three times: the lock gives a hint. Type the right one: a download button appears, and it saves an MP3 named Reality Bends and the title.
 - [ ] Follow three clues from the save file. Each opens a song and adds XP. Reload: the level is still there.
 - [ ] Say a word: a wrong word says nothing moved, a right one opens a song. The log and the achievements both count it.
+- [ ] Tap the torn piece on the cover of The First Prisoner: it goes, a secret is found, and it is on `/page-17`. With all seven the page closes up.
+- [ ] On `/mirrors`, drag the glass until only Player One is left: a secret is found.
 - [ ] Start over asks twice, then empties the save.
 - [ ] Glitch is right under the player. Play the song, tap Glitch: the twin carries on from the same moment, the page does not jump, and the button goes back. Paused stays paused. The phone's Back button returns to the version before. Fractured pages are neon; A-side pages are gold.
 - [ ] The share button at the end of Find me opens the share sheet on a phone. On a computer it opens the menu, Copy link works, Escape and a click outside close it.

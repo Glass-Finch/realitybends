@@ -501,6 +501,169 @@
     {
      "n": 14,
      "title": "Admit One: ETERNITY"
+    },
+    {
+     "n": 15,
+     "title": "The First Prisoner",
+     "cover": "/img/covers/first-prisoner.webp",
+     "part": "Page 17"
+    },
+    {
+     "n": 16,
+     "title": "The Forgotten Creator",
+     "cover": "/img/covers/forgotten-creator.webp",
+     "part": "Page 17"
+    },
+    {
+     "n": 17,
+     "title": "The Unwritten Contract",
+     "cover": "/img/covers/unwritten-contract.webp",
+     "part": "Page 17"
+    },
+    {
+     "n": 18,
+     "title": "The Gates Beyond The Gates",
+     "cover": "/img/covers/gates-beyond.webp",
+     "part": "Page 17"
+    },
+    {
+     "n": 19,
+     "title": "The One Who Never Left",
+     "cover": "/img/covers/never-left.webp",
+     "part": "Page 17"
+    },
+    {
+     "n": 20,
+     "title": "The Final Ticket",
+     "cover": "/img/covers/final-ticket.webp",
+     "part": "Page 17"
+    },
+    {
+     "n": 21,
+     "title": "The Seventeenth Heartbeat",
+     "cover": "/img/covers/seventeenth-heartbeat.webp",
+     "part": "Page 17"
+    }
+   ]
+  },
+  {
+   "title": "First Reality",
+   "type": "Album",
+   "cover": "/img/covers/album-first-reality.webp",
+   "id": "first-reality",
+   "photo": "/img/photos/sun-halo.webp",
+   "era": "#FFA63D",
+   "saga": "The Four Realities Saga, Chapter I",
+   "tagline": "Before there was everything.",
+   "bio": ["First Reality opens Chapter I of The Four Realities Saga with explosive rap-rock, cinematic orchestration, and cosmic soundscapes.", "Before time, before reality, before everything, there was one spark waiting to illuminate eternity.", "When the universe learns to observe itself, can it become the architect of another reality? Reality was never whole."],
+   "tracks": [
+    {
+     "n": 1,
+     "title": "The First Reality",
+     "cover": "/img/covers/first-reality.webp"
+    },
+    {
+     "n": 2,
+     "title": "Let There Be Light",
+     "cover": "/img/covers/let-there-be-light.webp"
+    },
+    {
+     "n": 3,
+     "title": "The Big Bang",
+     "cover": "/img/covers/big-bang.webp"
+    },
+    {
+     "n": 4,
+     "title": "Building Blocks",
+     "cover": "/img/covers/building-blocks.webp"
+    },
+    {
+     "n": 5,
+     "title": "String Theory",
+     "cover": "/img/covers/string-theory.webp"
+    },
+    {
+     "n": 6,
+     "title": "Quantum Mechanics",
+     "cover": "/img/covers/quantum-mechanics.webp"
+    },
+    {
+     "n": 7,
+     "title": "General Relativity",
+     "cover": "/img/covers/general-relativity.webp"
+    },
+    {
+     "n": 8,
+     "title": "Evolution",
+     "cover": "/img/covers/evolution.webp"
+    },
+    {
+     "n": 9,
+     "title": "Digital Creation",
+     "cover": "/img/covers/digital-creation.webp"
+    },
+    {
+     "n": 10,
+     "title": "Computer Code",
+     "cover": "/img/covers/computer-code.webp"
+    },
+    {
+     "n": 11,
+     "title": "The Original Equation",
+     "cover": "/img/covers/original-equation.webp"
+    },
+    {
+     "n": 12,
+     "title": "Genesis Protocol",
+     "cover": "/img/covers/genesis-protocol.webp"
+    },
+    {
+     "n": 13,
+     "title": "The First Observer",
+     "cover": "/img/covers/first-observer.webp"
+    },
+    {
+     "n": 14,
+     "title": "The First Fracture",
+     "cover": "/img/covers/first-fracture.webp"
+    }
+   ]
+  },
+  {
+   "title": "Blood In The Mirror",
+   "type": "EP",
+   "cover": "/img/covers/album-blood-in-the-mirror.webp",
+   "id": "blood-in-the-mirror",
+   "photo": "/img/photos/treeline-fire.webp",
+   "era": "#FF4D4D",
+   "saga": "The Counterfeit Saga, Chapter I",
+   "tagline": "Not every reflection deserves a reality.",
+   "bio": ["Within the shattered mirror emerges The Counterfeit, a parasitic entity wearing a stolen identity, desperate to become something it was never meant to be.", "The recurring heartbeat serves as the one signature that cannot be stolen, replicated, or manufactured.", "The name can be stolen. The sound can be imitated. The face can be replicated. But the scars that created the original will never belong to the reflection.", "Every mirror hides a fracture. Every counterfeit carries a flaw. Every stolen identity leaves a stain."],
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Identity Theft",
+     "cover": "/img/covers/identity-theft.webp"
+    },
+    {
+     "n": 2,
+     "title": "Reality Bleeds",
+     "cover": "/img/covers/reality-bleeds.webp"
+    },
+    {
+     "n": 3,
+     "title": "The Skin Of A False God",
+     "cover": "/img/covers/false-god.webp"
+    },
+    {
+     "n": 4,
+     "title": "Autopsy Of A Lie",
+     "cover": "/img/covers/autopsy.webp"
+    },
+    {
+     "n": 5,
+     "title": "The Original Sin(g)nal",
+     "cover": "/img/covers/original-sin.webp"
     }
    ]
   }
@@ -800,6 +963,48 @@
    "cover": "https://i.scdn.co/image/ab67616d00001e02ea739aba87feaa74190deb64",
    "preview": "https://p.scdn.co/mp3-preview/e4f8a5d4a0568a649fd79aef9b3a6a12488daf96",
    "id": "free-me"
+  },
+  {
+   "title": "Beneath The Static",
+   "type": "Single",
+   "cover": "/img/covers/beneath-static.webp",
+   "id": "beneath-static"
+  },
+  {
+   "title": "Player One: The Devil In My Code",
+   "type": "Single",
+   "cover": "/img/covers/devil-in-my-code.webp",
+   "id": "devil-in-my-code"
+  },
+  {
+   "title": "THUMP THUMP",
+   "type": "Single",
+   "cover": "/img/covers/thump-thump.webp",
+   "id": "thump-thump"
+  },
+  {
+   "title": "The Bard Who Bent Christmas",
+   "type": "Single",
+   "cover": "/img/covers/bard.webp",
+   "id": "bard"
+  },
+  {
+   "title": "Who Programmed The Programmer",
+   "type": "Single",
+   "cover": "/img/covers/programmer.webp",
+   "id": "programmer"
+  },
+  {
+   "title": "The Escape Paradox",
+   "type": "Single",
+   "cover": "/img/covers/escape-paradox.webp",
+   "id": "escape-paradox"
+  },
+  {
+   "title": "The Ultimate Showdown Of Ultimate Destinies",
+   "type": "Single",
+   "cover": "/img/covers/showdown.webp",
+   "id": "showdown"
   }
  ],
  "pairs": [

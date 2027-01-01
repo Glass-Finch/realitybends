@@ -775,5 +775,236 @@
   "first": "w",
   "size": 6,
   "print": "8c110bb28b2c3528a2f6f768668457542483bd2284b476e246e81d4ddbb650ba"
+ },
+ "bard": {
+  "from": "bard",
+  "line": "Christmas lives where hope ____",
+  "first": "b",
+  "size": 6,
+  "print": "91c8ecb03486ac0836f494183ee2662d07bc520afc2a4f6b8bb2f3fd697eb1b1"
+ },
+ "evolution": {
+  "from": "evolution",
+  "line": "Then matter learned to ____",
+  "first": "d",
+  "size": 5,
+  "print": "54c5c08a9008a4b25073546991224d4a6f16438aab728c5efd30c5ddef459350"
+ },
+ "general-relativity": {
+  "from": "general-relativity",
+  "line": "Space isn't empty, and time isn't ____",
+  "first": "s",
+  "size": 8,
+  "print": "24dc33c188a4bc835335763fb67fb85d5348ad54ae42bf0fba16a64445c69591"
+ },
+ "quantum-mechanics": {
+  "from": "quantum-mechanics",
+  "line": "Underneath the world I thought I ____",
+  "first": "k",
+  "size": 4,
+  "print": "f4bf7e1c833b9d71151823d0e97a0e030ebf6fe04b5189abd96c41cccd50c322"
+ },
+ "string-theory": {
+  "from": "string-theory",
+  "line": "I'm a note inside creation that refuses to be ____!",
+  "first": "d",
+  "size": 7,
+  "print": "49c91ec475a1a741ac3e1e8f62c7a2d12b9f76a682ebda07737d0b8cdc2d2862"
+ },
+ "building-blocks": {
+  "from": "building-blocks",
+  "line": "Every ending leaves a ____",
+  "first": "d",
+  "size": 7,
+  "print": "a90f402bc527ee10720739c537cf7436e257d022b4cd6785439eedfad6bd471d"
+ },
+ "devil-in-my-code": {
+  "from": "devil-in-my-code",
+  "line": "You wore your halo upside ____",
+  "first": "d",
+  "size": 4,
+  "print": "2639d8a805e48682dc312e7cae1ab5c257e3e06a87d247f1b747a1254ef7755e"
+ },
+ "thump-thump": {
+  "from": "thump-thump",
+  "line": "I heard the whisper beneath my ____",
+  "first": "h",
+  "size": 5,
+  "print": "932cf3493a78644011a1c9420e08380d99e6ed48f3f0ffa06dcab9ee93b6ce8e"
+ },
+ "big-bang": {
+  "from": "big-bang",
+  "line": "But who remembers the ____?",
+  "first": "e",
+  "size": 9,
+  "print": "349761e7c9b8254b330da6a4482677230e2f6511a728dee680216231e40f74bd"
+ },
+ "let-there-be-light": {
+  "from": "let-there-be-light",
+  "line": "Why does the light remember your ____?",
+  "first": "n",
+  "size": 4,
+  "print": "ffe4014dae8db80bf1171cbacc4bc79abdd64c31ad251a68cbddfeae23598914"
+ },
+ "first-reality": {
+  "from": "first-reality",
+  "line": "I thought I was the ____",
+  "first": "b",
+  "size": 9,
+  "print": "283a72053eaaa14f0102b17acae7b92dc4768c025ba5197132e81d3e4e4ae082"
+ },
+ "reality-bleeds": {
+  "from": "reality-bleeds",
+  "line": "Now a counterfeit corpse thinks it's a fucking ____",
+  "first": "s",
+  "size": 4,
+  "print": "2e26996db72f7c9f19fe30fb87585e4a383e89955d8f1d445c4113284bf81ee4"
+ },
+ "identity-theft": {
+  "from": "identity-theft",
+  "line": "I built this kingdom from the cracks in my ____",
+  "first": "s",
+  "size": 5,
+  "print": "749770450f4f74f029949a28ea3f94471c2469e1707432f908fdfa9f6d83cbd0"
+ },
+ "beneath-static": {
+  "from": "beneath-static",
+  "line": "Helped me see a different ____?",
+  "first": "s",
+  "size": 4,
+  "print": "5999206d42d23fe3e7f834683ae955a8f6886b240e5b510d8ab7db81f53f9c90"
+ },
+ "computer-code": {
+  "from": "computer-code",
+  "line": "Found hidden ____ between all the lines",
+  "first": "e",
+  "size": 9,
+  "print": "e7eca09ad81d0907f74ab7c937e966c28a114282d1f12872ac1be4043750833c"
+ },
+ "digital-creation": {
+  "from": "digital-creation",
+  "line": "We simulate the ____, recreate the birth of stars",
+  "first": "w",
+  "size": 7,
+  "print": "2e5bd531597811d9bf5b0791bec76db62ae9430f6269917283c88e2360aee8cf"
+ },
+ "original-equation": {
+  "from": "original-equation",
+  "line": "The ____ ratio in the spirals of life",
+  "first": "g",
+  "size": 6,
+  "print": "45dedce3c04d3be67b38c47c8aa8200199e67a097870d6e1289648c4e42209f6"
+ },
+ "genesis-protocol": {
+  "from": "genesis-protocol",
+  "line": "No master ____ in the evolutionary line",
+  "first": "b",
+  "size": 9,
+  "print": "89826e3833957180ebe2883861f0f9217c3cdda68696004a78f869b8d2fc33b6"
+ },
+ "first-observer": {
+  "from": "first-observer",
+  "line": "Born from the dust of a cosmic ____",
+  "first": "e",
+  "size": 9,
+  "print": "54d72c7ee1225041125ffa6bc4a0b99a99229344b7769a3b9f375fc1268c93d4"
+ },
+ "first-fracture": {
+  "from": "first-fracture",
+  "line": "I saw a ____ where no mirror should be",
+  "first": "r",
+  "size": 10,
+  "print": "3c24cf80471d92f1ac48484b98beff77b2d95b8a9ce382a6e0797a1d829b1507"
+ },
+ "first-prisoner": {
+  "from": "first-prisoner",
+  "line": "One empty chair with a crown of ____",
+  "first": "r",
+  "size": 4,
+  "print": "5503b1e43863eedbfb299f6f5ff5326eafa921eb73e49622a7340644c0b442c0"
+ },
+ "forgotten-creator": {
+  "from": "forgotten-creator",
+  "line": "Showed a faceless figure with a ____ eyes!",
+  "first": "t",
+  "size": 8,
+  "print": "c8442cb36ff4f3f0e9c542f914adc2f22f3cced7bd86f2d8646e2f236d47b727"
+ },
+ "unwritten-contract": {
+  "from": "unwritten-contract",
+  "line": "Every contract was a counterfeit ____",
+  "first": "d",
+  "size": 5,
+  "print": "52473a519de1c5cecf0930fdfcad107227ec0d620b2268e1979828eff0861cb6"
+ },
+ "gates-beyond": {
+  "from": "gates-beyond",
+  "line": "The contract burned in a ____ flame!",
+  "first": "v",
+  "size": 6,
+  "print": "36fdcba980d0a246dabcc4e0294481241fcccaf4adeb46b5a13b1999dd028a26"
+ },
+ "never-left": {
+  "from": "never-left",
+  "line": "With a rusted brass ____ and a stitched-up throat",
+  "first": "k",
+  "size": 3,
+  "print": "a1486c6b7ac978d47f3f7f361436aff966658a1201644871fae28bdd5d054c19"
+ },
+ "final-ticket": {
+  "from": "final-ticket",
+  "line": "Said the prison was a ____ of the choices we made!",
+  "first": "m",
+  "size": 6,
+  "print": "efa58b63cc1c216db4a4f2c7d4f30186906caa1073aa12becb745eb52a2ed80e"
+ },
+ "seventeenth-heartbeat": {
+  "from": "seventeenth-heartbeat",
+  "line": "Watched the ink ____ as the contract fucking died",
+  "first": "d",
+  "size": 8,
+  "print": "9fbaff4e09cd1f81ef8d516ada8c0c87546efccf59114573682f6549e54e6c3d"
+ },
+ "false-god": {
+  "from": "false-god",
+  "line": "Paint your fucking ceiling with borrowed ____",
+  "first": "s",
+  "size": 5,
+  "print": "59b2457e671b481aed308556bfd45cad31fbab89340260f20e2420477ec79163"
+ },
+ "autopsy": {
+  "from": "autopsy",
+  "line": "Where counterfeit ____ forget how to fly",
+  "first": "a",
+  "size": 6,
+  "print": "9ab196cbf0f9bb1011abcf971e426e3c832406856127e15b2fb80127cbbb25a4"
+ },
+ "original-sin": {
+  "from": "original-sin",
+  "line": "It took my wounds and dressed them up in ____",
+  "first": "g",
+  "size": 4,
+  "print": "612b682bb2beacaa76cfb883d5ecf3362890ce616f2adce8dcf230bb7a70f6d5"
+ },
+ "programmer": {
+  "from": "programmer",
+  "line": "Put a ____ through the screen",
+  "first": "b",
+  "size": 6,
+  "print": "cc42b49becbbf3b06ef9903aed5205ac062b6f2bd7c1063b3edb281ea291c2b5"
+ },
+ "escape-paradox": {
+  "from": "escape-paradox",
+  "line": "I met the man who manufactured ____",
+  "first": "t",
+  "size": 4,
+  "print": "ec1c38efaa065976093a6d95affdef15cbfdbee64c3463f0f9ef868aa07da188"
+ },
+ "showdown": {
+  "from": "showdown",
+  "line": "A little white ____ screamed, \"PICK A FUCKING SIDE!\"",
+  "first": "r",
+  "size": 6,
+  "print": "882330aee133ca380718971c07d9016c6428b58891852809e1ccb7fddf79319b"
  }
 }

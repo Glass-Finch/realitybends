@@ -6,7 +6,7 @@
   const song = document.querySelector('.song-audio');
   // The meter and the lock are extra. If they do not load, the page still works.
   const hunt = import('./hunt.js');
-  hunt.then((m) => { m.meter(); m.achievements(); }).catch(() => {});
+  hunt.then((m) => { m.meter(); m.achievements(); m.torn(); }).catch(() => {});
   // Count the visit when a song or photo page is where somebody came in.
   import('./signal.js').then((m) => m.arrive()).catch(() => {});
   // Play counts are extra too.

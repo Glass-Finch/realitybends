@@ -581,6 +581,8 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .album-fractured-destinies{--scene:url("../img/art/player-one-signal.webp");--at:50% 18%}
 .album-parallax,.album-parallax-fractured{--scene:url("../img/art/multiverse-map.webp");--at:50% 45%}
 .album-parallax-fractured .album-stage{background:linear-gradient(rgba(60,4,20,.62),rgba(7,4,13,.9)),var(--scene) 50% 45%/cover}
+.album-first-reality{--scene:url("../img/art/singularity.webp")}
+.album-blood-in-the-mirror{--scene:url("../img/art/reality-breaks.webp")}
 .album-fractured-carnival .album-stage{padding-inline:calc(clamp(20px,6vw,90px) + clamp(.6rem,.2rem + 2vw,2rem))}
 .album-fractured-carnival .album-stage>.song-top{position:relative;z-index:2}
 .album-fractured-carnival .album-stage{background:linear-gradient(rgba(7,4,13,.35),rgba(7,4,13,.82)),url("../img/art/ticket-17.webp") 60% 30%/cover}
@@ -1112,3 +1114,21 @@ html:has(.way[open]){overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.beast{animation:star-pulse 5s ease-in-out infinite alternate}}
 @keyframes star-pulse{from{filter:drop-shadow(0 0 4px var(--glow,#7FA6FF))}to{filter:drop-shadow(0 0 18px var(--glow,#7FA6FF))}}
 @media (forced-colors:active){.beast{display:none}}
+
+/* Page 17: a torn piece stuck to a cover, and the page the pieces make */
+.song-cover{position:relative}
+.scrap{position:absolute;right:-.6rem;bottom:-.6rem;width:3.2rem;height:3.4rem;padding:0;border:0;cursor:pointer;background:linear-gradient(160deg,#e9d3a4,#b98d54);clip-path:polygon(8% 12%,34% 0,55% 9%,82% 3%,100% 30%,90% 55%,98% 84%,66% 100%,42% 90%,16% 98%,0 66%,10% 42%);transform:rotate(9deg)}
+.scrap::after{content:"17";font:700 1.1rem/1 var(--display,serif);color:#5c0f12}
+.scrap:hover,.scrap:focus-visible{background:#f6e6c2}
+.torn{list-style:none;margin:0 auto 1.5rem;padding:0;display:grid;gap:.7rem;max-width:40rem}
+.torn li{padding:1.1rem 1.4rem;background:linear-gradient(170deg,#e9d3a4,#cda669);color:#2a0d0a;clip-path:polygon(0 5%,12% 0,31% 6%,52% 1%,74% 6%,100% 0,99% 48%,100% 95%,80% 100%,58% 94%,36% 100%,15% 95%,0 100%,1% 52%)}
+.torn li:nth-child(even){transform:rotate(-.7deg)}
+.torn li:nth-child(odd){transform:rotate(.5deg)}
+.torn p{margin:0 0 .3rem;max-width:none;font-size:1.15rem}
+.torn a{color:#6b0f12;font-weight:700}
+.torn .gone{background:none;border:2px dashed var(--gold-lo);clip-path:none;color:var(--muted);text-align:center}
+.torn .gone p{margin:0}
+.torn.whole{gap:0}
+.torn.whole li{transform:none;clip-path:none}
+.torn-end{text-align:center;font-size:1.4rem;color:var(--gold-hi);max-width:none}
+@media (forced-colors:active){.scrap,.torn li{border:2px solid;clip-path:none}}

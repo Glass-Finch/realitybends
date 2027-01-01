@@ -15,7 +15,7 @@ export const SOCIAL = {
   Facebook: 'https://www.facebook.com/RealityBends1221'
 };
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album', 'timeline', 'mirrors'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album', 'timeline', 'mirrors', 'page-17'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 // A cover is either a full address at Spotify or a file on this site. Search engines and link previews need the full address.
@@ -43,6 +43,8 @@ export function songs(c, links) {
     if (t.fractured) s.fractured = true;
     if (t.preview) s.preview ??= t.preview;
     if (t.versionOf) s.versionOf = t.versionOf;
+    if (t.cover) s.cover = t.cover;
+    if (t.part) s.part = t.part;
   }));
   c.singles.forEach((r) => { add(r.title).single = r; });
   c.pairs.forEach((p) => {
@@ -63,11 +65,13 @@ export function songs(c, links) {
   const slugOf = Object.fromEntries(Object.entries(links).map(([slug, title]) => [key(title), slug]));
   return [...by.values()].map((s) => {
     const home = s.on[0];
+    // A track with a `part` came after the album did, so the album in the stores does not have it.
+    const store = s.part ? {} : home?.world || {};
     return { ...s, slug: slugOf[key(s.title)],
-      cover: s.single?.cover || home?.world.cover || null,
-      spotify: s.single?.spotify || home?.world.spotify,
+      cover: s.single?.cover || s.cover || home?.world.cover || null,
+      spotify: s.single?.spotify || store.spotify,
       // A song in an album opens the album when it has no Apple Music page of its own.
-      apple: s.single?.apple || home?.world.apple || null,
+      apple: s.single?.apple || store.apple || null,
       preview: s.single?.preview || s.preview || null,
       era: home?.world.era || null, slugOf };
   });
@@ -121,7 +125,7 @@ export function playlist(list) {
   const by = new Map(full.map((s) => [key(s.title), s]));
   return full.map((s) => {
     const twin = s.twin && by.get(key(s.twin));
-    return { title: s.title, src: s.file, length: clock(s.seconds), cover: s.cover, ...(s.spotify ? { spotify: s.spotify } : { apple: s.apple }),
+    return { title: s.title, src: s.file, length: clock(s.seconds), cover: s.cover, ...(s.spotify ? { spotify: s.spotify } : s.apple ? { apple: s.apple } : {}),
       ...(s.fractured ? { fractured: true } : {}),
       ...(twin && !!twin.fractured !== !!s.fractured ? { twin: twin.title } : {}),
       ...(s.versions ? { versions: s.versions.filter((t) => by.has(key(t))) } : {}),
@@ -177,7 +181,7 @@ const WAY = (() => {
     '    <nav id="way-map" aria-labelledby="way-h">', '    <p class="hud-label">The map</p>', '    <h2 id="way-h">Every door</h2>',
     '    <p class="note">You are here: <b id="way-here"></b></p>',
     '    <ol class="way-to way-worlds">', planet('/', 'The front gate', '#F5D58A'), ...worlds.map((w) => planet(albumLink(w), w.title, w.era)), planet('/#side-quests', 'The singles', '#DCE4F5'), '    </ol>',
-    ...places([['/#party', 'Join the party'], ['/#every-song', 'Every song'], ['/#videos', 'Videos'], ['/#inventory', 'Merch'], ['/#manifesto', 'Manifesto'], ['/achievements', 'Achievements'], ['/stats', 'Signal log'], ['/timeline', 'The road so far'], ['/mirrors', 'The house of mirrors'], ...own.map((g) => ['/' + g.slug, g.menu || g.label])]),
+    ...places([['/#party', 'Join the party'], ['/#every-song', 'Every song'], ['/#videos', 'Videos'], ['/#inventory', 'Merch'], ['/#manifesto', 'Manifesto'], ['/achievements', 'Achievements'], ['/stats', 'Signal log'], ['/timeline', 'The road so far'], ['/mirrors', 'The house of mirrors'], ['/page-17', 'Page 17'], ...own.map((g) => ['/' + g.slug, g.menu || g.label])]),
     '    </nav>', '  </div>', '</dialog>', '<script type="module" src="/js/way.js"></script>'].join('\n');
 })();
 export const withWay = (html) => html.replace(/<!-- way:start[\s\S]*?<!-- way:end -->/, () => '<!-- way:start (written by scripts/pages.mjs) -->\n' + WAY + '\n<!-- way:end -->');
@@ -191,7 +195,7 @@ function findable(c, list, galleries, videos) {
       on: s.on.map((o) => ({ id: o.world.id, title: o.world.title, n: o.n })), ...(s.fractured ? { frac: true } : {}), ...(videos.songs[s.slug] ? { video: true } : {}),
       also: (c.aliases || {})[s.title] || [], near: [s.twin || '', ...credit(s.credit), ...s.on.flatMap((o) => [o.world.title, o.world.saga || '']), s.single ? 'single' : ''].filter(Boolean) })),
     ...galleries.map((g) => ({ kind: 'page', title: g.title, url: '/' + g.slug, worlds: [], also: [g.label], near: [g.slug, ...(g.sections || []).map((x) => x.title)], where: 'Page' })),
-    ...[['Achievements', '/achievements', 'level experience eggs'], ['How Far It Got', '/stats', 'signal log stats visits plays countries'], ['The Road So Far', '/timeline', 'timeline history story'], ['The House of Mirrors', '/mirrors', 'map themes mirror pairs twins character sheet']]
+    ...[['Achievements', '/achievements', 'level experience eggs'], ['How Far It Got', '/stats', 'signal log stats visits plays countries'], ['The Road So Far', '/timeline', 'timeline history story'], ['Page 17', '/page-17', 'torn pieces carnival hunt egg'], ['The House of Mirrors', '/mirrors', 'map themes mirror pairs twins character sheet']]
       .map(([title, url, near]) => ({ kind: 'page', title, url, worlds: [], near: [near], where: 'Page' })),
     ...videos.more.map((v) => ({ kind: 'video', title: v.title, url: '/#videos', yt: v.id, worlds: [], video: true, near: ['video', ...credit(v.credit)], where: 'Video only' + (v.credit ? ', ' + v.credit : '') + ', plays in the Transmission Room' }))
   ];
@@ -300,6 +304,16 @@ export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achi
   '  <ul id="badges" class="badges"></ul>', '  <noscript><p class="note">Achievements need JavaScript. The music does not.</p></noscript>',
   '  <p class="start-row"><a class="btn start" href="/#hunt">Go hunting</a></p>']);
 
+// Page 17, torn into pieces that are hidden on the songs it is about. js/hunt.js writes in the ones this visitor has found.
+export const tornPage = (pieces) => shell({ slug: 'page-17', title: 'Page 17', label: 'Torn out',
+  description: 'A page torn out of The Fractured Carnival by Reality Bends. Find the pieces and it puts itself back together.',
+  lines: ['Somebody tore a page out of my Carnival and hid the pieces on the songs it was about. Find one and it lands here. Find them all and the page puts itself back together.'] },
+{ src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
+['  <p id="torn-n" class="note" role="status">Looking for your pieces.</p>',
+  '  <ol id="torn" class="torn">', ...Array.from({ length: pieces }, () => '    <li></li>'), '  </ol>', '  <p id="torn-end" class="torn-end" hidden></p>',
+  '  <noscript><p class="note">Page 17 needs JavaScript. The music does not.</p></noscript>',
+  '  <p class="start-row"><a class="btn start" href="/album/fractured-carnival">Back to the Carnival</a></p>']);
+
 // Where a song on this site links to another one.
 const linkTo = (s, title) => '/' + s.slugOf[key(title)];
 
@@ -354,7 +368,7 @@ export function merchFor(s, merch) {
   return [
     ...merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => forSale(m, s.title)),
     ...merch.filter((m) => ids.includes(m.world)).map((m) => forSale(m, worlds.find((w) => w.id === m.world).title)),
-    ...worlds.map((w) => disc(w, 'The whole album'))
+    ...(s.part ? [] : worlds.filter((w) => w.cd).map((w) => disc(w, 'The whole album')))
   ];
 }
 
@@ -372,13 +386,13 @@ const LONG_DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone
 
 export function albumPage(w, tracks, merch) {
   const url = absolute(albumLink(w)), title = w.title + ' by Reality Bends', big = w.cover.replace('00001e02', '0000b273');
-  const ld = { '@context': 'https://schema.org', '@type': 'MusicAlbum', name: w.title, url, image: big, datePublished: w.released, numTracks: tracks.length,
+  const ld = { '@context': 'https://schema.org', '@type': 'MusicAlbum', name: w.title, url, image: big, ...(w.released ? { datePublished: w.released } : {}), numTracks: tracks.length,
     byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE },
-    track: tracks.map((s) => ({ '@type': 'MusicRecording', name: s.title, url: SITE + s.slug })), sameAs: [w.spotify, w.apple] };
+    track: tracks.map((s) => ({ '@type': 'MusicRecording', name: s.title, url: SITE + s.slug })), sameAs: [w.spotify, w.apple].filter(Boolean) };
   // Things made for the album first, then for one of its songs, then the CD.
   const goods = [...merch.filter((m) => m.world === w.id).map((m) => forSale(m, w.title)),
     ...tracks.flatMap((s) => merch.filter((m) => (m.songs || []).includes(s.slug)).map((m) => forSale(m, s.title))),
-    disc(w, 'All ' + tracks.length + ' songs')];
+    ...(w.cd ? [disc(w, 'All ' + tracks.filter((s) => !s.part).length + ' songs')] : [])];
   return frame({
     url, title, description: title + ' (Kairo Sol). ' + w.tagline + ' Play all ' + tracks.length + ' songs from the first to the last.', type: 'music.album',
     image: big, imageAlt: 'Cover art for ' + title + '.', skip: 'Skip to the album', era: w.era, mainClass: ' album album-' + w.id,
@@ -387,9 +401,9 @@ export function albumPage(w, tracks, merch) {
       '      <figure class="plate song-cover"><img src="' + esc(big) + '" width="640" height="640" alt="Cover art for ' + esc(w.title) + '."></figure>',
       '      <div class="song-head">', ...(w.saga ? ['        <p class="hud-label">' + esc(w.saga) + '</p>'] : []),
       '        <h1 class="song-title">' + esc(w.title) + '</h1>', '        <p class="song-by">' + esc(w.tagline) + '</p>',
-      '        <p class="note">' + w.type + ' / ' + tracks.length + ' songs / ' + LONG_DATE.format(new Date(w.released)) + '</p>',
+      '        <p class="note">' + w.type + ' / ' + tracks.length + ' songs' + (w.released ? ' / ' + LONG_DATE.format(new Date(w.released)) : '') + '</p>',
       '        <p class="start-row"><button class="btn start" type="button" id="album-play">Play the album</button></p>',
-      '        <ul class="links mine">', ...[['Spotify', w.spotify, 'Hear it on Spotify'], ['Apple Music', w.apple, 'Hear it on Apple Music'], ['CD', w.cd, 'Get the CD'], ['Store', w.shop, 'Shop this world'], ['worlds', '/#worlds', 'All worlds']]
+      '        <ul class="links mine">', ...[['Spotify', w.spotify, 'Hear it on Spotify'], ['Apple Music', w.apple, 'Hear it on Apple Music'], ['CD', w.cd, 'Get the CD'], ['Store', w.shop, 'Shop this world'], ['worlds', '/#worlds', 'All worlds']].filter(([, href]) => href)
         .map(([icon, href, name]) => '          <li><a class="chip" href="' + esc(href) + '" ' + (href.startsWith('/') ? '' : OUT + ' ') + 'aria-label="' + name + '" title="' + name + '">' + ico(icon) + '</a></li>'), '        </ul>',
       '      </div>', '    </div>', '  </div>',
       '  <section class="album-bar" aria-label="Album player">', '    <p id="album-now">Up first: ' + esc(tracks[0].title) + '</p>',
@@ -397,7 +411,7 @@ export function albumPage(w, tracks, merch) {
       '    <p class="note" id="album-note" role="status"></p>', '  </section>',
       '  <section class="song-part prose" aria-labelledby="bio-h">', '    <h2 id="bio-h">About this album</h2>', ...w.bio.map((t) => '    <p>' + esc(t) + '</p>'), '  </section>',
       '  <section class="song-part" aria-labelledby="tracks-h">', '    <h2 id="tracks-h">The songs</h2>', '    <ol class="admits">',
-      ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="admit-name"><b>' + esc(s.title) + '</b><span class="admit-facts">' + clock(s.seconds) + (s.fractured ? ' / Fractured' : '') + '</span></span><span class="t-plays" data-plays="' + s.slug + '" hidden></span></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">' + LYRICS + '</a></li>'),
+      ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="admit-name"><b>' + esc(s.title) + '</b><span class="admit-facts">' + clock(s.seconds) + (s.fractured ? ' / Fractured' : '') + (s.part ? ' / ' + esc(s.part) : '') + '</span></span><span class="t-plays" data-plays="' + s.slug + '" hidden></span></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">' + LYRICS + '</a></li>'),
       '    </ol>', '  </section>', ...merchRow(goods), ...shareRow(url, title)]
   });
 }
@@ -422,7 +436,7 @@ export function page(s, notes) {
   const image = absolute(s.cover || '/img/og.jpg');
   const ld = { '@context': 'https://schema.org', '@type': 'MusicRecording', name: s.title, url, image,
     byArtist: { '@type': 'MusicGroup', name: 'Reality Bends', url: SITE }, creditText: credit,
-    ...(nav ? { inAlbum: { '@type': 'MusicAlbum', name: nav.world.title, url: nav.world.spotify } } : {}),
+    ...(nav ? { inAlbum: { '@type': 'MusicAlbum', name: nav.world.title, url: nav.world.spotify || absolute(albumLink(nav.world)) } } : {}),
     ...(notes.lyrics ? { recordingOf: { '@type': 'MusicComposition', name: s.title, lyrics: { '@type': 'CreativeWork', text: notes.lyrics } } } : {}),
     sameAs: [s.spotify, s.apple].filter(Boolean) };
   const L = [];
@@ -432,6 +446,8 @@ export function page(s, notes) {
     s.cover
       ? '      <img src="' + esc(s.cover) + '" width="300" height="300" alt="Cover art for ' + esc(s.title) + '.">'
       : '      <img src="/img/og.jpg" width="1200" height="630" alt="Poster art for The First Reality by Reality Bends.">',
+    // A piece of Page 17, on the song it is hidden on. js/hunt.js shows it until it is picked up.
+    ...(s.scrap ? ['      <button type="button" class="scrap" id="scrap" aria-label="A torn piece of paper" hidden></button>'] : []),
     '    </figure>',
     '    <div class="song-head">',
     '      <p class="hud-label">' + (s.fractured ? 'Fractured / ' : '') + from + '</p>',
@@ -491,9 +507,9 @@ export const statsPage = () => shell({ slug: 'stats', title: 'How Far It Got', l
   '  <noscript><p class="note">The numbers need JavaScript. The music does not.</p></noscript>',
   '  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a></p>']);
 
-// The road so far, at /timeline. His own years are in data/timeline.json; every album comes from the catalog by its release date.
+// The road so far, at /timeline. His own years are in data/timeline.json; every album with a release date comes from the catalog.
 // Drawn as a spiral that has no last ring, then written out under it as a plain list. Each stop on the spiral jumps to its line.
-export const stops = (own, albums) => [...own, ...albums.slice().sort((a, b) => (a.released < b.released ? -1 : 1)).map((w) => ({
+export const stops = (own, albums) => [...own, ...albums.filter((w) => w.released).sort((a, b) => (a.released < b.released ? -1 : 1)).map((w) => ({
   id: 'w-' + w.id, when: LONG_DATE.format(new Date(w.released)), title: w.title, line: w.type + ', ' + w.tracks.length + ' songs.', cover: w.cover, link: albumLink(w), go: 'Go inside ' + w.title }))];
 function spiral(list) {
   const turn = 2 * Math.PI, grow = 62 / turn, first = 3.3, last = 15.4, at = [];
@@ -542,7 +558,8 @@ function themeMap(worlds, songsOf, pairs) {
     '      <circle class="heart" cx="' + MID + '" cy="' + MID + '" r="9"/>', ...lights, '    </svg>'];
 }
 export function mirrorsPage(themes, c, list, films) {
-  const worlds = c.worlds.slice().sort((a, b) => (a.released < b.released ? -1 : 1));
+  // A world with no store release has no date, so it stands after the ones that do.
+  const worlds = c.worlds.slice().sort((a, b) => (a.released || '~').localeCompare(b.released || '~'));
   const songsOf = (w) => w.tracks.map((t) => list.find((s) => key(s.title) === key(t.title))).filter((s) => s.file);
   const pairs = mirrored(list), onMap = worlds.flatMap((w) => songsOf(w).map((s) => [w, s]));
   const side = (s, cls) => '<a class="' + cls + '" href="/' + s.slug + '"><img src="' + esc(s.cover) + '" width="64" height="64" loading="lazy" alt=""><b>' + esc(s.title) + '</b></a>';
@@ -577,7 +594,7 @@ export function sitemap(list, today, art = [], galleries = [], albums = []) {
   const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
   const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'stats'), one(SITE + 'timeline'), one(SITE + 'mirrors'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
+    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'page-17'), one(SITE + 'stats'), one(SITE + 'timeline'), one(SITE + 'mirrors'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
 }
 
 const linksDoc = (list) => ['# Short links', '',
@@ -607,6 +624,8 @@ export function buildAll(read, exists) {
   list.forEach((s) => { s.fileOf = fileOf; });
   const locks = JSON.parse(read('data/locks.json'));
   list.forEach((s) => { if (locks[s.slug]) { s.lock = locks[s.slug]; s.from = list.find((x) => x.slug === s.lock.from); } });
+  const torn = JSON.parse(read('data/secrets.json')).filter((x) => x.on === 'scrap');
+  list.forEach((s) => { s.scrap = torn.some((x) => x.song === s.slug); });
   const merch = JSON.parse(read('data/merch.json'));
   list.forEach((s) => { s.merch = merchFor(s, merch); });
   const notesOf = (s) => { const f = 'data/songs/' + s.slug + '.md'; return withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]); };
@@ -620,6 +639,7 @@ export function buildAll(read, exists) {
   const albums = c.worlds.filter((w) => w.bio);
   albums.forEach((w) => { files['album/' + w.id + '.html'] = albumPage(w, list.filter((s) => s.on.some((o) => o.world.id === w.id)).sort((a, b) => a.on[0].n - b.on[0].n), merch); });
   files['achievements.html'] = achievementsPage();
+  files['page-17.html'] = tornPage(torn.length);
   files['stats.html'] = statsPage();
   files['timeline.html'] = timelinePage(JSON.parse(read('data/timeline.json')), albums);
   files['mirrors.html'] = mirrorsPage(JSON.parse(read('data/themes.json')), c, list, Object.keys(videos.songs).length + videos.more.length);
