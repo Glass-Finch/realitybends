@@ -150,9 +150,13 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Elephant in the Mainframe [Maki Ate the Penguins]
 - 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]
 - The Goddess Got Bored [The Big O]
+- Unbabysat Baby Tester
+- Frank's Structural Regret
+- More of our songs †
 - The Big Bang Plus One
+- The Ultimate Hoedown of Ultimate Dumbassery
 - I Found You in the Static
-- and its Fractured counterpart
+- I Found You in the Static (Fractured)
 - Player One also stars in Hotel Deadland
 - Party formed
 - Fast travel open

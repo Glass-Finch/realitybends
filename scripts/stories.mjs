@@ -94,10 +94,10 @@ story([6], 'the Carnival is one tap from the title screen', async (p) => {
   await p.locator('.stage a[href*="fractured-carnival"]').click();
   await p.waitForURL('**/album/fractured-carnival');
 });
-story([7], 'Hotel Deadland is linked twice and the joint song plays from its list', async (p) => {
+story([7], 'Hotel Deadland is linked twice and a joint song plays from its list', async (p) => {
   await home(p);
   assert(await p.locator('a[href*="maki-lisk.vercel.app"]').count() >= 2);
-  await p.locator('#co-op [data-play]').click();
+  await p.locator('#co-op [data-play]').first().click();
   await playing(p, '#audio');
 });
 story([8, 34], 'the bio is his, in the first person, beside a described photograph of him', async (p) => {

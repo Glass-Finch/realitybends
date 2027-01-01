@@ -495,8 +495,6 @@ Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : 
 const tv = $('tv'), tvNow = $('tv-now'), tvWords = $('tv-words');
 // A link to a heading inside a closed drawer opens the drawer first.
 document.querySelectorAll('a.to-list').forEach((a) => a.addEventListener('click', () => { const drawer = document.querySelector(a.hash).closest('details'); if (drawer) drawer.open = true; }));
-// A joint song in Co-op plays its video on the same screen.
-document.querySelectorAll('a[data-see]').forEach((a) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; const tile = document.querySelector('#videos a[data-yt="' + a.dataset.see + '"]'); if (tile) setTimeout(() => tile.click(), 0); }));
 document.querySelectorAll('#videos a[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
   // Opening it in a new tab is the visitor's choice, so leave that alone.
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;

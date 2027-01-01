@@ -150,6 +150,14 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Who Programmed The Programmer | realitybends.vercel.app/programmer | A-side |
 | The Escape Paradox | realitybends.vercel.app/escape-paradox | A-side |
 | The Ultimate Showdown Of Ultimate Destinies | realitybends.vercel.app/showdown | A-side |
+| Elephant in the Mainframe [Maki Ate the Penguins] | realitybends.vercel.app/elephant-in-the-mainframe | A-side |
+| 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica] | realitybends.vercel.app/nine-tits | A-side |
+| The Goddess Got Bored [The Big O] | realitybends.vercel.app/goddess-got-bored | A-side |
+| Unbabysat Baby Tester | realitybends.vercel.app/unbabysat | A-side |
+| Frank's Structural Regret | realitybends.vercel.app/structural-regret | A-side |
+| I Found You in the Static (Fractured) | realitybends.vercel.app/static-fractured | Fractured |
+| The Big Bang Plus One | realitybends.vercel.app/big-bang-plus-one | A-side |
+| The Ultimate Hoedown of Ultimate Dumbassery | realitybends.vercel.app/hoedown | A-side |
 
 ## The rules for a link
 

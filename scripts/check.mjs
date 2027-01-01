@@ -441,9 +441,9 @@ check('a found video plays on the site, not on YouTube', !/opens on YouTube/.tes
 // Gemini Frank's third read, the three that needed no ruling (issue #290).
 check('a flip takes the head with it, so a share sends the song that is showing', /link\[rel=\\?"canonical\\?"\]/.test(read('js/song.js')) && read('js/song.js').includes("meta[property^=") && read('js/song.js').includes('application/ld+json'));
 {
-  const joint = (html.match(/<ul class="joint">[\s\S]*?<\/ul>/) || [''])[0], sees = [...joint.matchAll(/data-see="([^"]+)"/g)].map((m) => m[1]);
-  const ours = json('data/videos.json').more.filter((v) => v.credit === 'Reality Bends & Maki' && !/Static/.test(v.title));
-  check('every joint video is a row in Co-op that plays it', ours.length > 0 && ours.every((v) => sees.includes(v.id)) && sees.every((id) => html.includes('data-yt="' + id + '"')) && siteJs.includes('a[data-see]'), ours.filter((v) => !sees.includes(v.id)).map((v) => v.title).join(', '));
+  const rows = [...html.split('<section id="co-op"')[1].split('</section>')[0].matchAll(/data-play="([^"]+)"/g)].map((m) => m[1]);
+  const missing = made.list.filter((s) => s.credit && !rows.includes(s.title)).map((s) => s.title);
+  check('every joint song is a row in Co-op that plays it', missing.length === 0, missing.join(', '));
 }
 {
   const pages = ['index.html', ...written], find = json('data/find.json'), sheet = json('data/lines.json');
