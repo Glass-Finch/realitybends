@@ -12,6 +12,8 @@ What is on the site, where it came from, and how to add to it. The site renders 
 - **Parallax : Fractured** follows Spotify's order: Echo Chamber is track 5 and The Observed is track 6. The Observer (Fractured) was in an older list and is not on Spotify. Its link, `/observer-fractured`, opens The Observed.
 - **Ten singles are on Apple Music and not on Spotify.** Kairo asked for them on Monday, December 28th, 2026. Each song file was compared with Apple's clip by sound and length.
 - **Thirteen more singles** from January to August 2026 went in the same way on Wednesday, December 30th, 2026, on Kairo's yes. Free Me is on Spotify too; the other twelve are only on Apple Music. Unknown (Alternative Version) is its own release and not the Fractured twin of Unknown.
+- **Titles match Spotify letter for letter**, capitals, spacing and the spelling of Echos Of Tomorrow included. Two do not. Freakshow of Forgotten Souls keeps its whole title, because Spotify was sent a shortened one and it cannot be changed there. I Found You in the Static has its own ruling above. The search still finds the old spellings. Kairo's ruling, Thursday, December 31st, 2026 (issue #254).
+- **Rising Sun** has two capitals. Kairo's ruling, Thursday, December 31st, 2026 (issue #254).
 - **The albums run in story order**, not release order: Luminous Paradox, Unknown, Resonance Saga, Fractured Destinies, Parallax (with Parallax : Fractured beside it), The Fractured Carnival. The order comes from the `worlds` list. The first one is open when the page loads. For a new album, ask Kairo where it falls. Kairo's ruling, Monday, December 28th, 2026.
 - **The whispered name in Static Gods stays.** It is in the recording on purpose, so the lyric sheet, the song page and the search data keep it as sung. Kairo's ruling, relayed by Maki, Thursday, December 31st, 2026 (issue #248).
 - **An album with no preview of its own plays its first track.** Maki's ruling, Thursday, December 31st, 2026 (issue #40).
@@ -34,7 +36,7 @@ Album, 10 tracks. Era color `#32EBD0`. *Somewhere between a neon dream and a dig
 4. Fractal Mirage
 5. Celestial Echo
 6. Astral Crucible
-7. Veil of Echoes
+7. Veil Of Echoes
 8. Chrome Serpent
 9. Hologram Heart
 10. Infinite Dawn
@@ -45,8 +47,8 @@ Album, 16 tracks. Era color `#FF65B8`. *Question the rules. Break the pattern. D
 
 [Open in Spotify](https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2) / [Open in Apple Music](https://music.apple.com/us/album/unknown/6795056327)
 
-1. Unknown (twin: Unknown (Fractured Version))
-2. Unknown (Fractured Version) (twin: Unknown)
+1. Unknown (twin: Unknown(Fractured Version))
+2. Unknown(Fractured Version) (twin: Unknown)
 3. Reality Isn't Fixed
 4. Tunnel Vision
 5. Red Pill
@@ -58,7 +60,7 @@ Album, 16 tracks. Era color `#FF65B8`. *Question the rules. Break the pattern. D
 11. Fractured Timeline (twin: Fractured Timeline (Fractured Version))
 12. Fractured Timeline (Fractured Version) (twin: Fractured Timeline)
 13. Neon Souls
-14. Beyond the Veil
+14. Beyond The Veil
 15. Singularity
 16. Infinite
 
@@ -87,7 +89,7 @@ EP, 6 tracks. Era color `#36F5FF`.
 3. Destiny Player 1 (Fractured) (twin: Destiny Player 1)
 4. Destiny Player 1 (Fractured 2) (version of: Destiny Player 1)
 5. Destiny Player 1 (Fractured 3) (version of: Destiny Player 1)
-6. Player One: Beyond the Grid
+6. Player One: Beyond The Grid
 
 ### Parallax
 
@@ -95,8 +97,8 @@ Album, 14 tracks. Era color `#008CFF`. *The story you live. The choices you make
 
 [Open in Spotify](https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC) / [Open in Apple Music](https://music.apple.com/us/album/parallax/6828770155)
 
-1. Parallax (twin: Parallax (Fractured))
-2. Echoes of Tomorrow (twin: Echoes of Tomorrow (Fractured))
+1. The Parallax (twin: Parallax (Fractured))
+2. Echos Of Tomorrow (twin: Echoes Of Tomorrow (Fractured))
 3. Static Gods (twin: Dead Gods)
 4. Zero Point (twin: Fracture Theory)
 5. Ghost Frequency (twin: Echo Chamber)
@@ -116,8 +118,8 @@ Album, 14 tracks. Era color `#DC163F`. Parallax. *The story you watch. The patte
 
 [Open in Spotify](https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI) / [Open in Apple Music](https://music.apple.com/us/album/parallax-fractured/6835648383)
 
-1. Parallax (Fractured) (twin: Parallax)
-2. Echoes of Tomorrow (Fractured) (twin: Echoes of Tomorrow)
+1. Parallax (Fractured) (twin: The Parallax)
+2. Echoes Of Tomorrow (Fractured) (twin: Echos Of Tomorrow)
 3. Dead Gods (twin: Static Gods)
 4. Fracture Theory (twin: Zero Point)
 5. Echo Chamber (twin: Ghost Frequency)
@@ -138,19 +140,19 @@ Album, 14 tracks. Era color `#AD50FF`. The Nightmare Saga, Chapter I.
 [Open in Spotify](https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp) / [Open in Apple Music](https://music.apple.com/us/album/the-fractured-carnival/6837702728)
 
 1. The Gates Are Open
-2. Carnival of Fractures
+2. Carnival Of Fractures
 3. The Ringmaster's Debt
-4. The Riddle of the Dead
-5. Laughing in the Static
+4. Riddle Of The Dead
+5. Laughing In The Static
 6. Freakshow of Forgotten Souls
 7. The Devil's Carousel
 8. Cotton Candy Cadavers
 9. The Milenko Mirror
-10. Midnight Massacre on the Midway
+10. Midnight Massacre On The Midway
 11. The Clown Beneath My Skin
 12. The Observer's Last Laugh
 13. The Last Laugh
-14. Admit One: Eternity
+14. Admit One: ETERNITY
 
 ## Side quests
 
@@ -189,7 +191,7 @@ The singles strip, in page order.
 | Leap To Suite | not there | [open](https://music.apple.com/us/album/1881483084) |
 | A Year Ago | not there | [open](https://music.apple.com/us/album/1873940572) |
 | Manifest | not there | [open](https://music.apple.com/us/album/1873760067) |
-| Rising sun | not there | [open](https://music.apple.com/us/album/1873870155) |
+| Rising Sun | not there | [open](https://music.apple.com/us/album/1873870155) |
 | Control | not there | [open](https://music.apple.com/us/album/1873870668) |
 | Fly | not there | [open](https://music.apple.com/us/album/1873753007) |
 | Change | not there | [open](https://music.apple.com/us/album/1873714742) |

@@ -12,12 +12,12 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Fractal Mirage | realitybends.vercel.app/fractal-mirage | A-side |
 | Celestial Echo | realitybends.vercel.app/celestial-echo | A-side |
 | Astral Crucible | realitybends.vercel.app/astral-crucible | A-side |
-| Veil of Echoes | realitybends.vercel.app/veil-echoes | A-side |
+| Veil Of Echoes | realitybends.vercel.app/veil-echoes | A-side |
 | Chrome Serpent | realitybends.vercel.app/chrome-serpent | A-side |
 | Hologram Heart | realitybends.vercel.app/hologram-heart | A-side |
 | Infinite Dawn | realitybends.vercel.app/infinite-dawn | A-side |
 | Unknown | realitybends.vercel.app/unknown | A-side |
-| Unknown (Fractured Version) | realitybends.vercel.app/unknown-fractured | Fractured |
+| Unknown(Fractured Version) | realitybends.vercel.app/unknown-fractured | Fractured |
 | Reality Isn't Fixed | realitybends.vercel.app/reality-isnt-fixed | A-side |
 | Tunnel Vision | realitybends.vercel.app/tunnel-vision | A-side |
 | Red Pill | realitybends.vercel.app/red-pill | A-side |
@@ -29,7 +29,7 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Fractured Timeline | realitybends.vercel.app/fractured-timeline | A-side |
 | Fractured Timeline (Fractured Version) | realitybends.vercel.app/fractured-timeline-fractured | Fractured |
 | Neon Souls | realitybends.vercel.app/neon-souls | A-side |
-| Beyond the Veil | realitybends.vercel.app/beyond-veil | A-side |
+| Beyond The Veil | realitybends.vercel.app/beyond-veil | A-side |
 | Singularity | realitybends.vercel.app/singularity | A-side |
 | Infinite | realitybends.vercel.app/infinite | A-side |
 | The Fracture That Feels Like Home | realitybends.vercel.app/feels-home | A-side |
@@ -44,11 +44,11 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Destiny Player 1 (Fractured) | realitybends.vercel.app/destiny-player-fractured | Fractured |
 | Destiny Player 1 (Fractured 2) | realitybends.vercel.app/destiny-player-fractured-2 | Fractured |
 | Destiny Player 1 (Fractured 3) | realitybends.vercel.app/destiny-player-fractured-3 | Fractured |
-| Player One: Beyond the Grid | realitybends.vercel.app/player-one | A-side |
-| Parallax | realitybends.vercel.app/parallax | A-side |
+| Player One: Beyond The Grid | realitybends.vercel.app/player-one | A-side |
+| The Parallax | realitybends.vercel.app/parallax | A-side |
 | Parallax (Fractured) | realitybends.vercel.app/parallax-fractured | Fractured |
-| Echoes of Tomorrow | realitybends.vercel.app/echoes-tomorrow | A-side |
-| Echoes of Tomorrow (Fractured) | realitybends.vercel.app/echoes-tomorrow-fractured | Fractured |
+| Echos Of Tomorrow | realitybends.vercel.app/echoes-tomorrow | A-side |
+| Echoes Of Tomorrow (Fractured) | realitybends.vercel.app/echoes-tomorrow-fractured | Fractured |
 | Static Gods | realitybends.vercel.app/static-gods | A-side |
 | Dead Gods | realitybends.vercel.app/dead-gods | Fractured |
 | Zero Point | realitybends.vercel.app/zero-point | A-side |
@@ -74,19 +74,19 @@ When the site moves to its own domain, the part after the slash stays the same.
 | The Loop | realitybends.vercel.app/loop | A-side |
 | The Second Heartbeat | realitybends.vercel.app/second-heartbeat | Fractured |
 | The Gates Are Open | realitybends.vercel.app/gates-open | A-side |
-| Carnival of Fractures | realitybends.vercel.app/carnival-fractures | A-side |
+| Carnival Of Fractures | realitybends.vercel.app/carnival-fractures | A-side |
 | The Ringmaster's Debt | realitybends.vercel.app/ringmaster | A-side |
-| The Riddle of the Dead | realitybends.vercel.app/riddle-dead | A-side |
-| Laughing in the Static | realitybends.vercel.app/laughing-static | A-side |
+| Riddle Of The Dead | realitybends.vercel.app/riddle-dead | A-side |
+| Laughing In The Static | realitybends.vercel.app/laughing-static | A-side |
 | Freakshow of Forgotten Souls | realitybends.vercel.app/freakshow | A-side |
 | The Devil's Carousel | realitybends.vercel.app/carousel | A-side |
 | Cotton Candy Cadavers | realitybends.vercel.app/cotton-candy | A-side |
 | The Milenko Mirror | realitybends.vercel.app/milenko | A-side |
-| Midnight Massacre on the Midway | realitybends.vercel.app/midnight-massacre | A-side |
+| Midnight Massacre On The Midway | realitybends.vercel.app/midnight-massacre | A-side |
 | The Clown Beneath My Skin | realitybends.vercel.app/clown | A-side |
 | The Observer's Last Laugh | realitybends.vercel.app/observers-laugh | A-side |
 | The Last Laugh | realitybends.vercel.app/last-laugh | A-side |
-| Admit One: Eternity | realitybends.vercel.app/admit-one | A-side |
+| Admit One: ETERNITY | realitybends.vercel.app/admit-one | A-side |
 | I Found You in the Static | realitybends.vercel.app/static | A-side |
 | The Carnival Awakens | realitybends.vercel.app/carnival-awakens | A-side |
 | Living Paradox | realitybends.vercel.app/living-paradox | A-side |
@@ -110,7 +110,7 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Leap To Suite | realitybends.vercel.app/leap-to-suite | A-side |
 | A Year Ago | realitybends.vercel.app/a-year-ago | A-side |
 | Manifest | realitybends.vercel.app/manifest | A-side |
-| Rising sun | realitybends.vercel.app/rising-sun | A-side |
+| Rising Sun | realitybends.vercel.app/rising-sun | A-side |
 | Control | realitybends.vercel.app/control | A-side |
 | Fly | realitybends.vercel.app/fly | A-side |
 | Change | realitybends.vercel.app/change | A-side |
