@@ -82,7 +82,7 @@ check('a sorted photo page has every photo in a section, no empty section, and a
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
 check('a photo page never takes a song link', galleries.every((g) => !json('data/links.json')[g.slug]));
 check('the level meter is on the home page, every song page and every photo page', html.includes('id="xp-lv"') && written.every((f) => read(f).includes('id="xp-lv"')));
-check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', ...written].every((f) => !/King Maki/i.test(read(f))));
+check('every page says Queen Maki, not King Maki (his call, December 28th, 2026)', ['index.html', ...written].every((f) => !/\bKing Maki\b/i.test(read(f))));
 check('every page ends with all of my Queen Maki\'s links, from data/site.json', json('data/site.json').makiLinks.length > 5 && ['index.html', ...readdirSync('s').map((f) => 's/' + f), ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('.').filter((f) => f.endsWith('.html'))].every((f) => { const foot = read(f).split('<footer')[1] || ''; return json('data/site.json').makiLinks.every((l) => foot.includes('href="' + l.url + '" target="_blank"')); }));
 check('footer credits Reality Bends and Glass Finch Studios, and links to Maki', /Built by Reality Bends and Glass Finch Studios/.test(html) && html.includes('href="https://maki-lisk.vercel.app/?from=realitybends"'));
 // Every door to Maki's site says where it came from, so both logs can see who flips between us (issue #296).
