@@ -388,7 +388,9 @@ export function albumPage(w, tracks, merch) {
       '      <div class="song-head">', ...(w.saga ? ['        <p class="hud-label">' + esc(w.saga) + '</p>'] : []),
       '        <h1 class="song-title">' + esc(w.title) + '</h1>', '        <p class="song-by">' + esc(w.tagline) + '</p>',
       '        <p class="note">' + w.type + ' / ' + tracks.length + ' songs / ' + LONG_DATE.format(new Date(w.released)) + '</p>',
-      '        <p class="start-row"><button class="btn start" type="button" id="album-play">Play the album</button> <a class="btn" href="' + esc(w.spotify) + '" ' + OUT + '>Spotify</a> <a class="btn" href="' + esc(w.apple) + '" ' + OUT + '>Apple Music</a> <a class="btn" href="' + esc(w.shop) + '" ' + OUT + '>Shop this world</a></p>',
+      '        <p class="start-row"><button class="btn start" type="button" id="album-play">Play the album</button></p>',
+      '        <ul class="links mine">', ...[['Spotify', w.spotify, 'Hear it on Spotify'], ['Apple Music', w.apple, 'Hear it on Apple Music'], ['CD', w.cd, 'Get the CD'], ['Store', w.shop, 'Shop this world'], ['worlds', '/#worlds', 'All worlds']]
+        .map(([icon, href, name]) => '          <li><a class="chip" href="' + esc(href) + '" ' + (href.startsWith('/') ? '' : OUT + ' ') + 'aria-label="' + name + '" title="' + name + '">' + ico(icon) + '</a></li>'), '        </ul>',
       '      </div>', '    </div>', '  </div>',
       '  <section class="album-bar" aria-label="Album player">', '    <p id="album-now">Up first: ' + esc(tracks[0].title) + '</p>',
       '    <audio id="album-audio" data-id="' + w.id + '" data-album="' + esc(w.title) + '" data-cover="' + esc(big) + '" controls controlslist="nodownload" preload="none" src="' + tracks[0].file + '" aria-label="Album player"></audio>',
@@ -396,8 +398,7 @@ export function albumPage(w, tracks, merch) {
       '  <section class="song-part prose" aria-labelledby="bio-h">', '    <h2 id="bio-h">About this album</h2>', ...w.bio.map((t) => '    <p>' + esc(t) + '</p>'), '  </section>',
       '  <section class="song-part" aria-labelledby="tracks-h">', '    <h2 id="tracks-h">The songs</h2>', '    <ol class="admits">',
       ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="admit-name"><b>' + esc(s.title) + '</b><span class="admit-facts">' + clock(s.seconds) + (s.fractured ? ' / Fractured' : '') + '</span></span><span class="t-plays" data-plays="' + s.slug + '" hidden></span></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">' + LYRICS + '</a></li>'),
-      '    </ol>', '  </section>', ...merchRow(goods), ...shareRow(url, title),
-      '  <p class="start-row"><a class="btn" href="/#worlds">All worlds</a></p>']
+      '    </ol>', '  </section>', ...merchRow(goods), ...shareRow(url, title)]
   });
 }
 

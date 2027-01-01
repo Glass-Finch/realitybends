@@ -1058,3 +1058,12 @@ html:has(.way[open]){overflow:hidden}
 .way-worlds [aria-current] svg{outline:2px solid var(--gold);outline-offset:4px;border-radius:50%}
 @media (min-width:48rem){.way{height:min(100%,54rem);border:1px solid var(--gold);border-radius:18px}.way-in{padding:1.6rem 2rem 2rem}
   .way-worlds{grid-template-columns:repeat(9,minmax(0,1fr));align-items:start;padding-bottom:1.6rem}.way-worlds li:nth-child(even){translate:0 1.6rem}}
+
+/* A photograph of his behind every world card. It takes the color of the world, and its own colors come back under a finger or a pointer. */
+.world{overflow:hidden;isolation:isolate;padding:14px 14px 0;background:linear-gradient(200deg,var(--c),color-mix(in srgb,var(--c) 45%,var(--void)))}
+.world .sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 100%;background:none;mix-blend-mode:luminosity;transition:scale .9s}
+.world .cap{min-height:6.4rem;margin:0 -14px;padding:.8rem 16px .9rem;background:linear-gradient(rgba(7,4,13,.15),rgba(7,4,13,.72) 40%,rgba(7,4,13,.86));text-shadow:0 1px 3px #000}
+.world::after{z-index:2;box-shadow:inset 0 0 0 2px var(--gold-lo)}
+.world:is(:hover,:focus-visible) .sky{scale:1.12;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){.world .sky{transition:none}.world:is(:hover,:focus-visible) .sky{scale:1}}
+.album-stage .links.mine{justify-content:center;margin:.4rem 0 0}
