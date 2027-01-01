@@ -319,6 +319,40 @@ story([51], 'the game: start, pick up a memory, fight, come back to the save, an
   assert.equal(save.run, 1, 'the loop did not start over');
   assert.equal(save.cores.length, 0);
 });
+story([52], 'the game with two: Queen Maki walks along, the trapdoor opens, and the second loop has another ending', async (p) => {
+  const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
+  const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(30); } };
+  const go = async (name) => { await p.locator('#gb-go button', { hasText: name }).first().click(); await acts.first().waitFor(); };
+  const saved = () => p.evaluate(() => JSON.parse(localStorage.getItem('rb-game')));
+  const load = async (more) => {
+    await p.evaluate((m) => localStorage.setItem('rb-game', JSON.stringify({ xp: 2000000, hp: 2000, clues: [], beaten: [], run: 0, cores: ['luminous-paradox', 'unknown', 'resonance', 'fractured-destinies', 'parallax', 'parallax-fractured', 'fractured-carnival', 'first-reality', 'blood-in-the-mirror'], ...m })), more);
+    await p.reload(); await press('Keep going, quiet'); await readOn(); await p.locator('.gb summary').first().click();
+  };
+  await p.goto('/game');
+  await acts.first().waitFor();
+  // A save from before there was a second player still opens.
+  await load({});
+  assert.equal(await p.locator('#gb-switch').isVisible(), false);
+  await go('Queen Maki'); await press('Come with me'); await readOn();
+  await p.locator('#gb-switch').click();
+  const two = await saved();
+  assert.equal(two.two, true); assert.equal(two.lead, 1, 'Switch did not put Queen Maki in front');
+  await go('The Fractured Carnival'); await readOn();
+  await go('A trapdoor'); await readOn();
+  assert.equal(await p.locator('#gb-place').textContent(), 'Page 17');
+  // Without Page 17 the second loop only hints. With it, there is a fourth answer.
+  await load({ run: 1 });
+  await go('The last door');
+  assert.equal(await acts.count(), 3); assert.match(await p.locator('#gb-text').textContent(), /Seventeen scratches/);
+  await load({ run: 1, extra: ['page-17'], two: true });
+  await go('The last door'); await press('Who is asking'); await readOn();
+  await press('Call'); await press('Back');
+  await press('Signal'); await p.waitForTimeout(30); await readOn();
+  await press('Yes'); await readOn();
+  const end = await saved();
+  assert.equal(end.saw, true, 'the other ending was not kept');
+  assert.equal(end.run, 2); assert.deepEqual(end.extra, ['page-17']);
+});
 
 const PAGES = ['/', ...readdirSync('.').filter((f) => f.endsWith('.html') && !['index.html', '404.html'].includes(f)).map((f) => '/' + f.slice(0, -5)),
   ...catalog.worlds.map((w) => '/album/' + w.id), ...Object.keys(links).map((l) => '/' + l)];

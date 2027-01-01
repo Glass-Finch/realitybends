@@ -9,6 +9,7 @@
  "hub": {
   "name": "The Loop",
   "song": "loop",
+  "air": "stars",
   "map": [
    "##############",
    "##4###F###5###",
@@ -16,7 +17,7 @@
    "#3..~~..~~..6#",
    "##..~....~..##",
    "#.....M..E...#",
-   "#2.....P....7#",
+   "#2..Q..P....7#",
    "#...A........#",
    "##..~..B.~..##",
    "#1..~~..~~N.8#",
@@ -35,7 +36,8 @@
   {
    "ch": "B",
    "name": "Bella",
-   "say": "Bella looks at the last door, then at you, then at the last door. She knows."
+   "say": "Bella looks at the last door, then at you, then at the last door. She knows.",
+   "later": "Bella scratches the last door. Seventeen times, then she stops and looks at the floor."
   },
   {
    "ch": "E",
@@ -98,6 +100,124 @@
   ],
   "again": "The Loop starts over. It always does. But this time they remember you, and they have been practicing."
  },
+ "maki": {
+  "name": "Queen Maki",
+  "meet": "Queen Maki is already in here, sitting on the floor with the cats like she owns the place. \"Took you long enough. Which one of you are we hitting first?\"",
+  "ask": [
+   "Come with me",
+   "Give me a minute"
+  ],
+  "no": "\"Fine. I have cats.\"",
+  "join": "She is right behind you now. Tap Switch and she leads. In a fight you two take turns, so hand somebody the phone.",
+  "gift": "Queen Maki",
+  "kind": "hit"
+ },
+ "coder": {
+  "name": "The Programmer",
+  "art": "programmer",
+  "song": "programmer",
+  "ask": "Who is asking?",
+  "hint": "There is a fourth answer under the other three. Somebody scratched it out. Seventeen scratches.",
+  "say": "Huh. I wrote three answers so nobody would ever need a fourth. Do you know what happens when a character asks who is typing?",
+  "flip": "He leans over the keys and rewrites the rule.",
+  "after": "The typing stops. You can hear how quiet it always was behind it.",
+  "end": [
+   "The mask comes off slow. It is your face. Same curls, same tired eyes, one layer up.",
+   "He says: I was never keeping you in here. Somebody writes me too. I wake up with words in my mouth and I put them in yours.",
+   "There is a window behind him. On the other side of it somebody is holding a small bright screen, moving the two of you around with a thumb.",
+   "He waves. So do you.",
+   "No throne in here. No god. An empty chair, a cursor blinking, and one question on the screen."
+  ],
+  "question": "Would you like to create a universe?",
+  "answers": [
+   "Yes",
+   "No"
+  ],
+  "yes": "Consciousness initialized. Free will enabled. Original thought detected.",
+  "no": "The cursor blinks. You already did. You built every room in here by walking into it.",
+  "sure": "Are you sure?",
+  "again": "The Loop starts over, one layer further in. There is still no last one."
+ },
+ "under": {
+  "id": "page-17",
+  "name": "Page 17",
+  "song": "first-prisoner",
+  "bossSong": "unwritten-contract",
+  "sign": "PROPERTY OF THE CARNIVAL. If you can read this, you were never supposed to.",
+  "clues": [
+   {
+    "song": "first-prisoner",
+    "line": "One name missing from the Carnival roll"
+   },
+   {
+    "song": "forgotten-creator",
+    "line": "Someone ripped the creator right out of the page!"
+   },
+   {
+    "song": "never-left",
+    "line": "Every mirror showed a world before pain!"
+   },
+   {
+    "song": "gates-beyond",
+    "line": "There is nothing beyond my gates!"
+   },
+   {
+    "song": "final-ticket",
+    "line": "The gates were never locked from the outside"
+   },
+   {
+    "song": "seventeenth-heartbeat",
+    "line": "Something kept a rhythm that the Ringmaster feared"
+   },
+   {
+    "song": "unwritten-contract",
+    "line": "I saw my signature before I was born"
+   }
+  ],
+  "foes": [
+   {
+    "name": "The First Prisoner",
+    "art": "prisoner",
+    "say": "Do you know how long it has been since somebody opened that door from your side? I stopped counting when I ran out of wall.",
+    "after": "Triple zero. That's not a name. But you looked at me, so I might go find one."
+   },
+   {
+    "name": "The Forgotten Creator",
+    "art": "creator",
+    "say": "I built this place to keep something in. Then somebody scratched me off the blueprint, and I forgot which side of the door I was on.",
+    "after": "There. My hands remember now. Tell the Ringmaster his hat is mine."
+   }
+  ],
+  "boss": {
+   "name": "The Signature",
+   "art": "signer",
+   "kind": "hit",
+   "gift": "Page 17",
+   "say": "Everybody signs. Sixteen of you already did. That's my hand around your pen, motherfucker, and you still think you're the one writing.",
+   "flip": "The ink runs back up into the pen. Every line on the floor reads backward.",
+   "after": "You left it blank. Nobody ever leaves it blank. Look at it. It is writing itself."
+  },
+  "done": "At the bottom of the page, in handwriting that is not yours: when he asks who you were fighting, ask who is asking.",
+  "map": [
+   "####################",
+   "#............2....B#",
+   "#.#.##.######.####.#",
+   "#.a.....4.....~....#",
+   "#..................#",
+   "#..#.#.######..##..#",
+   "#..5.~......~..~1..#",
+   "#.........***......#",
+   "#.#.***#*#*##*#*#..#",
+   "#6..***.***..*h*...#",
+   "#..................#",
+   "#.####..##.#.###.#.#",
+   "#..............3...#",
+   "#.....7s...........#",
+   "#........P.......b.#",
+   "####################"
+  ],
+  "air": "ink"
+ },
  "worlds": [
   {
    "id": "luminous-paradox",
@@ -158,7 +278,8 @@
     "#....*s..P.......###",
     "####################",
     "####################"
-   ]
+   ],
+   "air": "rain"
   },
   {
    "id": "unknown",
@@ -219,7 +340,8 @@
     "#***........~......#",
     "#***.....P....h....#",
     "####################"
-   ]
+   ],
+   "air": "stars"
   },
   {
    "id": "resonance",
@@ -280,7 +402,8 @@
     "#.........~#.......#",
     "#.***s...P.~.......#",
     "####################"
-   ]
+   ],
+   "air": "ash"
   },
   {
    "id": "fractured-destinies",
@@ -341,7 +464,8 @@
     "#.....b...s.....~..#",
     "#........P.........#",
     "####################"
-   ]
+   ],
+   "air": "embers"
   },
   {
    "id": "parallax",
@@ -402,7 +526,8 @@
     "#....#.#.~~s#.#....#",
     "#.a......P...*****.#",
     "####################"
-   ]
+   ],
+   "air": "stars"
   },
   {
    "id": "parallax-fractured",
@@ -463,7 +588,8 @@
     "#........~~.**.....#",
     "#....h...P.s.**....#",
     "####################"
-   ]
+   ],
+   "air": "ash"
   },
   {
    "id": "fractured-carnival",
@@ -522,9 +648,10 @@
     "#.........*****....#",
     "#..#....~..~***#...#",
     "#.###...~..~..###..#",
-    "#....s...P.........#",
+    "#....s...P...T.....#",
     "####################"
-   ]
+   ],
+   "air": "confetti"
   },
   {
    "id": "first-reality",
@@ -585,7 +712,8 @@
     "#......##..##......#",
     "#........P....a....#",
     "####################"
-   ]
+   ],
+   "air": "embers"
   },
   {
    "id": "blood-in-the-mirror",
@@ -646,7 +774,8 @@
     "#..................#",
     "#....s...P....a....#",
     "####################"
-   ]
+   ],
+   "air": "ink"
   }
  ]
 }
