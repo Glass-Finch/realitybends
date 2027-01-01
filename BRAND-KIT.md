@@ -44,6 +44,7 @@ These are the real tokens from `css/site.css`. Use the names, never raw hex.
 | `--ink` | `#F6EEDF` | text, the color of bone |
 | `--muted` | `#B9ABCB` | secondary text |
 | `--gold` / `--gold-hi` / `--gold-lo` | `#E8B95A` / `#FFF0BF` / `#8E621C` | the gilding: lettering, frames, tickets |
+| `--gold-mid` | `#AB8036` | the dark line through the gilding. Lettering crosses it, so it goes no darker |
 | `--wine` / `--velvet` / `--blood` | `#1A0533` / `#3B0F6E` / `#5A1FA8` | curtains, ticket stock, the dark in a gold frame |
 | `--violet` | `#8B3DFF` | the cosmos, and the default glow |
 | `--sapphire` / `--amethyst` / `--orchid` / `--ruby` / `--garnet` / `--topaz` / `--lagoon` | `#473AD8` / `#6E31B9` / `#A334A8` / `#A93829` / `#AF3471` / `#C17030` / `#1D9FB5` | the jewel tones, averaged from the bright colors in his own paintings and covers; they color the nebula and wash the photographs behind the sections |
