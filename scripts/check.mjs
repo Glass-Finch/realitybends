@@ -370,6 +370,10 @@ const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 
 const spell = (n) => (n < 20 ? WORDS[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + WORDS[n % 10] : ''));
 check('the user stories are numbered once each with no gap', storyNumbers.length > 0 && storyNumbers.every((n, i) => n === i + 1), storyNumbers.join(' '));
 check('the README counts the user stories right', read('README.md').toLowerCase().includes('all ' + spell(storyNumbers.length) + ' stories'), 'there are ' + storyNumbers.length);
+const { STORIES, ELSEWHERE } = await import('./stories.mjs');
+const walked = [...STORIES.flatMap((s) => s.numbers), ...Object.keys(ELSEWHERE).map(Number)];
+check('every user story has a browser test, or says what proves it instead, and no test walks a story that is not written', storyNumbers.every((n) => walked.includes(n)) && walked.every((n) => storyNumbers.includes(n)));
+check('the browser tests run on every pull request and never reach the real database', read('.github/workflows/ci.yml').includes('npm run test:stories') && /u\.origin !== base/.test(read('scripts/stories.mjs')));
 check('every user story says who it serves, when it is done and where it stands', read('docs/USER-STORIES.md').split(/^### \d+\. /m).slice(1).every((s) => ['- Served by:', '- Done when:', '- Status:'].every((k) => s.includes(k))));
 check('main is gated: CI and the release both refuse a change that skipped the pull request', /name: Came through a pull request[\s\S]*node scripts\/gate\.mjs/.test(read('.github/workflows/ci.yml')) && read('.github/workflows/release.yml').indexOf('node scripts/gate.mjs') > 0 && read('.github/workflows/release.yml').indexOf('node scripts/gate.mjs') < read('.github/workflows/release.yml').indexOf('gh release create'));
 check('the gate lets a merged pull request with an issue through and stops everything else', gate({ merged: true, body: 'Closes #1' }) === '' && gate({ merged: true, body: 'tidy' }).includes('closes no issue') && gate({ merged: false, body: 'Closes #1' }).includes('merged pull request') && gateNone.includes('merged pull request') && gateBot === '');

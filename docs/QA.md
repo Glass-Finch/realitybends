@@ -5,7 +5,7 @@ How this site gets checked before and after it ships. Pulled from the habits of 
 
 ## Where the tests are
 
-The tests are not in a folder called tests. They are three scripts in `scripts/`: `check.mjs` (run by `npm test` and by GitHub on every pull request; it prints how many checks passed), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer, and `gate.mjs` is the gate on `main`: after every push, and before every release tag, it checks that the commit came from a merged pull request that closes an issue, and opens an issue if it did not. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
+The tests are not in a folder called tests. They are four scripts in `scripts/`: `stories.mjs` (a browser walks every user story and opens every page at two sizes, on every pull request), `check.mjs` (run by `npm test` and by GitHub on every pull request; it prints how many checks passed), `smoke.mjs` (reads the live site after every merge, including every short link) and `links.mjs` (visits every Spotify address every Monday). `review.mjs` is the automatic reviewer, and `gate.mjs` is the gate on `main`: after every push, and before every release tag, it checks that the commit came from a merged pull request that closes an issue, and opens an issue if it did not. Every issue lists the tests that prove it under a heading called Tests, and a pull request cannot merge until Page checks and Automatic review are green.
 
 ## The three layers
 
@@ -23,6 +23,7 @@ Nobody has to remember any of this. GitHub does it.
 
 | When | What happens | Where to see it |
 | --- | --- | --- |
+| A pull request is opened or changed | **Browser tests**: every user story walked and every page opened, at phone and computer width | The checks list on the pull request |
 | A pull request is opened or changed | **Page checks**: every check in `npm test` | The checks list on the pull request |
 | A pull request is opened or changed | **Automatic review**: reads the diff, fails for a missing "Closes #N", an issue that does not exist or has no Tests list, a new page or script the README does not mention, a secret key, an inline script, a tracker or a loosened security header, and leaves one comment listing what a person should look at | A comment on the pull request |
 | Anything lands on `main` | **Came through a pull request**: fails, and opens an issue labeled `needs-maki`, if the commit did not come from a merged pull request that closes an issue. The release workflow runs the same gate and tags nothing when it fails. |  |
