@@ -94,7 +94,3 @@ You were becoming one
 
 SIGNAL // 00:00:00
 PARALLAX EVENT REINITIALIZED
-
-[Whisper:]
-I remember...
-Do you?

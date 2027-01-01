@@ -73,7 +73,5 @@ SUBJECT: RB-001
 TIMELINE DRIFT: IN PROGRESS
 Prediction confidence...
 
-...zero
-
 [Whisper:]
 They're listening

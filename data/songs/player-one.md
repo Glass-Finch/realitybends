@@ -136,7 +136,3 @@ DESTINY: UNWRITTEN
 REALITY: BENDING
 
 KRRRSH...
-
-[Whisper:]
-Player Two...
-Your turn
