@@ -88,7 +88,7 @@ House habits, not walls: no em dashes; his name is spelled Kairo; his Instagram 
 
 ## What is honestly not finished
 
-No one has tapped through the player on a real phone since the last round of changes. The steps are in `docs/QA.md`, and Kairo doing that pass with you is the best first session you could have. Every released song plays in full. Work that is not live on one of his platforms is not named on the site or in this repository. The store and Apple Music are linked. He has not yet read the copy and said it sounds like him; the lines Player One speaks in the dialogue boxes were written for him and are marked with a dagger in `docs/COPY.md`. The sign-up table was checked from the database side and accepts a new row, but nobody has yet typed a real email into the live form. All of it is listed in `docs/OPEN-QUESTIONS.md` and tracked in issue 15.
+Kairo played a song past thirty seconds, opened a video, used Glitch and joined the list on his own phone on Thursday, December 31st, 2026, and all four worked. The rest of the pass in `docs/QA.md` is still to do (issue #12). Every released song plays in full. Work that is not live on one of his platforms is not named on the site or in this repository. The store and Apple Music are linked. He has not yet read the copy and said it sounds like him; the lines Player One speaks in the dialogue boxes were written for him and are marked with a dagger in `docs/COPY.md`. What is open is in the issues, and the `issue-sweep` skill goes through them.
 
 You usually cannot hear audio or load Spotify's images from where you run. Say so plainly and ask Kairo to check on his phone. Never tell him something works when you only know that the files look right.
 

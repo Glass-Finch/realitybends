@@ -42,7 +42,7 @@
   "spotify": "https://open.spotify.com/album/4IGOASlK4DJasS7JycmfcV"
  },
  {
-  "title": "Veil of Echoes",
+  "title": "Veil Of Echoes",
   "src": "/audio/veil-echoes.mp3",
   "length": "3:18",
   "cover": "https://i.scdn.co/image/ab67616d00001e023b7440b4df5189fb5c2f6a6d",
@@ -75,10 +75,10 @@
   "length": "4:39",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2",
-  "twin": "Unknown (Fractured Version)"
+  "twin": "Unknown(Fractured Version)"
  },
  {
-  "title": "Unknown (Fractured Version)",
+  "title": "Unknown(Fractured Version)",
   "src": "/audio/unknown-fractured.mp3",
   "length": "4:42",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
@@ -167,7 +167,7 @@
   "spotify": "https://open.spotify.com/album/4uheChCnFKKcl6pSkSdKD2"
  },
  {
-  "title": "Beyond the Veil",
+  "title": "Beyond The Veil",
   "src": "/audio/beyond-veil.mp3",
   "length": "4:27",
   "cover": "https://i.scdn.co/image/ab67616d00001e02155c95abe8632e98d7649fba",
@@ -306,14 +306,14 @@
   ]
  },
  {
-  "title": "Player One: Beyond the Grid",
+  "title": "Player One: Beyond The Grid",
   "src": "/audio/player-one.mp3",
   "length": "5:01",
   "cover": "https://i.scdn.co/image/ab67616d00001e02e3424297962bb14860dbe189",
   "spotify": "https://open.spotify.com/album/7Cf6TJPjk9jPKc7URuC59U"
  },
  {
-  "title": "Parallax",
+  "title": "The Parallax",
   "src": "/audio/parallax.mp3",
   "length": "4:32",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
@@ -327,24 +327,24 @@
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
-  "twin": "Parallax"
+  "twin": "The Parallax"
  },
  {
-  "title": "Echoes of Tomorrow",
+  "title": "Echos Of Tomorrow",
   "src": "/audio/echoes-tomorrow.mp3",
   "length": "4:41",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
   "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC",
-  "twin": "Echoes of Tomorrow (Fractured)"
+  "twin": "Echoes Of Tomorrow (Fractured)"
  },
  {
-  "title": "Echoes of Tomorrow (Fractured)",
+  "title": "Echoes Of Tomorrow (Fractured)",
   "src": "/audio/echoes-tomorrow-fractured.mp3",
   "length": "4:05",
   "cover": "https://i.scdn.co/image/ab67616d00001e02b174a04efd34a86964c406aa",
   "spotify": "https://open.spotify.com/album/2nrDDdwCiweh6xEzPT7hVI",
   "fractured": true,
-  "twin": "Echoes of Tomorrow"
+  "twin": "Echos Of Tomorrow"
  },
  {
   "title": "Static Gods",
@@ -558,7 +558,7 @@
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
-  "title": "Carnival of Fractures",
+  "title": "Carnival Of Fractures",
   "src": "/audio/carnival-fractures.mp3",
   "length": "5:17",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
@@ -572,14 +572,14 @@
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
-  "title": "The Riddle of the Dead",
+  "title": "Riddle Of The Dead",
   "src": "/audio/riddle-dead.mp3",
   "length": "5:27",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
-  "title": "Laughing in the Static",
+  "title": "Laughing In The Static",
   "src": "/audio/laughing-static.mp3",
   "length": "4:26",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
@@ -614,7 +614,7 @@
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
-  "title": "Midnight Massacre on the Midway",
+  "title": "Midnight Massacre On The Midway",
   "src": "/audio/midnight-massacre.mp3",
   "length": "5:20",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
@@ -642,7 +642,7 @@
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
-  "title": "Admit One: Eternity",
+  "title": "Admit One: ETERNITY",
   "src": "/audio/admit-one.mp3",
   "length": "6:07",
   "cover": "https://i.scdn.co/image/ab67616d00001e022839ceadc025790f0fd53b22",
@@ -823,7 +823,7 @@
   "apple": "https://music.apple.com/us/album/1873760067"
  },
  {
-  "title": "Rising sun",
+  "title": "Rising Sun",
   "src": "/audio/rising-sun.mp3",
   "length": "3:06",
   "cover": "/img/covers/rising-sun.webp",

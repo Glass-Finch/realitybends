@@ -1,6 +1,6 @@
 {
  "note": "Releases, links, covers, previews and tracklists were checked against Kairo's Spotify profile on December 26th, 2026.",
- "aliases": {"Destiny Player 1": ["Destiny Player One"], 
+ "aliases": {"The Parallax": ["Parallax"], "Echos Of Tomorrow": ["Echoes of Tomorrow"], "Riddle Of The Dead": ["The Riddle of the Dead"], "Destiny Player 1": ["Destiny Player One"], 
   "The Observed": ["The Observer (Fractured)"],
   "Beyond Infinity // ∞": ["Beyond Infinity (Fractured)"]
  },
@@ -45,7 +45,7 @@
     },
     {
      "n": 7,
-     "title": "Veil of Echoes"
+     "title": "Veil Of Echoes"
     },
     {
      "n": 8,
@@ -79,11 +79,11 @@
     {
      "n": 1,
      "title": "Unknown",
-     "twin": "Unknown (Fractured Version)"
+     "twin": "Unknown(Fractured Version)"
     },
     {
      "n": 2,
-     "title": "Unknown (Fractured Version)",
+     "title": "Unknown(Fractured Version)",
      "twin": "Unknown",
      "fractured": true
     },
@@ -136,7 +136,7 @@
     },
     {
      "n": 14,
-     "title": "Beyond the Veil"
+     "title": "Beyond The Veil"
     },
     {
      "n": 15,
@@ -210,7 +210,7 @@
    "cd": "https://n8iw-i8fccq-75.myshopify.com/products/reality-bends-fractured-destinies-cd",
    "era": "#36F5FF",
    "saga": "",
-   "tagline": "Every choice leaves another me behind.", "released": "2026-11-16", "bio": ["Destiny was my first song. NEFFEX lit the fuse. I was tired of life happening to me, and I wanted my own hands on the controller.", "Then the song would not sit still. It came back as Destiny Player 1, and that one split three more ways, because one decision never makes just one future.", "People ask if it is free will or destiny. I believe in both, and I have never seen them fight. The road can be there and you still have to pick up your feet.", "The last track is a thank you. The Satori Frequency wrote The Grid after hearing Destiny Player 1, and Player One: Beyond the Grid is my answer. One artist sparks another, and the spark comes home."],
+   "tagline": "Every choice leaves another me behind.", "released": "2026-11-16", "bio": ["Destiny was my first song. NEFFEX lit the fuse. I was tired of life happening to me, and I wanted my own hands on the controller.", "Then the song would not sit still. It came back as Destiny Player 1, and that one split three more ways, because one decision never makes just one future.", "People ask if it is free will or destiny. I believe in both, and I have never seen them fight. The road can be there and you still have to pick up your feet.", "The last track is a thank you. The Satori Frequency wrote The Grid after hearing Destiny Player 1, and Player One: Beyond The Grid is my answer. One artist sparks another, and the spark comes home."],
    "tracks": [
     {
      "n": 1,
@@ -241,7 +241,7 @@
     },
     {
      "n": 6,
-     "title": "Player One: Beyond the Grid"
+     "title": "Player One: Beyond The Grid"
     }
    ]
   },
@@ -261,13 +261,13 @@
    "tracks": [
     {
      "n": 1,
-     "title": "Parallax",
+     "title": "The Parallax",
      "twin": "Parallax (Fractured)"
     },
     {
      "n": 2,
-     "title": "Echoes of Tomorrow",
-     "twin": "Echoes of Tomorrow (Fractured)"
+     "title": "Echos Of Tomorrow",
+     "twin": "Echoes Of Tomorrow (Fractured)"
     },
     {
      "n": 3,
@@ -348,12 +348,12 @@
     {
      "n": 1,
      "title": "Parallax (Fractured)",
-     "twin": "Parallax"
+     "twin": "The Parallax"
     },
     {
      "n": 2,
-     "title": "Echoes of Tomorrow (Fractured)",
-     "twin": "Echoes of Tomorrow"
+     "title": "Echoes Of Tomorrow (Fractured)",
+     "twin": "Echos Of Tomorrow"
     },
     {
      "n": 3,
@@ -444,7 +444,7 @@
     },
     {
      "n": 2,
-     "title": "Carnival of Fractures"
+     "title": "Carnival Of Fractures"
     },
     {
      "n": 3,
@@ -452,11 +452,11 @@
     },
     {
      "n": 4,
-     "title": "The Riddle of the Dead"
+     "title": "Riddle Of The Dead"
     },
     {
      "n": 5,
-     "title": "Laughing in the Static"
+     "title": "Laughing In The Static"
     },
     {
      "n": 6,
@@ -477,7 +477,7 @@
     },
     {
      "n": 10,
-     "title": "Midnight Massacre on the Midway"
+     "title": "Midnight Massacre On The Midway"
     },
     {
      "n": 11,
@@ -493,7 +493,7 @@
     },
     {
      "n": 14,
-     "title": "Admit One: Eternity"
+     "title": "Admit One: ETERNITY"
     }
    ]
   }
@@ -744,7 +744,7 @@
    "id": "manifest"
   },
   {
-   "title": "Rising sun",
+   "title": "Rising Sun",
    "type": "Single",
    "apple": "https://music.apple.com/us/album/1873870155",
    "cover": "/img/covers/rising-sun.webp",
@@ -798,7 +798,7 @@
  "pairs": [
   {
    "a": {
-    "title": "Parallax",
+    "title": "The Parallax",
     "src": "/audio/parallax.mp3",
     "cover": "https://i.scdn.co/image/ab67616d00001e02f6d21295c99d74fde7752e18",
     "spotify": "https://open.spotify.com/album/7zu8FDnFCJTG2xzL5DNEyC"

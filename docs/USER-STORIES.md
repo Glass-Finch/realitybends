@@ -113,7 +113,7 @@ As the Buyer, I want to own the artifact from my favorite album.
 As a new fan, I want to hear about the next release without following five accounts.
 - Served by: Join the party.
 - Done when: I can sign up with an email alone; a bad email is caught with a plain message; a repeat sign-up says I am already in; the list cannot be read from the page.
-- Status: Built. Needs a phone.
+- Status: Built. Kairo joined from his own phone on Thursday, December 31st, 2026, was told he was in, and the count went up by one.
 
 ### 12. Poke at the weird stuff
 As the Explorer, I want the page to reward curiosity.
