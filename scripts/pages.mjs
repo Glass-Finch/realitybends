@@ -209,7 +209,8 @@ const SITE_FILE = JSON.parse(readFileSync('data/site.json', 'utf8'));
 export const MAKI_LINKS = '<ul class="maki-links">' + SITE_FILE.makiLinks.map((l) => '<li><a href="' + esc(l.url) + '" ' + OUT + '>' + (/^https:\/\/maki-lisk/.test(l.url) ? '' : '<span class="sr">Maki on </span>') + esc(l.label) + '</a></li>').join('') + '</ul>';
 
 // Everything here is escaped on the way in. What goes in head and main has to be escaped already.
-function frame({ url, title, description, type = 'website', image, imageAlt, skip, isFractured, era, isAchievements, mainClass = '', head = [], main }) {
+function frame({ url, title, description, type = 'website', image, imageAlt, skip, isFractured, era, mainClass = '', head = [], main }) {
+  const here = (path) => (url === absolute(path) ? ' aria-current="page"' : '');
   const font = isFractured ? 'jersey-25-latin-400-normal.woff2' : 'poiret-one-latin-400-normal.woff2';
   return ['<!doctype html>', '<html lang="en"' + (isFractured ? ' class="fractured"' : '') + '>', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -234,10 +235,11 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '<header class="top">',
     '  <a class="mark" href="/">Reality Bends</a>',
     '  <nav aria-label="Menu">',
+    '    <a class="play" href="/game"' + here('/game') + '>Play the game</a>',
     '    <a href="/#worlds">Worlds</a>',
     '    <a href="/#every-song" data-way>Find</a>',
     '    <a href="/#side-quests">Singles</a>',
-    '    <a href="/achievements"' + (isAchievements ? ' aria-current="page"' : '') + '>Achievements</a>',
+    '    <a href="/achievements"' + here('/achievements') + '>Achievements</a>',
     '    <a href="/#manifesto">Manifesto</a>',
     '    <a href="/#co-op">Co-op</a>',
     '    <a href="/#journal">Journal</a>',
@@ -260,7 +262,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
 // A page that is not a song: a title, a line from Player One, and whatever goes inside.
 const shell = (g, picture, inside) => frame({
   url: SITE + g.slug, title: g.title + ' / Reality Bends', description: g.description,
-  image: SITE + picture.src, imageAlt: picture.alt, skip: 'Skip to the page', isAchievements: g.slug === 'achievements', head: g.head || [],
+  image: SITE + picture.src, imageAlt: picture.alt, skip: 'Skip to the page', head: g.head || [],
   main: ['  <p class="hud-label">' + esc(g.label) + '</p>', '  <h1 class="song-title">' + esc(g.title) + '</h1>',
     '  <div class="vn small"><div class="vn-box">', '    <p class="vn-name">Player One</p>', ...g.lines.map((l) => '    <p class="vn-text">' + esc(l) + '</p>'), '  </div></div>',
     ...inside, ...shareRow(SITE + g.slug, g.title + ' / Reality Bends')]

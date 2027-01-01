@@ -91,7 +91,7 @@ section.wrap{padding-block:clamp(2.5rem,1.5rem + 5vw,5.5rem)}
 
 /* Menu: the name sits in the middle of the row */
 .top{padding:1.2rem max(16px,env(safe-area-inset-right,0px)) .4rem max(16px,env(safe-area-inset-left,0px))}
-.top nav{display:flex;align-items:center;gap:0 clamp(.8rem,.2rem + 2vw,2rem)}
+.top nav{display:flex;align-items:center;gap:0 var(--gap);--gap:clamp(.8rem,.2rem + 1.2vw,2rem)}
 .top nav a{color:var(--muted);text-decoration:none;font:600 .9rem/1 var(--label);letter-spacing:.12em;min-height:48px;display:inline-flex;align-items:center}
 .top nav [aria-current]{color:var(--gold-hi);text-decoration:underline;text-underline-offset:.4em}
 .top nav a:hover{color:var(--accent)}
@@ -674,8 +674,12 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 .top nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-top:.5rem;padding-inline:.2rem;border-block:1px solid var(--gold-lo);box-shadow:0 -3px 0 -2px var(--gold-lo),0 3px 0 -2px var(--gold-lo)}
 .top nav::-webkit-scrollbar{display:none}
 .top nav a{flex:none}
-.top nav a+a::before{content:"";flex:none;width:.7rem;height:.7rem;margin-right:clamp(.8rem,.2rem + 2vw,2rem);background:url("../img/ui/star.svg") center/contain no-repeat}
-@media (min-width:60rem){.top nav{justify-content:center}}
+/* The way into the game is the one solid button in the menu, and it comes first so a phone shows it without a swipe. */
+.top nav .play{margin-block:.35rem;padding-inline:1rem;border-radius:10px;background:var(--gold);color:#12041F}
+.top nav .play:hover{background:var(--gold-hi);color:#12041F}
+.top nav .play[aria-current]{color:#12041F}
+.top nav a+a::before{content:"";flex:none;width:.7rem;height:.7rem;margin-right:var(--gap);background:url("../img/ui/star.svg") center/contain no-repeat}
+@media (min-width:60rem){.top nav{justify-content:safe center}}
 /* The counts: a plaque, then three rounded status windows with the numbers in the middle. */
 .big-counts a{text-align:center}
 .big-counts b{font:700 clamp(1.5rem,7vw,3rem)/1 var(--label);text-shadow:0 0 14px color-mix(in srgb,var(--signal) 55%,transparent)}
