@@ -274,6 +274,19 @@ story([45], 'links off the site open a new tab, and a wrong address still offers
   assert.equal(r.status(), 404);
   assert(await seen(p, 'main a[href="/#worlds"]'));
 });
+story([48], 'Hop worlds plays a different song each tap and leaves shuffle on', async (p) => {
+  await home(p);
+  await p.waitForFunction(() => document.querySelector('#hud-side').textContent === 'Ready');
+  const seen = new Set();
+  for (let i = 0; i < 6; i++) {
+    await p.locator('#hop').click();
+    seen.add(await p.locator('#audio').getAttribute('src'));
+  }
+  assert.equal(seen.size, 6);
+  assert.ok([...seen].every((src) => !src.startsWith('https:')));
+  assert.equal(await p.locator('#hud-shuffle').getAttribute('aria-pressed'), 'true');
+});
+
 story([48], 'repeat turns through its three ways and shuffle is a switch', async (p) => {
   await home(p);
   const mode = () => p.locator('#hud-repeat').getAttribute('data-mode'), was = [];

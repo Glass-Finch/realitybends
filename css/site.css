@@ -665,6 +665,8 @@ input[type=email]:focus,input[type=text]:focus,select:focus{border-color:var(--g
 @media (min-width:56rem){.stage .logo{font-size:clamp(var(--s3),8.7vw,7rem)}}
 .start-row{flex-direction:column;align-items:center}
 .start-row .btn{width:min(100%,21rem)}
+.hop-line{margin:.9rem auto 0;text-align:center}
+.hop-line + .start-row{margin-top:.6rem}
 .stage-copy .sys{justify-content:center}
 /* The header: his mirrored RB logo and the name on the left, the level on the right, the menu in one row under them with a star between the words. */
 .top{position:relative;padding-top:calc(1rem + env(safe-area-inset-top,0px))}
