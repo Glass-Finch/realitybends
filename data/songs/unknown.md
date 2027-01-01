@@ -86,10 +86,6 @@ Into the unknown, into the light
 Turning every fear I face into fuel for the fight
 The future's unwritten, and I'm making it my own
 Into the unknown
-Into the unknown, where the dreamers run free
-Where the person I imagined is the person I can be
-Every risk, every lesson, every road I've ever known
-Led me here... to the unknown
 One step...
 One breath...
 One chance to become...

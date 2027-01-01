@@ -97,4 +97,3 @@ Something lighter floating all around me
 
 [Whisper:]
 “Fracture aligned”
-“Welcome home”

@@ -119,7 +119,6 @@ STATIC GODS IN THE WIRES TONIGHT
 I'M FOLLOWING YOU TO THE SOURCE OF THE LIGHT
 we break every signal, tear open the sky
 I need the truth even if truth is a lie
-Break
 Coordinates unavailable
 Distance: zero
 Origin: zero
