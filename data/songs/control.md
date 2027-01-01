@@ -19,7 +19,7 @@ Turning ashes into gold
 Get out my head get out my sight
 I need my day I need my night
 You steal my peace you kill my light
-Fuck it Im ready to fight for what is right
+Fuck it I'm ready to fight for what is right
 
 Never again will you take hold
 Got a purpose that makes me whole
@@ -39,7 +39,7 @@ Turning ashes into gold
 Get out my head get out my sight
 I need my day I need my night
 You steal my peace you kill my light
-Fuck it Im ready to fight for what is right
+Fuck it I'm ready to fight for what is right
 
 Rearrange this burning brain
 Fire thoughts melt the pain
@@ -61,7 +61,7 @@ Turning ashes into gold
 Get out my head get out my sight
 I need my day I need my night
 You steal my peace you kill my light
-Fuck it Im ready to fight for what is right
+Fuck it I'm ready to fight for what is right
 
 Pain became my burning flame
 Never again will I be tamed
@@ -77,10 +77,10 @@ Soul so bright it burns the cold
 Get out my head get out my sight
 I need my day I need my night
 You steal my peace you kill my light
-Fuck it Im ready to fight for what is right
+Fuck it I'm ready to fight for what is right
 
 Taking my day taking my night
 Rewriting wrongs making them right
 This is my life my shining light
 One step forward through the fight
-im clearing my path and making it mine
+I'm clearing my path and making it mine

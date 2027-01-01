@@ -5,9 +5,6 @@ export const key = (s) => String(s || '').toLowerCase().replace(/[\u2018\u2019]/
 
 export const $ = (id) => document.getElementById(id);
 
-// A link off this site opens in a new tab, so the music never stops, and says so to a screen reader.
-export const away = (a) => { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-describedby', 'nt'); return a; };
-
 export const el = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;

@@ -293,7 +293,7 @@ export const lostPage = () => shell({ slug: '404', title: 'Wrong Door', label: '
 
 // The achievements page. js/hunt.js fills the list from the visitor's own save: ??? until one is earned.
 export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achievements', label: 'Save file',
-  description: 'The achievements hidden in the world of Reality Bends. Listen, look around, open songs, and see what unlocks.',
+  description: 'The achievements hidden in the world of Reality Bends. Listen, look around, open songs, and see what you find.',
   lines: ['Seventeen of these. I am not telling you what they are. Listen, tap things, pick locks. When you earn one, it tells you what you did and what it opened.'] },
 { src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
 ['  <section class="panel hunt" aria-labelledby="a-rank">', '    <h2 id="a-rank">Level 1</h2>', '    <p id="a-xp"></p>', '    <p id="a-count" role="status">Loading your save.</p>', '  </section>',

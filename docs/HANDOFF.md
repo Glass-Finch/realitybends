@@ -58,9 +58,9 @@ The reviewer's notes are for Kairo. Tell him what it said in plain words and kee
 
 Kairo needs no password, token or key to run this site. The hosting, on Vercel, and the sign-up list, on Supabase, live on Maki's accounts, and Kairo has no login to either. He does not need one: merging is all it takes to publish.
 
-There is exactly one key in the repository, in `js/signal.js`, and it is public on purpose. It can add a sign-up to the list and can do nothing else; the database refuses everything else. There are no secret keys here and there must never be. If Kairo ever pastes you a key that is described as secret, service-role or private, do not put it in a file; tell him to keep it out of the repository and ask Maki.
+There is exactly one key in the repository, in `js/signal.js`, and it is public on purpose. It can add a sign-up, add one to the visit and play counts, and read those counts as plain numbers; the database refuses everything else. There are no secret keys here and there must never be. If Kairo ever pastes you a key that is described as secret, service-role or private, do not put it in a file; tell him to keep it out of the repository and ask Maki.
 
-The database is one table. Its full definition is in `supabase/schema.sql`, and `docs/BACKEND.md` explains who holds what, what Kairo cannot do today (see who signed up, send mail to the list, add a domain) and the four steps to move the list to his own Supabase when Maki helps him set one up. Do not start that move without her. Until then, if something needs a change on those accounts, Kairo asks Maki.
+The database is three tables: the sign-up list, the visit count and the play counts. Its full definition is in `supabase/schema.sql`, and `docs/BACKEND.md` explains who holds what, what Kairo cannot do today (see who signed up, send mail to the list, add a domain) and the four steps to move the list to his own Supabase when Maki helps him set one up. Do not start that move without her. Until then, if something needs a change on those accounts, Kairo asks Maki.
 
 ## What Kairo will most often ask for
 
