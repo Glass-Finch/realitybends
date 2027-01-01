@@ -142,7 +142,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 - What I believe
 - The Infinite Within the Infinite
-- Menu: Manifesto
+- Menu: Play the game (first, and the only solid button), Manifesto
 - The full text is in `index.html`. Kairo approved it word for word on December 30th, 2026, long dashes included. Do not change it without him.
 
 ## Co-op mode

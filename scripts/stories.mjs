@@ -298,6 +298,14 @@ story([48], 'repeat turns through its three ways and shuffle is a switch', async
 });
 
 /* ---------- Every page, one by one ---------- */
+story([51], 'the game is one tap from the top of the home page', async (p) => {
+  await home(p);
+  const go = p.locator('.top nav .play'), box = await go.boundingBox(), { width, height } = p.viewportSize();
+  assert.ok(box.x >= 0 && box.x + box.width <= width && box.y + box.height <= height);
+  await go.click();
+  await p.waitForURL('**/game');
+});
+
 story([51], 'the game: start, pick up a memory, fight, come back to the save, and finish it', async (p) => {
   const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
   // Press Next until the screen is ours again or a real choice comes up.
