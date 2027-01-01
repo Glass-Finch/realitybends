@@ -272,14 +272,18 @@ Never named here, on the page or anywhere in this repository. The repository is 
 
 ## Reality Bends & Maki
 
-The four joint transmissions in Co-op mode.
+The joint songs in Co-op mode. Each has its own page, credited Reality Bends & Maki.
 
 - Elephant in the Mainframe [Maki Ate the Penguins]
 - 9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]
 - The Goddess Got Bored [The Big O]
-- I Found You in the Static, and its Fractured counterpart
+- Unbabysat Baby Tester
+- Frank's Structural Regret
+- The Big Bang Plus One
+- The Ultimate Hoedown of Ultimate Dumbassery
+- I Found You in the Static, and its Fractured counterpart, which are a mirrored pair
 
-Only I Found You in the Static is on Kairo's Spotify, so it is the one that plays from the list.
+Only I Found You in the Static is on Kairo's Spotify. The others are public on his Suno or YouTube, and every one plays from the list with his own files.
 
 ## Official links
 

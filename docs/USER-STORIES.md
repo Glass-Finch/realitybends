@@ -88,7 +88,7 @@ As the Carnival Kid, I want a straight door to The Fractured Carnival.
 ### 7. Cross between the two houses
 As the Hotel Guest, I want to get from Hotel Deadland to Kairo and back.
 - Served by: Co-op mode; the door on Hotel Deadland's page; the hidden room behind the ticket.
-- Done when: Hotel Deadland links here; this page links to Hotel Deadland in two places; the four joint songs are listed with their full bracketed titles; the one on his Spotify plays from the list.
+- Done when: Hotel Deadland links here; this page links to Hotel Deadland in two places; the joint songs are listed with their full bracketed titles; every one plays from the list.
 - Status: Built.
 
 ### 8. Meet the man

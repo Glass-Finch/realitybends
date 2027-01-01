@@ -810,6 +810,7 @@
   "length": "5:58",
   "cover": "https://i.scdn.co/image/ab67616d00001e02f0fdba8efc6935d815289a32",
   "spotify": "https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp",
+  "twin": "I Found You in the Static (Fractured)",
   "credit": "Reality Bends & Maki"
  },
  {
@@ -1068,5 +1069,63 @@
   "src": "/audio/showdown.mp3",
   "length": "4:51",
   "cover": "/img/covers/showdown.webp"
+ },
+ {
+  "title": "Elephant in the Mainframe [Maki Ate the Penguins]",
+  "src": "/audio/elephant-in-the-mainframe.mp3",
+  "length": "3:12",
+  "cover": "/img/covers/elephant-in-the-mainframe.webp",
+  "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]",
+  "src": "/audio/nine-tits.mp3",
+  "length": "5:57",
+  "cover": "/img/covers/nine-tits.webp",
+  "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "The Goddess Got Bored [The Big O]",
+  "src": "/audio/goddess-got-bored.mp3",
+  "length": "5:45",
+  "cover": "/img/covers/goddess-got-bored.webp",
+  "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "Unbabysat Baby Tester",
+  "src": "/audio/unbabysat.mp3",
+  "length": "3:01",
+  "cover": "/img/covers/unbabysat.webp",
+  "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "Frank's Structural Regret",
+  "src": "/audio/structural-regret.mp3",
+  "length": "4:54",
+  "cover": "/img/covers/structural-regret.webp",
+  "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "I Found You in the Static (Fractured)",
+  "src": "/audio/static-fractured.mp3",
+  "length": "4:28",
+  "cover": "/img/covers/static-fractured.webp",
+  "fractured": true,
+  "twin": "I Found You in the Static",
+  "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "The Big Bang Plus One",
+  "src": "/audio/big-bang-plus-one.mp3",
+  "length": "3:39",
+  "cover": "/img/covers/big-bang-plus-one.webp",
+  "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "The Ultimate Hoedown of Ultimate Dumbassery",
+  "src": "/audio/hoedown.mp3",
+  "length": "4:51",
+  "cover": "/img/covers/hoedown.webp",
+  "credit": "Reality Bends & Maki"
  }
 ]

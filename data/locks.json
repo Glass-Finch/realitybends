@@ -1006,5 +1006,61 @@
   "first": "r",
   "size": 6,
   "print": "882330aee133ca380718971c07d9016c6428b58891852809e1ccb7fddf79319b"
+ },
+ "elephant-in-the-mainframe": {
+  "from": "elephant-in-the-mainframe",
+  "line": "Found an elephant swimming in a quantum ____",
+  "first": "d",
+  "size": 5,
+  "print": "fc8cfad37e7361d33cd135957c265e90565462f02dfd866b686588eedb41a537"
+ },
+ "nine-tits": {
+  "from": "nine-tits",
+  "line": "Antarctic mountains made of fossilized ____",
+  "first": "s",
+  "size": 7,
+  "print": "94c5ef7b3190ec1f8432d642a0f286c4d8d405a54eef274bba3659ac23ba0301"
+ },
+ "goddess-got-bored": {
+  "from": "goddess-got-bored",
+  "line": "Infinite love with nowhere to ____",
+  "first": "p",
+  "size": 4,
+  "print": "47f0dd0e83425808b1e088f4ebeca6d37dc934f853cafb2e65d350361a624e31"
+ },
+ "unbabysat": {
+  "from": "unbabysat",
+  "line": "So I learned to walk on a moving ____",
+  "first": "f",
+  "size": 5,
+  "print": "53b0dad4539fc922bba180c745ea399719959593868eef309e454c7528bfd538"
+ },
+ "structural-regret": {
+  "from": "structural-regret",
+  "line": "Gravity hangs from a rusted ____",
+  "first": "s",
+  "size": 5,
+  "print": "1cb4f3d38949aa8b12fbc8ca89fe7957574e161797010cdcda4886f6feeefc50"
+ },
+ "static-fractured": {
+  "from": "static-fractured",
+  "line": "Hugo the dinosaur stomps with ____",
+  "first": "h",
+  "size": 6,
+  "print": "323ffb43c8a70c5e19a1359cbed3c1f0226cbd59f0a5c8e4978681e44174fdcb"
+ },
+ "big-bang-plus-one": {
+  "from": "big-bang-plus-one",
+  "line": "Made a dumbass twin with a ____ grin",
+  "first": "g",
+  "size": 6,
+  "print": "1e54e35a7d6ef7276250ec048ae325247fdf9f218f3e8bd318e5e5aad722b970"
+ },
+ "hoedown": {
+  "from": "hoedown",
+  "line": "Then out of the static, with ____ in its eyes",
+  "first": "b",
+  "size": 5,
+  "print": "84333fb1007e826a55a033cc578aa23522dc8e14b3193f7ad9b9ecc6f693585b"
  }
 }

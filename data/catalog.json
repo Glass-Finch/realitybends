@@ -1005,6 +1005,54 @@
    "type": "Single",
    "cover": "/img/covers/showdown.webp",
    "id": "showdown"
+  },
+  {
+   "title": "Elephant in the Mainframe [Maki Ate the Penguins]",
+   "type": "Single",
+   "cover": "/img/covers/elephant-in-the-mainframe.webp",
+   "id": "elephant-in-the-mainframe"
+  },
+  {
+   "title": "9 Tits 2 Gods 12 Tentacles Are U Having Fun Yet [Sleepless in Antarctica]",
+   "type": "Single",
+   "cover": "/img/covers/nine-tits.webp",
+   "id": "nine-tits"
+  },
+  {
+   "title": "The Goddess Got Bored [The Big O]",
+   "type": "Single",
+   "cover": "/img/covers/goddess-got-bored.webp",
+   "id": "goddess-got-bored"
+  },
+  {
+   "title": "Unbabysat Baby Tester",
+   "type": "Single",
+   "cover": "/img/covers/unbabysat.webp",
+   "id": "unbabysat"
+  },
+  {
+   "title": "Frank's Structural Regret",
+   "type": "Single",
+   "cover": "/img/covers/structural-regret.webp",
+   "id": "structural-regret"
+  },
+  {
+   "title": "I Found You in the Static (Fractured)",
+   "type": "Single",
+   "cover": "/img/covers/static-fractured.webp",
+   "id": "static-fractured"
+  },
+  {
+   "title": "The Big Bang Plus One",
+   "type": "Single",
+   "cover": "/img/covers/big-bang-plus-one.webp",
+   "id": "big-bang-plus-one"
+  },
+  {
+   "title": "The Ultimate Hoedown of Ultimate Dumbassery",
+   "type": "Single",
+   "cover": "/img/covers/hoedown.webp",
+   "id": "hoedown"
   }
  ],
  "pairs": [
@@ -1118,6 +1166,20 @@
     "src": "/audio/parallel-mirror-fractured.mp3",
     "cover": "/img/covers/parallel-mirror-fractured.webp",
     "apple": "https://music.apple.com/us/album/6800679311"
+   }
+  },
+  {
+   "a": {
+    "title": "I Found You in the Static",
+    "src": "/audio/static.mp3",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02f0fdba8efc6935d815289a32",
+    "spotify": "https://open.spotify.com/album/6KXVe8194iaTmujwAuTzdp",
+    "apple": "https://music.apple.com/us/album/6843229877"
+   },
+   "b": {
+    "title": "I Found You in the Static (Fractured)",
+    "src": "/audio/static-fractured.mp3",
+    "cover": "/img/covers/static-fractured.webp"
    }
   }
  ]
