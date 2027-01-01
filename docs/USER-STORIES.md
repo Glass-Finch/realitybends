@@ -367,3 +367,9 @@ As someone who beat a boss, I want what I did in there to count on the rest of t
 - Served by: `/game`. A boss beaten opens his song for download and lands in the save file, with eight achievements for the game. A pet can come along with a power of its own, the mirror holds seven shirts from the real store, and the end hands over a card to save or send.
 - Done when: a boss's song page shows its download without its lock; a game played before this existed gets its credit; every pet helps and none is needed; every shirt is a real product and links to it; the card says which ending it was and is made without sending anything anywhere; no notice covers a button.
 - Status: Built Friday, January 1st, 2027. The new lines are waiting for Kairo's read. Not yet played on a real phone.
+
+### 54. Sing along
+As somebody who wants to sing along, I want the words in front of me and the line that is being sung lit up, so I never lose my place.
+- Served by: every player. On the home page the line being sung sits just above the bar, and a tap on it or on the lyrics icon opens the whole sheet while the song plays on. An album shows the words under its player. A song page lights them in the sheet it already had.
+- Done when: every song with words lights its lines in time; the sheet follows the song and never moves the page; a visitor who scrolls the words is left alone for a few seconds; it works by keyboard and closes with Escape; the light does not depend on color alone.
+- Status: Built Friday, January 1st, 2027, on Kairo's order. The times come from listening software. Nobody has sung along on a real phone yet.

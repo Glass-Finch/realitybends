@@ -9,6 +9,7 @@ import { answers, print } from './hunt.mjs';
 import { BADGES, REALMS, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
 import { verdict } from './gate.mjs';
+import { lineAt } from '../js/sing.js';
 import { FREQS, START, SOLID, at, find, levelOf, loopOn, makeFoe, match, maxHp, route, startFight, turn } from '../js/game-rules.js';
 
 const fails = [];
@@ -357,6 +358,11 @@ check('no album bio repeats another one or the home page', new Set(bios).size ==
   cat.worlds.forEach((w) => w.tracks.forEach((t) => { (worldsOf[pageKey(t.title)] ??= new Set()).add(w.id); }));
   check('every album track knows its world, so the sky follows the song', site.includes('w.tracks.forEach((t) => { worldByTitle[key(t.title)] = w; })') && Object.values(worldsOf).every((v) => v.size === 1) && cat.worlds.every((w) => !worldsOf[pageKey(w.title)] || worldsOf[pageKey(w.title)].has(w.id)));
   check('starting over empties the doors too, and loading the page opens none', huntJs.includes("localStorage.removeItem('rb-doors')") && !site.includes('rb-doors'));
+  const beats = [[1, 0], [4, 6], [12, 0]];
+  check('sing along lights the right line, lights nothing before the first or in a long silence, and lights a hair early', lineAt(beats, 0) === -1 && lineAt(beats, 0.8) === 0 && lineAt(beats, 4.5) === 1 && lineAt(beats, 7) === -1 && lineAt(beats, 12) === 2 && lineAt([], 5) === -1);
+  const clocks = json('data/times.json'), sheets = json('data/lines.json'), lengths = json('data/lengths.json');
+  const offbeat = Object.keys(sheets).filter((s) => { const at = (clocks[s] || '').split(' ').map(parseFloat); return at.length !== sheets[s].split('\n').length || at.some((t, i) => !(t >= 0 && t <= lengths[s] + 1) || t < at[i - 1]); });
+  check('every line of every song knows when it is sung, in order and inside the song (scripts/sing.py)', offbeat.length === 0, offbeat.join(', '));
   check('a song page asks for the catalog once and keeps one set of listeners through a flip', /if \(known\) return known;/.test(huntJs) && songJs.includes('if (wired) wired.abort()') && songJs.includes('{ signal: wired.signal }') && songJs.includes("setAttribute('aria-busy', 'true')"));
   // Gemini's second pass, Thursday, December 31st, 2026.
   const entJs = read('js/entrance.js');
@@ -396,7 +402,7 @@ check('every page but the wrong-door page has one share button that opens a menu
 check('the share row loads nothing: every entry is a plain link', everyPage.every((t) => !/<(script|img|iframe)[^>]+(twitter|facebook|threads|bsky|reddit|linkedin|pinterest|tumblr|wa\.me|t\.me)/.test(t)));
 check('visits, plays and total reach lead the home page, and stay hidden until they are read', html.indexOf('id="counts"') > 0 && html.indexOf('id="counts"') < html.indexOf('id="worlds"') && /<section id="counts"[^>]*hidden/.test(html) && ['c-visits', 'c-plays', 'c-reach'].every((id) => html.includes('id="' + id + '"></b>')) && js.includes("$('counts').hidden = false"));
 // Every script a browser or the robots run has to parse. A typo in one of them must not reach the live site.
-const parses = (f) => { try { execSync('node --check ' + f, { stdio: 'pipe' }); return true; } catch { return false; } };
+const parses = (f) => { try { execSync((f.endsWith('.py') ? 'python3 -c "import ast, sys; ast.parse(open(sys.argv[1]).read())" ' : 'node --check ') + f, { stdio: 'pipe' }); return true; } catch { return false; } };
 const everyScript = [...readdirSync('js').map((f) => 'js/' + f), ...readdirSync('scripts').map((f) => 'scripts/' + f)];
 check('every script parses', everyScript.every(parses), everyScript.filter((f) => !parses(f)).join(', '));
 check('CI checks every script, the review reads every page, and a long thread does not break it', read('.github/workflows/ci.yml').includes('for f in js/*.js scripts/*.mjs; do node --check') && read('scripts/review.mjs').includes("'*.html' s css js data vercel.json") && read('scripts/review.mjs').includes('--paginate --slurp`)).flat()'));

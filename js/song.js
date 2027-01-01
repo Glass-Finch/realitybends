@@ -96,6 +96,9 @@
     plays.then((m) => m.show()).catch(() => {});
     document.querySelectorAll('.glitch-link[data-src]').forEach((a) => a.addEventListener('click', glitch));
 
+    // The words light up as they are sung.
+    if (song && $('lyrics')) import('./sing.js').then((m) => m.follow(song, $('lyrics'), { signal: wired.signal })).catch(() => {});
+
     import('./share.js').then((m) => m.wireShare()).catch(() => {});
 
     // The lock screen, the headphones and the car show the song that is showing, and follow it through a flip.
