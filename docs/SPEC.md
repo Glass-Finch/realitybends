@@ -41,6 +41,7 @@ One scroll. A level meter is fixed in the bottom left corner of every page, abov
 | **Co-op mode** | Reality Bends & Maki: the Elephant in the Mainframe cover, the joint songs, the poster wall, three photos, the door to Hotel Deadland. Her colors. |
 | **Journal** | The bio, the character sheet, Player One in other timelines (six paintings), in this one (nine photos), and four pictures he took (Through my eyes). |
 | **The Road So Far** | Its own page, `/timeline`: his years and every album as stops on a spiral, then the same stops as a list. Written by `npm run pages` from `data/timeline.json` and the catalog. |
+| **The House of Mirrors** | Its own page, `/mirrors`: a drag mirror between Kairo and Player One, a map where every album song is a light and every theme lights its worlds, every song facing its twin, and the character sheet as counts. Written by `npm run pages` from `data/themes.json` and the catalog, with no library. The map is a picture to a screen reader, and the same themes and songs sit under it as a list. |
 | **Inventory** | Three merch artifacts and the door to the store. |
 | **Join the party** | Email sign-up, right after the stage and the counts, within two screens on a phone. The official links stay near the foot of the page. |
 | **Every song** | A fold-out list linking each song to its own page, grouped by album, so no page is an orphan. |

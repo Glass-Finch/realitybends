@@ -261,9 +261,9 @@ As a fan, I want to see his years laid out as a figure I can move through, with 
 
 ### 36. See how it all connects
 As a fan, I want a map of the themes, the twins facing each other and the character sheet as real stats, so I can see the shape of the whole multiverse.
-- Served by: the world posters and the pairs, one at a time.
+- Served by: The House of Mirrors at `/mirrors`, linked from the Journal and the map.
 - Done when: the map of the themes, the house of mirrors and the character sheet are drawn from the data files, light, and work without a mouse.
-- Status: Not built. Issue #265, waiting on Kairo to name his themes.
+- Status: Live. The themes are Kairo's, one list of worlds each. Songs that belong to a theme their world does not are his to add, in `data/themes.json`.
 
 ### 37. See the count wherever I am
 As a visitor, I want the site's totals at the bottom of every page, so I do not have to go looking for them.

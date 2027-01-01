@@ -141,6 +141,13 @@ export const flipped = () => know().then(() => book.filter((x) => x.on === 'glit
   if (line) say('Secret found', x.found + ' ' + line, ['It opened ' + ctx.titles[x.song], '/' + x.song + '#lock']);
 })).catch(() => {});
 
+// The save as a list of stats: what each is called, how many there are so far, and out of how many.
+export const sheet = () => know().then(() => {
+  const s = get();
+  return [['Level', level(points(s, doors())), RANKS.length], ['Songs heard to the end', s.heard.length, ctx.songs], ['Songs opened', s.songs.length, ctx.songs],
+    ['Doors opened', doors(), ctx.worlds.length], ['Easter eggs found', s.secrets.length, ctx.secrets], ['Achievements', s.badges.length, BADGES.length]];
+});
+
 /* ---------- The achievements page ---------- */
 // A locked one says ??? and nothing else. An earned one says what was done and what it opened.
 export function achievements() {

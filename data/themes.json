@@ -1,0 +1,12 @@
+[
+ { "id": "waking-up", "name": "Waking up", "worlds": ["luminous-paradox", "unknown"] },
+ { "id": "choice", "name": "Choice and destiny", "worlds": ["fractured-destinies"] },
+ { "id": "observer", "name": "The Observer, and who is watching", "worlds": ["parallax", "parallax-fractured"] },
+ { "id": "signal", "name": "The signal and the heartbeat", "worlds": ["luminous-paradox", "unknown", "resonance", "fractured-destinies", "parallax", "parallax-fractured", "fractured-carnival"] },
+ { "id": "recognition", "name": "Recognition, love that finds you again", "worlds": ["resonance"] },
+ { "id": "selves", "name": "Fractures and other selves", "worlds": ["parallax-fractured", "fractured-destinies"] },
+ { "id": "time", "name": "Time and memory", "worlds": ["resonance", "parallax"] },
+ { "id": "infinity", "name": "Infinity with no last layer", "worlds": ["parallax"] },
+ { "id": "build", "name": "Getting back up and building it yourself", "worlds": ["luminous-paradox", "unknown"] },
+ { "id": "ticket", "name": "The dark joke, the deal and the ticket", "worlds": ["fractured-carnival"] }
+]

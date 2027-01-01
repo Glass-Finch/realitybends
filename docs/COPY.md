@@ -392,6 +392,17 @@ The official links, near the foot of the page:
 
 The three labels above (Scoreboard, Pass it on, The index) were written for Kairo on Thursday, December 31st, 2026, at Maki's order, and are waiting for his read.
 
+## The House of Mirrors (/mirrors) †
+
+The theme names are Kairo's, in `data/themes.json`.
+
+- Every reflection / The House of Mirrors
+- Everything I make is looking back at something else I made. / Drag the glass. Light a theme. Tap a song and it plays.
+- Which one is me? / Left of the glass is Kairo Sol in a paint-spattered hoodie. Right of it is Player One. Drag it, or use the arrow keys.
+- What I keep circling / Every light is a song on an album. Every thread is a song and its twin. / (theme): (n) songs lit. / Play the whole map / That was every light on the map. / The map as a list
+- Every song that looks back / The A-side is on the left. What came back is on the right.
+- The character sheet / Me / You / Your numbers live in this browser and nowhere else.
+
 ## The Road So Far (/timeline) †
 
 The stops are in `data/timeline.json`. Kairo chose the start and the order on December 31st, 2026. The lines are written from what he has said and wait for his read.
