@@ -1,6 +1,5 @@
 ## Lyrics
 
-“ORIGINAL FREQUENCY RESTORED”
 “You believed that?”
 
 You woke up thinking you escaped, watched the false world fall away
@@ -132,10 +131,5 @@ ORIGINAL FREQUENCY: RESTO...
 ORIGINAL FREQUENCY: UNKNOWN
 
 TIMELINES DETECTED: ∞
-
-[Whisper:]
-“You were looking for the beginning...”
-
-“...when you should have been choosing what comes next”
 
 “Original...?”

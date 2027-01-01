@@ -109,5 +109,3 @@ You're not following me...
 
 No
 I'm ahead of you
-
-DAWN SEQUENCE FAILED //
