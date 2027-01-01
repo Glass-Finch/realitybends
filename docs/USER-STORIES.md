@@ -171,8 +171,8 @@ As a first-time visitor, I want to enter the story or go straight to a song, so 
 
 ### 24. Find it from half a name
 As a returning fan, I want to find one song, version or video from the bit I remember.
-- Served by: Find a song.
-- Done when: "player 1" finds every Player One version; a world shows in album order; no results offers a way to clear; the whole list is there without scripts.
+- Served by: the magnifying glass on every page (`js/way.js`, `js/find.js`).
+- Done when: "player 1" finds every Player One version; one line of the words finds the song; a world shows in album order; no results offers a way to clear; the whole list is there without scripts.
 - Status: Built. Needs a phone.
 
 ### 14. Use it without a mouse, without sight, or without motion
@@ -237,9 +237,9 @@ As anybody reading `/stats` or the digest, I want every number to say who counte
 
 ### 32. Find my way from anywhere
 As a visitor halfway down the page, I want one place that shows me everything there is and where I am, so I am not scrolling to find out.
-- Served by: the eight words in the top menu, and nothing else yet.
+- Served by: the map under the search, in the same dialog, from the magnifying glass or Find in the menu on every page.
 - Done when: a hub opens from every page by touch and by keyboard, names where I am, reaches every world, side page, the stats, the achievements and the sign-up in one tap, and the sign-up sits within the first two screens.
-- Status: Not built. Issue #268, waiting on Kairo for the shape of the hub and his line above the form.
+- Status: Built, and held by checks. Kairo chose the map, Thursday, December 31st, 2026. Needs a phone.
 
 ### 33. Know a link by its picture
 As a visitor, I want the links to his music and his socials to have a picture beside the word, so I find the one I use at a glance.

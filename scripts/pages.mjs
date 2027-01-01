@@ -152,6 +152,51 @@ function lockOn(s) {
 // The level meter, fixed in the bottom left corner of every page. js/hunt.js fills it in; a tap opens the achievements.
 export const METER = '<a class="xp" href="/achievements"><span class="xp-lv" id="xp-lv">My level</span><span class="xp-track"><span class="xp-fill" id="xp"></span></span></a>';
 
+export const albumLink = (w) => '/album/' + w.id;
+// The magnifying glass and the dialog it opens: the search, and under it the map of every page that is not a song. The same on every page.
+const WAY = (() => {
+  const { worlds } = JSON.parse(readFileSync('data/catalog.json', 'utf8')), own = JSON.parse(readFileSync('data/galleries.json', 'utf8'));
+  // A planet in the album's own color. Drawn with attributes, because the security header allows no inline styles.
+  const planet = (url, name, color) => '      <li><a href="' + url + '"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" fill="' + color + '"/><path d="M24 7a17 17 0 0 1 0 34a26 26 0 0 0 0-34z" fill="#07040D" opacity=".45"/><ellipse cx="24" cy="24" rx="23" ry="6" fill="none" stroke="' + color + '" stroke-width="1.5" transform="rotate(-18 24 24)"/></svg>' + esc(name) + '</a></li>';
+  const places = (list) => ['    <ul class="way-to">', ...list.map(([url, name]) => '      <li><a href="' + url + '">' + esc(name) + '</a></li>'), '    </ul>'];
+  return ['<button type="button" class="way-open" id="way-open" data-way aria-label="Find a song, or your way around" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>',
+    '<dialog class="way" id="way" aria-labelledby="find-h">', '  <div class="way-in">',
+    '    <button type="button" class="way-close" id="way-close" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>',
+    '    <p class="hud-label">Lost and found</p>', '    <h2 id="find-h">Find a song</h2>',
+    '    <p class="sub">Half a title or one line of the words is enough.</p>',
+    '    <form id="find-form" class="find" role="search" hidden>',
+    '      <div class="find-q"><label for="find-q">Title, lyric, world or page</label>',
+    '        <input id="find-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="player 1"></div>',
+    '      <div><label for="find-world">World</label>',
+    '        <select id="find-world" name="world"><option value="">Every world</option></select></div>',
+    '      <div><label for="find-side">Version</label>',
+    '        <select id="find-side" name="side"><option value="">Every version</option><option value="a">A-side</option><option value="b">Fractured</option><option value="video">Has a video</option></select></div>',
+    '    </form>', '    <p class="note" id="find-note" role="status"></p>',
+    '    <button type="button" id="find-clear" class="btn" hidden>Clear the search</button>',
+    '    <ol id="find-list" class="rows" hidden></ol>',
+    '    <nav id="way-map" aria-labelledby="way-h">', '    <p class="hud-label">The map</p>', '    <h2 id="way-h">Every door</h2>',
+    '    <p class="note">You are here: <b id="way-here"></b></p>',
+    '    <ol class="way-to way-worlds">', planet('/', 'The front gate', '#F5D58A'), ...worlds.map((w) => planet(albumLink(w), w.title, w.era)), planet('/#side-quests', 'The singles', '#DCE4F5'), '    </ol>',
+    ...places([['/#party', 'Join the party'], ['/#every-song', 'Every song'], ['/#videos', 'Videos'], ['/#inventory', 'Merch'], ['/#manifesto', 'Manifesto'], ['/achievements', 'Achievements'], ['/stats', 'Signal log'], ['/timeline', 'The road so far'], ...own.map((g) => ['/' + g.slug, g.menu || g.label])]),
+    '    </nav>', '  </div>', '</dialog>', '<script type="module" src="/js/way.js"></script>'].join('\n');
+})();
+export const withWay = (html) => html.replace(/<!-- way:start[\s\S]*?<!-- way:end -->/, () => '<!-- way:start (written by scripts/pages.mjs) -->\n' + WAY + '\n<!-- way:end -->');
+
+// What the search can find, as data/find.json: the albums, the songs, the pages and the videos whose song is not on the site.
+function findable(c, list, galleries, videos) {
+  const credit = (who) => (who ? [who + ' king queen'] : []);
+  return [
+    ...c.worlds.map((w) => ({ kind: 'world', title: w.title, url: albumLink(w), worlds: [w.id], also: [w.saga || ''], where: w.type + ', ' + w.tracks.length + ' tracks' })),
+    ...list.map((s) => ({ kind: 'song', title: s.title, url: '/' + s.slug, worlds: [...s.on.map((o) => o.world.id), ...(s.single || !s.on.length ? ['singles'] : [])],
+      on: s.on.map((o) => ({ id: o.world.id, title: o.world.title, n: o.n })), ...(s.fractured ? { frac: true } : {}), ...(videos.songs[s.slug] ? { video: true } : {}),
+      also: (c.aliases || {})[s.title] || [], near: [s.twin || '', ...credit(s.credit), ...s.on.flatMap((o) => [o.world.title, o.world.saga || '']), s.single ? 'single' : ''].filter(Boolean) })),
+    ...galleries.map((g) => ({ kind: 'page', title: g.title, url: '/' + g.slug, worlds: [], also: [g.label], near: [g.slug, ...(g.sections || []).map((x) => x.title)], where: 'Page' })),
+    ...[['Achievements', '/achievements', 'level experience eggs'], ['How Far It Got', '/stats', 'signal log stats visits plays countries'], ['The Road So Far', '/timeline', 'timeline history story']]
+      .map(([title, url, near]) => ({ kind: 'page', title, url, worlds: [], near: [near], where: 'Page' })),
+    ...videos.more.map((v) => ({ kind: 'video', title: v.title, url: '/#videos', yt: v.id, worlds: [], video: true, near: ['video', ...credit(v.credit)], where: 'Video only' + (v.credit ? ', ' + v.credit : '') + ', plays in the Transmission Room' }))
+  ];
+}
+
 // The frame around every page this script writes: the head, the meter, the menu and the footer.
 // Every way off this site opens in a new tab, so the music never stops. Kairo's call, December 31st, 2026.
 export const OUT = 'target="_blank" aria-describedby="nt" rel="noopener"';
@@ -186,7 +231,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '  <a class="mark" href="/">Reality Bends</a>',
     '  <nav aria-label="Menu">',
     '    <a href="/#worlds">Worlds</a>',
-    '    <a href="/#find">Find</a>',
+    '    <a href="/#every-song" data-way>Find</a>',
     '    <a href="/#side-quests">Singles</a>',
     '    <a href="/achievements"' + (isAchievements ? ' aria-current="page"' : '') + '>Achievements</a>',
     '    <a href="/#manifesto">Manifesto</a>',
@@ -204,7 +249,7 @@ function frame({ url, title, description, type = 'website', image, imageAlt, ski
     '    <p class="made">Built by Reality Bends and Glass Finch Studios. Visit <a href="https://maki-lisk.vercel.app/?from=realitybends" ' + OUT + '>my Queen Maki at maki-lisk.vercel.app</a>.</p>',
     '    ' + MAKI_LINKS,
     '  </div>', '</footer>',
-    '<p class="sr" id="nt" hidden>Opens in a new tab.</p>',
+    '<p class="sr" id="nt" hidden>Opens in a new tab.</p>', WAY,
     '<script src="/js/song.js" defer></script>', '<script type="module" src="/js/tally.js"></script>', '</body>', '</html>', ''].join('\n');
 }
 
@@ -242,7 +287,7 @@ export const lostPage = () => shell({ slug: '404', title: 'Wrong Door', label: '
   description: 'There is nothing at this address in the world of Reality Bends. The music is one tap away.',
   lines: ['You tried a door that is not on any of my maps. I respect that.', 'Whatever was here moved, or it never happened. The music is back this way.'] },
 { src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
-['  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a> <a class="btn" href="/#find">Find a song</a></p>'])
+['  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a> <a class="btn" href="/#every-song" data-way>Find a song</a></p>'])
   // A wrong address is not a page to list in a search engine or to send to a friend.
   .replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">').replace(/\s*<section id="share"[\s\S]*?<\/section>/, '');
 
@@ -323,7 +368,6 @@ function merchRow(items) {
 }
 
 // An album's own page. It sits under /album/ because some albums share a name with a song, and the song has the short link.
-export const albumLink = (w) => '/album/' + w.id;
 const LONG_DATE = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 export function albumPage(w, tracks, merch) {
@@ -524,6 +568,9 @@ export function buildAll(read, exists) {
   files['timeline.html'] = timelinePage(JSON.parse(read('data/timeline.json')), albums);
   files['404.html'] = lostPage();
   files['docs/LINKS.md'] = linksDoc(list);
+  files['data/find.json'] = JSON.stringify(findable(c, list, galleries, videos)) + '\n';
+  // The words to every song, without the stage directions in brackets.
+  files['data/lines.json'] = JSON.stringify(Object.fromEntries(list.map((s) => [s.slug, notesOf(s).lyrics.split('\n').filter((l) => l.trim() && !/^\[.*\]$/.test(l.trim())).join('\n')]).filter(([, text]) => text))) + '\n';
   return { files, list, links, galleries, albums };
 }
 

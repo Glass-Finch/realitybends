@@ -829,7 +829,6 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 /* Maki, Thursday, December 31st, 2026: every section gets a different photograph he took, the way the journal has one. No photograph appears twice on the page. */
 #counts.scene{--shot:url("../img/photos/cloud-quilt.webp");--tint:var(--sapphire)}
 #talk.scene{--shot:url("../img/photos/cotton-fire.webp");--tint:var(--orchid)}
-#find.scene{--shot:url("../img/photos/boardwalk.webp");--tint:var(--lagoon)}
 #hunt.scene{--shot:url("../img/photos/closed-gate.webp");--tint:var(--topaz)}
 #map.scene{--shot:url("../img/photos/country-road.webp");--tint:var(--sapphire)}
 #co-op.scene{--shot:url("../img/photos/blue-gold.webp");--tint:var(--garnet)}
@@ -925,7 +924,6 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 :root.fractured #party.scene{--shot:url("../img/photos/electric-sky.webp")}
 :root.fractured #talk.scene{--shot:url("../img/photos/corn-sunset.webp")}
 :root.fractured #worlds.scene{--shot:url("../img/photos/evening-branches.webp")}
-:root.fractured #find.scene{--shot:url("../img/photos/cypress-pond.webp")}
 :root.fractured #hunt.scene{--shot:url("../img/photos/dock-mirror.webp")}
 :root.fractured #map.scene{--shot:url("../img/photos/bent-tree.webp")}
 :root.fractured #side-quests.scene{--shot:url("../img/photos/big-gorge.webp")}
@@ -1033,3 +1031,30 @@ body:has(.share-menu[open]) .xp{visibility:hidden}
 .share-to .ico{flex:none;width:24px;height:24px;fill:none;stroke:var(--signal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .share-to :is(a,button):is(:hover,:focus-visible) span{color:var(--gold-hi);text-decoration:underline}
 .share-to :is(a,button):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* The magnifying glass, and the dialog with the search and the map in it */
+.way-open{position:fixed;z-index:35;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(var(--hud-h) + 8px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:52px;height:52px;padding:0;color:var(--gold-hi);background:linear-gradient(180deg,var(--raise),var(--deep));border:1.5px solid var(--gold);border-radius:50%;box-shadow:0 8px 22px -8px #000;cursor:pointer}
+.way-open[hidden]{display:none}
+.song-page .way-open{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.way-open svg,.way-close svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.way-open:hover,.way-close:hover{color:var(--signal);border-color:var(--signal)}
+.way{--way-shot:url("../img/photos/boardwalk.webp");width:min(100%,52rem);max-width:none;height:100%;max-height:none;margin:auto;padding:0;border:0;color:var(--ink);background:linear-gradient(rgba(7,4,13,.72),rgba(7,4,13,.9)),var(--way-shot) center/cover var(--void);overflow-y:auto;overscroll-behavior:contain}
+.fractured .way{--way-shot:url("../img/photos/cypress-pond.webp")}
+.way::backdrop{background:rgba(7,4,13,.8)}
+.way-in{padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.way-close{position:sticky;top:max(12px,env(safe-area-inset-top,0px));z-index:2;float:right;display:grid;place-items:center;width:48px;height:48px;padding:0;color:var(--ink);background:var(--void);border:1px solid var(--gold-lo);border-radius:50%;cursor:pointer}
+.way .sub{margin-bottom:0}
+@media (max-width:47.99rem){.way .find{grid-template-columns:repeat(2,minmax(0,1fr))}.way .find-q{grid-column:1/-1}.way .find select{width:100%}
+  .stage .logo{font-size:clamp(3.2rem,17.5vw,5.6rem);line-height:.95}}
+.way .rows q{font-style:italic}
+html:has(.way[open]){overflow:hidden}
+.way-to{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin:.6rem 0 0;padding:0;list-style:none}
+.way-to a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink)}
+.way-to a:hover,.way-to [aria-current]{color:var(--gold-hi)}
+.way-worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .6rem;margin:1rem 0}
+.way-worlds a{display:grid;justify-items:center;align-content:start;gap:.4rem;height:100%;font:600 .85rem/1.2 var(--label);text-align:center;text-decoration:none}
+.way-worlds svg{width:64px;height:64px;overflow:visible}
+.way-worlds a:hover{text-decoration:underline}
+.way-worlds [aria-current] svg{outline:2px solid var(--gold);outline-offset:4px;border-radius:50%}
+@media (min-width:48rem){.way{height:min(100%,54rem);border:1px solid var(--gold);border-radius:18px}.way-in{padding:1.6rem 2rem 2rem}
+  .way-worlds{grid-template-columns:repeat(9,minmax(0,1fr));align-items:start;padding-bottom:1.6rem}.way-worlds li:nth-child(even){translate:0 1.6rem}}

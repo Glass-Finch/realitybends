@@ -86,6 +86,8 @@ Use a real phone on cell data if you can. Otherwise a browser at 375px wide.
 ### Find a song
 - [ ] "player 1" finds every Player One song. A nonsense word offers Clear the search.
 - [ ] Pick Parallax under World: the album in order.
+- [ ] Type one line from a song: the song comes up with the line under it.
+- [ ] Open the glass halfway down the home page and on a song page: it names where you are, and every door opens.
 
 ### World select
 - [ ] Seven covers load. Each opens its album's own page.
