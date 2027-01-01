@@ -167,6 +167,8 @@ story([19], 'a short link opens the song with its art, its words and its twin', 
 });
 story([23], 'Press start opens the entrance, and it can be skipped', async (p) => {
   await home(p);
+  // Tapped before the entrance has loaded, Start plays music instead, on purpose. This walk is about the entrance, so let it load.
+  await p.waitForLoadState('networkidle');
   await p.locator('#start').click();
   await p.locator('#gate[open]').waitFor();
   await p.locator('#gate-skip').click();
@@ -347,11 +349,55 @@ story([52], 'the game with two: Queen Maki walks along, the trapdoor opens, and 
   await load({ run: 1, extra: ['page-17'], two: true });
   await go('The last door'); await press('Who is asking'); await readOn();
   await press('Call'); await press('Back');
-  await press('Signal'); await p.waitForTimeout(30); await readOn();
+  // One hit may not do it, so hit until it is over.
+  for (let i = 0; i < 40 && await p.locator('.fighting').count(); i += 1) { await acts.first().waitFor(); await acts.first().click(); await p.waitForTimeout(20); }
+  await readOn();
   await press('Yes'); await readOn();
   const end = await saved();
   assert.equal(end.saw, true, 'the other ending was not kept');
   assert.equal(end.run, 2); assert.deepEqual(end.extra, ['page-17']);
+});
+story([53], 'what the game gives back: a boss opens his song, a pet and a shirt come along, and the end hands over a card', async (p) => {
+  const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
+  const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(20); } };
+  const go = async (name) => { await p.locator('#gb-go button', { hasText: name }).first().click(); await acts.first().waitFor(); };
+  const saved = (name) => p.evaluate((n) => JSON.parse(localStorage.getItem(n)), name);
+  await p.goto('/game');
+  await acts.first().waitFor();
+  // Unknown is read and both selves are beaten, so the boss is next. Eight others came home before the site was counting.
+  await p.evaluate(() => localStorage.setItem('rb-game', JSON.stringify({ xp: 2000000, hp: 2000, run: 0, cores: ['luminous-paradox', 'resonance', 'fractured-destinies', 'parallax', 'parallax-fractured', 'fractured-carnival', 'first-reality', 'blood-in-the-mirror'], clues: ['unknown:1', 'unknown:2', 'unknown:3'], beaten: ['unknown:a', 'unknown:b'] })));
+  await p.reload(); await press('Keep going, quiet'); await readOn(); await p.locator('.gb summary').first().click();
+  await p.waitForFunction(() => (JSON.parse(localStorage.getItem('rb-hunt')) || { marks: [] }).marks.length === 8);
+  await go('Azura'); await readOn(); await press('Bring Azura'); await p.waitForFunction(() => document.activeElement.id === 'gb-screen');
+  await go('The mirror');
+  assert.equal(await p.locator('#gb-acts button', { hasText: 'Neon Souls' }).count(), 0, 'a shirt fits before its boss is beaten');
+  await press('Parallax Tee');
+  assert.match(await p.locator('#gb-acts a').getAttribute('href'), /\/products\/reality-bends-parallax-tee$/);
+  await readOn();
+  const mine = await saved('rb-game');
+  assert.equal(mine.pet, 'A'); assert.equal(mine.wear, 'parallax');
+  await go('Unknown'); await readOn();
+  const { boss, bossSong } = JSON.parse(readFileSync('data/game.json', 'utf8')).worlds.find((w) => w.id === 'unknown');
+  // A wild fight can start on the way, so win whatever shows up.
+  for (let i = 0; i < 12 && !(await saved('rb-game')).cores.includes('unknown'); i += 1) {
+    await go(boss.name);
+    for (let j = 0; j < 40 && await p.locator('.fighting').count(); j += 1) { await acts.first().waitFor(); await acts.first().click(); await p.waitForTimeout(20); }
+    await readOn();
+  }
+  assert.ok((await saved('rb-hunt')).songs.includes(bossSong), 'the boss did not hand over his song');
+  const note = await p.locator('.toast').evaluate((n) => getComputedStyle(n).position);
+  assert.equal(note, 'static', 'a notice covers the game');
+  await p.locator('#gb-go button', { hasText: 'The way back' }).first().click(); await p.waitForFunction(() => document.getElementById('gb-place').textContent === 'The Loop');
+  await go('The last door'); await press(/^Me$/); await readOn();
+  for (let i = 0; i < 3; i += 1) { await press('Listen'); await p.waitForTimeout(30); await acts.first().waitFor(); }
+  await readOn();
+  await p.locator('.gb-card').waitFor();
+  assert.match(await p.locator('.gb-card').getAttribute('aria-label'), /endings 1 of 2/);
+  assert.match(await p.locator('#gb-card a').getAttribute('href'), /^blob:/);
+  await p.goto('/' + bossSong);
+  await p.locator('#lock-open a[download]').waitFor();
+  await p.goto('/achievements');
+  await p.locator('.badges .won', { hasText: 'Everybody in one room' }).waitFor();
 });
 
 const PAGES = ['/', ...readdirSync('.').filter((f) => f.endsWith('.html') && !['index.html', '404.html'].includes(f)).map((f) => '/' + f.slice(0, -5)),

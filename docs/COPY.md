@@ -313,13 +313,15 @@ The official links, near the foot of the page:
 - I also hid forty Easter eggs in this place. Most of them you find by touching things. Twelve you find by saying the right word out loud, down here. Seven are pieces of a page somebody tore out. Every one opens a song. Tap things. I would. †
 - Save file / Level 1 to 17, each named after one of his songs / Give me a lock to pick
 - Say a word / Say it / Say something. / Nothing moved. / Something heard that. / You already said that one.
-- Clues still open: (number) / Easter egg log: (number) of 40 / My achievements: (number) of 17 / Songs I opened / How I earn XP
-- The achievements page: Seventeen of these. I am not telling you what they are. Listen, tap things, pick locks. When you earn one, it tells you what you did and what it opened. † / ??? / Unlocked: (song) / Go hunting
+- Clues still open: (number) / Easter egg log: (number) of 40 / My achievements: (number) of 25 / Songs I opened / How I earn XP
+- The achievements page: Twenty-five of these. I am not telling you what they are. Listen, tap things, pick locks, play the game. When you earn one, it tells you what you did and what it opened. † / ??? / Unlocked: (song) / Go hunting
 - The names of the achievements are in `BADGES` in `js/hunt.js`. †
 - Page 17, at `/page-17`: Torn out / Page 17 / Somebody tore a page out of my Carnival and hid the pieces on the songs it was about. Find one and it lands here. Find them all and the page puts itself back together. † / (number) of 7 pieces found. / ??? / The chapter is closed. Not the book. / Back to the Carnival
 - The game, at `/game`: Every Version of Me. Every word in it is in `data/game.json`, and the short fight lines are in `js/game.js`. † Queen Maki's lines (`maki`) are hers to read before anybody else's. The memories are real lines from his songs, and the tests hold them to the lyrics.
 - The words on the seven pieces are Kairo's own, from his public Suno pages for those songs. They are the `page` lines in `data/secrets.json`.
-- Open a song: 100 / Find an Easter egg: 50, and the song it opens / Earn an achievement: 50 / Hear a full song to the end: 25 / Open a world: 10
+- Open a song: 100 / Find an Easter egg: 50, and the song it opens / Earn an achievement: 50 / Hear a full song to the end: 25 / Open a world: 10 / Beat a boss, take a pet for a walk, wear a shirt or bring somebody along in the game: 25, and a boss's song with it †
+- What the game says to the save file: From the game / (song) is yours to download. / Go get it / See my achievements †
+- The card at the end of the game: I met every version of me / I asked who was asking / Nine realities. One heartbeat. Your turn. / Make my card / Send it / Save the picture †
 - The save lives in this browser on this device. Clear the browser and it is gone. / Start over / Erase my XP and songs? Tap again
 - The locks did not load. Refresh the page to try again. The music still works.
 - On a song page: Pick the lock / This lock listens to this song. Finish the line. / The other side of the fracture knows this one. Hear (the twin) and finish the line. / The signal is coming from another world. Go to (the album), track (number), and finish the line. / The missing word / Turn the key / My save file

@@ -3,8 +3,9 @@
    The Programmer turns it around every other move. */
 export const FREQS = ['signal', 'static', 'echo'];
 export const BEATS = { signal: 'static', static: 'echo', echo: 'signal' };
-// `extra` is a level under the nine that is finished, `two` is Queen Maki walking with you, `lead` is who is in front, `saw` is the other ending.
-export const START = { xp: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0, extra: [], two: false, lead: 0, saw: false };
+// `extra` is a level under the nine that is finished, `two` is Queen Maki walking with you, `lead` is who is in front, `saw` is the other ending,
+// `pet` is the one that came along, `wear` is what Player One has on, and `worn` is every level ever beaten, which is what opens the mirror.
+export const START = { xp: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0, extra: [], two: false, lead: 0, saw: false, pet: '', wear: '', worn: [] };
 // Around again: what you learned stays, and so does anything under the nine.
 export const loopOn = (save) => {
   const isExtra = (id) => save.extra.includes(id.split(':')[0]);
@@ -15,12 +16,12 @@ export const LISTENS = 3, HEARTS = 3;
 
 export const levelOf = (xp) => 1 + Math.floor(Math.sqrt(xp / 12));
 export const maxHp = (save) => 30 + 6 * levelOf(save.xp);
-const power = (save) => 6 + 2 * levelOf(save.xp);
+const strength = (save) => 6 + 2 * levelOf(save.xp);
 
 // How strong the other one is depends on how many selves came back already, so the doors can be opened in any order.
 // It expects a visitor one level up for every self. Anyone who fights more than that gets ahead of it.
 export const makeFoe = (kind, { cores, run }) => {
-  const tier = cores.length + run * 4, due = { xp: 12 * tier * tier }, life = maxHp(due), hit = power(due);
+  const tier = cores.length + run * 4, due = { xp: 12 * tier * tier }, life = maxHp(due), hit = strength(due);
   const made = (hits, bite, xp) => ({ kind, hp: Math.round(hit * hits), max: Math.round(hit * hits), atk: life * bite, xp: Math.round(xp) });
   if (kind === 'boss') return made(8 + tier * 0.3, 0.28 + tier * 0.012, 6 + 12 * tier);
   if (kind === 'coder') return made(20, 0.33, 300);
@@ -28,7 +29,7 @@ export const makeFoe = (kind, { cores, run }) => {
   return kind === 'wild' ? made(2, 0.12, 2 + 2 * tier) : made(4, 0.22, 3 + 6 * tier);
 };
 const pick = (list, roll) => list[Math.min(list.length - 1, Math.floor(roll() * list.length))];
-export const startFight = (save, foe, roll = Math.random) => ({ hp: save.hp, max: maxHp(save), atk: power(save), foe, next: pick(FREQS, roll), hearts: HEARTS, called: [], flipped: false, turn: 0 });
+export const startFight = (save, foe, roll = Math.random, power = '') => ({ power, woke: false, hp: save.hp, max: maxHp(save), atk: strength(save), foe, next: pick(FREQS, roll), hearts: HEARTS, called: [], flipped: false, turn: 0 });
 
 // 2 is a strong hit, 0.5 a weak one, 1 is even. Flipped turns the circle around.
 export const match = (mine, theirs, flipped) => (mine === theirs ? 1 : (BEATS[mine] === theirs) !== flipped ? 2 : 0.5);
@@ -62,8 +63,15 @@ export function turn(fight, move, roll = Math.random) {
     guard = m === 2 ? 0.4 : m === 1 ? 1 : 1.4;
     said.push({ what: m === 2 ? 'strong' : m === 1 ? 'even' : 'weak', n: hit(f.atk * m), mine: move, theirs: f.next });
   }
+  // What the pet does. In the last fight they all sit down, because they know who that is.
+  const pet = last ? '' : f.power;
+  if (pet === 'bite' && f.foe.hp > 0) said.push({ what: 'pet-bite', n: hit(f.atk * 0.3) });
+  if (pet === 'dodge' && f.turn % 3 === 0 && guard) { guard = 0; said.push({ what: 'pet-dodge' }); }
   if (f.foe.hp <= 0) { said.push({ what: 'won' }); return { fight: f, said, over: 'won' }; }
   if (guard && f.hp > 0) { const d = Math.max(1, Math.round(f.foe.atk * guard * (0.85 + roll() * 0.3))); f.hp = Math.max(0, f.hp - d); said.push({ what: 'hurt', n: d }); }
+  if (f.hp <= 0 && pet === 'wake' && !f.woke) { f.woke = true; f.hp = Math.round(f.max * 0.4); said.push({ what: 'pet-wake', n: f.hp }); }
+  if (pet === 'heal' && f.hp > 0 && f.hp < f.max) { const n = Math.min(f.max - f.hp, Math.ceil(f.max * 0.06)); f.hp += n; said.push({ what: 'pet-heal', n }); }
+  if (pet === 'tell' && f.turn % 2 === 1) said.push({ what: 'pet-tell' });
   if (f.hp <= 0) { said.push({ what: 'lost' }); return { fight: f, said, over: 'lost' }; }
   if (f.foe.kind === 'boss' && !f.flipped && f.foe.hp <= f.foe.max / 2) { f.flipped = true; said.push({ what: 'flip' }); }
   if (f.foe.kind === 'coder' && f.turn % 2 === 0) { f.flipped = !f.flipped; said.push({ what: 'rewrite' }); }

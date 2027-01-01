@@ -298,7 +298,7 @@ export const lostPage = () => shell({ slug: '404', title: 'Wrong Door', label: '
 // The achievements page. js/hunt.js fills the list from the visitor's own save: ??? until one is earned.
 export const achievementsPage = () => shell({ slug: 'achievements', title: 'Achievements', label: 'Save file',
   description: 'The achievements hidden in the world of Reality Bends. Listen, look around, open songs, and see what you find.',
-  lines: ['Seventeen of these. I am not telling you what they are. Listen, tap things, pick locks. When you earn one, it tells you what you did and what it opened.'] },
+  lines: ['Twenty-five of these. I am not telling you what they are. Listen, tap things, pick locks, play the game. When you earn one, it tells you what you did and what it opened.'] },
 { src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
 ['  <section class="panel hunt" aria-labelledby="a-rank">', '    <h2 id="a-rank">Level 1</h2>', '    <p id="a-xp"></p>', '    <p id="a-count" role="status">Loading your save.</p>', '  </section>',
   '  <ul id="badges" class="badges"></ul>', '  <noscript><p class="note">Achievements need JavaScript. The music does not.</p></noscript>',
@@ -326,11 +326,12 @@ const gamePage = (game) => shell({ slug: 'game', title: game.title, label: 'Play
   '      <div id="gb-bars" class="gb-bars" hidden>',
   '        <p><span id="gb-foe"></span> <b id="gb-foe-n"></b><progress id="gb-foe-hp" aria-labelledby="gb-foe"></progress></p>',
   '        <p><span id="gb-me">You</span> <b id="gb-my-n"></b><progress id="gb-my-hp" aria-labelledby="gb-me"></progress></p>', '      </div>', '    </div>',
-  '    <div class="gb-box">', '      <p id="gb-who" class="gb-who">Player One</p>', '      <p id="gb-text" role="status">Loading.</p>', '      <p id="gb-wheel" class="fine"></p>', '      <div id="gb-acts" class="gb-acts"></div>', '    </div>',
+  '    <div class="gb-box">', '      <p id="gb-who" class="gb-who">Player One</p>', '      <p id="gb-text" role="status">Loading.</p>', '      <p id="gb-wheel" class="fine"></p>', '      <div id="gb-acts" class="gb-acts"></div>', '    </div>', '    <div id="gb-note"></div>',
   '    <div class="gb-pad" role="group" aria-label="Walk">', ...[['up', 'Up'], ['left', 'Left'], ['right', 'Right'], ['down', 'Down']].map(([way, name]) => '      <button type="button" class="gb-' + way + '" data-way-to="' + way + '" aria-label="' + name + '"></button>'), '    </div>',
   '    <p id="gb-stats" class="fine"></p>',
   '    <details class="index"><summary>Where can I go?</summary><ul id="gb-go" class="gb-go"></ul></details>',
   '    <details class="index"><summary>What I remember</summary><p id="gb-none">Nothing yet.</p><ul id="gb-memories"></ul></details>',
+  '    <p id="gb-card-go" class="start-row" hidden><button type="button" class="btn">Make my card</button></p>', '    <div id="gb-card" class="gb-cardbox"></div>',
   '    <p class="fine">Playing: <a id="gb-song" href="/#worlds">nothing yet</a></p>', '    <audio id="gb-audio" loop preload="none"></audio>', '  </section>',
   '  <noscript><p class="note">The game needs JavaScript. The music does not.</p></noscript>',
   '  <p class="fine">Your game is saved in this browser and nowhere else.</p>']);

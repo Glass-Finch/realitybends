@@ -40,7 +40,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All fifty-two stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All fifty-three stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 **How the work gets done here.** The open issues are the to-do list. Kairo's Claude reads them at the start of every session and works them right away, oldest first, before anything new. When an issue needs something only Kairo has (a file, a screenshot, a ruling, a look on his phone) it asks him, in plain words, and writes down what he said. Nothing is left half done and nothing is pushed down the road. Every change is a pull request that closes an issue, with a title that swears. The rules are in [CLAUDE.md](CLAUDE.md).
 
@@ -68,7 +68,7 @@ All fifty-two stories, with where the page serves each and how we know it worked
 | `img/ui/rb-logo.webp` | His mirrored RB logo, at the top left of every page. |
 | `img/ui/rb-tab.png`, `img/ui/rb-home.png` | The tab icon, and the one a phone shows when somebody saves the site to the home screen. On every page. |
 | `data/themes.json`, `js/mirrors.js` | The themes Kairo named and the worlds each one runs through, and what moves in [The House of Mirrors](https://realitybends.vercel.app/mirrors). |
-| `js/game.js`, `js/game-rules.js`, `js/game-draw.js`, `data/game.json` | [Every Version of Me](https://realitybends.vercel.app/game), the game. The rules are on their own so the tests can play them, and the drawing is on its own too; every word and map is in the data file. |
+| `js/game.js`, `js/game-rules.js`, `js/game-draw.js`, `js/game-card.js`, `data/game.json` | [Every Version of Me](https://realitybends.vercel.app/game), the game. The rules are on their own so the tests can play them, and the drawing is on its own too, and so is the card at the end; every word and map is in the data file. |
 | `img/game/` | The pixel art for the game, cut from his own covers and paintings: a battle scene for every other self, a sheet of ground, walls and things for every reality, and the little people. |
 | `data/timeline.json` | His own stops on [The Road So Far](https://realitybends.vercel.app/timeline). The albums come from the catalog. |
 | `js/way.js`, `js/find.js` | The magnifying glass on every page: the dialog with the map in it, and the search it loads the first time it opens. |

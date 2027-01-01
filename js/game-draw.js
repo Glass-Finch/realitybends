@@ -10,7 +10,7 @@ const noise = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 3;
 const isOn = (img) => img.complete && img.naturalWidth > 0;
 
 export function painter(canvas, still) {
-  const g = canvas.getContext('2d'), people = load('people'), sheets = {}, scenes = {};
+  const g = canvas.getContext('2d'), people = load('people'), closet = load('wear'), sheets = {}, scenes = {};
   const sheet = (id) => sheets[id] || (sheets[id] = load('tiles-' + id));
   const scene = (art) => scenes[art] || (scenes[art] = load(art));
   const dark = document.createElement('canvas'); dark.width = WIDE; dark.height = TALL;
@@ -66,7 +66,13 @@ export function painter(canvas, still) {
     const t = p.from && !calm() ? Math.min(1, (now - p.at) / pace) : 1, from = p.from || p;
     return { x: (from.x + (p.x - from.x) * t) * T, y: (from.y + (p.y - from.y) * t) * T, step: t < 1 && t > 0.2 ? 1 + (p.x + p.y) % 2 : 0 };
   };
-  const walker = (who, p, w, cx, cy) => put(people, (POSE[p.way] + w.step) * T, who * 24, T, 24, w.x - cx, w.y - cy - 9);
+  // `who` is 0 for Player One, 1 for Queen Maki, or the letter of a pet. `wear` is which shirt is on, or -1 for the hoodie.
+  const walker = (who, p, w, cx, cy, wear, beat) => {
+    const x = w.x - cx, y = w.y - cy - 9, pose = (POSE[p.way] + w.step) * T;
+    if (typeof who === 'string') put(people, (PETS.indexOf(who) * 2 + Math.floor(beat / 2) % 2) * T, 48, T, 24, x, y);
+    else if (who === 0 && wear >= 0) put(closet, pose, wear * 64, T, 24, x, y);
+    else put(people, pose, who * 24, T, 24, x, y);
+  };
 
   function thingOn(s, img, ch, th, x, y, beat) {
     const bob = calm() ? 0 : Math.floor(beat / 2) % 2;
@@ -82,7 +88,7 @@ export function painter(canvas, still) {
       if (isOn(own)) put(own, (4 + beat % 4) * T, 64, T, 24, x, y - 8);
       g.globalAlpha = 1; return;
     }
-    cell({ clue: beat % 4, out: 4 + beat % 4, sign: 8, heart: 9 + bob, trap: 13 }[th.what]);
+    cell({ clue: beat % 4, out: 4 + beat % 4, sign: 8, heart: 9 + bob, trap: 13, mirror: 13 }[th.what]);
   }
 
   function world(now, s) {
@@ -102,8 +108,13 @@ export function painter(canvas, still) {
         if (th.what !== 'sign' && !th.isDone) lights.push([x * T, y * T, th.what === 'pet' ? 22 : 34]);
       }
     }
-    if (s.tail && (s.tail.x !== s.me.x || s.tail.y !== s.me.y)) { const t = where(s.tail, now, s.pace); standing.push([t.y / T + 0.1, () => walker(1 - s.lead, s.tail, t, cx, cy)]); }
-    standing.push([me.y / T + 0.2, () => walker(s.lead, s.me, me, cx, cy)]);
+    // Two people on one tile are drawn as one, so nobody piles up in a doorway.
+    const ahead = [s.me];
+    s.line.forEach((p) => {
+      if (!ahead.some((q) => q.x === p.x && q.y === p.y)) { const t = where(p, now, s.pace); standing.push([t.y / T + 0.1, () => walker(p.who, p, t, cx, cy, s.wear, beat)]); }
+      ahead.push(p);
+    });
+    standing.push([me.y / T + 0.2, () => walker(s.me.who, s.me, me, cx, cy, s.wear, beat)]);
     standing.sort((a, b) => a[0] - b[0]).forEach(([, draw]) => draw());
     // Night over everything, with a hole in it wherever something gives off light. Three steps, like the old screens did it.
     shade.globalCompositeOperation = 'source-over'; shade.clearRect(0, 0, WIDE, TALL); shade.fillStyle = 'rgba(6,2,20,.5)'; shade.fillRect(0, 0, WIDE, TALL);
@@ -137,12 +148,16 @@ export function painter(canvas, still) {
     if (isLive && f.landed && since < 0.16) { g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, 0, WIDE, TALL); }
     if (isLive && strike[f.move]) { g.save(); strike[f.move](since, now); g.restore(); }
     const sway = calm() ? 0 : Math.round(Math.sin(now / 520)), flinch = isLive && f.hurt && since > 0.45 ? Math.round(Math.sin(now / 14) * 3) : 0;
-    if (isOn(people)) put(people, f.lead * 64, 84, 64, 64, 14 + flinch, TALL - 62 + sway);
+    if (isOn(people)) {
+      if (f.pet) g.drawImage(people, (PETS.indexOf(f.pet) * 2 + (calm() ? 0 : Math.floor(now / 360) % 2)) * T, 48, T, 24, 78, TALL - 46, 32, 48);
+      if (f.lead === 0 && f.wear >= 0 && isOn(closet)) put(closet, 192, f.wear * 64, 64, 64, 14 + flinch, TALL - 62 + sway);
+      else put(people, f.lead * 64, 84, 64, 64, 14 + flinch, TALL - 62 + sway);
+    }
     if (isLive && f.hurt && since > 0.45 && since < 0.7) { g.fillStyle = 'rgba(255,40,70,.3)'; g.fillRect(0, 0, WIDE, TALL); }
   }
   const title = (now) => { g.imageSmoothingEnabled = false; painting(now, 'player-one'); g.fillStyle = 'rgba(6,2,20,.28)'; g.fillRect(0, 0, WIDE, TALL); air('embers', now); };
   // The bars that close on the room before a fight. `k` goes from 0 to 1.
   const wipe = (k) => { g.fillStyle = '#05030c'; for (let y = 0; y < TALL; y += 16) { const w = Math.ceil(WIDE * Math.min(1, k)); g.fillRect(y / 16 % 2 ? WIDE - w : 0, y, w, 16); } };
   const fade = (k) => { g.fillStyle = 'rgba(5,3,12,' + (Math.round(k * 5) / 5) + ')'; g.fillRect(0, 0, WIDE, TALL); };
-  return { world, fight, title, wipe, fade, ready: (place) => sheet(place), scene };
+  return { world, fight, title, painting, people, closet, wipe, fade, ready: (place) => sheet(place), scene };
 }
