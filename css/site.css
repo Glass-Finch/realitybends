@@ -1117,3 +1117,11 @@ html:has(.way[open]){overflow:hidden}
 .facing-b b{font:400 1.25rem/1.05 var(--pixel)}
 @media (min-width:64rem){.facing{grid-template-columns:1fr 1fr}}
 @media (max-width:30rem){.facing a{flex-direction:column;align-items:flex-start;gap:.4rem}.facing .facing-b{flex-direction:column;align-items:flex-end}}
+
+/* The wolf on the straight side and the dragon on the fractured one, drawn as constellations */
+.beast{display:block;width:min(62vw,17rem);aspect-ratio:1;margin:.5rem auto 1.5rem;background:url("../img/ui/wolf.svg") 50%/contain no-repeat;filter:drop-shadow(0 0 10px var(--glow,#7FA6FF))}
+.fractured .beast{--glow:#FF3B5C;background-image:url("../img/ui/dragon.svg")}
+@media (min-width:64rem){#journal{position:relative}#journal .beast{position:absolute;right:var(--gap);top:0;width:15rem;margin:0}}
+@media (prefers-reduced-motion:no-preference){.beast{animation:breathe 5s ease-in-out infinite alternate}}
+@keyframes breathe{from{filter:drop-shadow(0 0 4px var(--glow,#7FA6FF))}to{filter:drop-shadow(0 0 18px var(--glow,#7FA6FF))}}
+@media (forced-colors:active){.beast{display:none}}

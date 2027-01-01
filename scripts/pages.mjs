@@ -287,7 +287,7 @@ export const lostPage = () => shell({ slug: '404', title: 'Wrong Door', label: '
   description: 'There is nothing at this address in the world of Reality Bends. The music is one tap away.',
   lines: ['You tried a door that is not on any of my maps. I respect that.', 'Whatever was here moved, or it never happened. The music is back this way.'] },
 { src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
-['  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a> <a class="btn" href="/#every-song" data-way>Find a song</a></p>'])
+['  <span class="beast" aria-hidden="true"></span>', '  <p class="start-row"><a class="btn start" href="/#worlds">Back to the music</a> <a class="btn" href="/#every-song" data-way>Find a song</a></p>'])
   // A wrong address is not a page to list in a search engine or to send to a friend.
   .replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">').replace(/\s*<section id="share"[\s\S]*?<\/section>/, '');
 

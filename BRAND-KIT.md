@@ -225,6 +225,8 @@ The gallery is split the same way as the scenery. Each photograph is marked for 
 
 ## The hijack: the wolf and the dragon
 
+Both are drawn as constellations (`.beast`, `img/ui/wolf.svg` and `img/ui/dragon.svg`): silver lines and gold eyes for the wolf, crimson lines, blue stars and slit red eyes for the dragon. They sit in the Journal and on the Wrong Door page, and nowhere else. No outside texture or image is used on either side.
+
 The straight side is the wolf. The fractured side is the dragon. Maki's ruling, Thursday, December 31st, 2026, 5:52 AM Pacific.
 
 On the fractured side the page has been taken by another version of Kairo, his shadow self. The page never says who the hijacker is: the dialogue boxes are signed ???. The shadow speaks in every dialogue box, in the Journal and under every picture, as a copy of Kairo that says "he" where he says "I". He does not lie and he is never unreadable; he tells it sideways. Kairo gets a line through now and then, in brackets, from underneath. The cube is the way out for him and for the reader. The words live in `data/mirror.json`. The Manifesto has a shadow version too: sovereign, answering to no rule and no authority, with eight of his own lyrics hidden in it. His approved Manifesto is never edited; the shadow's is laid over it on the fractured side and lifted off on the way back. When wolves and dragons are drawn or brought in (issue #326), wolves belong to the straight side and dragons to the fractured side.

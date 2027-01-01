@@ -15,6 +15,7 @@ What this site borrows, from whom, and under what terms. Nothing here is copied 
 | The dialogue box with a typing line and choices | The visual novel form | A genre convention; no code or art taken from any game |
 | Velvet curtains, scalloped valance, harlequin diamonds, ticket shapes | Drawn with CSS gradients and `clip-path` | Ours |
 | The light sweep across a cover | The foil-card sheen: a moving diagonal gradient with a screen blend | Common technique |
+| The wolf and the dragon in the stars (`img/ui/wolf.svg`, `img/ui/dragon.svg`) | Drawn by hand, point by point, for this site | Ours |
 | The ECG line | An SVG path drawn by animating `stroke-dashoffset` | Common technique |
 
 ## The idea
