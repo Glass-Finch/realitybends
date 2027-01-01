@@ -158,6 +158,8 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - The Ultimate Hoedown of Ultimate Dumbassery
 - I Found You in the Static
 - I Found You in the Static (Fractured)
+- Merry Fucking Makimas
+- The Immaculate Navel: Prom Night Apocalypse
 - Player One also stars in Hotel Deadland
 - Party formed
 - Fast travel open

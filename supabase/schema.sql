@@ -224,7 +224,9 @@ insert into public.realitybends_plays (slug) values
   ('structural-regret'),
   ('static-fractured'),
   ('big-bang-plus-one'),
-  ('hoedown')
+  ('hoedown'),
+  ('makimas'),
+  ('immaculate-navel')
 on conflict (slug) do nothing;
 
 -- The public can only call this: it adds one play to a song already on the list and answers with that song's total.

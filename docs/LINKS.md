@@ -158,6 +158,8 @@ When the site moves to its own domain, the part after the slash stays the same.
 | I Found You in the Static (Fractured) | realitybends.vercel.app/static-fractured | Fractured |
 | The Big Bang Plus One | realitybends.vercel.app/big-bang-plus-one | A-side |
 | The Ultimate Hoedown of Ultimate Dumbassery | realitybends.vercel.app/hoedown | A-side |
+| Merry Fucking Makimas | realitybends.vercel.app/makimas | A-side |
+| The Immaculate Navel: Prom Night Apocalypse | realitybends.vercel.app/immaculate-navel | A-side |
 
 ## The rules for a link
 

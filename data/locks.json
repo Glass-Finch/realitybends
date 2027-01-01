@@ -1062,5 +1062,19 @@
   "first": "b",
   "size": 5,
   "print": "84333fb1007e826a55a033cc578aa23522dc8e14b3193f7ad9b9ecc6f693585b"
+ },
+ "makimas": {
+  "from": "makimas",
+  "line": "The stars are crayons, hell is ____",
+  "first": "g",
+  "size": 7,
+  "print": "86aa4a78df55c19b5a53aa9696c347d36de1aaa03fd183b89f8293827b4db682"
+ },
+ "immaculate-navel": {
+  "from": "immaculate-navel",
+  "line": "Satan at the nightclub collecting the ____",
+  "first": "f",
+  "size": 3,
+  "print": "85ebc7a8f64de5ac2552091fcb07bfa1d6b0268fa0e16d6aac8d1c91c796b99a"
  }
 }

@@ -1053,6 +1053,18 @@
    "type": "Single",
    "cover": "/img/covers/hoedown.webp",
    "id": "hoedown"
+  },
+  {
+   "title": "Merry Fucking Makimas",
+   "type": "Single",
+   "cover": "/img/covers/makimas.webp",
+   "id": "makimas"
+  },
+  {
+   "title": "The Immaculate Navel: Prom Night Apocalypse",
+   "type": "Single",
+   "cover": "/img/covers/immaculate-navel.webp",
+   "id": "immaculate-navel"
   }
  ],
  "pairs": [

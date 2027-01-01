@@ -1127,5 +1127,19 @@
   "length": "4:51",
   "cover": "/img/covers/hoedown.webp",
   "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "Merry Fucking Makimas",
+  "src": "/audio/makimas.mp3",
+  "length": "5:48",
+  "cover": "/img/covers/makimas.webp",
+  "credit": "Reality Bends & Maki"
+ },
+ {
+  "title": "The Immaculate Navel: Prom Night Apocalypse",
+  "src": "/audio/immaculate-navel.mp3",
+  "length": "5:39",
+  "cover": "/img/covers/immaculate-navel.webp",
+  "credit": "Reality Bends & Maki"
  }
 ]

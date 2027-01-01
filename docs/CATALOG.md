@@ -281,6 +281,8 @@ The joint songs in Co-op mode. Each has its own page, credited Reality Bends & M
 - Frank's Structural Regret
 - The Big Bang Plus One
 - The Ultimate Hoedown of Ultimate Dumbassery
+- Merry Fucking Makimas
+- The Immaculate Navel: Prom Night Apocalypse
 - I Found You in the Static, and its Fractured counterpart, which are a mirrored pair
 
 Only I Found You in the Static is on Kairo's Spotify. The others are public on his Suno or YouTube, and every one plays from the list with his own files.
