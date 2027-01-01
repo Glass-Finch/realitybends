@@ -126,6 +126,10 @@ const playNow = () => {
 };
 const toggle = () => (audio.paused ? playNow() : audio.pause());
 
+let film = null;
+const watch = $('watch');
+watch.addEventListener('click', () => film.click());
+
 const load = (track, opts = {}) => {
   const k = key(track.title);
   // A song with nothing to play is never handed to the player. Say where it does play, by its right name.
@@ -152,6 +156,10 @@ const load = (track, opts = {}) => {
   const slug = links[k];
   $('words').hidden = !slug;
   if (slug) $('words').href = '/' + slug;
+  // A song with a music video offers it in one tap. It plays on the screen in the Transmission Room.
+  film = document.querySelector('#videos a[href="/' + slug + '#video-h"]');
+  watch.hidden = !film;
+  watch.setAttribute('aria-label', 'Watch the video for ' + track.title);
   paintFlip(track, frac);
   pendingSeek = (opts.keepTime && was > 0) ? was : null;
   // A paused song that is keeping its place needs its length now, so the bar can show where it is.
@@ -227,6 +235,8 @@ audio.addEventListener('play', () => { play.setAttribute('aria-label', 'Pause');
 $('play-mid').addEventListener('click', () => play.click());
 audio.addEventListener('pause', () => { play.setAttribute('aria-label', 'Play'); $('play-mid').setAttribute('aria-label', 'Play'); music.textContent = 'Play the music'; root.classList.remove('playing'); });
 audio.addEventListener('playing', () => { if (hud.classList.contains('trouble')) paintHud(); });
+// The cover drifts behind the bar while its song plays.
+audio.addEventListener('play', () => { const art = $('hud-art'); if (now.cover) art.src = now.cover; art.hidden = !now.cover; });
 audio.addEventListener('play', () => { if (now && !hud.classList.contains('trouble')) paintHud(); });
 // The bar shows that the tap landed: a turning ring while the song loads, then a line saying it is playing.
 // A phone on silent plays with no sound and no script can tell, so the first time, the line says to check.

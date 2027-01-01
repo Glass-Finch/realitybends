@@ -1067,3 +1067,13 @@ html:has(.way[open]){overflow:hidden}
 .world:is(:hover,:focus-visible) .sky{scale:1.12;mix-blend-mode:normal}
 @media (prefers-reduced-motion:reduce){.world .sky{transition:none}.world:is(:hover,:focus-visible) .sky{scale:1}}
 .album-stage .links.mine{justify-content:center;margin:.4rem 0 0}
+
+/* The cover of the song that is playing, blurred and drifting behind the bar, and the way to its video */
+.hud-art{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:0;transition:opacity 1.2s}
+.playing .hud-art{opacity:1}
+.hud-art img{position:absolute;left:-10%;top:50%;width:120%;height:auto;translate:0 -50%;filter:blur(10px) saturate(1.5) brightness(.42)}
+.watch{margin-bottom:62px;color:var(--signal);border-color:var(--signal)}
+.watch svg{stroke-width:1.7;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.playing .hud-art img{animation:drift 26s ease-in-out infinite alternate}}
+@keyframes drift{from{transform:translateY(-32%) scale(1)}to{transform:translateY(32%) scale(1.35) rotate(6deg)}}
+@media (forced-colors:active){.hud-art{display:none}}

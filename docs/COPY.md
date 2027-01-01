@@ -100,7 +100,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Search did not load. The whole list still works.
 - The map / Every door / You are here: (the section or page you opened it from)
 - The front gate, (the seven albums), The singles / Join the party, Every song, Videos, Merch, Manifesto, Achievements, Signal log, The road so far, and one link for each photo page
-- Find a song, or your way around / Close (names for screen readers)
+- Find a song, or your way around / Close / Watch the video for (title) (names for screen readers)
 
 ## The map
 
