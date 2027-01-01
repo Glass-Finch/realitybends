@@ -167,6 +167,8 @@ story([19], 'a short link opens the song with its art, its words and its twin', 
 });
 story([23], 'Press start opens the entrance, and it can be skipped', async (p) => {
   await home(p);
+  // Tapped before the entrance has loaded, Start plays music instead, on purpose. This walk is about the entrance, so let it load.
+  await p.waitForLoadState('networkidle');
   await p.locator('#start').click();
   await p.locator('#gate[open]').waitFor();
   await p.locator('#gate-skip').click();
