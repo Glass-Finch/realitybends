@@ -278,6 +278,8 @@ A song with no file keeps Spotify's 30-second preview, if it has one. `data/audi
 
 Merch lives in `data/merch.json`: the end of its store address, its name, and either `songs` (short links) or `world` (the album's id). Take it out when it leaves the store. The weekly health check opens every one.
 
+The words under a video are Kairo's own YouTube description, in `data/video-notes.json` under the same eleven letters. Keep his words, and leave out the emojis, hashtags, links and track sheet.
+
 Videos live in `data/videos.json`. Under `songs`, add the song's short link and the eleven letters from its YouTube address; the song page shows it. Under `more`, add a title and the same eleven letters for a video whose song is not on the site; it is listed in the Transmission Room. Only real music videos go up, never a lyric video: that is Kairo's ruling, Saturday, December 26th, 2026. If you cannot tell which one it is, ask him. Check that the video is public and on Kairo's channel. Then run `npm run pages`.
 
 A track with no full song can carry its own `preview`, the Spotify preview address, beside its title in the catalog.

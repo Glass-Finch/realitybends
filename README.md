@@ -88,6 +88,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `data/merch.json` | What is live in the store, matched to a song or an album. |
 | `data/galleries.json` | The words, captions and order of every photo page. |
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |
+| `data/video-notes.json` | Kairo's own YouTube description of each video, shown under the screen while it plays. His words, without the emojis and link lists. |
 | `img/merch/` | One picture of each thing for sale, copied from the store and named after its product. The words for each are in `data/merch.json`. |
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |

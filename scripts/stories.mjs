@@ -255,6 +255,8 @@ story([41], 'a video plays on the screen in the page, and YouTube hears nothing 
   await p.locator('#videos a[data-yt]').first().click();
   await p.locator('#tv iframe').waitFor();
   assert(await p.evaluate(() => document.getElementById('audio').paused));
+  await p.locator('#tv-words p').first().waitFor();
+  assert.match(await p.locator('#tv-words').innerText(), /power goes down/);
 });
 story([43], 'one share button, with Copy link and the named places behind it', async (p) => {
   await p.goto('/parallax');
