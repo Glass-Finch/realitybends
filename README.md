@@ -71,20 +71,20 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `data/timeline.json` | His own stops on [The Road So Far](https://realitybends.vercel.app/timeline). The albums come from the catalog. |
 | `js/way.js`, `js/find.js` | The magnifying glass on every page: the dialog with the map in it, and the search it loads the first time it opens. |
 | `js/entrance.js` | The story behind Press start, loaded when it can be (its words are in `data/entrance.json`). The page works without it. |
-| `data/catalog.json` | Every release, checked against Kairo's Spotify and Apple Music: 7 worlds, 38 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
+| `data/catalog.json` | Every release, checked against Kairo's Spotify, Apple Music and Suno: 9 worlds, 45 singles, real covers, real 30-second previews, and the list of A-side and Fractured pairs the Glitch switch runs on. |
 | `img/art/` | His paintings and posters, in gilded frames on the page. |
 | `img/kairo/` | Photos from his real camera roll, resized, with the location metadata stripped, captioned like save points. |
 | `fonts/` | Five families, hosted here. Nobody gets pinged when the page loads. |
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
 | `scripts/lengths.mjs`, `data/lengths.json` | How long every song is. Run `npm run lengths`, then `npm run pages`, after adding or swapping a song file. It needs `ffprobe`. |
 | `img/covers/` | Covers for the singles that are not on Spotify |
-| `audio/` | The full songs, 111 MP3s, named after each song's short link. They play on the site and are not offered as downloads. |
+| `audio/` | The full songs, 144 MP3s, named after each song's short link. They play on the site and are not offered as downloads. |
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `album/`, `js/album.js` | A page per album, like `/album/fractured-carnival` and `/album/parallax`: its bio, the whole album in one player from first song to last, every song's page, its merch. An album gets one when it has a `bio` in the catalog. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
 | `data/find.json`, `data/lines.json` | What the search can find, and the words to every song. `npm run pages` writes both. |
 | `data/audio.json`, `data/entrance.json` | Which songs have a full file to play, and the lines the entrance boots with. |
-| `data/locks.json`, `data/secrets.json` | The lock on every song page and the Easter eggs on the home page: clues, answers and what each one opens. |
+| `data/locks.json`, `data/secrets.json` | The lock on every song page and the Easter eggs: clues, answers, what each one opens, and the words on the seven pieces of Page 17. |
 | `data/merch.json` | What is live in the store, matched to a song or an album. |
 | `data/galleries.json` | The words, captions and order of every photo page. |
 | `data/videos.json` | The music videos on YouTube, by song. No lyric videos. |

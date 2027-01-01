@@ -48,7 +48,7 @@ Saturday, December 26th, 2026, from Maki:
 - **Security header.** Stays strict.
 - **Player audio.** Full songs stored in the repository, once Kairo sends them.
 - **The last full songs.** Kairo sent the released versions of The Milenko Mirror and Infinite Dawn on Monday, December 28th, 2026. Every released song on the site now plays in full.
-- **Lyrics.** Kairo said yes to lyrics on the song pages on Monday, December 28th, 2026, under the player. All 111 released songs have them. New songs get theirs when he sends the words.
+- **Lyrics.** Kairo said yes to lyrics on the song pages on Monday, December 28th, 2026, under the player. All 144 released songs have them. New songs get theirs when he sends the words.
 - **Doubled songs and sharing.** Settled on Monday, December 28th, 2026: Kairo asked for no duplicates, so each recording has one page, under the name the stores use (The Fracture That Feels Like Home 0, and Destiny Player 1). Kairo also asked, the same day, for the site to stop offering downloads.
 - **Taglines.** Answered Monday, December 28th, 2026: every world has one.
 - **Other apps.** Answered Monday, December 28th, 2026: Apple Music links came from his website brief, and every one was opened and matched its album.

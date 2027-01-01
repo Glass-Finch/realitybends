@@ -10,8 +10,8 @@ The site is not finished until Kairo's actual music is on it, properly. These fi
 
 | # | What | Where it stands on Thursday, December 31st, 2026 |
 | --- | --- | --- |
-| 1 | **His music, in full** | 111 songs play in full on the site. |
-| 2 | **His lyrics** | 111 songs have a words file in `data/songs/`. Nineteen Fractured sheets match their A-sides word for word and several have transcript typos; Kairo rules on those in issue #254. |
+| 1 | **His music, in full** | 144 songs play in full on the site. |
+| 2 | **His lyrics** | 144 songs have a words file in `data/songs/`. Nineteen Fractured sheets match their A-sides word for word and several have transcript typos; Kairo rules on those in issue #254. |
 | 3 | **The right links** | Spotify, Apple Music, YouTube, TikTok and Instagram are in, and the store is linked. The store's address still looks like a burner (issue #253). |
 | 4 | **His graphics** | His paintings and his photos, across the photo pages. The tab icon and the home screen icon are his mirrored RB logo. Anything custom he wants made is his to ask for. |
 | 5 | **A pass on a real phone** | Not done. Steps are in [QA.md](QA.md). |
@@ -76,7 +76,7 @@ As the Listener, I want the full song or album in the app I already use.
 ### 5. Find the saga a song belongs to
 As the Listener, I want the albums laid out as worlds, so I can see what else is in the story.
 - Served by: World select and the album pages.
-- Done when: all seven albums and EPs on his Spotify are tiles; a tile opens its album's page with every song in order, its length, and an icon that opens its lyrics; the page tint follows the world.
+- Done when: every album and EP of his is a tile; a tile opens its album's page with every song in order, its length, and an icon that opens its lyrics; the page tint follows the world.
 - Status: Built.
 
 ### 6. Walk into the Carnival
@@ -143,13 +143,13 @@ As a fan, I want the art, big.
 As a reader of Maki's book, or anyone sent a link, I want to land on that one song.
 - Served by: the song pages in `s/` and the short links in `data/links.json`.
 - Done when: every song has a link of one or two words; the page shows art, a preview, where to hear it, its twin and share links; lyrics, story and video appear when Kairo adds them; a link never changes.
-- Status: Built, with words on 111 songs and videos on seven. Stories are waiting on Kairo. Glitch on a song page fetches one song and waits for it; that was fixed.
+- Status: Built, with words on 144 songs and videos on twenty-one. Stories are waiting on Kairo. Glitch on a song page fetches one song and waits for it; that was fixed.
 
 ### 20. Hear the whole song
 As a fan, I want the full song, not a clip.
 - Served by: the MP3s in `audio/`, the player bar, and the player on each song page.
 - Done when: every song Kairo has a finished file for plays in full from the page, and the page does not offer it as a download.
-- Status: Built for 111 songs. Needs a phone.
+- Status: Built for 144 songs. Needs a phone.
 
 ### 21. Never be asked to make an account
 As anyone, I want to listen, read and wander without signing up for anything.
@@ -195,7 +195,7 @@ As anyone, I want the page to leave me alone.
 
 ### 25. Hunt for the songs
 As a fan, I want to earn each song by finding clues in the music and on the page, so keeping one means something.
-- Served by: the lock on each song page, the twenty-four Easter eggs, the log, the achievements and the save file on the home page.
+- Served by: the lock on each song page, the forty Easter eggs, Page 17, the log, the achievements and the save file on the home page.
 - Done when: every lock opens with a word from the lyrics; every secret opens a song; XP and levels survive a reload; it all works by keyboard and with motion off.
 - Status: Built. The lines Player One says need Kairo's read, and it needs a real phone. Start over clears the points and found pictures stop being buttons; both were fixed.
 
@@ -311,7 +311,7 @@ As a fan, I want to send any page to any app I use, so I can pass a song on with
 As a fan, I want a page for the album I love that plays it front to back and tells me about it, so I can send somebody the whole thing with one link.
 - Served by: `/album/fractured-carnival` and the other six album pages. Tapping an album in the worlds opens its page.
 - Done when: every album has a page with its bio, one player that runs from the first song to the last, a link to every song's page, and its own merch.
-- Status: Built for all seven albums. Kairo said yes to every bio on Thursday, December 31st, 2026. Not yet heard on a real phone.
+- Status: Built for every album. Kairo said yes to the first seven bios on Thursday, December 31st, 2026; the words on First Reality and Blood In The Mirror are his own public ones. Not yet heard on a real phone.
 
 ### 45. Leave without stopping the music
 As a listener, I want the store and Spotify to open beside the site, and a wrong address to lead me back, so the song never cuts off and I never hit a dead end.

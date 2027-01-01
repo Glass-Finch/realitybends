@@ -87,6 +87,32 @@ When the site moves to its own domain, the part after the slash stays the same.
 | The Observer's Last Laugh | realitybends.vercel.app/observers-laugh | A-side |
 | The Last Laugh | realitybends.vercel.app/last-laugh | A-side |
 | Admit One: ETERNITY | realitybends.vercel.app/admit-one | A-side |
+| The First Prisoner | realitybends.vercel.app/first-prisoner | A-side |
+| The Forgotten Creator | realitybends.vercel.app/forgotten-creator | A-side |
+| The Unwritten Contract | realitybends.vercel.app/unwritten-contract | A-side |
+| The Gates Beyond The Gates | realitybends.vercel.app/gates-beyond | A-side |
+| The One Who Never Left | realitybends.vercel.app/never-left | A-side |
+| The Final Ticket | realitybends.vercel.app/final-ticket | A-side |
+| The Seventeenth Heartbeat | realitybends.vercel.app/seventeenth-heartbeat | A-side |
+| The First Reality | realitybends.vercel.app/first-reality | A-side |
+| Let There Be Light | realitybends.vercel.app/let-there-be-light | A-side |
+| The Big Bang | realitybends.vercel.app/big-bang | A-side |
+| Building Blocks | realitybends.vercel.app/building-blocks | A-side |
+| String Theory | realitybends.vercel.app/string-theory | A-side |
+| Quantum Mechanics | realitybends.vercel.app/quantum-mechanics | A-side |
+| General Relativity | realitybends.vercel.app/general-relativity | A-side |
+| Evolution | realitybends.vercel.app/evolution | A-side |
+| Digital Creation | realitybends.vercel.app/digital-creation | A-side |
+| Computer Code | realitybends.vercel.app/computer-code | A-side |
+| The Original Equation | realitybends.vercel.app/original-equation | A-side |
+| Genesis Protocol | realitybends.vercel.app/genesis-protocol | A-side |
+| The First Observer | realitybends.vercel.app/first-observer | A-side |
+| The First Fracture | realitybends.vercel.app/first-fracture | A-side |
+| Identity Theft | realitybends.vercel.app/identity-theft | A-side |
+| Reality Bleeds | realitybends.vercel.app/reality-bleeds | A-side |
+| The Skin Of A False God | realitybends.vercel.app/false-god | A-side |
+| Autopsy Of A Lie | realitybends.vercel.app/autopsy | A-side |
+| The Original Sin(g)nal | realitybends.vercel.app/original-sin | A-side |
 | I Found You in the Static | realitybends.vercel.app/static | A-side |
 | The Carnival Awakens | realitybends.vercel.app/carnival-awakens | A-side |
 | Living Paradox | realitybends.vercel.app/living-paradox | A-side |
@@ -117,6 +143,13 @@ When the site moves to its own domain, the part after the slash stays the same.
 | Be Someone | realitybends.vercel.app/be-someone | A-side |
 | Find My Way | realitybends.vercel.app/find-my-way | A-side |
 | Free Me | realitybends.vercel.app/free-me | A-side |
+| Beneath The Static | realitybends.vercel.app/beneath-static | A-side |
+| Player One: The Devil In My Code | realitybends.vercel.app/devil-in-my-code | A-side |
+| THUMP THUMP | realitybends.vercel.app/thump-thump | A-side |
+| The Bard Who Bent Christmas | realitybends.vercel.app/bard | A-side |
+| Who Programmed The Programmer | realitybends.vercel.app/programmer | A-side |
+| The Escape Paradox | realitybends.vercel.app/escape-paradox | A-side |
+| The Ultimate Showdown Of Ultimate Destinies | realitybends.vercel.app/showdown | A-side |
 
 ## The rules for a link
 

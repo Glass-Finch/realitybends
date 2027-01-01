@@ -8,13 +8,16 @@ What is on the site, where it came from, and how to add to it. The site renders 
 
 - **I Found You in the Static** is spelled with a capital You on the site. Spotify lists it with a lower-case you. Maki's ruling, Saturday, December 26th, 2026.
 - **Instagram** is `realitybends1221`. `realitybendsover` is Maki's parody account and does not go on this site.
-- **Only what Spotify shows is shown as released.** Unknown and Luminous Paradox are on Kairo's Spotify and were added on his word on Saturday, December 26th, 2026. Songs that are only on YouTube are not worlds here; their public videos are in the Transmission Room.
+- **A song that is public on one of Kairo's platforms counts as released**, and his Suno counts too. Kairo's ruling, Friday, January 1st, 2027. A song that is in no store plays here in full from his own file, with its cover in `img/covers/` and no store link. He asked for no Suno links on the site.
+- **First Reality and Blood In The Mirror** are public on his Suno and in no store yet, so they have no date, no CD and no shelf. When one lands in the stores, add its links, date, CD and shelf to its world together; the checks want all of them or none.
+- **Page 17** is tracks 15 to 21 of The Fractured Carnival. They came after the album did, so each has `"part": "Page 17"` and its own cover in the catalog, and never points at the Spotify or Apple Music album, which stops at 14.
+- **Words on the two new album pages** are Kairo's own, from his public Suno pages and his artwork.
 - **Parallax : Fractured** follows Spotify's order: Echo Chamber is track 5 and The Observed is track 6. The Observer (Fractured) was in an older list and is not on Spotify. Its link, `/observer-fractured`, opens The Observed.
 - **Ten singles are on Apple Music and not on Spotify.** Kairo asked for them on Monday, December 28th, 2026. Each song file was compared with Apple's clip by sound and length.
 - **Thirteen more singles** from January to August 2026 went in the same way on Wednesday, December 30th, 2026, on Kairo's yes. Free Me is on Spotify too; the other twelve are only on Apple Music. Unknown (Alternative Version) is its own release and not the Fractured twin of Unknown.
 - **Titles match Spotify letter for letter**, capitals, spacing and the spelling of Echos Of Tomorrow included. Two do not. Freakshow of Forgotten Souls keeps its whole title, because Spotify was sent a shortened one and it cannot be changed there. I Found You in the Static has its own ruling above. The search still finds the old spellings. Kairo's ruling, Thursday, December 31st, 2026 (issue #254).
 - **Rising Sun** has two capitals. Kairo's ruling, Thursday, December 31st, 2026 (issue #254).
-- **The albums run in story order**, not release order: Luminous Paradox, Unknown, Resonance Saga, Fractured Destinies, Parallax (with Parallax : Fractured beside it), The Fractured Carnival. The order comes from the `worlds` list. The first one is open when the page loads. For a new album, ask Kairo where it falls. Kairo's ruling, Monday, December 28th, 2026.
+- **The albums run in story order**, not release order: Luminous Paradox, Unknown, Resonance Saga, Fractured Destinies, Parallax (with Parallax : Fractured beside it), The Fractured Carnival, First Reality, Blood In The Mirror. The order comes from the `worlds` list. The first one is open when the page loads. For a new album, ask Kairo where it falls. Kairo's ruling, Monday, December 28th, 2026.
 - **The whispered name in Static Gods stays.** It is in the recording on purpose, so the lyric sheet, the song page and the search data keep it as sung. Kairo's ruling, relayed by Maki, Thursday, December 31st, 2026 (issue #248).
 - **An album with no preview of its own plays its first track.** Maki's ruling, Thursday, December 31st, 2026 (issue #40).
 - **Destiny Player 1 and Destiny Player One are the same song.** The title stays as released, Destiny Player 1, and the search finds it under either spelling. Maki's ruling, Thursday, December 31st, 2026 (issue #40).
@@ -22,7 +25,7 @@ What is on the site, where it came from, and how to add to it. The site renders 
 
 ## Worlds
 
-The seven albums and EPs in World select, in page order, which is story order.
+The albums and EPs in World select, in page order, which is story order.
 
 ### Luminous Paradox
 
@@ -135,7 +138,7 @@ Album, 14 tracks. Era color `#DC163F`. Parallax. *The story you watch. The patte
 
 ### The Fractured Carnival
 
-Album, 14 tracks. Era color `#AD50FF`. The Nightmare Saga, Chapter I.
+Album, 21 tracks. Era color `#AD50FF`. The Nightmare Saga, Chapter I.
 
 [Open in Spotify](https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp) / [Open in Apple Music](https://music.apple.com/us/album/the-fractured-carnival/6837702728)
 
@@ -153,6 +156,46 @@ Album, 14 tracks. Era color `#AD50FF`. The Nightmare Saga, Chapter I.
 12. The Observer's Last Laugh
 13. The Last Laugh
 14. Admit One: ETERNITY
+15. The First Prisoner (Page 17)
+16. The Forgotten Creator (Page 17)
+17. The Unwritten Contract (Page 17)
+18. The Gates Beyond The Gates (Page 17)
+19. The One Who Never Left (Page 17)
+20. The Final Ticket (Page 17)
+21. The Seventeenth Heartbeat (Page 17)
+
+### First Reality
+
+Album, 14 tracks. Era color `#FFA63D`. *Before there was everything.*
+
+Public on his Suno. Not in the stores.
+
+1. The First Reality
+2. Let There Be Light
+3. The Big Bang
+4. Building Blocks
+5. String Theory
+6. Quantum Mechanics
+7. General Relativity
+8. Evolution
+9. Digital Creation
+10. Computer Code
+11. The Original Equation
+12. Genesis Protocol
+13. The First Observer
+14. The First Fracture
+
+### Blood In The Mirror
+
+EP, 5 tracks. Era color `#FF4D4D`. *Not every reflection deserves a reality.*
+
+Public on his Suno. Not in the stores.
+
+1. Identity Theft
+2. Reality Bleeds
+3. The Skin Of A False God
+4. Autopsy Of A Lie
+5. The Original Sin(g)nal
 
 ## Side quests
 
@@ -198,6 +241,13 @@ The singles strip, in page order.
 | Be Someone | not there | [open](https://music.apple.com/us/album/1873714653) |
 | Find My Way | not there | [open](https://music.apple.com/us/album/1873714630) |
 | Free Me | [open](https://open.spotify.com/album/439csw5AAsZs1FHC6xEI3d) | [open](https://music.apple.com/us/album/1873759916) |
+| Beneath The Static | public on his Suno | not there |
+| Player One: The Devil In My Code | public on his Suno | not there |
+| THUMP THUMP | public on his Suno | not there |
+| The Bard Who Bent Christmas | public on his Suno | not there |
+| Who Programmed The Programmer | public on his Suno | not there |
+| The Escape Paradox | public on his Suno | not there |
+| The Ultimate Showdown Of Ultimate Destinies | public on his Suno | not there |
 
 ## Glitch pairs
 

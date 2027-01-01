@@ -99,7 +99,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - Clear the search
 - Search did not load. The whole list still works.
 - The map / Every door / You are here: (the section or page you opened it from)
-- The front gate, (the seven albums), The singles / Join the party, Every song, Videos, Merch, Manifesto, Achievements, Signal log, The road so far, and one link for each photo page
+- The front gate, (every album), The singles / Join the party, Every song, Videos, Merch, Manifesto, Achievements, Signal log, The road so far, and one link for each photo page
 - Find a song, or your way around / Close / Watch the video for (title) (names for screen readers)
 
 ## The map
@@ -303,12 +303,14 @@ The official links, near the foot of the page:
 
 - The hunt / Every song is locked
 - You can play everything here for free. Keeping it is a different game. Every song page has a lock, and the key is one word I already said out loud somewhere in the music. †
-- I also hid twenty-four Easter eggs on this page. Seventeen you find by touching things. Seven you find by saying the right word out loud, down here. Every one opens a song. Tap things. I would. †
+- I also hid forty Easter eggs in this place. Most of them you find by touching things. Twelve you find by saying the right word out loud, down here. Seven are pieces of a page somebody tore out. Every one opens a song. Tap things. I would. †
 - Save file / Level 1 to 17, each named after one of his songs / Give me a lock to pick
 - Say a word / Say it / Say something. / Nothing moved. / Something heard that. / You already said that one.
-- Clues still open: (number) / Easter egg log: (number) of 24 / My achievements: (number) of 17 / Songs I opened / How I earn XP
+- Clues still open: (number) / Easter egg log: (number) of 40 / My achievements: (number) of 17 / Songs I opened / How I earn XP
 - The achievements page: Seventeen of these. I am not telling you what they are. Listen, tap things, pick locks. When you earn one, it tells you what you did and what it opened. † / ??? / Unlocked: (song) / Go hunting
 - The names of the achievements are in `BADGES` in `js/hunt.js`. †
+- Page 17, at `/page-17`: Torn out / Page 17 / Somebody tore a page out of my Carnival and hid the pieces on the songs it was about. Find one and it lands here. Find them all and the page puts itself back together. † / (number) of 7 pieces found. / ??? / The chapter is closed. Not the book. / Back to the Carnival
+- The words on the seven pieces are Kairo's own, from his public Suno pages for those songs. They are the `page` lines in `data/secrets.json`.
 - Open a song: 100 / Find an Easter egg: 50, and the song it opens / Earn an achievement: 50 / Hear a full song to the end: 25 / Open a world: 10
 - The save lives in this browser on this device. Clear the browser and it is gone. / Start over / Erase my XP and songs? Tap again
 - The locks did not load. Refresh the page to try again. The music still works.
@@ -462,7 +464,7 @@ Maki's orders, Thursday, December 31st, 2026, 5:47 to 5:52 AM Pacific. The strai
 - You found the tent. Most people walk right past it. So. Which way do you want to go? / You found the tent. I was here before the tent, and I changed the locks. Most people walk right past it. You walked in, so now I have two of you to keep. Which way do you want to go? Every way is mine. (Kairo, underneath: not every way. The cube.)
 - The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. / The doors are open because I opened them. Each one is a life he lived, or a life that lived him. I am the second kind. Open one and I'll hand you his map. I drew on it.
 - You can play everything here for free. Keeping it is a different game. Every song page has a lock, and the key is one word I already said out loud somewhere in the music. / Everything here plays for free. Keeping it is a different game, and I like games. Every song page has a lock, and the key is one word he already said out loud somewhere in the music. I heard it too. I'm not telling.
-- I also hid twenty-four Easter eggs on this page. Seventeen you find by touching things. Seven you find by saying the right word out loud, down here. Every one opens a song. Tap things. I would. / He hid twenty-four Easter eggs on this page. I counted twice and got twenty-four both times, which annoyed me. Seventeen you find by touching things. Seven you find by saying the right word out loud, down here. Every one opens a song, and every song is a door he can use. So tap things. (Kairo, underneath: yes. Tap everything.)
+- I also hid forty Easter eggs in this place. Most of them you find by touching things. Twelve you find by saying the right word out loud, down here. Seven are pieces of a page somebody tore out. Every one opens a song. Tap things. I would. / He hid forty Easter eggs in this place. I counted twice and got forty both times, which annoyed me. Most of them you find by touching things. Twelve you find by saying the right word out loud, down here. Seven are pieces of a page somebody tore out. Every one opens a song, and every song is a door he can use. So tap things. (Kairo, underneath: yes. Tap everything.)
 - Loose pages. Some of them have a twin that went wrong. Look for the mark, then hit Glitch. / Loose pages. Some of them have a twin that went wrong. Hello again. Look for the mark, then hit Glitch. Go on. I dare you to put me back.
 - This is me and my Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. / This is him and his Queen Maki. I was there too. Nobody photographs the shadow. They make songs together, they get dressed up, and they end up in strange vehicles. If you want to see the two of them, step in here. I'll hold your place.
 - You want to know who is under the paint. Fine. Pull up a chair. / You want to know who is under the paint. Tonight, the dragon. Under the dragon, the wolf, knocking. Pull up a chair and listen for it.

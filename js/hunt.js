@@ -113,6 +113,7 @@ const earn = (change) => {
   return '+' + (after - before) + ' XP.' + (lv > level(before) ? ' Level ' + lv + ': ' + RANKS[lv - 1] + '.' : '')
     + won.map(([name, opens]) => ' Achievement: ' + name + '.' + (opens ? ' It opened ' + ctx.titles[opens] + '.' : '')).join('');
 };
+const missing = (x) => !get().secrets.includes(x.id);
 const add = (arr, v) => { if (!arr.includes(v)) arr.push(v); };
 export const heard = (slug, title) => { const got = slug && earn((s) => add(s.heard, slug)); if (got) say('You heard it out', title + ', all the way to the end. ' + got); };
 
@@ -135,11 +136,15 @@ const know = () => {
   }).catch((e) => { known = null; throw e; });
 };
 
-// A flip on a song page is the same break as the switch on the home page, so it finds the same secret.
-export const flipped = () => know().then(() => book.filter((x) => x.on === 'glitch').forEach((x) => {
+const find = (x, link = ['It opened ' + ctx.titles[x.song], '/' + x.song + '#lock']) => {
   const line = earn((s) => { add(s.secrets, x.id); add(s.songs, x.song); });
-  if (line) say('Secret found', x.found + ' ' + line, ['It opened ' + ctx.titles[x.song], '/' + x.song + '#lock']);
-})).catch(() => {});
+  if (line) say('Secret found', x.found + ' ' + line, link);
+};
+// Away from the home page, a secret is found by what the visitor did there: a flip, or the whole mirror.
+const did = (on) => know().then(() => book.filter((x) => x.on === on).forEach((x) => find(x))).catch(() => {});
+// A flip on a song page is the same break as the switch on the home page, so it finds the same secret.
+export const flipped = () => did('glitch');
+export const mirrored = () => did('mirror');
 
 // The save as a list of stats: what each is called, how many there are so far, and out of how many.
 export const sheet = () => know().then(() => {
@@ -175,9 +180,37 @@ export function achievements() {
   }).catch(() => { $('a-count').textContent = 'The achievements did not load. Refresh the page to try again.'; });
 }
 
+/* ---------- Page 17 ---------- */
+export function torn() {
+  const page = $('torn');
+  if (!page) return;
+  know().then(() => {
+    const pieces = book.filter((x) => x.on === 'scrap'), have = pieces.filter((x) => !missing(x));
+    meter();
+    $('torn-n').textContent = have.length + ' of ' + pieces.length + ' pieces found.';
+    page.classList.toggle('whole', have.length === pieces.length);
+    pieces.forEach((x, i) => {
+      const li = page.children[i], found = have.includes(x);
+      li.className = found ? 'here' : 'gone';
+      li.replaceChildren(...(found ? [el('p', '', x.page), songLink(x.song, ctx.titles[x.song])] : [el('p', '', '???')]));
+    });
+    $('torn-end').hidden = have.length < pieces.length;
+    $('torn-end').textContent = have.length < pieces.length ? '' : 'The chapter is closed. Not the book.';
+    catchUp();
+  }).catch(() => { $('torn-n').textContent = 'Page 17 did not load. Refresh the page to try again.'; });
+}
+
 /* ---------- A song page ---------- */
+// A piece of Page 17, stuck to the cover until somebody picks it up.
+const piece = () => know().then(() => {
+  const scrap = $('scrap'), x = book.find((y) => y.on === 'scrap' && location.pathname === '/' + y.song);
+  if (!scrap || !x || !missing(x)) return;
+  scrap.hidden = false;
+  scrap.onclick = () => { scrap.hidden = true; find(x, ['Put it with the others', '/page-17']); };
+}).catch(() => {});
 export function song() {
   const lock = $('lock');
+  piece();
   // A song with no lock still has to let go of the last song's ending, or the wrong song gets the credit.
   if (!lock) { const kept = document.querySelector('.song-audio'); if (kept) kept.onended = null; return; }
   const { slug, title, print: want, first, size } = lock.dataset;
@@ -270,25 +303,20 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
     if (n.matches('a')) return;
     if (on) { n.setAttribute('role', 'button'); n.tabIndex = 0; } else { n.removeAttribute('role'); n.removeAttribute('tabindex'); }
   };
-  const find = (x) => {
-    const line = earn((s) => { add(s.secrets, x.id); add(s.songs, x.song); });
-    if (line) say('Secret found', x.found + ' ' + line, ['It opened ' + titles[x.song], '/' + x.song + '#lock']);
-    if (x.on === 'tap') hide(x, false);
-  };
-  const missing = (x) => !get().secrets.includes(x.id);
   const by = (on) => secrets.filter((x) => x.on === on);
 
   by('tap').forEach((x) => {
     const n = document.querySelector(x.at);
     if (!n) return;
+    const tapped = () => { find(x); hide(x, false); };
     if (missing(x)) hide(x, true);
     if (n.matches('a')) {
       // The first tap on a painting finds the secret. After that it opens the painting, like the others.
-      n.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || !missing(x)) return; e.preventDefault(); find(x); });
+      n.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || !missing(x)) return; e.preventDefault(); tapped(); });
       return;
     }
-    n.addEventListener('click', () => find(x));
-    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); find(x); } });
+    n.addEventListener('click', tapped);
+    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapped(); } });
   });
   by('search').forEach((x) => $('find-q').addEventListener('input', (e) => { if (plain(e.target.value) === plain(x.at)) { $('way').close(); find(x); } }));
   $('hunt-say').addEventListener('submit', async (e) => {
@@ -304,12 +332,12 @@ export function home({ secrets, titles, doorCount, slugOf, catalog }) {
   // The count outlives a trip to a song page and back, for this sitting.
   const looped = () => { try { return Number(sessionStorage.getItem('rb-loops')) || 0; } catch { return 0; } };
   let loops = looped();
-  $('loop').addEventListener('click', () => { loops += 1; try { sessionStorage.setItem('rb-loops', String(loops)); } catch { /* kept in memory */ } if (loops >= 2) by('loop').forEach(find); });
-  $('ticket').addEventListener('click', () => by('ticket').forEach(find));
-  const allDoors = () => { paint(); if (doorCount && doors() >= doorCount) by('doors').forEach(find); };
+  $('loop').addEventListener('click', () => { loops += 1; try { sessionStorage.setItem('rb-loops', String(loops)); } catch { /* kept in memory */ } if (loops >= 2) by('loop').forEach((x) => find(x)); });
+  $('ticket').addEventListener('click', () => by('ticket').forEach((x) => find(x)));
+  const allDoors = () => { paint(); if (doorCount && doors() >= doorCount) by('doors').forEach((x) => find(x)); };
   document.addEventListener('rb', (e) => {
     const d = e.detail;
-    if (d.glitch) by('glitch').forEach(find);
+    if (d.glitch) by('glitch').forEach((x) => find(x));
     if (d.ended) heard(slugOf(d.ended), d.ended);
   });
   // Whatever was tapped before this was listening gets its credit now, once.

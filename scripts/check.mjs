@@ -75,7 +75,7 @@ check('the home page and the sitemap lead to every photo page', galleries.every(
 // Kairo's call: only his photography says where it was taken, and never closer than the city. /wildlife is his photography too.
 check('only the photography and wildlife pages name places, as a city and a state', galleries.every((g) => g.photos.every((f) => !f.place || (['photography', 'wildlife'].includes(g.slug) && /^[A-Z][A-Za-z. ]+, [A-Z][A-Za-z ]+$/.test(f.place)))));
 // Every page scripts/pages.mjs writes, as it is on disk.
-const written = ['404.html', 'achievements.html', 'stats.html', 'timeline.html', 'mirrors.html', ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
+const written = ['404.html', 'achievements.html', 'page-17.html', 'stats.html', 'timeline.html', 'mirrors.html', ...readdirSync('album').map((f) => 'album/' + f), ...readdirSync('s').map((f) => 's/' + f), ...galleries.map((g) => g.slug + '.html')];
 const sortedPages = galleries.filter((g) => g.sections);
 check('a sorted photo page has every photo in a section, no empty section, and a link to each one', sortedPages.every((g) => g.photos.every((f) => g.sections.some((s) => s.id === f.section))
   && g.sections.every((s) => g.photos.some((f) => f.section === s.id) && read(g.slug + '.html').includes('<a href="#' + s.id + '">') && read(g.slug + '.html').includes('id="' + s.id + '"'))));
@@ -121,13 +121,16 @@ try { c = json('data/catalog.json'); } catch { /* reported below */ }
 check('catalog parses', !!c);
 if (c) {
   const rel = [...c.worlds, ...c.singles];
-  check('catalog has worlds and singles', c.worlds.length >= 1 && c.singles.length >= 1);
-  check('every world has an Apple Music link, and every Apple Music link is one', c.worlds.every((w) => w.apple) && rel.every((r) => !r.apple || /^https:\/\/music\.apple\.com\/us\/album\/(?:[\w-]+\/)?\d+$/.test(r.apple)));
-  check('every release has a Spotify link, or an Apple Music link if it is not on Spotify', rel.every((r) => (r.spotify ? /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify) : !!r.apple)));
-  check('every cover comes from Spotify, or from img/covers for a release that is not there', rel.every((r) => (r.spotify ? /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover) : /^\/img\/covers\/[\w-]+\.webp$/.test(r.cover) && existsSync(r.cover.slice(1)))));
-  check('every file in img/covers is a cover in use', readdirSync('img/covers').every((f) => rel.some((r) => r.cover === '/img/covers/' + f)));
   const linkOf = Object.fromEntries(Object.entries(JSON.parse(read('data/links.json'))).map(([slug, title]) => [title, slug]));
-  check('every preview comes from Spotify, and a release without one has its full song', rel.every((r) => (r.spotify ? /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview) : !r.preview && c.singles.includes(r) && existsSync('audio/' + linkOf[r.title] + '.mp3'))));
+  check('catalog has worlds and singles', c.worlds.length >= 1 && c.singles.length >= 1);
+  // Kairo, January 1st, 2027: a song that is public on his Suno counts as released. It plays here in full, with no store link.
+  const hasFile = (title) => existsSync('audio/' + linkOf[title] + '.mp3'), playsHere = (r) => (r.tracks || [r]).every((t) => hasFile(t.title));
+  check('a world in one store is in both, with a CD, a shelf and a date, and every Apple Music link is one', c.worlds.every((w) => new Set([w.spotify, w.apple, w.cd, w.shop, w.released].map(Boolean)).size === 1) && rel.every((r) => !r.apple || /^https:\/\/music\.apple\.com\/us\/album\/(?:[\w-]+\/)?\d+$/.test(r.apple)));
+  check('every release is on Spotify, or on Apple Music, or plays here in full', rel.every((r) => (r.spotify ? /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify) : !!r.apple || playsHere(r))));
+  check('a track that came after its album has its own cover and its full song', c.worlds.every((w) => w.tracks.every((t) => (t.part || !w.spotify ? !!t.cover && hasFile(t.title) : !t.cover))));
+  check('every cover comes from Spotify, or from img/covers for a release that is not there', rel.every((r) => (r.spotify ? /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover) : /^\/img\/covers\/[\w-]+\.webp$/.test(r.cover) && existsSync(r.cover.slice(1)))));
+  check('every file in img/covers is a cover in use', readdirSync('img/covers').every((f) => [...rel, ...c.worlds.flatMap((w) => w.tracks)].some((r) => r.cover === '/img/covers/' + f)));
+  check('every preview comes from Spotify, and a release without one has its full song', rel.every((r) => (r.spotify ? /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview) : !r.preview && playsHere(r))));
   check('every track preview comes from Spotify', c.worlds.every((w) => w.tracks.every((t, i) => t.n === i + 1 && (!t.preview || /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(t.preview)))));
   const wid = c.worlds.map((w) => w.id);
   check('world ids are unique and the Carnival door resolves', new Set(wid).size === wid.length && wid.includes('fractured-carnival') && html.includes('href="/album/fractured-carnival"'));
@@ -157,6 +160,7 @@ check('CSP allows Spotify covers and previews', csp.includes('img-src') && csp.i
 check('CSP allows the sign-up host only', /connect-src 'self' https:\/\/\w+\.supabase\.co;/.test(csp));
 // Song pages and their short links
 const made = buildAll(read, existsSync);
+check('a song that came after its album never sends anyone to a store that does not have it', made.list.filter((s) => s.part).length > 0 && made.list.filter((s) => s.part).every((s) => !s.spotify && !s.apple));
 const stale = Object.entries(made.files).filter(([f, text]) => !existsSync(f) || read(f) !== text).map(([f]) => f);
 check('song pages and links match the catalog (run npm run pages)', stale.length === 0, stale.slice(0, 5).join(', '));
 const extra = existsSync('s') ? readdirSync('s').filter((f) => !made.files['s/' + f]) : ['s is missing'];
@@ -199,12 +203,15 @@ const stuck = made.list.filter((s) => s.file).filter((s) => {
 }).map((s) => s.slug);
 check('every full song has a lock, and exactly one word in the lyrics opens it (npm run lock)', stuck.length === 0 && Object.keys(locks).every((s) => made.links[s]), stuck.join(', '));
 check('every lock is on its page with its clue', made.list.every((s) => !s.file || made.files['s/' + s.slug + '.html'].includes('data-print="' + locks[s.slug].print + '"')));
-check('twenty-four Easter eggs, each with its own song, clue and place on the page', secrets.length === 24 && html.includes('twenty-four Easter eggs') && new Set(secrets.map((x) => x.id)).size === 24 && new Set(secrets.map((x) => x.song)).size === 24
+check('forty Easter eggs, each with its own song, clue and place to find it', secrets.length === 40 && html.includes('forty Easter eggs') && new Set(secrets.map((x) => x.id)).size === 40 && new Set(secrets.map((x) => x.song)).size === 40
   && secrets.every((x) => existsSync('audio/' + x.song + '.mp3') && x.clue && x.found && (x.on !== 'tap' || html.includes(((x.at.match(/'([^']+)'/) || [])[1] || x.at.slice(1)) + '"'))));
-// A spoken word must be somewhere a visitor can see it: on the page, in an album's tagline, or in the name tag the fracture swaps in.
-const said = (html.replace(/<[^>]+>/g, ' ') + ' ' + (html.match(/instagram\.com\/\w+/) || [''])[0].replace(/(\d+)/, ' $1 ') + ' ' + json('data/catalog.json').worlds.map((w) => w.tagline).join(' ') + ' ' + (js.match(/SPEAKER = \[[^\]]+\]/) || [''])[0]).toLowerCase().match(/[a-z0-9]+/g);
+const scraps = secrets.filter((x) => x.on === 'scrap');
+check('Page 17 is in seven pieces, each on the song it opens, and the page gives none of them away', scraps.length === 7 && (read('page-17.html').match(/<li><\/li>/g) || []).length === 7 && made.list.every((s) => read('s/' + s.slug + '.html').includes('id="scrap"') === scraps.some((x) => x.song === s.slug)) && scraps.every((x) => x.page && !read('page-17.html').includes(x.page)) && html.includes('href="/page-17"'));
+check('dragging the mirror all the way finds a secret', secrets.some((x) => x.on === 'mirror') && /mirrored\(\)/.test(read('js/mirrors.js')));
+// A spoken word must be somewhere a visitor can see it: on the page, in an album's tagline or story, in the lyrics, or in the name tag the fracture swaps in.
+const said = (html.replace(/<[^>]+>/g, ' ') + ' ' + (html.match(/instagram\.com\/\w+/) || [''])[0].replace(/(\d+)/, ' $1 ') + ' ' + json('data/catalog.json').worlds.map((w) => w.tagline + ' ' + w.bio.join(' ')).join(' ') + ' ' + Object.values(json('data/lines.json')).join(' ') + ' ' + (js.match(/SPEAKER = \[[^\]]+\]/) || [''])[0]).toLowerCase().match(/[a-z0-9]+/g);
 const heardIt = new Set(said.flatMap((w, i) => [w, w + (said[i + 1] || '')]).map((w) => print('word', w)));
-check('every spoken word can be found on the site', secrets.filter((x) => x.on === 'word').length === 7 && secrets.every((x) => x.on !== 'word' || heardIt.has(x.print)));
+check('every spoken word can be found on the site', secrets.filter((x) => x.on === 'word').length === 12 && secrets.every((x) => x.on !== 'word' || heardIt.has(x.print)));
 const prizes = BADGES.map((b) => b[4]).filter(Boolean);
 check('every achievement but the last opens a real song, and none repeats another achievement or an Easter egg', prizes.length === BADGES.length - 1 && prizes.every((x) => slugs.includes(x) && !secrets.some((y) => y.song === x)) && new Set(prizes).size === prizes.length, prizes.filter((x) => !slugs.includes(x)).join(', '));
 check('the achievements page does not give the locked ones away', BADGES.every((b) => !read('achievements.html').includes(b[1]) && !html.includes(b[2])) && html.includes('href="/achievements"'));
@@ -272,15 +279,16 @@ const shop = [...html.matchAll(/href="(https:\/\/[^"]*myshopify\.com[^"]*)"/g)].
 const siteFile = JSON.parse(read('data/site.json'));
 const door = siteFile.storeUrl + '/';
 check('the store opens from the title screen, the inventory, the links row and the footer, at one address', shop.filter((u) => u === door).length === 4 && shop.every((u) => u.startsWith(door)));
-check('every world has its own CD', c.worlds.every((w) => (w.cd || '').startsWith(door + 'products/') && w.cd.endsWith('-cd')) && new Set(c.worlds.map((w) => w.cd)).size === c.worlds.length);
+const inStores = c.worlds.filter((w) => w.spotify);
+check('every world in the stores has its own CD', inStores.every((w) => (w.cd || '').startsWith(door + 'products/') && w.cd.endsWith('-cd')) && new Set(inStores.map((w) => w.cd)).size === inStores.length);
 const artifacts = html.match(/<li class="slot[\s\S]*?<\/li>/g) || [];
 check('every artifact opens its own product', artifacts.length > 0 && artifacts.every((t) => t.includes('href="' + door + 'products/')) && shop.includes(door + 'collections/cds') && new Set(shop.filter((u) => u.includes('/products/'))).size === artifacts.length);
-check('every world has a shelf in the store', c.worlds.every((w) => (w.shop || '').startsWith(door + 'collections/')));
+check('every world in the stores has a shelf in the store', inStores.every((w) => (w.shop || '').startsWith(door + 'collections/')));
 const merch = JSON.parse(read('data/merch.json'));
 check('every thing in data/merch.json belongs to a real song or world, once', merch.length > 0 && new Set(merch.map((m) => m.handle)).size === merch.length && merch.every((m) => /^[a-z0-9-]+$/.test(m.handle) && m.name && (m.songs ? m.songs.length > 0 && m.songs.every((x) => made.links[x]) && !m.world : c.worlds.some((w) => w.id === m.world))));
 check('a song page shows exactly the merch that matches it, and every album song has its CD', made.list.every((s) => {
   const at = [...read('s/' + s.slug + '.html').matchAll(/<li class="slot"><b><a href="([^"]+)"/g)].map((m) => m[1]);
-  return at.join() === s.merch.map((m) => m.href).join() && at.every((u) => u.startsWith(door + 'products/')) && s.on.every((o) => at.includes(o.world.cd));
+  return at.join() === s.merch.map((m) => m.href).join() && at.every((u) => u.startsWith(door + 'products/')) && s.on.every((o) => !o.world.cd || at.includes(o.world.cd) !== !!s.part);
 }));
 check('robots.txt allows crawling and names the sitemap', /Allow: \//.test(read('robots.txt')) && /Sitemap: https:/.test(read('robots.txt')));
 check('sitemap lists the canonical address', read('sitemap.xml').includes(html.match(/rel="canonical" href="([^"]+)"/)[1]));
@@ -291,7 +299,9 @@ const statsPageText = read('stats.html');
 const sum = (rows) => rows.reduce((n, r) => n + r.requests, 0);
 const falling = (rows) => rows.every((r, i) => i === 0 || rows[i - 1].requests >= r.requests);
 const shownText = (h) => h.replace(/<head>[\s\S]*<\/head>/, '').replace(/<[^>]+>/g, ' ');
-check('the stats page types no number of its own', !/\d/.test(shownText(statsPageText)) && STAT_NOTES.every((n) => !/\d/.test(n)), (shownText(statsPageText).match(/\S*\d\S*/) || [''])[0]);
+// Page 17 is a name in the map on every page, not a count.
+const statsWords = shownText(statsPageText).replaceAll('Page 17', '');
+check('the stats page types no number of its own', !/\d/.test(statsWords) && STAT_NOTES.every((n) => !/\d/.test(n)), (statsWords.match(/\S*\d\S*/) || [''])[0]);
 check('the stats script types no count of its own', !/\d{4,}/.test(read('js/stats.js').replace(/\b(200|206|304|307|308|404)\b/g, '')) && read('js/stats.js').includes("fetch('/data/stats.json')"));
 check('the stats file says who counted, since when and when it was read', typeof stats.counter === 'string' && /^\d{4}-\d\d-\d\d$/.test(stats.since) && !Number.isNaN(Date.parse(stats.read)) && stats.days[0].day === stats.since && Date.parse(stats.read) >= Date.parse(stats.days[stats.days.length - 1].day));
 check('every breakdown in the stats file adds up to the same total', [stats.days, stats.countries, stats.roads, stats.answers].every((rows) => sum(rows) === stats.total), [stats.days, stats.countries, stats.roads, stats.answers].map(sum).join(' / ') + ' against ' + stats.total);
@@ -309,7 +319,7 @@ check('the README opens on desktop screenshots, none of them in a table, and eve
 check('no lyric line runs two lines together, starts with a stray colon or breaks a song title in half', readdirSync('data/songs').filter((f) => f.endsWith('.md')).every((f) => !/\ball[A-Z]|^II |^:|(Zero\nPoint|False\nDawn|Quantum\nHeart)/m.test(read('data/songs/' + f))));
 check('the titles that were ruled on stay as ruled', ['The Parallax', 'Echos Of Tomorrow', 'Veil Of Echoes', 'Riddle Of The Dead', 'Unknown(Fractured Version)', 'Freakshow of Forgotten Souls', 'Rising Sun', 'I Found You in the Static'].every((t) => Object.values(JSON.parse(read('data/links.json'))).includes(t)));
 check('every world card has a photograph of his behind it, and no two share one', (() => { const shots = JSON.parse(read('data/catalog.json')).worlds.map((w) => w.photo), behind = read('css/site.css'); return new Set(shots).size === shots.length && shots.every((p) => /^\/img\/photos\//.test(p || '') && existsSync(p.slice(1)) && !behind.includes(p.slice(1)) && !html.includes(p.slice(1))); })());
-check('the ways out of an album are drawn icons with names', JSON.parse(read('data/catalog.json')).worlds.every((w) => { const t = read('album/' + w.id + '.html'); return ['Hear it on Spotify', 'Hear it on Apple Music', 'Get the CD', 'Shop this world', 'All worlds'].every((n) => new RegExp('<a class="chip" [^>]*aria-label="' + n + '" title="' + n + '"><svg').test(t)); }));
+check('the ways out of an album are drawn icons with names', JSON.parse(read('data/catalog.json')).worlds.every((w) => { const t = read('album/' + w.id + '.html'); return [...(w.spotify ? ['Hear it on Spotify', 'Hear it on Apple Music', 'Get the CD', 'Shop this world'] : []), 'All worlds'].every((n) => new RegExp('<a class="chip" [^>]*aria-label="' + n + '" title="' + n + '"><svg').test(t)); }));
 check('every song with a music video offers it from the player, the cover moves only when motion is on, and nothing asks YouTube for anything before a tap', Object.entries(JSON.parse(read('data/videos.json')).songs).every(([slug, id]) => html.includes('<a href="/' + slug + '#video-h" data-yt="' + id + '"')) && /id="watch" hidden/.test(html) && /prefers-reduced-motion:no-preference\)\{\.playing \.hud-art img\{animation/.test(read('css/site.css')) && !/<(iframe|link|img|script)[^>]*(youtube|ytimg)/.test(html));
 {
   const themes = json('data/themes.json'), { worlds } = json('data/catalog.json'), house = read('mirrors.html'), ids = worlds.map((w) => w.id);
@@ -330,12 +340,12 @@ check('the stats page loads nothing from another host and is in the sitemap and 
 
 // Album pages: a world with a `bio` in the catalog has one.
 const albums = json('data/catalog.json').worlds.filter((w) => w.bio);
-check('every album with a bio has its own page, in the sitemap, and no page is left behind', albums.length > 0 && readdirSync('album').sort().join() === albums.map((w) => w.id + '.html').sort().join() && albums.every((w) => /^\d{4}-\d\d-\d\d$/.test(w.released) && read('sitemap.xml').includes('/album/' + w.id + '</loc>')));
+check('every album with a bio has its own page, in the sitemap, and no page is left behind', albums.length > 0 && readdirSync('album').sort().join() === albums.map((w) => w.id + '.html').sort().join() && albums.every((w) => (!w.released || /^\d{4}-\d\d-\d\d$/.test(w.released)) && read('sitemap.xml').includes('/album/' + w.id + '</loc>')));
 check('an album page plays every song on the album in order, and links to each one', albums.every((w) => {
   const p = read('album/' + w.id + '.html'), slugs = json('data/links.json'), rows = [...p.matchAll(/data-src="\/audio\/([\w-]+)\.mp3" data-slug="([\w-]+)"/g)];
   return rows.length === w.tracks.length && rows.every((m, i) => m[1] === m[2] && existsSync('audio/' + m[1] + '.mp3') && pageKey(slugs[m[2]]) === pageKey(w.tracks[i].title) && p.includes('<a href="/' + m[2] + '"'));
 }));
-check('all seven albums have a page and a painting behind it', albums.length === 7 && albums.every((w) => css.includes('.album-' + w.id)));
+check('every album has a page and a painting behind it', albums.length === json('data/catalog.json').worlds.length && albums.every((w) => css.includes('.album-' + w.id)));
 const bios = albums.flatMap((w) => w.bio);
 check('no album bio repeats another one or the home page', new Set(bios).size === bios.length && bios.every((t) => !html.includes(t)));
 
@@ -413,7 +423,7 @@ check('no control in the stylesheet is under 48 pixels tall', [...sheet.matchAll
 const frames = [...sheet.matchAll(/@keyframes ([\w-]+)/g)].map((m) => m[1]);
 check('no two animations share a name, because the second would quietly cancel the first', new Set(frames).size === frames.length);
 check('both bars show in high contrast', /\.xp-fill,\.bar::after\{forced-color-adjust:none/.test(sheet));
-check('a picture stops being a button once its secret is found', huntJs.includes("n.removeAttribute('role'); n.removeAttribute('tabindex')") && huntJs.includes("if (x.on === 'tap') hide(x, false)"));
+check('a picture stops being a button once its secret is found', huntJs.includes("n.removeAttribute('role'); n.removeAttribute('tabindex')") && huntJs.includes('const tapped = () => { find(x); hide(x, false); };'));
 check('leaving the worlds by keyboard puts the sky back', siteJs.includes("grid.addEventListener('focusout'"));
 // An album stays on the side the listener chose (issue #281).
 check('the next song follows a flip', siteJs.includes('const line = queue.map(') && siteJs.includes('autoplay: audio.ended, queue: line'));
@@ -557,7 +567,7 @@ check('early taps are not lost and the dial has one painter: the hunt drains a q
 check('play and pause are drawn, Player One speaks in his own type inside the Journal, and section photographs wait until they are near', /class="ico-play"/.test(html) && /class="ico-pause"/.test(html) && !/play-ico'\)\.textContent/.test(read('js/site.js')) && /:not\(\.hud-label,\.vn-name,\.vn-text,\.note,\.start-row,\.sheet\)/.test(read('css/site.css')) && !/vn-line/.test(read('css/site.css')) && /@media \(scripting:enabled\)\{\.scene:not\(\.near\)::before\{background-image:none\}\}/.test(read('css/site.css')) && /classList\.add\('near'\)/.test(read('js/site.js')));
 check('the header wears his mirrored RB logo, and the resting cube wears its silver and electric blue', existsSync('img/ui/rb-logo.webp') && /\.top \.mark\{[^}]*img\/ui\/rb-logo\.webp/.test(css) && /\[aria-checked=false\] \.cube-rings\{stroke:#DCE4F5\}/.test(css) && /\[aria-checked=false\] \.cube-lines\{stroke:#5B93FF\}/.test(css));
 check('the Glitch is Metatron\'s cube: in the player, thirteen circles and seventy-eight lines, no word and no box, and a star that shows on the other side', (() => { const m = html.match(/<button type="button" id="flip" class="glitch-switch" role="switch"[^>]*aria-label="[^"]+"><svg class="cube"[^>]*aria-hidden="true"[^>]*>([\s\S]*?)<\/svg><span class="glitch-tag" aria-hidden="true">Glitch<\/span><\/button>\s*<audio/); if (!m) return false; const lines = (m[1].match(/class="cube-lines" d="([^"]+)"/) || ['', ''])[1]; return (m[1].match(/<circle /g) || []).length === 13 && (lines.match(/M/g) || []).length === 78 && (m[1].match(/class="cube-star"/g) || []).length === 2 && !/glitch-label|class="knob"|glitch-float/.test(html + css) && /\.cube\{width:52px;height:52px/.test(css) && /\.glitch-tag\{font:700 \.56rem\/1 ui-monospace[^}]*text-transform:uppercase/.test(css) && /\.hud \.glitch-switch,\.hud \.glitch-switch\[aria-checked=true\]\{[^}]*min-width:48px;[^}]*min-height:48px;[^}]*border:0;[^}]*background:none/.test(css) && /\.glitch-switch\[aria-checked=true\] \.cube-star\{opacity:1\}/.test(css) && /prefers-reduced-motion:no-preference\)\{\.cube\{animation/.test(css); })());
-check('a world card is a door to its own page, and that page has its songs, its shelf and its merch', /el\('a', 'world'\); b\.href = '\/album\/' \+ w\.id/.test(read('js/site.js')) && !/id="quest"/.test(html) && json('data/catalog.json').worlds.every((w) => { const p = read('album/' + w.id + '.html'); return p.includes('href="' + w.shop + '"') && p.includes('href="' + w.cd + '"') && (p.match(/class="admit-play"/g) || []).length === w.tracks.length; }));
+check('a world card is a door to its own page, and that page has its songs, its shelf and its merch', /el\('a', 'world'\); b\.href = '\/album\/' \+ w\.id/.test(read('js/site.js')) && !/id="quest"/.test(html) && json('data/catalog.json').worlds.every((w) => { const p = read('album/' + w.id + '.html'); return (!w.shop || (p.includes('href="' + w.shop + '"') && p.includes('href="' + w.cd + '"'))) && (p.match(/class="admit-play"/g) || []).length === w.tracks.length; }));
 check('the fractured side has its own words: every straight line in data/carnival.json is on the home page, every twin is different, and none has an em dash', (() => { const c = JSON.parse(read('data/carnival.json')); const text = html.replace(/&amp;/g, '&').replace(/&#8209;/g, '\u2011'); const keys = Object.keys(c); return keys.length >= 30 && keys.every((a) => text.includes('>' + a + '<') && c[a] && c[a] !== a && !/\u2014/.test(c[a])) && /speak\(frac\)/.test(read('js/site.js')); })());
 check('the Glitch switch is never locked, in the page or in the script', !/id="flip"[^>]*disabled/.test(html) && !/flip\.disabled = !/.test(read('js/site.js')) && /if \(!alt\.length\) \{ const on = !root\.classList\.contains\('fractured'\); setSide\(on\)/.test(read('js/site.js')));
 
@@ -599,11 +609,11 @@ check('there is one sign-up form, and it comes before the worlds and every photo
 
 // The road so far. His years are his own words; the albums date themselves from the catalog.
 {
-  const own = json('data/timeline.json'), road = read('timeline.html'), pics = own.flatMap((s) => (s.photos || []).map((x) => x.src));
+  const own = json('data/timeline.json'), road = read('timeline.html'), dated = albums.filter((w) => w.released), pics = own.flatMap((s) => (s.photos || []).map((x) => x.src));
   check('every stop he gave has a time, a title and a line', own.length > 0 && own.every((s) => s.id && s.when && s.title && s.line));
   check('every picture on the timeline exists, is described, and none is left behind', pics.every((f) => existsSync(f)) && own.flatMap((s) => s.photos || []).every((x) => x.alt.length >= 8) && readdirSync('img/timeline').map((f) => 'img/timeline/' + f).sort().join() === [...pics].sort().join());
   const ids = [...road.matchAll(/<li id="([^"]+)"/g)].map((m) => m[1]);
-  check('every stop on the spiral jumps to its own line, and every album is a stop', ids.length === own.length + albums.length && ids.every((id) => road.includes('<a href="#' + id + '" aria-label=')) && albums.every((w) => ids.includes('w-' + w.id)));
+  check('every stop on the spiral jumps to its own line, and every album with a release date is a stop', ids.length === own.length + dated.length && ids.every((id) => road.includes('<a href="#' + id + '" aria-label=')) && dated.every((w) => ids.includes('w-' + w.id)));
   check('the timeline is linked from the journal and is in the sitemap', html.includes('href="/timeline"') && read('sitemap.xml').includes('/timeline</loc>'));
 }
 
@@ -627,7 +637,7 @@ check('the heartbeat line and the play button each have their own animation, and
 check('a tap secret that sits on a gallery photograph is on the link, so it is found before the picture opens, and none sits on plain text', JSON.parse(read('data/secrets.json')).filter((x) => x.on === 'tap').every((x) => !/^img\[|^\.lede$/.test(x.at)) && ['log-puppy', 'sunset-mirror', 'violet-sky', 'campfire'].every((n) => JSON.parse(read('data/secrets.json')).some((x) => x.at === "a[href$='" + n + ".webp']") && html.includes('href="img/kairo/' + n + '.webp"')));
 check('a wrong address is not listed by search engines and offers nothing to share', /<meta name="robots" content="noindex, follow">/.test(read('404.html')) && !/id="share"/.test(read('404.html')));
 check('every jewel has an opposite on the fractured side, named as a token and not run through a hue filter', (() => { const sheetNow = read('css/site.css'), base = (sheetNow.match(/Jewel tones[^\n]*\n([^\n]*\n[^\n]*)/) || ['', ''])[1], other = (sheetNow.match(/:root\.fractured\{--velvet[^}]*\}/) || [''])[0]; const jewels = ['sapphire', 'amethyst', 'orchid', 'ruby', 'garnet', 'topaz', 'lagoon', 'violet', 'magenta']; const hex = (block, n) => (block.match(new RegExp('--' + n + ':(#[0-9A-Fa-f]{6})')) || [])[1]; return jewels.every((n) => hex(base, n) && hex(other, n) && hex(base, n).toLowerCase() !== hex(other, n).toLowerCase()) && jewels.every((n) => read('BRAND-KIT.md').includes('`--' + n + '`')) && !/\.fractured[^{]*\{[^}]*hue-rotate/.test(sheetNow); })());
-check('a Glitch on a song page finds the same secret as the switch, and the lock screen is told which song is on', (() => { const songJs = read('js/song.js'), huntNow = read('js/hunt.js'), secrets = JSON.parse(read('data/secrets.json')); return secrets.some((x) => x.on === 'glitch') && /export const flipped = \(\) => know\(\)\.then\(\(\) => book\.filter\(\(x\) => x\.on === 'glitch'\)/.test(huntNow) && /book = secrets;/.test(huntNow) && /if \(push\) hunt\.then\(\(m\) => m\.flipped\(\)\)/.test(songJs) && /navigator\.mediaSession\.metadata = new MediaMetadata\(\{ title: text\('\.song-title'\)/.test(songJs) && /navigator\.mediaSession\.metadata = new MediaMetadata\(\{ title: track\.title/.test(read('js/site.js')); })());
+check('a Glitch on a song page finds the same secret as the switch, and the lock screen is told which song is on', (() => { const songJs = read('js/song.js'), huntNow = read('js/hunt.js'), secrets = JSON.parse(read('data/secrets.json')); return secrets.some((x) => x.on === 'glitch') && /export const flipped = \(\) => did\('glitch'\);/.test(huntNow) && /const did = \(on\) => know\(\)\.then\(\(\) => book\.filter\(\(x\) => x\.on === on\)/.test(huntNow) && /book = secrets;/.test(huntNow) && /if \(push\) hunt\.then\(\(m\) => m\.flipped\(\)\)/.test(songJs) && /navigator\.mediaSession\.metadata = new MediaMetadata\(\{ title: text\('\.song-title'\)/.test(songJs) && /navigator\.mediaSession\.metadata = new MediaMetadata\(\{ title: track\.title/.test(read('js/site.js')); })());
 check('an icon sits in the middle of its button in both link sets, and a cover that will not load steps aside for the play button', /\.links a\.chip\{display:inline-grid;place-items:center;justify-content:center\}/.test(read('css/site.css')) && /c\.onerror = \(\) => \{ c\.hidden = true; \};/.test(read('js/site.js')));
 check('an album with no preview of its own plays its first track, and Destiny Player 1 is found under either spelling', /\(!r\.preview && r\.tracks && r\.tracks\[0\] && full\[key\(r\.tracks\[0\]\.title\)\]\)/.test(read('js/site.js')) && (c.aliases['Destiny Player 1'] || []).includes('Destiny Player One'));
 

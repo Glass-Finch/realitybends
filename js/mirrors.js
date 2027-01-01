@@ -1,6 +1,6 @@
 /* The House of Mirrors, at /mirrors: the drag mirror, the map of themes and the visitor's own sheet. js/album.js plays the songs. */
 import { $, count, el } from './shared.js';
-import { sheet } from './hunt.js';
+import { sheet, mirrored } from './hunt.js';
 
 // The mirror. The slider is the whole picture, so a finger, a mouse and the arrow keys all move the same edge.
 const glass = $('mirror-at');
@@ -9,7 +9,7 @@ const tilt = () => {
   glass.parentElement.style.setProperty('--at', at / 100);
   glass.setAttribute('aria-valuetext', at > 95 ? 'All Kairo' : at < 5 ? 'All Player One' : at + ' percent Kairo');
 };
-glass.addEventListener('input', tilt);
+glass.addEventListener('input', () => { tilt(); if (Number(glass.value) < 5) mirrored(); });
 tilt();
 
 // The map. A theme lights its worlds, and the list under the map keeps only their songs.

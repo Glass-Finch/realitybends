@@ -649,6 +649,162 @@
   "spotify": "https://open.spotify.com/album/0lHmp7GCY7IySBQri6psLp"
  },
  {
+  "title": "The First Prisoner",
+  "src": "/audio/first-prisoner.mp3",
+  "length": "5:25",
+  "cover": "/img/covers/first-prisoner.webp"
+ },
+ {
+  "title": "The Forgotten Creator",
+  "src": "/audio/forgotten-creator.mp3",
+  "length": "4:28",
+  "cover": "/img/covers/forgotten-creator.webp"
+ },
+ {
+  "title": "The Unwritten Contract",
+  "src": "/audio/unwritten-contract.mp3",
+  "length": "5:56",
+  "cover": "/img/covers/unwritten-contract.webp"
+ },
+ {
+  "title": "The Gates Beyond The Gates",
+  "src": "/audio/gates-beyond.mp3",
+  "length": "5:10",
+  "cover": "/img/covers/gates-beyond.webp"
+ },
+ {
+  "title": "The One Who Never Left",
+  "src": "/audio/never-left.mp3",
+  "length": "5:05",
+  "cover": "/img/covers/never-left.webp"
+ },
+ {
+  "title": "The Final Ticket",
+  "src": "/audio/final-ticket.mp3",
+  "length": "5:13",
+  "cover": "/img/covers/final-ticket.webp"
+ },
+ {
+  "title": "The Seventeenth Heartbeat",
+  "src": "/audio/seventeenth-heartbeat.mp3",
+  "length": "5:16",
+  "cover": "/img/covers/seventeenth-heartbeat.webp"
+ },
+ {
+  "title": "The First Reality",
+  "src": "/audio/first-reality.mp3",
+  "length": "5:40",
+  "cover": "/img/covers/first-reality.webp"
+ },
+ {
+  "title": "Let There Be Light",
+  "src": "/audio/let-there-be-light.mp3",
+  "length": "5:08",
+  "cover": "/img/covers/let-there-be-light.webp"
+ },
+ {
+  "title": "The Big Bang",
+  "src": "/audio/big-bang.mp3",
+  "length": "5:15",
+  "cover": "/img/covers/big-bang.webp"
+ },
+ {
+  "title": "Building Blocks",
+  "src": "/audio/building-blocks.mp3",
+  "length": "4:56",
+  "cover": "/img/covers/building-blocks.webp"
+ },
+ {
+  "title": "String Theory",
+  "src": "/audio/string-theory.mp3",
+  "length": "5:27",
+  "cover": "/img/covers/string-theory.webp"
+ },
+ {
+  "title": "Quantum Mechanics",
+  "src": "/audio/quantum-mechanics.mp3",
+  "length": "5:17",
+  "cover": "/img/covers/quantum-mechanics.webp"
+ },
+ {
+  "title": "General Relativity",
+  "src": "/audio/general-relativity.mp3",
+  "length": "5:22",
+  "cover": "/img/covers/general-relativity.webp"
+ },
+ {
+  "title": "Evolution",
+  "src": "/audio/evolution.mp3",
+  "length": "5:16",
+  "cover": "/img/covers/evolution.webp"
+ },
+ {
+  "title": "Digital Creation",
+  "src": "/audio/digital-creation.mp3",
+  "length": "5:07",
+  "cover": "/img/covers/digital-creation.webp"
+ },
+ {
+  "title": "Computer Code",
+  "src": "/audio/computer-code.mp3",
+  "length": "5:14",
+  "cover": "/img/covers/computer-code.webp"
+ },
+ {
+  "title": "The Original Equation",
+  "src": "/audio/original-equation.mp3",
+  "length": "5:00",
+  "cover": "/img/covers/original-equation.webp"
+ },
+ {
+  "title": "Genesis Protocol",
+  "src": "/audio/genesis-protocol.mp3",
+  "length": "5:22",
+  "cover": "/img/covers/genesis-protocol.webp"
+ },
+ {
+  "title": "The First Observer",
+  "src": "/audio/first-observer.mp3",
+  "length": "5:08",
+  "cover": "/img/covers/first-observer.webp"
+ },
+ {
+  "title": "The First Fracture",
+  "src": "/audio/first-fracture.mp3",
+  "length": "5:23",
+  "cover": "/img/covers/first-fracture.webp"
+ },
+ {
+  "title": "Identity Theft",
+  "src": "/audio/identity-theft.mp3",
+  "length": "4:30",
+  "cover": "/img/covers/identity-theft.webp"
+ },
+ {
+  "title": "Reality Bleeds",
+  "src": "/audio/reality-bleeds.mp3",
+  "length": "5:36",
+  "cover": "/img/covers/reality-bleeds.webp"
+ },
+ {
+  "title": "The Skin Of A False God",
+  "src": "/audio/false-god.mp3",
+  "length": "5:36",
+  "cover": "/img/covers/false-god.webp"
+ },
+ {
+  "title": "Autopsy Of A Lie",
+  "src": "/audio/autopsy.mp3",
+  "length": "6:08",
+  "cover": "/img/covers/autopsy.webp"
+ },
+ {
+  "title": "The Original Sin(g)nal",
+  "src": "/audio/original-sin.mp3",
+  "length": "5:17",
+  "cover": "/img/covers/original-sin.webp"
+ },
+ {
   "title": "I Found You in the Static",
   "src": "/audio/static.mp3",
   "length": "5:58",
@@ -870,5 +1026,47 @@
   "length": "2:51",
   "cover": "https://i.scdn.co/image/ab67616d00001e02ea739aba87feaa74190deb64",
   "spotify": "https://open.spotify.com/album/439csw5AAsZs1FHC6xEI3d"
+ },
+ {
+  "title": "Beneath The Static",
+  "src": "/audio/beneath-static.mp3",
+  "length": "5:00",
+  "cover": "/img/covers/beneath-static.webp"
+ },
+ {
+  "title": "Player One: The Devil In My Code",
+  "src": "/audio/devil-in-my-code.mp3",
+  "length": "4:46",
+  "cover": "/img/covers/devil-in-my-code.webp"
+ },
+ {
+  "title": "THUMP THUMP",
+  "src": "/audio/thump-thump.mp3",
+  "length": "6:33",
+  "cover": "/img/covers/thump-thump.webp"
+ },
+ {
+  "title": "The Bard Who Bent Christmas",
+  "src": "/audio/bard.mp3",
+  "length": "6:44",
+  "cover": "/img/covers/bard.webp"
+ },
+ {
+  "title": "Who Programmed The Programmer",
+  "src": "/audio/programmer.mp3",
+  "length": "6:13",
+  "cover": "/img/covers/programmer.webp"
+ },
+ {
+  "title": "The Escape Paradox",
+  "src": "/audio/escape-paradox.mp3",
+  "length": "5:43",
+  "cover": "/img/covers/escape-paradox.webp"
+ },
+ {
+  "title": "The Ultimate Showdown Of Ultimate Destinies",
+  "src": "/audio/showdown.mp3",
+  "length": "4:51",
+  "cover": "/img/covers/showdown.webp"
  }
 ]
