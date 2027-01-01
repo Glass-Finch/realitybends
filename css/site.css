@@ -748,10 +748,10 @@ section.talk{display:grid;justify-items:center;padding-top:1.5rem}
 
 /* ---------- Two skies over the stage ---------- */
 /* His river at last light hangs faint behind the title. Flip the Glitch and it fades out while his violet sky fades in. Both dissolve at the edges. */
-.stage-copy::before,.stage-copy::after{content:"";position:absolute;inset:-1.5rem -2rem -.5rem;z-index:0;pointer-events:none;background:center 40%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mix-blend-mode:screen;transition:opacity 1.2s ease,filter 1.2s ease}
-.stage-copy::before{background-image:linear-gradient(rgba(7,4,13,.3),rgba(7,4,13,.3)),url("../img/kairo/river-dusk.webp");opacity:.6}
+.stage-copy::before,.stage-copy::after{content:"";filter:brightness(.72);position:absolute;inset:-1.5rem -2rem -.5rem;z-index:0;pointer-events:none;background:center 40%/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);mix-blend-mode:screen;transition:opacity 1.2s ease,filter 1.2s ease}
+.stage-copy::before{background-image:url("../img/kairo/river-dusk.webp");opacity:.5}
 .stage-copy::after{opacity:0}
-:root.fractured .stage-copy::after{background-image:linear-gradient(rgba(7,4,13,.35),rgba(7,4,13,.35)),url("../img/kairo/violet-sky.webp")}
+:root.fractured .stage-copy::after{background-image:url("../img/kairo/violet-sky.webp")}
 .fractured .stage-copy::before{opacity:0;filter:blur(6px)}
 .fractured .stage-copy::after{opacity:.55}
 @media (prefers-reduced-motion:no-preference){.stage-copy::before{animation:breathe 14s ease-in-out infinite alternate}}
