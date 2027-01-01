@@ -112,10 +112,19 @@ I CAN HEAR THE OTHER VERSIONS CALLING ME!
 If every choice becomes another world eternally...
 Then somewhere in the fracture...
 ANOTHER ME IS LISTENING
+One heartbeat, two heartbeats
 
 [Whisper:]
 “There were never only two”
+“There were never only two”
 
+“Distant transmission”
 “Observer status: compromised”
 
 “Begin convergence”
+“Begin convergence”
+
+REALITY REMEMBERS ME!
+
+[Whisper:]
+“There were never only two”

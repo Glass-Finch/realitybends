@@ -119,3 +119,5 @@ ANOTHER ME IS LISTENING
 “Observer status: compromised”
 
 “Begin convergence”
+“Listen”
+“Begin convergence”

@@ -1,5 +1,10 @@
 ## Lyrics
 
+Something in the air feels different
+Something lighter floating all around me
+Like I finally, finally clicked
+Without even flicking the switch
+
 [Whisper:]
 “Maybe home was never a place…”
 

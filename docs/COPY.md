@@ -2,7 +2,7 @@
 
 Every word on the page, section by section, as it stands on the live site. Copy changes here first, then in `index.html`. The voice is Kairo's, first person; the small labels are game language. The rules are in [STYLE-GUIDE.md](../STYLE-GUIDE.md).
 
-**For Kairo to read and change:** the lines Player One says in the dialogue boxes were written for him on Saturday, December 26th, 2026, and he has not approved them yet. The entrance is the exception: he approved it the same day. They are marked below with a dagger (†). The bio and the opening line are his own.
+**For Kairo to read and change:** the lines Player One says in the dialogue boxes were written for him on Saturday, December 26th, 2026, and he has not approved them yet. The entrance is the exception: he approved it the same day. He read four more on December 31st, 2026 and kept them: the tent, the doors, the wild animals and the ladder. They are marked below with a dagger (†). The bio and the opening line are his own.
 
 Page title: **Reality Bends: the music of Kairo Sol, Player One**
 
@@ -50,7 +50,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 
 - Player One
 - I'm Kairo Sol. Inside the music, I'm Player One. I build songs and worlds out of the shit that keeps me staring at the ceiling at 3 AM: consciousness, physics, love across broken timelines, who watches back from the mirror, and the occasional joke so stupid the only honest move was scoring it like the end of the universe.
-- You found the tent. Most people walk right past it. So. Which way do you want to go? †
+- You found the tent. Most people walk right past it. So. Which way do you want to go?
 - Play me something †
 - Show me the doors †
 - Take me somewhere I should not go †
@@ -73,7 +73,7 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 - World select
 - Choose your reality
 - Player One
-- The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map. †
+- The doors are open. Each one is a life I lived, or a life that lived me. Open one and I'll hand you the map.
 - Taglines Kairo approved December 28th, 2026: The Fractured Carnival, "Every ride remembers your name." Resonance Saga, "Follow the heartbeat under the static." Fractured Destinies, "Every choice leaves another me behind."
 - Album pages: buttons "Play the album" / "Pause", and five icons named "Hear it on Spotify", "Hear it on Apple Music", "Get the CD", "Shop this world" and "All worlds"; headings "About this album", "The songs"; "Up first:" before the first tap; "That was the whole album." at the end.
 - Luminous Paradox, album bio (approved by Kairo, December 31st, 2026): This is the first album I ever put out. I made my first song on January 12, 2026. Nineteen days later these ten were in the world, and Reality Bends was barely a name yet. / The very first songs were me talking straight: Free Me, My Way, Be Someone, Change. Then the plain talk ran out and the dreams took over. Clocks melt in here. Compasses spin. / I came to music from construction, painting and roofing. I wanted to build something nobody could put a ladder against. / Hologram Heart is the one to start with. Two souls find each other through a simulated reality. I think we may be living in one layer of something like that, so I never wrote it as science fiction. I wrote it as a love song.
@@ -214,9 +214,9 @@ All of it is in `data/entrance.json`. Kairo approved the questions, the answers 
 ### The seven photo spots
 
 - This is some of my photography, captured along my journey. If you like some nice scenery, check it out here. (Kairo's words, December 28th, 2026.) / See my photography
-- I meet a lot of wild animals out there. They never ask for an autograph. If you want to see who crossed my path, come this way. † / Meet the wild ones
+- I meet a lot of wild animals out there. They never ask for an autograph. If you want to see who crossed my path, come this way. / Meet the wild ones
 - When the music gets loud, I go sit by a river and wait for something big. If you want to see what pulled back, come fishing with me. † / See my catches
-- Before the tent, there was the ladder. I have painted, framed, roofed, driven and delivered just about everything. If you want to see the work that built me, climb up. † / See the grind
+- Before the tent, there was the ladder. I have painted, framed, roofed, driven and delivered just about everything. If you want to see the work that built me, climb up. / See the grind
 - Not everything I do is on the main quest. Sometimes I jump out of a plane. Sometimes I sit down with a pencil. If you want to see where I go off the map, this door is open. † / Go off the map
 - These are my pets: Miko, Bella, Emiko, Nyx and Azura. They run this place. If you want to meet the rest of the party, go say hi. † / Meet my pets
 - This is me and my Queen Maki. We make songs together, we get dressed up, and we end up in strange vehicles. If you want to see more of us, step in here. † / See me and my Queen
