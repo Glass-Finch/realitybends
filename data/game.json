@@ -1,0 +1,652 @@
+{
+ "title": "Every Version of Me",
+ "intro": [
+  "You wake up in a room with nine doors and your own heartbeat coming out of the walls.",
+  "Somebody took you apart and left a piece of you in every reality I ever wrote. They are not happy about it. Some of them have a throne now.",
+  "Walk into a door. Find three memories. Then find whoever is standing at the end. Nyx knows how fighting works. Miko fixes everything else.",
+  "I am not going to tell you what this is about. You will feel stupid when you get it. I did."
+ ],
+ "hub": {
+  "name": "The Loop",
+  "song": "loop",
+  "map": [
+   "##############",
+   "##4###F###5###",
+   "#............#",
+   "#3..~~..~~..6#",
+   "##..~....~..##",
+   "#.....M..E...#",
+   "#2.....P....7#",
+   "#...A........#",
+   "##..~..B.~..##",
+   "#1..~~..~~N.8#",
+   "#............#",
+   "######9#######",
+   "##############"
+  ]
+ },
+ "pets": [
+  {
+   "ch": "M",
+   "name": "Miko",
+   "say": "Miko headbutts your shin. Whatever was wrong, it is fixed.",
+   "heal": true
+  },
+  {
+   "ch": "B",
+   "name": "Bella",
+   "say": "Bella looks at the last door, then at you, then at the last door. She knows."
+  },
+  {
+   "ch": "E",
+   "name": "Emiko",
+   "say": "Emiko has never met a version of you she did not like."
+  },
+  {
+   "ch": "N",
+   "name": "Nyx",
+   "say": "Nyx blinks slowly. Signal cuts static. Static drowns echo. Echo answers signal. Cats know this."
+  },
+  {
+   "ch": "A",
+   "name": "Azura",
+   "say": "Azura is asleep. In one of these realities you are allowed to be, too."
+  }
+ ],
+ "tells": {
+  "signal": [
+   "It looks right at you and opens its mouth to speak.",
+   "Its edges go sharp. It is about to say something clear."
+  ],
+  "static": [
+   "Its outline fuzzes and hisses.",
+   "You cannot quite see its hands anymore."
+  ],
+  "echo": [
+   "It says your last thought back to you.",
+   "It copies the way you are standing."
+  ]
+ },
+ "last": {
+  "name": "Player One",
+  "art": "player-one",
+  "song": "beyond-infinity",
+  "ask": "Nine of them stand behind you. One heartbeat. The door asks: who were you fighting?",
+  "answers": [
+   "Monsters",
+   "Somebody who wanted to be me",
+   "Me"
+  ],
+  "right": 2,
+  "wrong": "The door does not open. Behind you, nine people breathe in at the same time you do.",
+  "say": "There you are. I have been Player One this whole time, waiting for somebody to pick up the controller. You got here by hitting everything that looked like you. So hit me.",
+  "hints": [
+   "That one landed. You felt it in your own ribs.",
+   "Your own hand. Your own face. Maybe stop swinging.",
+   "He is not fighting back. He never was. What else can you do besides hit?"
+  ],
+  "heard": [
+   "You shut up and listen. Under the static there is a beat. It is the same as yours.",
+   "He says: every one of them was a day you could not carry, so they carried it.",
+   "He says: you did not beat them. You came back for them."
+  ],
+  "end": [
+   "You put your hands down. So does he.",
+   "Ten hearts, one beat. The Hologram, the Unknown, the False Reality, Destiny, the Observer, the Observed, the Ringmaster, the First Observer, the Counterfeit. None of them were ever in your way. They were you, holding the door.",
+   "That is what the game was about. You were never trying to win. You were trying to get everybody home.",
+   "THUMP. THUMP."
+  ],
+  "again": "The Loop starts over. It always does. But this time they remember you, and they have been practicing."
+ },
+ "worlds": [
+  {
+   "id": "luminous-paradox",
+   "song": "neon-alchemy",
+   "bossSong": "hologram-heart",
+   "sign": "The walls here are made of light. That does not mean you can walk through them.",
+   "clues": [
+    {
+     "song": "hologram-heart",
+     "line": "Are we real or just a shadow standing tall"
+    },
+    {
+     "song": "neon-alchemy",
+     "line": "The phantom self I couldn't hold"
+    },
+    {
+     "song": "hologram-heart",
+     "line": "You dissolve like starlight when I turn around"
+    }
+   ],
+   "foes": [
+    {
+     "name": "Neon Rain",
+     "art": "neon-rain",
+     "say": "You're late. I've been standing in this rain since the version where you didn't show up.",
+     "after": "Go on. I only wanted somebody to see me."
+    },
+    {
+     "name": "The Evidence",
+     "art": "evidence",
+     "say": "I kept the receipts. Every time you said you were fine, I wrote down the date.",
+     "after": "Case closed. Take your copy."
+    }
+   ],
+   "boss": {
+    "name": "The Hologram",
+    "art": "hologram",
+    "kind": "shield",
+    "gift": "Afterimage",
+    "say": "I am the you that only shows up when somebody is looking. Turn the lights off and tell me which one of us is still here.",
+    "flip": "The light bends backward. Everything that worked stops working.",
+    "after": "You can keep the glow. I'd rather be held than seen."
+   },
+   "map": [
+    "####################",
+    "#...1##..........###",
+    "####.#..##**#.##.###",
+    "####.##.#####.##2###",
+    "#.....#...B##..#.*##",
+    "#.###b######..##.###",
+    "#..####.#...#.##.###",
+    "#.............##.###",
+    "#.##.#a..#######.###",
+    "#.##h.#..#.###*#*###",
+    "#.##.##....##.***###",
+    "#..#.#####.##3######",
+    "#..###.###.##.#.####",
+    "#....*s..P.......###",
+    "####################",
+    "####################"
+   ]
+  },
+  {
+   "id": "unknown",
+   "song": "unknown",
+   "bossSong": "singularity",
+   "sign": "No guarantees. No safety net. No map past this sign.",
+   "clues": [
+    {
+     "song": "unknown",
+     "line": "I don't need to see the ending, I just need to move"
+    },
+    {
+     "song": "reality-isnt-fixed",
+     "line": "It walked ahead, then turned around"
+    },
+    {
+     "song": "gravity",
+     "line": "But it won't decide who I'm gonna be"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The Singularity",
+     "art": "singularity",
+     "say": "Everything you ever avoided ended up in here. It got heavy.",
+     "after": "Lighter. Huh."
+    },
+    {
+     "name": "The Listener",
+     "art": "listener",
+     "say": "Shh. It is saying something. It is saying something in your voice.",
+     "after": "It said to let you through."
+    }
+   ],
+   "boss": {
+    "name": "The Unknown",
+    "art": "unknown",
+    "kind": "hit",
+    "gift": "Leap",
+    "say": "You stood at this edge for years and called it thinking. I'm the one who already jumped.",
+    "flip": "The edge moves. Now you are the one standing in the hole.",
+    "after": "See? There was never a bottom. Come on."
+   },
+   "map": [
+    "####################",
+    "#..............B...#",
+    "#....2.......***...#",
+    "#.~~.........*~~~~.#",
+    "#**~..~~~......~.~.#",
+    "#***....~..........#",
+    "#............~~~~..#",
+    "#....a.....~~~~~~..#",
+    "#....~~~~~.~..~1...#",
+    "#.....~##~.........#",
+    "#......~~~.........#",
+    "#.......~***3....b.#",
+    "#.......s~~~~......#",
+    "#***........~......#",
+    "#***.....P....h....#",
+    "####################"
+   ]
+  },
+  {
+   "id": "resonance",
+   "song": "false-reality",
+   "bossSong": "timeline-remembers",
+   "sign": "Two roads, same frequency. One of them is lying.",
+   "clues": [
+    {
+     "song": "false-reality",
+     "line": "I disappeared from mine"
+    },
+    {
+     "song": "timeline-remembers",
+     "line": "memories that don't belong to where I stand or who survived"
+    },
+    {
+     "song": "false-reality",
+     "line": "You looked like the missing piece of me"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The Timeline",
+     "art": "timeline",
+     "say": "I remember this fight. You won last time. You didn't like it.",
+     "after": "There it is. Same face you made before."
+    },
+    {
+     "name": "The Stranger",
+     "art": "stranger",
+     "say": "Do I know you? Be careful how you answer.",
+     "after": "I do know you. That was the whole problem."
+    }
+   ],
+   "boss": {
+    "name": "The False Reality",
+    "art": "false-self",
+    "kind": "heal",
+    "gift": "Coming Home",
+    "say": "I gave you everything you wanted. You got quieter every day and called it peace.",
+    "flip": "The pretty half of the room goes red.",
+    "after": "I was only ever what it cost you. Take it back."
+   },
+   "map": [
+    "####################",
+    "#..........~......B#",
+    "#..........~.......#",
+    "#***......b~.......#",
+    "#***............#..#",
+    "#.***......~3#.....#",
+    "#.***.....~........#",
+    "#.........~#.***...#",
+    "#2......1~##.***#..#",
+    "#.#.a....~..#..h...#",
+    "#........~.........#",
+    "#...#..............#",
+    "#.#.......~........#",
+    "#.........~#.......#",
+    "#.***s...P.~.......#",
+    "####################"
+   ]
+  },
+  {
+   "id": "fractured-destinies",
+   "song": "destiny",
+   "bossSong": "player-one",
+   "sign": "Every road you did not take is still out here, and it has opinions.",
+   "clues": [
+    {
+     "song": "destiny",
+     "line": "I hold the key to my own name"
+    },
+    {
+     "song": "destiny-player",
+     "line": "No more living by somebody else's rules"
+    },
+    {
+     "song": "player-one",
+     "line": "Carrying dreams that weren't my own"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The Warrior",
+     "art": "warrior",
+     "say": "I'm the one who never put the axe down. Ask me how I sleep.",
+     "after": "Put it down for both of us."
+    },
+    {
+     "name": "Midnight",
+     "art": "midnight",
+     "say": "Twelve twenty-one. You always show up at twelve twenty-one.",
+     "after": "Go. You still have time. I checked."
+    }
+   ],
+   "boss": {
+    "name": "Destiny",
+    "art": "destiny",
+    "kind": "hit",
+    "gift": "Player One Ready",
+    "say": "Give me the controller. You keep picking the hard road on purpose.",
+    "flip": "The controls swap. Left is right. Strong is weak.",
+    "after": "All right. You drive."
+   },
+   "map": [
+    "####################",
+    "#.......h..***....B#",
+    "#..###...###**###..#",
+    "#..###...###..###..#",
+    "#..................#",
+    "#...........***....#",
+    "#...3...a...2**..**#",
+    "#..###...###..##~**#",
+    "#..###...###..#~#..#",
+    "#.......***........#",
+    "#.......*~*........#",
+    "#..###...###..###..#",
+    "#.1###...###..~##..#",
+    "#.....b...s.....~..#",
+    "#........P.........#",
+    "####################"
+   ]
+  },
+  {
+   "id": "parallax",
+   "song": "parallax",
+   "bossSong": "observer",
+   "sign": "Change the angle, watch the whole world shift.",
+   "clues": [
+    {
+     "song": "parallax",
+     "line": "But that face looks like it remembers my past"
+    },
+    {
+     "song": "observer",
+     "line": "Why does your heartbeat"
+    },
+    {
+     "song": "quantum-heart",
+     "line": "Found a thousand different endings"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The Traveler",
+     "art": "cosmic",
+     "say": "I went all the way out to the edge to find out who was watching. Want to know?",
+     "after": "Keep walking. It spoils it if I say it."
+    },
+    {
+     "name": "The Edge",
+     "art": "portal",
+     "say": "From here you can see every door at once. It is a terrible view.",
+     "after": "Jump or do not. But quit leaning."
+    }
+   ],
+   "boss": {
+    "name": "The Observer",
+    "art": "observer",
+    "kind": "shield",
+    "gift": "Second Look",
+    "say": "I was here before you noticed. I have watched you walk up to me four hundred times. You always think it is the first.",
+    "flip": "The room turns around you. Now you are the one being watched.",
+    "after": "Nobody ever asked me what I saw. I saw you getting up."
+   },
+   "map": [
+    "####################",
+    "#.................B#",
+    "#..#.##..~~..##.#..#",
+    "#........~~...3....#",
+    "#......1.....***...#",
+    "#....#...~~..*#*...#",
+    "#.h#...~.~~.~...#..#",
+    "#.#~..#..~~..#..~#.#",
+    "#***...~....~....2.#",
+    "#***.....~~........#",
+    "#.....~~.~~.~~.....#",
+    "#...~...~~~~...~...#",
+    "#.~.........b....~.#",
+    "#....#.#.~~s#.#....#",
+    "#.a......P...*****.#",
+    "####################"
+   ]
+  },
+  {
+   "id": "parallax-fractured",
+   "song": "observed",
+   "bossSong": "second-heartbeat",
+   "sign": "Subject awake. Observation continues.",
+   "clues": [
+    {
+     "song": "first-signal",
+     "line": "I thought I was the one watching"
+    },
+    {
+     "song": "second-heartbeat",
+     "line": "I remembered you before you remembered yourself"
+    },
+    {
+     "song": "observed",
+     "line": "The signal was searching for you"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The Remembered",
+     "art": "remembered",
+     "say": "They erased my name and left the scar. Guess which one you kept.",
+     "after": "Say it once. Out loud. Thank you."
+    },
+    {
+     "name": "The Sand Giant",
+     "art": "sand",
+     "say": "You have been shouting into this storm your whole life. It has been shouting back.",
+     "after": "It was never angry. It was just far away."
+    }
+   ],
+   "boss": {
+    "name": "The Observed",
+    "art": "observed",
+    "kind": "heal",
+    "gift": "Second Heartbeat",
+    "say": "You looked so long for who was watching that you never asked who was being watched.",
+    "flip": "The glass cracks from the other side.",
+    "after": "One beat says live. One beat says know. Take both."
+   },
+   "map": [
+    "####################",
+    "#.........B........#",
+    "#........~~........#",
+    "#.....##.~~.##.....#",
+    "#~...~..####..~...~#",
+    "##......b~~...***.##",
+    "#***...##~~##.3**..#",
+    "#***.#...~~...#....#",
+    "#.#..............#.#",
+    "#.....#..~~..#.....#",
+    "#..#.....~~.....#.1#",
+    "#~...#...~~...#...~#",
+    "#.2............a...#",
+    "#........~~.**.....#",
+    "#....h...P.s.**....#",
+    "####################"
+   ]
+  },
+  {
+   "id": "fractured-carnival",
+   "song": "gates-open",
+   "bossSong": "ringmaster",
+   "sign": "ADMIT ONE. The Ringmaster is not responsible for lost items, teeth or names.",
+   "clues": [
+    {
+     "song": "ringmaster",
+     "line": "Said, \"I know every version of who you'll be\""
+    },
+    {
+     "song": "final-ticket",
+     "line": "Buried my name underneath all the noise!"
+    },
+    {
+     "song": "gates-open",
+     "line": "He pointed at a grave with my name on the stone"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The One Who Never Left",
+     "art": "never-left",
+     "say": "The gates are open. They have been open the whole time. Sit down, it takes a while to hate that.",
+     "after": "Seventeen steps up. Count them for me."
+    },
+    {
+     "name": "The Seventeenth Heartbeat",
+     "art": "seventeenth",
+     "say": "Sixteen of them wrote it down. I am the one that kept going.",
+     "after": "WHOOP WHOOP. Now get out of here."
+    }
+   ],
+   "boss": {
+    "name": "The Ringmaster",
+    "art": "ringmaster",
+    "kind": "hit",
+    "gift": "Whoop Whoop",
+    "say": "LADIES AND GENTLEMEN! He came back! They always come back! Your name is already in the book, sweetheart. Whose fucking handwriting do you think it is?",
+    "flip": "The whole tent spins. The clowns are laughing at the other one now.",
+    "after": "It was your handwriting. It was always your handwriting. Best damn seat in the house, and you were the show."
+   },
+   "map": [
+    "####################",
+    "#.................B#",
+    "#..#..........#....#",
+    "#.###....#..*###..*#",
+    "#.....3.###.a**...*#",
+    "#..................#",
+    "#.h.....~..~.......#",
+    "#.......~.b~...1...#",
+    "#....#.............#",
+    "#...###.2...#......#",
+    "#..........###.....#",
+    "#.........*****....#",
+    "#..#....~..~***#...#",
+    "#.###...~..~..###..#",
+    "#....s...P.........#",
+    "####################"
+   ]
+  },
+  {
+   "id": "first-reality",
+   "song": "first-reality",
+   "bossSong": "first-observer",
+   "sign": "Before the questions. Before the answers. Before this sign.",
+   "clues": [
+    {
+     "song": "first-observer",
+     "line": "I see the stars, but who sees me?"
+    },
+    {
+     "song": "let-there-be-light",
+     "line": "A story beginning with nobody to tell"
+    },
+    {
+     "song": "genesis-protocol",
+     "line": "A mind that could question the things it could know"
+    }
+   ],
+   "foes": [
+    {
+     "name": "First Light",
+     "art": "light",
+     "say": "There was nothing, and then there was you, squinting.",
+     "after": "Keep your eyes open. That was the whole idea."
+    },
+    {
+     "name": "The Building Block",
+     "art": "blocks",
+     "say": "You are mostly empty space. Do not take it personally. So is everything.",
+     "after": "Empty is not the same as nothing. Go on."
+    }
+   ],
+   "boss": {
+    "name": "The First Observer",
+    "art": "first-observer",
+    "kind": "shield",
+    "gift": "Open Eye",
+    "say": "I was not the first thing to exist. I was the first to ask why. You have been asking it ever since, in my voice.",
+    "flip": "The stars go out. The dark looks back.",
+    "after": "You want the answer? You keep being it."
+   },
+   "map": [
+    "####################",
+    "#........2.....***B#",
+    "#......##..##..***.#",
+    "#...*#*.......#....#",
+    "#...#h*........#...#",
+    "#..#...~....~...#..#",
+    "#..#..~......~.3#..#",
+    "#..................#",
+    "#..........b.......#",
+    "#..#..~......~..#..#",
+    "#1.#...~....~...#..#",
+    "#***#........**#...#",
+    "#***.#.s.....*#*...#",
+    "#......##..##......#",
+    "#........P....a....#",
+    "####################"
+   ]
+  },
+  {
+   "id": "blood-in-the-mirror",
+   "song": "identity-theft",
+   "bossSong": "reality-bleeds",
+   "sign": "Not every reflection deserves a reality.",
+   "clues": [
+    {
+     "song": "identity-theft",
+     "line": "There's a ghost inside my name"
+    },
+    {
+     "song": "false-god",
+     "line": "But the mirror knows what lies within"
+    },
+    {
+     "song": "autopsy",
+     "line": "Find another personality wearing my name"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The Thief",
+     "art": "thief",
+     "say": "Same letters. Same mask. I do you better than you do.",
+     "after": "Could not fake the heartbeat. I tried."
+    },
+    {
+     "name": "The False God",
+     "art": "false-god",
+     "say": "Kneel. You built this throne. You might as well use it.",
+     "after": "Heavy, is it not? That is why I never took it off."
+    }
+   ],
+   "boss": {
+    "name": "The Counterfeit",
+    "art": "counterfeit",
+    "kind": "hit",
+    "gift": "Real Name",
+    "say": "Look at this face. I wore it so long it started to hurt when I smiled. You want it back? Come and peel it off.",
+    "flip": "The mirror bleeds. The reflection moves first.",
+    "after": "There is nothing under here but you. That is the joke. That is the whole fucking joke."
+   },
+   "map": [
+    "####################",
+    "#.........B.....*2*#",
+    "#***..~......~..***#",
+    "#***b..............#",
+    "###.############.###",
+    "#..................#",
+    "#.....~......~.....#",
+    "#..1...............#",
+    "#########..#########",
+    "#............3.....#",
+    "#.....~......~.....#",
+    "#....h.............#",
+    "###.############.###",
+    "#..................#",
+    "#....s...P....a....#",
+    "####################"
+   ]
+  }
+ ]
+}

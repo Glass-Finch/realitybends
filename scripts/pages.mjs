@@ -15,7 +15,7 @@ export const SOCIAL = {
   Facebook: 'https://www.facebook.com/RealityBends1221'
 };
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album', 'timeline', 'mirrors', 'page-17'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album', 'timeline', 'mirrors', 'page-17', 'game'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 // A cover is either a full address at Spotify or a file on this site. Search engines and link previews need the full address.
@@ -181,7 +181,7 @@ const WAY = (() => {
     '    <nav id="way-map" aria-labelledby="way-h">', '    <p class="hud-label">The map</p>', '    <h2 id="way-h">Every door</h2>',
     '    <p class="note">You are here: <b id="way-here"></b></p>',
     '    <ol class="way-to way-worlds">', planet('/', 'The front gate', '#F5D58A'), ...worlds.map((w) => planet(albumLink(w), w.title, w.era)), planet('/#side-quests', 'The singles', '#DCE4F5'), '    </ol>',
-    ...places([['/#party', 'Join the party'], ['/#every-song', 'Every song'], ['/#videos', 'Videos'], ['/#inventory', 'Merch'], ['/#manifesto', 'Manifesto'], ['/achievements', 'Achievements'], ['/stats', 'Signal log'], ['/timeline', 'The road so far'], ['/mirrors', 'The house of mirrors'], ['/page-17', 'Page 17'], ...own.map((g) => ['/' + g.slug, g.menu || g.label])]),
+    ...places([['/#party', 'Join the party'], ['/#every-song', 'Every song'], ['/#videos', 'Videos'], ['/#inventory', 'Merch'], ['/#manifesto', 'Manifesto'], ['/achievements', 'Achievements'], ['/game', 'Play the game'], ['/stats', 'Signal log'], ['/timeline', 'The road so far'], ['/mirrors', 'The house of mirrors'], ['/page-17', 'Page 17'], ...own.map((g) => ['/' + g.slug, g.menu || g.label])]),
     '    </nav>', '  </div>', '</dialog>', '<script type="module" src="/js/way.js"></script>'].join('\n');
 })();
 export const withWay = (html) => html.replace(/<!-- way:start[\s\S]*?<!-- way:end -->/, () => '<!-- way:start (written by scripts/pages.mjs) -->\n' + WAY + '\n<!-- way:end -->');
@@ -195,7 +195,7 @@ function findable(c, list, galleries, videos) {
       on: s.on.map((o) => ({ id: o.world.id, title: o.world.title, n: o.n })), ...(s.fractured ? { frac: true } : {}), ...(videos.songs[s.slug] ? { video: true } : {}),
       also: (c.aliases || {})[s.title] || [], near: [s.twin || '', ...credit(s.credit), ...s.on.flatMap((o) => [o.world.title, o.world.saga || '']), s.single ? 'single' : ''].filter(Boolean) })),
     ...galleries.map((g) => ({ kind: 'page', title: g.title, url: '/' + g.slug, worlds: [], also: [g.label], near: [g.slug, ...(g.sections || []).map((x) => x.title)], where: 'Page' })),
-    ...[['Achievements', '/achievements', 'level experience eggs'], ['How Far It Got', '/stats', 'signal log stats visits plays countries'], ['The Road So Far', '/timeline', 'timeline history story'], ['Page 17', '/page-17', 'torn pieces carnival hunt egg'], ['The House of Mirrors', '/mirrors', 'map themes mirror pairs twins character sheet']]
+    ...[['Achievements', '/achievements', 'level experience eggs'], ['How Far It Got', '/stats', 'signal log stats visits plays countries'], ['The Road So Far', '/timeline', 'timeline history story'], ['Every Version of Me', '/game', 'game play gameboy boss battle arcade'], ['Page 17', '/page-17', 'torn pieces carnival hunt egg'], ['The House of Mirrors', '/mirrors', 'map themes mirror pairs twins character sheet']]
       .map(([title, url, near]) => ({ kind: 'page', title, url, worlds: [], near: [near], where: 'Page' })),
     ...videos.more.map((v) => ({ kind: 'video', title: v.title, url: '/#videos', yt: v.id, worlds: [], video: true, near: ['video', ...credit(v.credit)], where: 'Video only' + (v.credit ? ', ' + v.credit : '') + ', plays in the Transmission Room' }))
   ];
@@ -313,6 +313,27 @@ export const tornPage = (pieces) => shell({ slug: 'page-17', title: 'Page 17', l
   '  <ol id="torn" class="torn">', ...Array.from({ length: pieces }, () => '    <li></li>'), '  </ol>', '  <p id="torn-end" class="torn-end" hidden></p>',
   '  <noscript><p class="note">Page 17 needs JavaScript. The music does not.</p></noscript>',
   '  <p class="start-row"><a class="btn start" href="/album/fractured-carnival">Back to the Carnival</a></p>']);
+
+// The game. js/game.js fills in everything that moves; the words are in data/game.json.
+const gamePage = (game) => shell({ slug: 'game', title: game.title, label: 'Playable', head: ['<script type="module" src="/js/game.js"></script>'],
+  description: 'A handheld game by Reality Bends. Walk through nine realities, fight the other versions of yourself, and work out what it is about.',
+  lines: ['I made you a game out of my paintings and my songs. Nine realities, nine bosses, and every last one of them has a problem with you.'] },
+{ src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
+['  <section id="gb" class="gb" aria-label="The game">',
+  '    <div class="gb-top"><p id="gb-place" class="hud-label">Player One</p><button type="button" id="gb-sound" class="gb-chip" aria-pressed="false">Sound</button></div>',
+  '    <div class="gb-glass">', '      <canvas id="gb-screen" width="160" height="144" tabindex="0" role="img" aria-label="The game screen. Walk with the arrow keys, or use the list of things to go to under the controls."></canvas>',
+  '      <p id="gb-title" class="gb-title" aria-hidden="true">' + esc(game.title) + '</p>',
+  '      <div id="gb-bars" class="gb-bars" hidden>',
+  '        <p><span id="gb-foe"></span> <b id="gb-foe-n"></b><progress id="gb-foe-hp" aria-labelledby="gb-foe"></progress></p>',
+  '        <p><span id="gb-me">You</span> <b id="gb-my-n"></b><progress id="gb-my-hp" aria-labelledby="gb-me"></progress></p>', '      </div>', '    </div>',
+  '    <div class="gb-box">', '      <p id="gb-who" class="gb-who">Player One</p>', '      <p id="gb-text" role="status">Loading.</p>', '      <p id="gb-wheel" class="fine"></p>', '      <div id="gb-acts" class="gb-acts"></div>', '    </div>',
+  '    <div class="gb-pad" role="group" aria-label="Walk">', ...[['up', 'Up'], ['left', 'Left'], ['right', 'Right'], ['down', 'Down']].map(([way, name]) => '      <button type="button" class="gb-' + way + '" data-way-to="' + way + '" aria-label="' + name + '"></button>'), '    </div>',
+  '    <p id="gb-stats" class="fine"></p>',
+  '    <details class="index"><summary>Where can I go?</summary><ul id="gb-go" class="gb-go"></ul></details>',
+  '    <details class="index"><summary>What I remember</summary><p id="gb-none">Nothing yet.</p><ul id="gb-memories"></ul></details>',
+  '    <p class="fine">Playing: <a id="gb-song" href="/#worlds">nothing yet</a></p>', '    <audio id="gb-audio" loop preload="none"></audio>', '  </section>',
+  '  <noscript><p class="note">The game needs JavaScript. The music does not.</p></noscript>',
+  '  <p class="fine">Your game is saved in this browser and nowhere else.</p>']);
 
 // Where a song on this site links to another one.
 const linkTo = (s, title) => '/' + s.slugOf[key(title)];
@@ -594,7 +615,7 @@ export function sitemap(list, today, art = [], galleries = [], albums = []) {
   const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
   const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'page-17'), one(SITE + 'stats'), one(SITE + 'timeline'), one(SITE + 'mirrors'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
+    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'page-17'), one(SITE + 'game'), one(SITE + 'stats'), one(SITE + 'timeline'), one(SITE + 'mirrors'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
 }
 
 const linksDoc = (list) => ['# Short links', '',
@@ -640,6 +661,7 @@ export function buildAll(read, exists) {
   albums.forEach((w) => { files['album/' + w.id + '.html'] = albumPage(w, list.filter((s) => s.on.some((o) => o.world.id === w.id)).sort((a, b) => a.on[0].n - b.on[0].n), merch); });
   files['achievements.html'] = achievementsPage();
   files['page-17.html'] = tornPage(torn.length);
+  files['game.html'] = gamePage(JSON.parse(read('data/game.json')));
   files['stats.html'] = statsPage();
   files['timeline.html'] = timelinePage(JSON.parse(read('data/timeline.json')), albums);
   files['mirrors.html'] = mirrorsPage(JSON.parse(read('data/themes.json')), c, list, Object.keys(videos.songs).length + videos.more.length);

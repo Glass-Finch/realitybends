@@ -283,6 +283,43 @@ story([48], 'repeat turns through its three ways and shuffle is a switch', async
 });
 
 /* ---------- Every page, one by one ---------- */
+story([51], 'the game: start, pick up a memory, fight, come back to the save, and finish it', async (p) => {
+  const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
+  // Press Next until the screen is ours again or a real choice comes up.
+  const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(30); } };
+  const go = async (name) => { await p.locator('#gb-go button', { hasText: name }).first().click(); await acts.first().waitFor(); };
+  await p.goto('/game');
+  await acts.first().waitFor();
+  assert.equal(await p.evaluate(() => document.getElementById('gb-audio').src), '', 'a song was loaded before a tap');
+  await press('Start quiet');
+  await readOn();
+  await p.keyboard.press('ArrowLeft');
+  await p.locator('.gb summary').first().click();
+  await go('Fractured Destinies');
+  await readOn();
+  // A wild fight can start on the way, so win whatever shows up.
+  for (let i = 0; i < 12 && !(await p.evaluate(() => JSON.parse(localStorage.getItem('rb-game')).clues.length)); i += 1) {
+    await go('A memory');
+    for (let j = 0; j < 30 && await acts.count() > 1; j += 1) { await press('Signal'); await p.waitForTimeout(20); await acts.first().waitFor(); }
+    await readOn();
+  }
+  assert.equal(await p.locator('#gb-memories li').count(), 1, 'the memory was not kept');
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('rb-game')); s.cores = ['luminous-paradox', 'unknown', 'resonance', 'fractured-destinies', 'parallax', 'parallax-fractured', 'fractured-carnival', 'first-reality', 'blood-in-the-mirror']; localStorage.setItem('rb-game', JSON.stringify(s)); });
+  await p.reload();
+  await press('Keep going, quiet');
+  await readOn();
+  await p.locator('.gb summary').first().click();
+  await go('The last door');
+  await press('Monsters'); await readOn();
+  await go('The last door');
+  await press(/^Me$/); await readOn();
+  for (let i = 0; i < 3; i += 1) { await press('Listen'); await p.waitForTimeout(30); await acts.first().waitFor(); }
+  await readOn();
+  const save = await p.evaluate(() => JSON.parse(localStorage.getItem('rb-game')));
+  assert.equal(save.run, 1, 'the loop did not start over');
+  assert.equal(save.cores.length, 0);
+});
+
 const PAGES = ['/', ...readdirSync('.').filter((f) => f.endsWith('.html') && !['index.html', '404.html'].includes(f)).map((f) => '/' + f.slice(0, -5)),
   ...catalog.worlds.map((w) => '/album/' + w.id), ...Object.keys(links).map((l) => '/' + l)];
 const sweep = async (p, url) => {

@@ -1,0 +1,90 @@
+/* The rules of Every Version of Me: maps, fights and levels, with no page and no drawing in them, so npm test can play the whole game.
+   Three frequencies go in a circle. Each one beats the next. In the second half of a boss fight the circle turns around. */
+export const FREQS = ['signal', 'static', 'echo'];
+export const BEATS = { signal: 'static', static: 'echo', echo: 'signal' };
+export const START = { x: 0, xp: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0 };
+export const LISTENS = 3, HEARTS = 3;
+
+export const levelOf = (xp) => 1 + Math.floor(Math.sqrt(xp / 12));
+export const maxHp = (save) => 30 + 6 * levelOf(save.xp);
+const power = (save) => 6 + 2 * levelOf(save.xp);
+
+// How strong the other one is depends on how many selves came back already, so the doors can be opened in any order.
+// It expects a visitor one level up for every self. Anyone who fights more than that gets ahead of it.
+export const makeFoe = (kind, { cores, run }) => {
+  const tier = cores.length + run * 4, due = { xp: 12 * tier * tier }, life = maxHp(due), hit = power(due);
+  const made = (hits, bite, xp) => ({ kind, hp: Math.round(hit * hits), max: Math.round(hit * hits), atk: life * bite, xp: Math.round(xp) });
+  if (kind === 'boss') return made(8 + tier * 0.3, 0.28 + tier * 0.012, 6 + 12 * tier);
+  if (kind === 'last') return { ...made(1, 0.2, 200), hp: LISTENS, max: LISTENS };
+  return kind === 'wild' ? made(2, 0.12, 2 + 2 * tier) : made(4, 0.22, 3 + 6 * tier);
+};
+const pick = (list, roll) => list[Math.min(list.length - 1, Math.floor(roll() * list.length))];
+export const startFight = (save, foe, roll = Math.random) => ({ hp: save.hp, max: maxHp(save), atk: power(save), foe, next: pick(FREQS, roll), hearts: HEARTS, called: [], flipped: false, turn: 0 });
+
+// 2 is a strong hit, 0.5 a weak one, 1 is even. Flipped turns the circle around.
+export const match = (mine, theirs, flipped) => (mine === theirs ? 1 : (BEATS[mine] === theirs) !== flipped ? 2 : 0.5);
+
+// One turn. `move` is a frequency, 'heart', 'listen', or { call, kind } for a self that came back. Returns the fight after it and what happened.
+export function turn(fight, move, roll = Math.random) {
+  const f = { ...fight, foe: { ...fight.foe }, called: [...fight.called], turn: fight.turn + 1 }, said = [];
+  let guard = 1;
+  const last = f.foe.kind === 'last';
+  const hit = (n) => { const d = Math.max(1, Math.round(n * (0.9 + roll() * 0.2))); f.foe.hp = Math.max(0, f.foe.hp - d); return d; };
+  if (move === 'heart') {
+    if (!f.hearts) return { fight, said: [{ what: 'no-heart' }] };
+    f.hearts -= 1;
+    const healed = Math.min(f.max - f.hp, Math.round(f.max * 0.5));
+    f.hp += healed; guard = 0.5; said.push({ what: 'heart', n: healed });
+  } else if (move === 'listen') {
+    if (last) { f.foe.hp -= 1; guard = 0; said.push({ what: 'heard', n: LISTENS - f.foe.hp }); }
+    else { guard = 0.35; said.push({ what: 'listen' }); }
+  } else if (move.call) {
+    if (f.called.includes(move.call)) return { fight, said: [{ what: 'called' }] };
+    f.called.push(move.call);
+    if (last) said.push({ what: 'will-not', who: move.call });
+    else if (move.kind === 'heal') { const n = f.max - f.hp; f.hp = f.max; said.push({ what: 'call-heal', who: move.call, n }); }
+    else if (move.kind === 'shield') { guard = 0; said.push({ what: 'call-shield', who: move.call }); }
+    else said.push({ what: 'call-hit', who: move.call, n: hit(f.atk * 2.5) });
+  } else if (last) {
+    // You are hitting yourself. That is the clue.
+    const d = Math.round(f.max * 0.2); f.hp = Math.max(0, f.hp - d); guard = 0; said.push({ what: 'mirror', n: d });
+  } else {
+    const m = match(move, f.next, f.flipped);
+    guard = m === 2 ? 0.4 : m === 1 ? 1 : 1.4;
+    said.push({ what: m === 2 ? 'strong' : m === 1 ? 'even' : 'weak', n: hit(f.atk * m), mine: move, theirs: f.next });
+  }
+  if (f.foe.hp <= 0) { said.push({ what: 'won' }); return { fight: f, said, over: 'won' }; }
+  if (guard && f.hp > 0) { const d = Math.max(1, Math.round(f.foe.atk * guard * (0.85 + roll() * 0.3))); f.hp = Math.max(0, f.hp - d); said.push({ what: 'hurt', n: d }); }
+  if (f.hp <= 0) { said.push({ what: 'lost' }); return { fight: f, said, over: 'lost' }; }
+  if (f.foe.kind === 'boss' && !f.flipped && f.foe.hp <= f.foe.max / 2) { f.flipped = true; said.push({ what: 'flip' }); }
+  f.next = pick(FREQS, roll);
+  return { fight: f, said };
+}
+
+/* ---------- Maps ---------- */
+export const SOLID = new Set(['#', '~']);
+export const find = (map, ch) => { for (let y = 0; y < map.length; y += 1) { const x = map[y].indexOf(ch); if (x >= 0) return { x, y }; } return null; };
+export const at = (map, x, y) => (map[y] || '')[x] || '#';
+const SIDES = [[0, -1, 'up'], [1, 0, 'right'], [0, 1, 'down'], [-1, 0, 'left']];
+
+// The shortest walk from one tile to the one beside another. People and things in the way are walked around, static only when there is no other road.
+export function route(map, from, to, blocked = () => false) {
+  for (const avoid of [true, false]) {
+    const seen = new Map([[from.x + ',' + from.y, null]]), line = [from];
+    while (line.length) {
+      const p = line.shift();
+      if (Math.abs(p.x - to.x) + Math.abs(p.y - to.y) <= 1) {
+        const steps = []; let q = p;
+        for (let back = seen.get(q.x + ',' + q.y); back; back = seen.get(q.x + ',' + q.y)) { steps.unshift(back.way); q = back.from; }
+        const turnTo = SIDES.find(([dx, dy]) => p.x + dx === to.x && p.y + dy === to.y);
+        return turnTo ? [...steps, turnTo[2]] : steps;
+      }
+      for (const [dx, dy, way] of SIDES) {
+        const x = p.x + dx, y = p.y + dy, c = at(map, x, y), id = x + ',' + y;
+        if (seen.has(id) || SOLID.has(c) || (avoid && c === '*') || blocked(c)) continue;
+        seen.set(id, { from: p, way }); line.push({ x, y });
+      }
+    }
+  }
+  return null;
+}

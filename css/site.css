@@ -1132,3 +1132,42 @@ html:has(.way[open]){overflow:hidden}
 .torn.whole li{transform:none;clip-path:none}
 .torn-end{text-align:center;font-size:1.4rem;color:var(--gold-hi);max-width:none}
 @media (forced-colors:active){.scrap,.torn li{border:2px solid;clip-path:none}}
+
+/* The game, at /game: a handheld screen with real buttons under it */
+.gb{max-width:min(36rem,max(22rem,64vh));margin:1rem auto;padding:clamp(.6rem,2.5vw,1.2rem);border:2px solid var(--gold-lo);border-radius:1.2rem 1.2rem 3rem;background:linear-gradient(160deg,#1c1230,#0b0715);scroll-margin-top:.5rem}
+.gb-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.5rem}
+.gb-top p{margin:0}
+.gb-chip{min-height:2.75rem;padding:.4rem .9rem;border:1px solid var(--gold-lo);border-radius:2rem;background:#1c1230;color:var(--ink);font:inherit;cursor:pointer}
+.gb-who{font:400 1.1rem/1 var(--pixel);color:var(--gold-hi)}
+.gb-top [aria-pressed="true"]{background:var(--gold-hi);color:#0b0715}
+.gb-glass{position:relative}
+#gb-screen{display:block;width:100%;height:auto;aspect-ratio:10/9;border:3px solid #000;border-radius:.4rem;background:#05030c;image-rendering:pixelated;touch-action:manipulation}
+.gb-title{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;max-width:none;padding:1rem;font:400 clamp(2rem,10vw,3.6rem)/1 var(--pixel);color:var(--gold-hi);background:url("../img/game/player-one.webp") 50% 30%/auto 100% no-repeat;image-rendering:pixelated;text-shadow:0 3px 0 #000,0 0 18px #000,0 0 30px #000;align-items:end}
+.gb-title[hidden],.gb-bars[hidden]{display:none}
+.gb-bars{position:absolute;inset:0;pointer-events:none;font:400 1.1rem/1.1 var(--pixel);color:#fff}
+.gb-bars p{position:absolute;left:3%;top:3%;width:38%;margin:0;padding:.35rem .5rem;border-radius:.4rem;background:rgba(5,3,12,.86)}
+.gb-bars p+p{left:auto;right:3%;top:auto;bottom:3%}
+.gb-bars b{display:block;font-weight:400}
+.gb-bars p+p b{float:right}
+.gb-bars progress{display:block;width:100%;height:.55rem;margin-top:.25rem;border:0;border-radius:.3rem;background:#3a2b52;accent-color:#FF465F}
+.gb-bars progress::-webkit-progress-bar{background:#3a2b52;border-radius:.3rem}
+.gb-bars progress::-webkit-progress-value{background:#FF465F;border-radius:.3rem}
+.gb-bars progress::-moz-progress-bar{background:#FF465F;border-radius:.3rem}
+.gb-box{min-height:9.5rem;margin-top:.6rem;padding:.8rem 1rem;border:2px solid #000;border-radius:.5rem;background:#07040d}
+.gb-box p{margin:0 0 .35rem;max-width:none}
+#gb-text{font:400 1.3rem/1.25 var(--pixel)}
+.gb-acts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.gb-acts .btn{padding:.55rem .9rem;min-height:2.75rem}
+.gb-acts small{margin-left:.5em;opacity:.8}
+.fighting .gb-acts{display:grid;grid-template-columns:repeat(3,1fr)}
+.fighting .gb-acts .btn{padding:.4rem .3rem;letter-spacing:.04em;font-size:.82rem;text-align:center}
+.gb-acts:empty{display:none}
+.gb-pad{display:none;grid-template:repeat(3,3.4rem)/repeat(3,3.4rem);justify-content:center;margin:.8rem auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.gb.on:not(.fighting) .gb-pad{display:grid}
+.gb-pad button{display:grid;place-items:center;border:1px solid #000;border-radius:.6rem;background:#2b1d45;color:var(--gold-hi);cursor:pointer;touch-action:none}
+.gb-pad button::after{content:"";border:.55rem solid transparent;border-bottom-color:currentColor;border-top:0}
+.gb-pad button:active{background:#4a3175}
+.gb-up{grid-area:1/2}.gb-left{grid-area:2/1}.gb-right{grid-area:2/3}.gb-down{grid-area:3/2}
+.gb-left::after{transform:rotate(-90deg)}.gb-right::after{transform:rotate(90deg)}.gb-down::after{transform:rotate(180deg)}
+.gb-go{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0;padding:0;list-style:none}
+@media (forced-colors:active){.gb-pad button{border:2px solid}}
