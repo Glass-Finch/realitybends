@@ -15,7 +15,7 @@ export const SOCIAL = {
   Facebook: 'https://www.facebook.com/RealityBends1221'
 };
 // Names a link may not take, because something else lives there.
-export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album', 'timeline'];
+export const RESERVED = ['css', 'js', 'img', 'fonts', 'data', 'docs', 'scripts', 's', 'supabase', 'audio', 'index', 'robots', 'sitemap', 'api', 'photography', 'wildlife', 'fishing', 'work', 'off-the-map', 'pets', 'kairo-and-maki', 'achievements', 'stats', 'album', 'timeline', 'mirrors'];
 const SMALL = new Set("the a an of in that to you i ill whos and like is my me your it its we are on for with from at this be".split(' '));
 
 // A cover is either a full address at Spotify or a file on this site. Search engines and link previews need the full address.
@@ -177,7 +177,7 @@ const WAY = (() => {
     '    <nav id="way-map" aria-labelledby="way-h">', '    <p class="hud-label">The map</p>', '    <h2 id="way-h">Every door</h2>',
     '    <p class="note">You are here: <b id="way-here"></b></p>',
     '    <ol class="way-to way-worlds">', planet('/', 'The front gate', '#F5D58A'), ...worlds.map((w) => planet(albumLink(w), w.title, w.era)), planet('/#side-quests', 'The singles', '#DCE4F5'), '    </ol>',
-    ...places([['/#party', 'Join the party'], ['/#every-song', 'Every song'], ['/#videos', 'Videos'], ['/#inventory', 'Merch'], ['/#manifesto', 'Manifesto'], ['/achievements', 'Achievements'], ['/stats', 'Signal log'], ['/timeline', 'The road so far'], ...own.map((g) => ['/' + g.slug, g.menu || g.label])]),
+    ...places([['/#party', 'Join the party'], ['/#every-song', 'Every song'], ['/#videos', 'Videos'], ['/#inventory', 'Merch'], ['/#manifesto', 'Manifesto'], ['/achievements', 'Achievements'], ['/stats', 'Signal log'], ['/timeline', 'The road so far'], ['/mirrors', 'The house of mirrors'], ...own.map((g) => ['/' + g.slug, g.menu || g.label])]),
     '    </nav>', '  </div>', '</dialog>', '<script type="module" src="/js/way.js"></script>'].join('\n');
 })();
 export const withWay = (html) => html.replace(/<!-- way:start[\s\S]*?<!-- way:end -->/, () => '<!-- way:start (written by scripts/pages.mjs) -->\n' + WAY + '\n<!-- way:end -->');
@@ -191,7 +191,7 @@ function findable(c, list, galleries, videos) {
       on: s.on.map((o) => ({ id: o.world.id, title: o.world.title, n: o.n })), ...(s.fractured ? { frac: true } : {}), ...(videos.songs[s.slug] ? { video: true } : {}),
       also: (c.aliases || {})[s.title] || [], near: [s.twin || '', ...credit(s.credit), ...s.on.flatMap((o) => [o.world.title, o.world.saga || '']), s.single ? 'single' : ''].filter(Boolean) })),
     ...galleries.map((g) => ({ kind: 'page', title: g.title, url: '/' + g.slug, worlds: [], also: [g.label], near: [g.slug, ...(g.sections || []).map((x) => x.title)], where: 'Page' })),
-    ...[['Achievements', '/achievements', 'level experience eggs'], ['How Far It Got', '/stats', 'signal log stats visits plays countries'], ['The Road So Far', '/timeline', 'timeline history story']]
+    ...[['Achievements', '/achievements', 'level experience eggs'], ['How Far It Got', '/stats', 'signal log stats visits plays countries'], ['The Road So Far', '/timeline', 'timeline history story'], ['The House of Mirrors', '/mirrors', 'map themes mirror pairs twins character sheet']]
       .map(([title, url, near]) => ({ kind: 'page', title, url, worlds: [], near: [near], where: 'Page' })),
     ...videos.more.map((v) => ({ kind: 'video', title: v.title, url: '/#videos', yt: v.id, worlds: [], video: true, near: ['video', ...credit(v.credit)], where: 'Video only' + (v.credit ? ', ' + v.credit : '') + ', plays in the Transmission Room' }))
   ];
@@ -393,7 +393,7 @@ export function albumPage(w, tracks, merch) {
         .map(([icon, href, name]) => '          <li><a class="chip" href="' + esc(href) + '" ' + (href.startsWith('/') ? '' : OUT + ' ') + 'aria-label="' + name + '" title="' + name + '">' + ico(icon) + '</a></li>'), '        </ul>',
       '      </div>', '    </div>', '  </div>',
       '  <section class="album-bar" aria-label="Album player">', '    <p id="album-now">Up first: ' + esc(tracks[0].title) + '</p>',
-      '    <audio id="album-audio" data-id="' + w.id + '" data-album="' + esc(w.title) + '" data-cover="' + esc(big) + '" controls controlslist="nodownload" preload="none" src="' + tracks[0].file + '" aria-label="Album player"></audio>',
+      '    <audio id="album-audio" data-id="' + w.id + '" data-album="' + esc(w.title) + '" data-cover="' + esc(big) + '" data-end="That was the whole album." controls controlslist="nodownload" preload="none" src="' + tracks[0].file + '" aria-label="Album player"></audio>',
       '    <p class="note" id="album-note" role="status"></p>', '  </section>',
       '  <section class="song-part prose" aria-labelledby="bio-h">', '    <h2 id="bio-h">About this album</h2>', ...w.bio.map((t) => '    <p>' + esc(t) + '</p>'), '  </section>',
       '  <section class="song-part" aria-labelledby="tracks-h">', '    <h2 id="tracks-h">The songs</h2>', '    <ol class="admits">',
@@ -520,11 +520,63 @@ export function timelinePage(own, albums) {
     '  </ol>', '  <p class="start-row"><a class="btn start" href="/#journal">Back to the journal</a></p>']);
 }
 
+// The House of Mirrors, at /mirrors: the drag mirror, a map of what the songs keep circling, every pair, and the character sheet.
+// The themes and their worlds are Kairo's, in data/themes.json. Every light, line and count is worked out from the catalog.
+const BOX = 400, MID = BOX / 2, RING = 130, ORBIT = 39;
+const around = (x, y, r, i, n) => { const a = (i / n) * 2 * Math.PI - Math.PI / 2; return [x + r * Math.cos(a), y + r * Math.sin(a)].map((v) => Number(v.toFixed(1))); };
+// Every A-side with the Fractured song that looks back at it.
+const mirrored = (list) => list.filter((s) => s.fractured && (s.versionOf || s.twin)).map((b) => [list.find((s) => s.slug === b.slugOf[key(b.versionOf || b.twin)]), b]).filter(([a]) => a);
+function themeMap(worlds, songsOf, pairs) {
+  const center = worlds.map((_, i) => around(MID, MID, RING, i, worlds.length)), spot = {};
+  const lights = worlds.flatMap((w, i) => songsOf(w).map((s, j, all) => {
+    const [x, y] = around(...center[i], ORBIT, j, all.length);
+    (spot[s.slug] ??= []).push([x, y]);
+    return '      <circle class="light" data-world="' + w.id + '" data-slug="' + s.slug + '" cx="' + x + '" cy="' + y + '" r="5.5" fill="' + w.era + '"><title>' + esc(s.title) + '</title></circle>';
+  }));
+  const twins = pairs.filter(([a, b]) => spot[a.slug] && spot[b.slug]).map(([a, b]) => '      <path class="twin" d="M' + spot[a.slug][0].join(' ') + 'Q' + MID + ' ' + MID + ' ' + spot[b.slug][0].join(' ') + '"/>');
+  return ['    <svg id="theme-map" class="theme-map" viewBox="20 20 ' + (BOX - 40) + ' ' + (BOX - 40) + '" aria-hidden="true" focusable="false">', ...twins,
+    ...worlds.flatMap((w, i) => { const [x, y] = center[i], at = '" cx="' + x + '" cy="' + y + '" r="';
+      return ['      <line data-world="' + w.id + '" x1="' + MID + '" y1="' + MID + '" x2="' + x + '" y2="' + y + '" stroke="' + w.era + '"/>',
+        '      <g class="star" data-world="' + w.id + '"><clipPath id="m-' + w.id + '"><circle cx="' + x + '" cy="' + y + '" r="25"/></clipPath><circle class="orbit' + at + ORBIT + '" stroke="' + w.era + '"/><image href="' + esc(w.cover) + '" x="' + (x - 25).toFixed(1) + '" y="' + (y - 25).toFixed(1) + '" width="50" height="50" clip-path="url(#m-' + w.id + ')"/><circle class="rim' + at + '25" stroke="' + w.era + '"/></g>']; }),
+    '      <circle class="heart" cx="' + MID + '" cy="' + MID + '" r="9"/>', ...lights, '    </svg>'];
+}
+export function mirrorsPage(themes, c, list, films) {
+  const worlds = c.worlds.slice().sort((a, b) => (a.released < b.released ? -1 : 1));
+  const songsOf = (w) => w.tracks.map((t) => list.find((s) => key(s.title) === key(t.title))).filter((s) => s.file);
+  const pairs = mirrored(list), onMap = worlds.flatMap((w) => songsOf(w).map((s) => [w, s]));
+  const side = (s, cls) => '<a class="' + cls + '" href="/' + s.slug + '"><img src="' + esc(s.cover) + '" width="64" height="64" loading="lazy" alt=""><b>' + esc(s.title) + '</b></a>';
+  return shell({ slug: 'mirrors', title: 'The House of Mirrors', label: 'Every reflection',
+    description: 'Drag the mirror between Kairo Sol and Player One, light up the themes behind every Reality Bends album, and see every song face its Fractured twin.',
+    lines: ['Everything I make is looking back at something else I made.', 'Drag the glass. Light a theme. Tap a song and it plays.'],
+    head: ['<script type="module" src="/js/album.js"></script>', '<script type="module" src="/js/mirrors.js"></script>'] },
+  { src: 'img/art/player-one-signal.webp', alt: 'Player One holding out a glowing hand.' },
+  ['  <section aria-labelledby="glass-h">', '    <h2 id="glass-h">Which one is me?</h2>', '    <div class="mirror">',
+    '      <img src="/img/art/player-one-signal.webp" width="900" height="1200" alt="Player One: a painted man in a black leather coat marked RB, holding out a glowing hand under a violet galaxy.">',
+    '      <img class="mirror-me" src="/img/kairo/paint-selfie.webp" width="640" height="852" alt="Kairo Sol smiling in a backwards cap and a paint-spattered hoodie.">',
+    '      <input type="range" id="mirror-at" min="0" max="100" value="50" aria-label="The mirror, from Player One to Kairo">', '    </div>',
+    '    <p class="note">Left of the glass is Kairo Sol in a paint-spattered hoodie. Right of it is Player One. Drag it, or use the arrow keys.</p>', '  </section>',
+    '  <section aria-labelledby="map-h">', '    <h2 id="map-h">What I keep circling</h2>', '    <p id="theme-said" role="status">Every light is a song on an album. Every thread is a song and its twin.</p>',
+    '    <div class="themes" role="group" aria-label="Themes">', ...themes.map((t) => '      <button type="button" aria-pressed="false" data-worlds="' + t.worlds.join(' ') + '">' + esc(t.name) + '</button>'), '    </div>',
+    ...themeMap(worlds, songsOf, pairs),
+    '    <section class="album-bar" aria-label="Player">', '      <p id="album-now">Up first: ' + esc(onMap[0][1].title) + '</p>',
+    '      <audio id="album-audio" data-end="That was every light on the map." controls controlslist="nodownload" preload="none" src="' + onMap[0][1].file + '" aria-label="Player"></audio>',
+    '      <p class="note" id="album-note" role="status"></p>', '      <p class="start-row"><button class="btn start" type="button" id="album-play">Play the whole map</button></p>', '    </section>',
+    '    <details class="map-list">', '      <summary class="btn">The map as a list</summary>', '      <ul>', ...themes.map((t) => '        <li><b>' + esc(t.name) + ':</b> ' + t.worlds.map((id) => { const w = worlds.find((x) => x.id === id); return '<a href="' + albumLink(w) + '">' + esc(w.title) + '</a>'; }).join(', ') + '</li>'), '      </ul>', '      <ol class="admits">',
+    ...onMap.map(([w, s], i) => '        <li class="admit" data-world="' + w.id + '"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" data-album="' + esc(w.title) + '" data-cover="' + esc(w.cover) + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="admit-name"><b>' + esc(s.title) + '</b><span class="admit-facts">' + esc(w.title) + '</span></span></button></li>'),
+    '      </ol>', '    </details>', '  </section>',
+    '  <section aria-labelledby="pairs-h">', '    <h2 id="pairs-h">Every song that looks back</h2>', '    <p>The A-side is on the left. What came back is on the right.</p>', '    <ul class="facing">',
+    ...pairs.map(([a, b]) => '      <li>' + side(a, 'facing-a') + side(b, 'facing-b') + '</li>'), '    </ul>', '  </section>',
+    '  <section aria-labelledby="sheet-h">', '    <h2 id="sheet-h">The character sheet</h2>', '    <h3>Me</h3>', '    <dl class="st-tiles">',
+    ...[['Worlds', worlds.length], ['Songs', list.length], ['Singles', c.singles.length], ['Mirrored pairs', pairs.length], ['Music videos', films], ['Themes', themes.length]].map(([name, n]) => '      <div><dt>' + name + '</dt><dd>' + n + '</dd></div>'), '    </dl>',
+    '    <h3>You</h3>', '    <ol id="sheet-you" class="st-bars"><li class="st-none">Loading your save.</li></ol>', '    <p class="note">Your numbers live in this browser and nowhere else.</p>', '  </section>',
+    '  <p class="start-row"><a class="btn start" href="/#worlds">Back to the worlds</a></p>']);
+}
+
 export function sitemap(list, today, art = [], galleries = [], albums = []) {
   const pic = (f) => '<image:image><image:loc>' + SITE + 'img/art/' + f + '</image:loc></image:image>';
   const one = (loc, extra = '') => '  <url><loc>' + loc + '</loc><lastmod>' + today + '</lastmod>' + extra + '</url>';
   return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
-    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'stats'), one(SITE + 'timeline'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
+    one(SITE, art.map(pic).join('')), ...galleries.map((g) => one(SITE + g.slug)), one(SITE + 'achievements'), one(SITE + 'stats'), one(SITE + 'timeline'), one(SITE + 'mirrors'), ...albums.map((w) => one(absolute(albumLink(w)))), ...list.map((s) => one(SITE + s.slug)), '</urlset>', ''].join('\n');
 }
 
 const linksDoc = (list) => ['# Short links', '',
@@ -567,6 +619,7 @@ export function buildAll(read, exists) {
   files['achievements.html'] = achievementsPage();
   files['stats.html'] = statsPage();
   files['timeline.html'] = timelinePage(JSON.parse(read('data/timeline.json')), albums);
+  files['mirrors.html'] = mirrorsPage(JSON.parse(read('data/themes.json')), c, list, Object.keys(videos.songs).length + videos.more.length);
   files['404.html'] = lostPage();
   files['docs/LINKS.md'] = linksDoc(list);
   files['data/find.json'] = JSON.stringify(findable(c, list, galleries, videos)) + '\n';

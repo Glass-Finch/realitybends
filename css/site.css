@@ -1077,3 +1077,43 @@ html:has(.way[open]){overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.playing .hud-art img{animation:drift 26s ease-in-out infinite alternate}}
 @keyframes drift{from{transform:translateY(-32%) scale(1)}to{transform:translateY(32%) scale(1.35) rotate(6deg)}}
 @media (forced-colors:active){.hud-art{display:none}}
+
+/* The House of Mirrors. The slider covers the whole picture and its thumb is 48px wide, so the glass sits where the thumb is. */
+.mirror{--at:.5;--edge:calc(24px + (100% - 48px)*var(--at));position:relative;max-width:26rem;margin:1rem auto;overflow:hidden;border-radius:var(--r);box-shadow:0 0 0 2px var(--gold),0 0 40px -8px var(--signal)}
+.mirror img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.mirror .mirror-me{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--edge)) 0 0)}
+.mirror::after{content:"";position:absolute;inset:0 auto 0 var(--edge);width:3px;margin-left:-1.5px;background:linear-gradient(var(--gold-hi),var(--signal),var(--gold-hi));box-shadow:0 0 16px 2px var(--signal);pointer-events:none}
+.mirror input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.mirror:focus-within{outline:3px solid var(--signal);outline-offset:4px}
+.themes{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1rem 0}
+.themes button{min-height:48px;padding:.4rem 1rem;border:1.5px solid var(--gold-lo);border-radius:999px;background:var(--deep);color:var(--ink);font:600 .95rem/1.2 var(--label);cursor:pointer}
+.themes button:is(:hover,[aria-pressed="true"]){border-color:var(--signal);color:var(--signal)}
+.themes button[aria-pressed="true"]{box-shadow:0 0 18px -4px var(--signal)}
+.theme-map{display:block;width:100%;max-width:42rem;height:auto;margin:0 auto 1rem;cursor:pointer}
+.theme-map :is(.twin,line,.orbit,.rim){fill:none;transition:opacity .4s}
+.theme-map .twin{stroke:var(--signal);stroke-width:.7;opacity:.35}
+.theme-map line{stroke-width:2;opacity:0}
+.theme-map .orbit{stroke-width:.7;opacity:.5}
+.theme-map .rim{stroke-width:1.5}
+.theme-map .heart{fill:var(--gold-hi)}
+.theme-map :is(.star,.light){transition:opacity .4s}
+.theme-map .light{stroke:#07040D;stroke-width:1}
+.theme-map .light:hover,.theme-map .light.on{stroke:#fff;stroke-width:3}
+.theme-map.picked :is(.star,.light):not(.lit){opacity:.15}
+.theme-map.picked .twin{opacity:.1}
+.theme-map.picked line.lit{opacity:.9}
+@media (prefers-reduced-motion:reduce){.theme-map *{transition:none!important}}
+.map-list{margin:1rem 0 2.5rem}
+.map-list>summary{width:max-content;cursor:pointer}
+.mirror{margin-bottom:1.2rem}
+.map-list .admit[hidden]{display:none}
+.facing{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}
+.facing li{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gold-lo);border-radius:var(--r);overflow:hidden;background:linear-gradient(90deg,var(--raise) 49.7%,var(--signal) 49.7% 50.3%,#1a0509 50.3%)}
+.facing a{display:flex;align-items:center;gap:.7rem;min-width:0;padding:.6rem .8rem;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.2}
+.facing a b{min-width:0;overflow-wrap:anywhere}
+.facing a:is(:hover,:focus-visible) b{text-decoration:underline}
+.facing img{flex:none;width:52px;height:52px;border-radius:6px}
+.facing .facing-b{flex-direction:row-reverse;text-align:right}
+.facing-b b{font:400 1.25rem/1.05 var(--pixel)}
+@media (min-width:64rem){.facing{grid-template-columns:1fr 1fr}}
+@media (max-width:30rem){.facing a{flex-direction:column;align-items:flex-start;gap:.4rem}.facing .facing-b{flex-direction:column;align-items:flex-end}}

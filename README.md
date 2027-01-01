@@ -67,6 +67,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `js/styles.js` | One stylesheet object for rules written at run time, such as the color of the world that is playing. |
 | `img/ui/rb-logo.webp` | His mirrored RB logo, at the top left of every page. |
 | `img/ui/rb-tab.png`, `img/ui/rb-home.png` | The tab icon, and the one a phone shows when somebody saves the site to the home screen. On every page. |
+| `data/themes.json`, `js/mirrors.js` | The themes Kairo named and the worlds each one runs through, and what moves in [The House of Mirrors](https://realitybends.vercel.app/mirrors). |
 | `data/timeline.json` | His own stops on [The Road So Far](https://realitybends.vercel.app/timeline). The albums come from the catalog. |
 | `js/way.js`, `js/find.js` | The magnifying glass on every page: the dialog with the map in it, and the search it loads the first time it opens. |
 | `js/entrance.js` | The story behind Press start, loaded when it can be (its words are in `data/entrance.json`). The page works without it. |

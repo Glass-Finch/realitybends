@@ -218,6 +218,10 @@ Before a pull request merges.
 3. If something is broken: revert first, then fix.
 4. Say plainly what was checked by script, what was checked by hand, and what was not checked.
 
+### The House of Mirrors
+- [ ] Open `/mirrors` on a phone. Drag the glass across both pictures, and check the page still scrolls up and down over it.
+- [ ] Tap a theme, then a light. The song plays and its name shows under the map.
+
 ### The Road So Far
 - [ ] Open `/timeline` from the Journal. Every stop on the spiral can be tapped, and jumps to its own line.
 - [ ] Six photos of Kairo show, and every album opens its page.
