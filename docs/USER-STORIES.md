@@ -292,8 +292,8 @@ As a fan, I want to see the play count on every song, so I know what other peopl
 ### 41. Watch every video without leaving
 As a visitor, I want every music video to play on the page, so I do not lose the site to watch one.
 - Served by: the screen at the top of The Transmission Room, and the video section of a song page.
-- Done when: tapping any title in The Transmission Room plays it on the screen in the page; nothing loads from YouTube before the tap; the music stops when a video starts and the video goes away when the music starts; with scripts off the link still goes to the video.
-- Status: Built Thursday, December 31st, 2026. Not yet watched on a real phone.
+- Done when: tapping any title in The Transmission Room plays it on the screen in the page; nothing loads from YouTube before the tap; the music stops when a video starts and the video goes away when the music starts; Kairo's own description of the video opens under the screen when there is one; with scripts off the link still goes to the video.
+- Status: Built Thursday, December 31st, 2026. Kairo watched one on his phone the same day and the music stopped. Fourteen of the twenty-six descriptions are in; the rest are on issue #284.
 
 ### 42. See the numbers the moment I arrive
 As a visitor, I want the visits, the plays and the total reach at the top of the home page, so I know this place is alive.

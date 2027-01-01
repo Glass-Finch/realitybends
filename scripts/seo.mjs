@@ -47,7 +47,7 @@ export function build(html, c, links = {}, videos = { more: [] }) {
   const from = [...new Set(videos.more.map((v) => v.from).filter(Boolean))];
   // Five in the open and one drawer for the rest. Videos marked with the record they are from sit under its name.
   const vids = ['<!-- videos:start (written by scripts/seo.mjs from data/videos.json) -->',
-    '  <div class="video" id="tv" hidden></div>', '  <p id="tv-now" class="note" role="status"></p>', '  <ul class="vids">', ...rows.slice(0, 5), '  </ul>',
+    '  <div class="video" id="tv" hidden></div>', '  <p id="tv-now" class="note" role="status"></p>', '  <div class="video-words" id="tv-words" role="region" aria-label="About the video" tabindex="0" hidden></div>', '  <ul class="vids">', ...rows.slice(0, 5), '  </ul>',
     '  <details class="index">', '    <summary>All ' + (rows.length + videos.more.filter((v) => v.from).length) + ' videos</summary>', '  <ul class="vids">', ...rows.slice(5), '  </ul>',
     ...from.flatMap((name) => ['  <h3 class="from" id="from-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">' + esc(name) + '</h3>',
       '  <ul class="vids">', ...videos.more.filter((v) => v.from === name).map(tube), '  </ul>']),

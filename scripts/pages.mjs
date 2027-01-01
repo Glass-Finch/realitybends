@@ -448,7 +448,8 @@ export function page(s, notes) {
   L.push('    </div>', '  </div>');
   if (vid) L.push('  <section class="song-part" aria-labelledby="video-h">', '    <h2 id="video-h">The video</h2>',
     '    <div class="video" data-yt="' + vid + '" data-title="' + esc(s.title) + '">',
-    '      <a class="btn" href="https://youtu.be/' + vid + '" ' + OUT + '>Play the video</a>', '    </div>', '  </section>');
+    '      <a class="btn" href="https://youtu.be/' + vid + '" ' + OUT + '>Play the video</a>', '    </div>',
+    ...(s.videoNote ? ['    <div class="video-words" role="region" aria-label="About the video" tabindex="0">', paras(s.videoNote), '    </div>'] : []), '  </section>');
   if (notes.story) L.push('  <section class="song-part prose" aria-labelledby="story-h">', '    <h2 id="story-h">Behind the music</h2>', paras(notes.story), '  </section>');
   L.push('  <section class="song-part" aria-labelledby="find-h">', '    <h2 id="find-h">Where to hear it</h2>', '    <ul class="links">');
   if (s.spotify) L.push('      <li><a href="' + esc(s.spotify) + '" ' + OUT + '>Spotify</a></li>');
@@ -610,6 +611,8 @@ export function buildAll(read, exists) {
   list.forEach((s) => { s.merch = merchFor(s, merch); });
   const notesOf = (s) => { const f = 'data/songs/' + s.slug + '.md'; return withVideo(readNotes(exists(f) ? read(f) : ''), videos.songs[s.slug]); };
   list.forEach((s) => { const { credit } = notesOf(s).meta; if (credit) s.credit = credit; });
+  const videoNotes = JSON.parse(read('data/video-notes.json'));
+  list.forEach((s) => { s.videoNote = videoNotes[videos.songs[s.slug]]; });
   const files = { 'data/links.json': JSON.stringify(links, null, 2) + '\n', 'data/audio.json': JSON.stringify(playlist(list), null, 1) + '\n' };
   list.forEach((s) => { files['s/' + s.slug + '.html'] = page(s, notesOf(s)); });
   const galleries = JSON.parse(read('data/galleries.json'));

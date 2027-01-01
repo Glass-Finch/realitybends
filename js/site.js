@@ -491,7 +491,7 @@ Promise.all([counts(), fetch('/data/stats.json').then((r) => (r.ok ? r.json() : 
 
 /* ---------- The screen in the Transmission Room ---------- */
 // Every video plays here, in the page, after a tap. Nothing loads from YouTube before that.
-const tv = $('tv'), tvNow = $('tv-now');
+const tv = $('tv'), tvNow = $('tv-now'), tvWords = $('tv-words');
 // A link to a heading inside a closed drawer opens the drawer first.
 document.querySelectorAll('a.to-list').forEach((a) => a.addEventListener('click', () => { const drawer = document.querySelector(a.hash).closest('details'); if (drawer) drawer.open = true; }));
 // A joint song in Co-op plays its video on the same screen.
@@ -513,9 +513,18 @@ document.querySelectorAll('#videos a[data-yt]').forEach((a) => a.addEventListene
   a.setAttribute('aria-current', 'true');
   tv.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
   f.focus({ preventScroll: true });
+  // His own description of the video. The answer is ignored if another video was tapped while it was on its way.
+  tvWords.hidden = true;
+  fetch('/data/video-notes.json').then((r) => r.json()).then((notes) => {
+    const words = notes[a.dataset.yt];
+    if (!words || !a.hasAttribute('aria-current') || tv.hidden) return;
+    tvWords.replaceChildren(...words.split('\n\n').map((t) => el('p', '', t)));
+    tvWords.hidden = false;
+    tvWords.scrollTop = 0;
+  }).catch(() => {});
 }));
 // One sound at a time: the music starting puts the video away.
-audio.addEventListener('play', () => { if (!tv.hidden) { tv.replaceChildren(); tv.hidden = true; tvNow.textContent = ''; } });
+audio.addEventListener('play', () => { if (!tv.hidden) { tv.replaceChildren(); tv.hidden = true; tvWords.hidden = true; tvNow.textContent = ''; } });
 
 /* ---------- Sign-up ---------- */
 const form = $('join'), out = $('join-out'), go = $('join-go');
