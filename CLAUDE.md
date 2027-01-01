@@ -59,6 +59,7 @@ New feature ideas are welcome. Write them in `docs/WISHLIST.md` and keep going. 
 - Open issues from the forms (New song or album, Change the words, New photo, Something is broken) so each one carries its "done when" list.
 - Fill in the pull request template honestly, including the "Not checked" part.
 - Wait for **Page checks** and **Automatic review** to finish before merging. If the review comment lists something for a person to look at, tell Kairo in plain words and carry on. Only a red "has to be fixed" item stops a merge.
+- Every story has a browser test in `scripts/stories.mjs`. A new story gets one in the same pull request. `npm run test:stories 11 48` walks only those stories.
 - Run `npm test` before every merge. It has no dependencies and takes a second. If it fails, fix the cause; never edit a check to get green.
 
 ## Deploying

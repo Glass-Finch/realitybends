@@ -1,6 +1,6 @@
 # User stories
 
-Who shows up at realitybends.vercel.app, what they came for, and where the page hands it to them. The page is built to these. If a change breaks one, the change is wrong.
+Who shows up at realitybends.vercel.app, what they came for, and where the page hands it to them. The page is built to these. If a change breaks one, the change is wrong. Every story has a test in `scripts/stories.mjs`, and a browser walks them all on every pull request.
 
 The rule for all of them: sound is one tap away from anywhere, because the bottom bar never leaves.
 

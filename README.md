@@ -92,6 +92,7 @@ All fifty stories, with where the page serves each and how we know it worked, ar
 | `data/songs/` | Optional notes per song: lyrics, behind the music, video, credit. |
 | `scripts/seo.mjs`, `scripts/pages.mjs` | Write everything above, plus the structured data and sitemap, from the catalog. Run `npm run pages` after any change to the catalog or the notes. |
 | `scripts/check.mjs` (the tests) | The checks that run before every merge. No dependencies. Each one can fail. |
+| `scripts/stories.mjs` | `npm run test:stories`: a browser walks every user story and opens every page, on a phone and on a computer, against a local copy. It never reaches the real database. Runs on every pull request. |
 | `scripts/smoke.mjs` | The same idea pointed at the live site after a deploy. |
 | `scripts/links.mjs` | Checks every Spotify link, cover and preview. Runs weekly and opens an issue if one dies. |
 | `.claude/skills/issue-sweep/` | The skill that goes through every open issue every six hours: closes what is finished, folds what repeats, builds what can be built, and tells Kairo what is waiting on him. |
