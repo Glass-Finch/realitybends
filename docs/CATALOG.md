@@ -318,7 +318,7 @@ Only I Found You in the Static is on Kairo's Spotify. The others are public on h
 
 ### Adding a full song
 
-A full song is an MP3 in `audio/` named after the song's short link: `audio/false-reality.mp3` is the song at `/false-reality`. The links are in [LINKS.md](LINKS.md). Then run `npm run lengths` and `npm run pages`. Give the song a lock too: `npm run lock -- its-link link-the-line-is-from "The lyric with the ____" word`. The checks fail until every full song has a lock that its lyrics can open. The player and the song page pick it up; there is nothing to type in the catalog.
+A full song is an MP3 in `audio/` named after the song's short link: `audio/false-reality.mp3` is the song at `/false-reality`. The links are in [LINKS.md](LINKS.md). Then run `npm run lengths` and `npm run pages`. Give the song a lock too: `npm run lock -- its-link link-the-line-is-from "The lyric with the ____" word`. The checks fail until every full song has a lock that its lyrics can open. The player and the song page pick it up; there is nothing to type in the catalog. If the song has words, run `scripts/sing.py` too, so its lines light up as they are sung.
 
 Before a file goes in, take out every hidden tag except title, artist, album and track number. Song files often carry an account name, notes and the full lyrics. `npm test` fails if any are left. This keeps the sound exactly as it was:
 

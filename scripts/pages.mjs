@@ -109,9 +109,25 @@ export function readNotes(text) {
   });
   return notes;
 }
-const paras = (t, cls) => t.split(/\n{2,}/).map((p) => '      <p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('\n');
+const paras = (t, cls, line = (l) => l) => t.split(/\n{2,}/).map((p) => '      <p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(p.trim()).split('\n').map(line).join('<br>') + '</p>').join('\n');
+// The words of a song, each line that is sung in a span that says when. data/times.json has one entry for each of those lines: its start, and its end if a long silence follows.
+const isSung = (l) => l.trim() && !/^\[.*\]$/.test(l.trim());
+const TIMES = JSON.parse(readFileSync('data/times.json', 'utf8'));
+const sheet = (slug, lyrics) => {
+  const times = (TIMES[slug] || '').split(' ').filter(Boolean);
+  if (times.length && times.length !== lyrics.split('\n').filter(isSung).length) throw new Error(slug + ': the lyrics changed. Time the song again (scripts/sing.py) or take it out of data/times.json.');
+  const mark = (l) => {
+    if (!times.length || !isSung(l)) return l;
+    const [start, end] = times.shift().split('-');
+    return '<span data-t="' + start + '"' + (end ? ' data-end="' + end + '"' : '') + '>' + l + '</span>';
+  };
+  return paras(lyrics, '', mark);
+};
 // Only a real YouTube address counts. A bare word that happens to be eleven letters long does not.
 export const videoId = (v) => (v ? (String(v).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] : undefined);
+
+// The words under a player that walks through many songs. They arrive with the song.
+const SING = '    <div class="lyrics" id="sing" role="region" aria-label="Lyrics" tabindex="0" hidden></div>';
 
 // 284 seconds is 4:44.
 const clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -432,7 +448,7 @@ export function albumPage(w, tracks, merch) {
       '      </div>', '    </div>', '  </div>',
       '  <section class="album-bar" aria-label="Album player">', '    <p id="album-now">Up first: ' + esc(tracks[0].title) + '</p>',
       '    <audio id="album-audio" data-id="' + w.id + '" data-album="' + esc(w.title) + '" data-cover="' + esc(big) + '" data-end="That was the whole album." controls controlslist="nodownload" preload="none" src="' + tracks[0].file + '" aria-label="Album player"></audio>',
-      '    <p class="note" id="album-note" role="status"></p>', '  </section>',
+      '    <p class="note" id="album-note" role="status"></p>', SING, '  </section>',
       '  <section class="song-part prose" aria-labelledby="bio-h">', '    <h2 id="bio-h">About this album</h2>', ...w.bio.map((t) => '    <p>' + esc(t) + '</p>'), '  </section>',
       '  <section class="song-part" aria-labelledby="tracks-h">', '    <h2 id="tracks-h">The songs</h2>', '    <ol class="admits">',
       ...tracks.map((s, i) => '      <li class="admit"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="admit-name"><b>' + esc(s.title) + '</b><span class="admit-facts">' + clock(s.seconds) + (s.fractured ? ' / Fractured' : '') + (s.part ? ' / ' + esc(s.part) : '') + '</span></span><span class="t-plays" data-plays="' + s.slug + '" hidden></span></button><a href="/' + s.slug + '" aria-label="' + esc(s.title) + ': lyrics and more">' + LYRICS + '</a></li>'),
@@ -481,7 +497,7 @@ export function page(s, notes) {
   if (s.file || s.preview) L.push('      <audio class="song-audio" controls controlslist="nodownload" preload="none" src="' + esc(s.file || s.preview) + '" aria-label="' + (s.file ? 'Play ' : 'Preview of ') + esc(s.title) + '"></audio>');
   L.push(...glitchRow(s));
   // The words sit under the player, in a box that scrolls, so the player stays in reach. Kairo's call, December 28th, 2026.
-  if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', paras(notes.lyrics), '      </div>');
+  if (notes.lyrics) L.push('      <h2 class="lyrics-h" id="lyrics-h">Lyrics</h2>', '      <div class="lyrics" id="lyrics" role="region" aria-labelledby="lyrics-h" tabindex="0">', sheet(s.slug, notes.lyrics), '      </div>');
   const [store, href] = s.spotify ? ['Spotify', s.spotify] : ['Apple Music', s.apple];
   if (href) L.push('      <p class="start-row">', '        <a class="btn start" href="' + esc(href) + '" ' + OUT + '>Hear it on ' + store + '</a>', '      </p>');
   if (s.file && s.lock) L.push(...lockOn(s));
@@ -602,7 +618,7 @@ export function mirrorsPage(themes, c, list, films) {
     ...themeMap(worlds, songsOf, pairs),
     '    <section class="album-bar" aria-label="Player">', '      <p id="album-now">Up first: ' + esc(onMap[0][1].title) + '</p>',
     '      <audio id="album-audio" data-end="That was every light on the map." controls controlslist="nodownload" preload="none" src="' + onMap[0][1].file + '" aria-label="Player"></audio>',
-    '      <p class="note" id="album-note" role="status"></p>', '      <p class="start-row"><button class="btn start" type="button" id="album-play">Play the whole map</button></p>', '    </section>',
+    '      <p class="note" id="album-note" role="status"></p>', SING, '      <p class="start-row"><button class="btn start" type="button" id="album-play">Play the whole map</button></p>', '    </section>',
     '    <details class="map-list">', '      <summary class="btn">The map as a list</summary>', '      <ul>', ...themes.map((t) => '        <li><b>' + esc(t.name) + ':</b> ' + t.worlds.map((id) => { const w = worlds.find((x) => x.id === id); return '<a href="' + albumLink(w) + '">' + esc(w.title) + '</a>'; }).join(', ') + '</li>'), '      </ul>', '      <ol class="admits">',
     ...onMap.map(([w, s], i) => '        <li class="admit" data-world="' + w.id + '"><button type="button" class="admit-play" data-src="' + s.file + '" data-slug="' + s.slug + '" data-album="' + esc(w.title) + '" data-cover="' + esc(w.cover) + '" aria-pressed="false" aria-label="Play ' + esc(s.title) + '"><span class="admit-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="admit-name"><b>' + esc(s.title) + '</b><span class="admit-facts">' + esc(w.title) + '</span></span></button></li>'),
     '      </ol>', '    </details>', '  </section>',
@@ -672,7 +688,7 @@ export function buildAll(read, exists) {
   files['docs/LINKS.md'] = linksDoc(list);
   files['data/find.json'] = JSON.stringify(findable(c, list, galleries, videos)) + '\n';
   // The words to every song, without the stage directions in brackets.
-  files['data/lines.json'] = JSON.stringify(Object.fromEntries(list.map((s) => [s.slug, notesOf(s).lyrics.split('\n').filter((l) => l.trim() && !/^\[.*\]$/.test(l.trim())).join('\n')]).filter(([, text]) => text))) + '\n';
+  files['data/lines.json'] = JSON.stringify(Object.fromEntries(list.map((s) => [s.slug, notesOf(s).lyrics.split('\n').filter(isSung).join('\n')]).filter(([, text]) => text))) + '\n';
   return { files, list, links, galleries, albums };
 }
 

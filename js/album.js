@@ -16,6 +16,9 @@ if (audio.dataset.id) try {
 // The level meter, its save file and the play counts are extra. If they do not load, the album still plays.
 const hunt = import('./hunt.js').then((m) => m.ready().then(() => m)).catch(() => null);
 import('./plays.js').then((m) => m.listen(audio)).catch(() => {});
+// The words come up under the player and follow the song.
+const sing = $('sing'), stand = import('./sing.js').then((m) => m.follow(audio, sing)).catch(() => null);
+const showWords = async (slug) => { const put = await stand, has = put && await put(slug); if (has !== null) sing.hidden = !has; };
 
 function show() {
   const isOn = !audio.paused && !audio.ended;
@@ -31,6 +34,7 @@ function play(i) {
   // A song that failed gets a fresh try when it is tapped again.
   else if (audio.error) audio.load();
   const title = titleOf(songs[i]);
+  showWords(songs[i].dataset.slug);
   now.textContent = (i + 1) + ' of ' + songs.length + ': ' + title;
   note.textContent = '';
   // What the lock screen of a phone shows.

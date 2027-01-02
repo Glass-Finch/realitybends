@@ -125,6 +125,34 @@ const playNow = () => {
 };
 const toggle = () => (audio.paused ? playNow() : audio.pause());
 
+/* Sing along. While a song plays, the line being sung sits just above the bar. A tap on it, or on the lyrics icon, opens the whole sheet, and the song plays on. */
+const singBox = $('sing-box'), lineNow = $('line-now');
+let onStand = null;
+const stand = import('./sing.js').then((m) => m.follow(audio, $('sing'), { onLine: (a, b) => {
+  lineNow.hidden = !a || !singBox.hidden;
+  $('line-a').textContent = a; $('line-b').textContent = b;
+} })).catch(() => null);
+const fetchWords = async () => {
+  const slug = now && links[key(now.title)];
+  // A 30-second preview starts in the middle of the song, so the times would be wrong.
+  if (!slug || slug === onStand || /^https:/.test(now.src)) return;
+  onStand = slug;
+  const put = await stand;
+  if (!put || await put(slug) === false) onStand = null;
+};
+const openSing = () => { singBox.hidden = false; lineNow.hidden = true; fetchWords(); stand.then((put) => put && put.find()); singBox.focus({ preventScroll: true }); };
+const shutSing = () => { singBox.hidden = true; lineNow.hidden = !$('line-a').textContent; $('words').focus({ preventScroll: true }); };
+lineNow.addEventListener('click', openSing);
+$('sing-shut').addEventListener('click', shutSing);
+$('words').addEventListener('click', (e) => {
+  // Opening the song's own page in a new tab is the visitor's choice, so leave that alone.
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (singBox.hidden) openSing(); else shutSing();
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !singBox.hidden) shutSing(); });
+audio.addEventListener('play', fetchWords);
+
 let film = null;
 const watch = $('watch');
 watch.addEventListener('click', () => film.click());
@@ -155,7 +183,11 @@ const load = (track, opts = {}) => {
   $('full').href = track.spotify || track.apple || '/'; $('full').setAttribute('aria-label', track.spotify ? 'Hear it on Spotify' : 'Hear it on Apple Music');
   const slug = links[k];
   $('words').hidden = !slug;
-  if (slug) $('words').href = '/' + slug;
+  if (slug) $('words').href = $('sing-page').href = '/' + slug;
+  // The words are only sent for once the song is really playing.
+  onStand = null;
+  lineNow.hidden = true;
+  if (!singBox.hidden) queueMicrotask(fetchWords);
   // A song with a music video offers it in one tap. It plays on the screen in the Transmission Room.
   film = document.querySelector('#videos a[href="/' + slug + '#video-h"]');
   watch.hidden = !film;

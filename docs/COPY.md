@@ -335,6 +335,7 @@ The official links, near the foot of the page:
 - ▶
 - Idle / Ready
 - Parallax (the first song, already in the bar before any tap)
+- Lyrics / Song page (the top of the sing-along sheet). Sing along: open the lyrics / Close the lyrics (names for screen readers only)
 - The bar prints no words but the song, who made it and Glitch. Its icons are named for screen readers only: Lyrics / Hear it on Spotify or Apple Music / When the song ends: play through, repeat this song, play once and stop / Shuffle / Glitch
 - Tuning in / Playing / Playing. No sound? Check that your phone is not on silent.
 - Read the manifesto (under Player One's choices)
@@ -445,6 +446,7 @@ Written for Kairo on Thursday, December 31st, 2026, at Maki's order, and waiting
 - Half a title or one line of the words is enough. / Half a title is plenty. The other half was lying anyway.
 - The hunt / The rigged game
 - Every song is locked / Every lock is laughing at you
+- Lyrics / What the walls are singing †
 - The map / The map is upside down
 - The RB Multiverse / The Funhouse, All Mirrors
 - All realities. All versions. All outcomes. No rules. / All realities. All versions. All outcomes. The rules ran off with the bearded lady.

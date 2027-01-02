@@ -165,6 +165,29 @@ story([19], 'a short link opens the song with its art, its words and its twin', 
   await p.locator('.glitch-link').click();
   await until(p, () => document.documentElement.classList.contains('fractured'));
 });
+story([54], 'the line being sung lights up on the home page, on a song page and on an album', async (p) => {
+  const LINE = 'Memories arrive that I never borrowed', at = 99;
+  const lit = (box) => until(p, ([pick, line]) => { const n = document.querySelector(pick + ' .now'); return n && n.textContent === line; }, [box, LINE]);
+  const jump = (pick) => p.evaluate(([audio, t]) => { const a = document.querySelector(audio); a.currentTime = t; a.pause(); }, [pick, at]);
+  await home(p);
+  await p.locator('#play').click();
+  await until(p, () => document.querySelector('#sing [data-t]') && document.querySelector('#audio').readyState > 0);
+  await jump('#audio');
+  await p.locator('#line-now').click();
+  await lit('#sing');
+  assert(await seen(p, '#sing .now'));
+  await p.keyboard.press('Escape');
+  assert(!(await p.locator('#sing-box').isVisible()));
+  await p.goto('/parallax');
+  await p.evaluate(() => document.querySelector('.song-audio').play());
+  await jump('.song-audio');
+  await lit('#lyrics');
+  await p.goto('/album/parallax');
+  await p.locator('.admit-play').first().click();
+  await until(p, () => document.querySelector('#sing [data-t]') && document.querySelector('#album-audio').readyState > 0);
+  await jump('#album-audio');
+  await lit('#sing');
+});
 story([23], 'Press start opens the entrance, and it can be skipped', async (p) => {
   await home(p);
   // Tapped before the entrance has loaded, Start plays music instead, on purpose. This walk is about the entrance, so let it load.
@@ -440,8 +463,13 @@ const HEADERS = Object.fromEntries(vercel.headers.find((h) => h.source === '/(.*
 const site = () => createServer((q, a) => {
   const path = decodeURIComponent(q.url.split('?')[0]).replace(/\.\./g, '');
   const file = [path === '/' ? './index.html' : '.' + path, '.' + path + '.html', './s' + path + '.html'].find((f) => extname(f) && existsSync(f));
-  a.writeHead(file ? 200 : 404, { ...HEADERS, 'content-type': TYPES[extname(file || '404.html')] || 'text/plain' });
-  a.end(readFileSync(file || '404.html'));
+  const body = readFileSync(file || '404.html'), type = TYPES[extname(file || '404.html')] || 'text/plain';
+  // A browser can only jump to the middle of a song when the server sends the piece it asks for, the way the real one does.
+  const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(file && q.headers.range) || [];
+  if (!from) { a.writeHead(file ? 200 : 404, { ...HEADERS, 'content-type': type, 'accept-ranges': 'bytes' }); a.end(body); return; }
+  const end = to ? Number(to) : body.length - 1;
+  a.writeHead(206, { ...HEADERS, 'content-type': type, 'content-range': `bytes ${from}-${end}/${body.length}` });
+  a.end(body.subarray(Number(from), end + 1));
 });
 
 async function run() {

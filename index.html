@@ -852,6 +852,11 @@
   </div>
 </dialog>
 
+<button type="button" class="line-now" id="line-now" aria-label="Sing along: open the lyrics" hidden><b id="line-a"></b><span id="line-b"></span></button>
+<div class="sing" id="sing-box" role="region" aria-label="Sing along" tabindex="-1" hidden>
+  <div class="sing-top"><p class="hud-label">Lyrics</p><a class="btn" id="sing-page" href="/">Song page</a><button type="button" class="way-close" id="sing-shut" aria-label="Close the lyrics"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="lyrics" id="sing" role="region" aria-label="Lyrics" tabindex="0"></div>
+</div>
 <button type="button" class="way-open watch" id="watch" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z"/><path d="M10 9.5v5l4.5-2.5z"/></svg></button>
 <div class="hud" id="hud" tabindex="-1" role="region" aria-label="Now playing">
   <span class="hud-art" aria-hidden="true"><img id="hud-art" alt="" hidden></span>
