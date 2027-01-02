@@ -84,6 +84,7 @@ All fifty-four stories, with where the page serves each and how we know it worke
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `album/`, `js/album.js` | A page per album, like `/album/fractured-carnival` and `/album/parallax`: its bio, the whole album in one player from first song to last, every song's page, its merch. An album gets one when it has a `bio` in the catalog. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
+| `js/game-pad.js` | The arrows of the game: which way a tap, a held thumb or a key is asking to go. |
 | `js/sing.js`, `data/times.json`, `scripts/sing.py` | Sing along: the script that lights the line being sung, the second each line starts, and the tool that measures it. The top of the tool says how to run it after a song with words is added or its lines change. |
 | `data/find.json`, `data/lines.json` | What the search can find, and the words to every song. `npm run pages` writes both. |
 | `data/audio.json`, `data/entrance.json` | Which songs have a full file to play, and the lines the entrance boots with. |

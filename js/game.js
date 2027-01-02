@@ -3,16 +3,18 @@
 import { $, el } from './shared.js';
 import { FREQS, START, levelOf, loopOn, maxHp, makeFoe, startFight, turn, SOLID, find, at, route } from './game-rules.js';
 import { painter } from './game-draw.js';
+import { steering, thumbs } from './game-pad.js';
 
 const SAVE = 'rb-game', PACE = 150;
 const WAYS = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] };
 const KEYS = { ArrowUp: 'up', w: 'up', ArrowRight: 'right', d: 'right', ArrowDown: 'down', s: 'down', ArrowLeft: 'left', a: 'left' };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+const steer = steering();
 const box = $('gb'), canvas = $('gb-screen'), sound = $('gb-sound'), audio = $('gb-audio');
 const wait = (ms) => new Promise((done) => { setTimeout(done, still.matches ? 0 : ms); });
 const picture = painter(canvas, still);
 
-let game, titles, songs, save, place, map, me, line = [], busy = true, held = '', walking = null, fight = null, wipeAt = 0, backdrop = '', store = '', cameIn = 0, hearts = new Set();
+let game, titles, songs, save, place, map, me, line = [], busy = true, fight = null, wipeAt = 0, backdrop = '', store = '', cameIn = 0, hearts = new Set();
 // What is done in here counts on the rest of the site too. If that part does not load, the game does not care.
 const hunt = import('./hunt.js');
 const brag = (marks, songList) => hunt.then((m) => m.mark(marks, songList)).catch(() => {});
@@ -99,7 +101,7 @@ function board() {
   map.forEach((row, y) => [...row].forEach((ch, x) => {
     const t = thing(ch); if (!t) return;
     const li = el('li'), b = el('button', 'gb-chip', t.name);
-    b.type = 'button'; b.onclick = () => { if (!busy) { box.scrollIntoView({ block: 'start' }); canvas.focus({ preventScroll: true }); walking = route(map, me, { x, y }, blocked); } };
+    b.type = 'button'; b.onclick = () => { if (!busy) { box.scrollIntoView({ block: 'start' }); canvas.focus({ preventScroll: true }); steer.follow(route(map, me, { x, y }, blocked)); } };
     li.append(b); go.push(li);
   }));
   $('gb-go').replaceChildren(...go);
@@ -116,7 +118,7 @@ function enter(where, from) {
   // Coming out of a door puts you on the open tile next to it.
   if (from) { const [dx, dy] = Object.values(WAYS).find(([x, y]) => { const c = at(map, me.x + x, me.y + y); return !SOLID.has(c) && !blocked(c); }); me.x += dx; me.y += dy; }
   crew();
-  hearts = new Set(); held = ''; walking = null;
+  hearts = new Set(); steer.clear();
   play(where.song); board(); keep();
 }
 
@@ -286,12 +288,12 @@ async function secret(coder) {
 async function touch(x, y) {
   const ch = at(map, x, y), t = thing(ch);
   if (!t) return;
-  busy = true; held = ''; walking = null;
+  busy = true; steer.clear();
   await meet[t.what](ch);
   settle();
 }
 function settle() {
-  busy = false; held = ''; say(nameOf(place), 'Walk into something to meet it.'); board(); keep();
+  busy = false; steer.clear(); say(nameOf(place), 'Walk into something to meet it.'); board(); keep();
   canvas.focus({ preventScroll: true });
 }
 
@@ -300,7 +302,7 @@ function step(way) {
   const [dx, dy] = WAYS[way], x = me.x + dx, y = me.y + dy, c = at(map, x, y);
   me.way = way;
   if (thing(c)) return touch(x, y);
-  if (SOLID.has(c)) { walking = null; return; }
+  if (SOLID.has(c)) return;
   const was = { x: me.x, y: me.y }, now = performance.now();
   // Everybody behind steps onto the tile the one in front just left.
   let free = was;
@@ -310,7 +312,7 @@ function step(way) {
   });
   Object.assign(me, { from: was, at: now, x, y });
   if (c === '*' && Math.random() < 0.13) {
-    busy = true; held = ''; walking = null;
+    busy = true; steer.clear();
     const foe = place.foes[Math.random() < 0.5 ? 0 : 1];
     wait(180).then(() => battle({ name: 'A shape in the static', art: foe.art }, 'wild')).then(settle);
   }
@@ -319,7 +321,7 @@ function tick(now) {
   requestAnimationFrame(tick);
   if (!place) return picture.title(now);
   const isMoving = me.from && now - me.at < PACE;
-  if (!busy && !isMoving) { const way = held || (walking && walking.shift()); if (way) step(way); }
+  if (!busy && !isMoving) { const way = steer.next(now); if (way) step(way); }
   if (backdrop) picture.painting(now, backdrop);
   else if (fight) picture.fight(now, fight);
   else picture.world(now, { id: place.id || 'hub', map, air: place.air, me, line, wear: shirt(), thing, pace: PACE });
@@ -335,17 +337,15 @@ box.addEventListener('keydown', (e) => {
   const acts = [...$('gb-acts').querySelectorAll('button:enabled')], i = acts.indexOf(document.activeElement);
   if (i >= 0 && e.key.startsWith('Arrow')) { e.preventDefault(); acts[(i + (way === 'right' || way === 'down' ? 1 : acts.length - 1)) % acts.length].focus(); return; }
   if (document.activeElement !== canvas || busy) return;
-  if (way) { e.preventDefault(); walking = null; held = way; }
+  if (way) { e.preventDefault(); if (!e.repeat) steer.press(way, way, performance.now()); }
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const [dx, dy] = WAYS[me.way]; touch(me.x + dx, me.y + dy); }
 });
-addEventListener('keyup', (e) => { if (KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key] === held) held = ''; });
-addEventListener('blur', () => { held = ''; });
+addEventListener('keyup', (e) => steer.release(KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]));
+addEventListener('blur', () => steer.clear());
+thumbs($('gb-pad'), steer, () => busy);
 document.querySelectorAll('[data-way-to]').forEach((b) => {
-  b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (!busy) { walking = null; held = b.dataset.wayTo; } });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach((name) => b.addEventListener(name, () => { held = ''; }));
   // A screen reader or the Enter key sends a click with no pointer behind it: one step.
-  b.addEventListener('click', (e) => { if (!e.detail && !busy) walking = [b.dataset.wayTo]; });
-  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('click', (e) => { if (!e.detail && !busy) { steer.press('click', b.dataset.wayTo, performance.now()); steer.release('click'); } });
 });
 $('gb-switch').addEventListener('click', () => { if (busy) return; save.lead = 1 - save.lead; crew(); keep(); canvas.focus({ preventScroll: true }); });
 $('gb-card-go').addEventListener('click', showCard);
