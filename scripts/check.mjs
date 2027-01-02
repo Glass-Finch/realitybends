@@ -10,6 +10,7 @@ import { BADGES, REALMS, level, points } from '../js/hunt.js';
 import { join, extname } from 'node:path';
 import { verdict } from './gate.mjs';
 import { lineAt } from '../js/sing.js';
+import { aim, steering } from '../js/game-pad.js';
 import { FREQS, START, SOLID, at, find, levelOf, loopOn, makeFoe, match, maxHp, route, startFight, turn } from '../js/game-rules.js';
 
 const fails = [];
@@ -358,6 +359,11 @@ check('no album bio repeats another one or the home page', new Set(bios).size ==
   cat.worlds.forEach((w) => w.tracks.forEach((t) => { (worldsOf[pageKey(t.title)] ??= new Set()).add(w.id); }));
   check('every album track knows its world, so the sky follows the song', site.includes('w.tracks.forEach((t) => { worldByTitle[key(t.title)] = w; })') && Object.values(worldsOf).every((v) => v.size === 1) && cat.worlds.every((w) => !worldsOf[pageKey(w.title)] || worldsOf[pageKey(w.title)].has(w.id)));
   check('starting over empties the doors too, and loading the page opens none', huntJs.includes("localStorage.removeItem('rb-doors')") && !site.includes('rb-doors'));
+  const pad = { left: 0, top: 0, width: 192, height: 192 }, go = steering(), took = [];
+  go.press(1, 'up', 0); go.release(1); took.push(go.next(10), go.next(20)); // a tap shorter than a frame is one step
+  go.press(1, 'left', 100); go.press(2, 'down', 150); go.release(1); took.push(go.next(160), go.next(300), go.next(400)); // the old thumb lifts, the new one keeps walking
+  go.follow(['up', 'up']); go.release(2); took.push(go.next(500)); go.press(3, 'right', 510); go.release(3); took.push(go.next(520), go.next(530)); // an arrow takes over from a walk
+  check('the game pad never loses a tap, follows the newest thumb, and has no dead gaps', took.join() === 'up,,down,,down,up,right,' && aim(20, 20, pad) && aim(96, 10, pad) === 'up' && aim(70, 90, pad) === 'left' && aim(130, 110, pad) === 'right' && aim(96, 96, pad) === '' && aim(150, 38, pad, 'up') === 'up' && aim(150, 42, pad, 'right') === 'right' && aim(185, 60, pad, 'up') === 'right', took.join());
   const beats = [[1, 0], [4, 6], [12, 0]];
   check('sing along lights the right line, lights nothing before the first or in a long silence, and lights a hair early', lineAt(beats, 0) === -1 && lineAt(beats, 0.8) === 0 && lineAt(beats, 4.5) === 1 && lineAt(beats, 7) === -1 && lineAt(beats, 12) === 2 && lineAt([], 5) === -1);
   const clocks = json('data/times.json'), sheets = json('data/lines.json'), lengths = json('data/lengths.json');

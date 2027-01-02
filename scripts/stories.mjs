@@ -365,6 +365,34 @@ story([51], 'the game: start, pick up a memory, fight, come back to the save, an
   assert.equal(save.run, 1, 'the loop did not start over');
   assert.equal(save.cores.length, 0);
 });
+story([51], 'the arrows of the game: a quick tap is one step, a second thumb takes over, and a notice does not move them', async (p) => {
+  await p.goto('/game');
+  await p.locator('#gb-acts button', { hasText: 'Start quiet' }).click();
+  for (let i = 0; i < 20 && await p.locator('#gb-acts button').count(); i += 1) await p.locator('#gb-acts button').first().click();
+  const spot = await p.locator('.gb-left').boundingBox();
+  await p.mouse.move(spot.x + 20, spot.y + 20);
+  await p.mouse.down();
+  assert(await seen(p, '.gb-left.down'));
+  await p.mouse.up();
+  assert.equal(await p.locator('.gb-pad .down').count(), 0);
+  // Two thumbs cannot be played from here, so the pad is sent what a phone would send.
+  const moved = await p.evaluate(async () => {
+    const pad = document.getElementById('gb-pad'), box = pad.getBoundingClientRect();
+    pad.setPointerCapture = () => {}; pad.hasPointerCapture = () => true;
+    const send = (type, id, x, y) => pad.dispatchEvent(new PointerEvent(type, { pointerId: id, clientX: box.left + box.width * x, clientY: box.top + box.height * y, bubbles: true }));
+    const lit = () => [...pad.querySelectorAll('.down')].map((b) => b.dataset.wayTo).join();
+    const seen = [];
+    send('pointerdown', 1, 0.1, 0.5); seen.push(lit());
+    send('pointerdown', 2, 0.5, 0.1); seen.push(lit());
+    send('pointerup', 1, 0.1, 0.5); seen.push(lit());
+    send('pointermove', 2, 0.9, 0.5); seen.push(lit());
+    send('pointerup', 2, 0.9, 0.5); seen.push(lit());
+    document.getElementById('gb-note').append('A notice.');
+    return { seen, slid: pad.getBoundingClientRect().top - box.top };
+  });
+  assert.deepEqual(moved.seen, ['left', 'up,left', 'up', 'right', '']);
+  assert.equal(moved.slid, 0);
+});
 story([52], 'the game with two: Queen Maki walks along, the trapdoor opens, and the second loop has another ending', async (p) => {
   const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
   const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(30); } };

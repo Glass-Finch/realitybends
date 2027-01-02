@@ -1192,13 +1192,13 @@ html:has(.way[open]){overflow:hidden}
 /* A long list, like the mirror's, sits in two columns so it fits a phone. */
 .gb:not(.fighting) .gb-acts:has(:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gb:not(.fighting) .gb-acts:has(:nth-child(6)) .btn{padding:.4rem .3rem;font-size:.76rem;letter-spacing:.02em;text-align:center}
-/* In the game a notice sits under the words, never over the buttons. */
+/* In the game a notice sits under the arrows, so it never moves them. */
 .gb .toast{position:static;margin-top:.6rem}
-.gb-pad{display:none;grid-template:repeat(3,3.4rem)/repeat(3,3.4rem);justify-content:center;margin:.8rem auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.gb-pad{display:none;grid-template:repeat(3,4rem)/repeat(3,4rem);width:12rem;margin:.8rem auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .gb.on:not(.fighting) .gb-pad{display:grid}
 .gb-pad button{display:grid;place-items:center;border:1px solid #000;border-radius:.6rem;background:#2b1d45;color:var(--gold-hi);cursor:pointer;touch-action:none}
 .gb-pad button::after{content:"";border:.55rem solid transparent;border-bottom-color:currentColor;border-top:0}
-.gb-pad button:active{background:#4a3175}
+.gb-pad .down{background:#4a3175}
 .gb-up{grid-area:1/2}.gb-left{grid-area:2/1}.gb-right{grid-area:2/3}.gb-down{grid-area:3/2}
 .gb-left::after{transform:rotate(-90deg)}.gb-right::after{transform:rotate(90deg)}.gb-down::after{transform:rotate(180deg)}
 .gb-go{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0;padding:0;list-style:none}
