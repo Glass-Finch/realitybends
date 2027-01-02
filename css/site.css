@@ -1197,7 +1197,7 @@ html:has(.way[open]){overflow:hidden}
 .gb.menu>:is(.gb-box,.gb-pad,details,#gb-card-go,.gb-cardbox,#gb-stats){display:none}
 .gb-menu{margin-top:.6rem;padding:.8rem;border:3px solid #0b0715;border-radius:.7rem;background:linear-gradient(#201845,#110b26);box-shadow:inset 0 0 0 2px #8f7bd6,inset 0 0 0 4px #0b0715,inset 0 0 0 5px rgba(246,214,138,.45)}
 .gb-menu[hidden]{display:none}
-.gb-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.6rem,1fr));gap:.4rem}
+.gb-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.3rem,1fr));gap:.4rem}
 .gb-tabs .gb-chip{min-height:3rem;padding:.3rem;border-radius:.5rem;font:400 1.1rem/1 var(--pixel)}
 .gb-tabs [aria-selected="true"]{background:var(--gold-hi);color:#0b0715}
 .gb-pane{max-height:min(26rem,60vh);margin-top:.7rem;padding:.2rem .4rem;overflow-y:auto}
@@ -1208,6 +1208,7 @@ html:has(.way[open]){overflow:hidden}
 .gb-list li{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;border-bottom:1px solid rgba(143,123,214,.35)}
 .gb-list div{flex:1;min-width:0}
 .gb-list b{display:block;font:400 1.2rem/1.15 var(--pixel);color:var(--gold-hi)}
+.gb-list progress{display:block;width:100%;height:.5rem;margin-top:.35rem;accent-color:var(--gold-hi)}
 .gb-list .gb-chip{flex:none;min-height:3rem}
 .gb-item{flex:none;display:inline-block;width:32px;height:32px;margin-right:.45rem;background:url("../img/game/items.webp") calc(var(--i)*-32px) 0/auto 32px;image-rendering:pixelated}
 .gb:not(.fighting) .gb-acts:has(:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}

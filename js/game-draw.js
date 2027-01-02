@@ -1,6 +1,6 @@
 /* The picture on the screen of /game: 240 by 160, the size of a Game Boy Advance. It is told where everybody is and draws them.
    It decides nothing. Where each drawing sits on a sheet is written next to where it is used. */
-import { at, SOLID } from './game-rules.js';
+import { at, isWater, SOLID } from './game-rules.js';
 
 const T = 16, WIDE = 240, TALL = 160;
 const POSE = { down: 0, up: 3, right: 6, left: 9 };
@@ -39,9 +39,9 @@ export function painter(canvas, still) {
   /* Ground. A wall shows its front where there is open floor below it, like looking down into a room. */
   function ground(s, img, x, y, sx, sy, beat) {
     const ch = at(s.map, x, y), isWall = (a, b) => at(s.map, a, b) === '#', n = noise(x, y) % 4;
-    if (ch === '~') {
+    if (isWater(ch)) {
       put(img, 128 + beat % 4 * T, 16, T, T, sx, sy);
-      if (at(s.map, x, y - 1) !== '~') { g.fillStyle = 'rgba(4,2,12,.6)'; g.fillRect(sx, sy, T, 4); g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(sx, sy + 4, T, 1); }
+      if (!isWater(at(s.map, x, y - 1))) { g.fillStyle = 'rgba(4,2,12,.6)'; g.fillRect(sx, sy, T, 4); g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(sx, sy + 4, T, 1); }
       return;
     }
     if (ch !== '#' || isProp(s, x, y)) {
@@ -79,6 +79,9 @@ export function painter(canvas, still) {
     const cell = (n) => put(img, n * T, 64, T, 24, x, y - 8);
     if (th.what === 'pet') return put(people, (PETS.indexOf(ch) * 2 + bob) * T, 48, T, 24, x, y - 9);
     if (th.what === 'maki') return put(people, 0, 24, T, 24, x, y - 9);
+    // Rings on the water, and a fin every now and then.
+    if (th.what === 'fish') { const k = calm() ? 1 : Math.floor(beat / 2) % 4; g.strokeStyle = '#dff4ff'; g.lineWidth = 1; g.globalAlpha = 1 - k * 0.2; g.beginPath(); g.ellipse(x + 8, y + 9, 2 + k * 1.5, 1 + k * 0.8, 0, 0, 7); g.stroke(); g.globalAlpha = 1; if (k < 2) { g.fillStyle = '#0b0715'; g.fillRect(x + 7, y + 6, 3, 3); g.fillStyle = '#9fdcff'; g.fillRect(x + 8, y + 5, 1, 3); } return; }
+    if (th.what === 'bench') return put(folk, 64, 0, T, 24, x, y - 8);
     if (th.what === 'stub' || th.what === 'coat') return put(folk, ((th.what === 'coat' ? 2 : 0) + bob) * T, 0, T, 24, x, y - 9);
     if (th.what === 'last') return put(people, 224, 48, 32, 32, x - 8, y - 16);
     if (th.what === 'echo') return put(img, bob * 32, 88, 32, 32, x - 8, y - 18);

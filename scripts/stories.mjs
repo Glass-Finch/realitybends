@@ -426,7 +426,7 @@ story([56], 'the Start menu, Stub and the Coat Check: buy, wear, use it in a fig
   await p.keyboard.press('Escape');
   assert(!await seen(p, '#gb-menu'));
   await go('Resonance Saga');
-  await go(/^(?!.*(memory|sign|way back|heart|False Reality))/);
+  await go(/^(?!.*(memory|sign|way back|heart|The water|False Reality))/);
   await press('Pockets'); await press('Blown Fuse'); await acts.first().waitFor();
   assert.match(await p.locator('#gb-text').textContent(), /Blown Fuse\. That one is worth \d+/);
   for (let i = 0; i < 60 && await p.locator('.fighting').count(); i += 1) { await acts.first().waitFor(); await acts.first().click(); await p.waitForTimeout(20); }
@@ -442,6 +442,39 @@ story([56], 'the Start menu, Stub and the Coat Check: buy, wear, use it in a fig
   await p.locator('#gb-typed').fill(line); await p.locator('#gb-pane button', { hasText: 'Load it' }).click(); await p.waitForTimeout(50);
   const after = await kept();
   assert.equal(after.on.hand, 'axe'); assert.equal(after.xp, before.xp); assert.equal(after.tickets, before.tickets);
+});
+story([57], 'fishing, the bench and the skills: catch one, eat it, lose one, and make something out of shards', async (p) => {
+  const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click(), kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('rb-game')));
+  const text = () => p.locator('#gb-text').textContent();
+  const go = async (name) => { await p.locator('#gb-go button', { hasText: name }).first().click(); await acts.first().waitFor(); };
+  await p.addInitScript(() => { Math.random = () => 0.5; });
+  await p.goto('/game'); await acts.first().waitFor();
+  await p.evaluate(() => localStorage.setItem('rb-game', JSON.stringify({ xp: 200, hp: 20, run: 0, cores: [], worn: [], clues: [], beaten: [], score: 1, tickets: 0, met: ['stub', 'coat'], gifts: 1, shards: { signal: 1, static: 1, echo: 1 } })));
+  await p.reload(); await press('Keep going, quiet');
+  await p.locator('.gb summary').first().click();
+  await go('The water');
+  assert.match(await text(), /When it runs, let it/);
+  const answers = [[/run|bottom like/i, 'Let it run'], [/breathing|tired/, 'Reel'], [/shaking|thrashes/, 'Hold tight']];
+  const fight = async (isGood) => { await press('Cast'); await press('Next'); for (let i = 0; i < 12 && await acts.count() === 3; i += 1) { const now = await text(), [, good] = answers.find(([is]) => is.test(now.replace(/^(That was right|Good hands|Wrong|You pulled)[^]*?\. [^]*?\. ?/, ''))) || answers[1]; await press(isGood ? good : good === 'Reel' ? 'Let it run' : 'Reel'); await p.waitForTimeout(20); } };
+  await fight(true);
+  assert.equal(await acts.count(), 1, 'the fish got away: ' + await text());
+  await press('Next');
+  await fight(false);
+  assert.match(await text(), /The line goes slack/);
+  await press('Leave'); await p.waitForTimeout(50);
+  const wet = await kept();
+  assert.equal(Object.keys(wet.bag).length, 1); assert(wet.skill.fishing > 2);
+  await p.locator('#gb-start').click(); await p.locator('#gb-tab-pockets').click();
+  await p.locator('#gb-pane button', { hasText: 'Use' }).click();
+  assert.match(await p.locator('#gb-told').textContent(), /\d+ of \d+ life/);
+  await p.locator('#gb-tab-skills').click();
+  assert.equal(await p.locator('#gb-pane li').count(), 7);
+  await p.locator('#gb-tab-echoes').click();
+  assert.match(await p.locator('#gb-pane').textContent(), /out of the water, 1 of 17/);
+  await p.locator('#gb-shut').click();
+  await go('The bench'); await press('Heart Patch'); await press('Make it'); await press('Next'); await press('Back'); await p.waitForTimeout(50);
+  const done = await kept();
+  assert.equal(done.bag.patch, 1); assert.equal(done.shards.echo, 0); assert(done.skill.tuning > 0);
 });
 story([55], 'the scoreboard: losing offers it, a name and a face go up, a picture becomes pixels, and it is there tomorrow', async (p) => {
   const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
@@ -459,7 +492,7 @@ story([55], 'the scoreboard: losing offers it, a name and a face go up, a pictur
   await p.reload(); await press('Keep going, quiet'); await readOn();
   await p.locator('.gb summary').first().click();
   await p.locator('#gb-go button', { hasText: 'Resonance Saga' }).click(); await acts.first().waitFor(); await readOn();
-  await p.locator('#gb-go button', { hasNotText: /memory|sign|way back|heart|False Reality/ }).first().click(); await acts.first().waitFor(); await readOn();
+  await p.locator('#gb-go button', { hasNotText: /memory|sign|way back|heart|The water|False Reality/ }).first().click(); await acts.first().waitFor(); await readOn();
   for (let i = 0; i < 60 && await p.locator('.fighting').count(); i += 1) { await acts.first().waitFor(); await acts.first().click(); await p.waitForTimeout(20); }
   for (let i = 0; i < 12 && !await p.locator('#gb-acts button', { hasText: 'Put my name up' }).count(); i += 1) { if (await acts.count() === 1) await press('Next'); await p.waitForTimeout(60); }
   await press('Put my name up');
