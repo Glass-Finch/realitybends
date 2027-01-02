@@ -47,7 +47,7 @@
     <p class="vn-text">I made you a game out of my paintings and my songs. Nine realities, nine bosses, and every last one of them has a problem with you.</p>
   </div></div>
   <section id="gb" class="gb" aria-label="The game">
-    <div class="gb-top"><p id="gb-place" class="hud-label">Player One</p><span class="gb-keys"><button type="button" id="gb-switch" class="gb-chip" hidden>Switch</button> <button type="button" id="gb-sound" class="gb-chip" aria-pressed="false">Sound</button></span></div>
+    <div class="gb-top"><p id="gb-place" class="hud-label">Player One</p><span class="gb-keys"><button type="button" id="gb-start" class="gb-chip" aria-expanded="false" aria-controls="gb-menu" hidden>Start</button> <button type="button" id="gb-switch" class="gb-chip" hidden>Switch</button> <button type="button" id="gb-sound" class="gb-chip" aria-pressed="false">Sound</button></span></div>
     <div class="gb-glass">
       <canvas id="gb-screen" width="240" height="160" tabindex="0" role="img" aria-label="The game screen. Walk with the arrow keys, or use the list of things to go to under the controls."></canvas>
       <p id="gb-saga" class="gb-saga" aria-hidden="true" hidden></p>
@@ -63,6 +63,12 @@
       <p id="gb-wheel" class="fine"></p>
       <div id="gb-acts" class="gb-acts"></div>
     </div>
+    <div id="gb-menu" class="gb-menu" role="group" aria-label="Start menu" hidden>
+      <div id="gb-tabs" class="gb-tabs" role="tablist" aria-label="Start menu"><button type="button" class="gb-chip" role="tab" id="gb-tab-selves" aria-controls="gb-pane" aria-selected="false">Selves</button><button type="button" class="gb-chip" role="tab" id="gb-tab-pockets" aria-controls="gb-pane" aria-selected="false">Pockets</button><button type="button" class="gb-chip" role="tab" id="gb-tab-wearing" aria-controls="gb-pane" aria-selected="false">Wearing</button><button type="button" class="gb-chip" role="tab" id="gb-tab-echoes" aria-controls="gb-pane" aria-selected="false">Echoes</button><button type="button" class="gb-chip" role="tab" id="gb-tab-map" aria-controls="gb-pane" aria-selected="false">Map</button><button type="button" class="gb-chip" role="tab" id="gb-tab-save" aria-controls="gb-pane" aria-selected="false">Save</button></div>
+      <div id="gb-pane" class="gb-pane" role="tabpanel" tabindex="0"></div>
+      <p id="gb-told" role="status"></p>
+      <p class="start-row"><button type="button" class="btn" id="gb-shut">Back to the game</button></p>
+    </div>
     <div class="gb-pad" id="gb-pad" role="group" aria-label="Walk">
       <button type="button" class="gb-up" data-way-to="up" aria-label="Up"></button>
       <button type="button" class="gb-left" data-way-to="left" aria-label="Left"></button>
@@ -72,8 +78,6 @@
     <div id="gb-note"></div>
     <p id="gb-stats" class="fine"></p>
     <details class="index"><summary>Where can I go?</summary><ul id="gb-go" class="gb-go"></ul></details>
-    <details class="index"><summary>The sagas</summary><ul id="gb-sagas"></ul></details>
-    <details class="index"><summary>What I remember</summary><p id="gb-none">Nothing yet.</p><ul id="gb-memories"></ul></details>
     <details class="index" id="gb-board"><summary>The scoreboard</summary>
       <p id="gb-empty">Nobody is up here yet. Go first.</p>
       <ol id="gb-top" class="gb-top-runs"></ol>

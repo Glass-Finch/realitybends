@@ -333,23 +333,24 @@ export const tornPage = (pieces) => shell({ slug: 'page-17', title: 'Page 17', l
   '  <p class="start-row"><a class="btn start" href="/album/fractured-carnival">Back to the Carnival</a></p>']);
 
 // The game. js/game.js fills in everything that moves; the words are in data/game.json.
-const gamePage = (game) => shell({ slug: 'game', title: game.title, label: 'Playable', head: ['<script type="module" src="/js/game.js"></script>'],
+const gamePage = (game, things) => shell({ slug: 'game', title: game.title, label: 'Playable', head: ['<script type="module" src="/js/game.js"></script>'],
   description: 'A handheld game by Reality Bends. Walk through nine realities, fight the other versions of yourself, and work out what it is about.',
   lines: ['I made you a game out of my paintings and my songs. Nine realities, nine bosses, and every last one of them has a problem with you.'] },
 { src: 'img/og.jpg', alt: 'Poster art for The First Reality by Reality Bends.' },
 ['  <section id="gb" class="gb" aria-label="The game">',
-  '    <div class="gb-top"><p id="gb-place" class="hud-label">Player One</p><span class="gb-keys"><button type="button" id="gb-switch" class="gb-chip" hidden>Switch</button> <button type="button" id="gb-sound" class="gb-chip" aria-pressed="false">Sound</button></span></div>',
+  '    <div class="gb-top"><p id="gb-place" class="hud-label">Player One</p><span class="gb-keys"><button type="button" id="gb-start" class="gb-chip" aria-expanded="false" aria-controls="gb-menu" hidden>Start</button> <button type="button" id="gb-switch" class="gb-chip" hidden>Switch</button> <button type="button" id="gb-sound" class="gb-chip" aria-pressed="false">Sound</button></span></div>',
   '    <div class="gb-glass">', '      <canvas id="gb-screen" width="240" height="160" tabindex="0" role="img" aria-label="The game screen. Walk with the arrow keys, or use the list of things to go to under the controls."></canvas>',
   '      <p id="gb-saga" class="gb-saga" aria-hidden="true" hidden></p>', '      <p id="gb-title" class="gb-title" aria-hidden="true">' + esc(game.title) + '</p>',
   '      <div id="gb-bars" class="gb-bars" hidden>',
   '        <p><span id="gb-foe"></span> <b id="gb-foe-n"></b><progress id="gb-foe-hp" aria-labelledby="gb-foe"></progress></p>',
   '        <p><span id="gb-me">You</span> <b id="gb-my-n"></b><progress id="gb-my-hp" aria-labelledby="gb-me"></progress></p>', '      </div>', '    </div>',
   '    <div class="gb-box">', '      <p id="gb-who" class="gb-who">Player One</p>', '      <p id="gb-text" role="status">Loading.</p>', '      <p id="gb-wheel" class="fine"></p>', '      <div id="gb-acts" class="gb-acts"></div>', '    </div>', 
+  '    <div id="gb-menu" class="gb-menu" role="group" aria-label="Start menu" hidden>',
+  '      <div id="gb-tabs" class="gb-tabs" role="tablist" aria-label="Start menu">' + things.menu.tabs.map((name) => '<button type="button" class="gb-chip" role="tab" id="gb-tab-' + name.toLowerCase() + '" aria-controls="gb-pane" aria-selected="false">' + esc(name) + '</button>').join('') + '</div>',
+  '      <div id="gb-pane" class="gb-pane" role="tabpanel" tabindex="0"></div>', '      <p id="gb-told" role="status"></p>', '      <p class="start-row"><button type="button" class="btn" id="gb-shut">Back to the game</button></p>', '    </div>',
   '    <div class="gb-pad" id="gb-pad" role="group" aria-label="Walk">', ...[['up', 'Up'], ['left', 'Left'], ['right', 'Right'], ['down', 'Down']].map(([way, name]) => '      <button type="button" class="gb-' + way + '" data-way-to="' + way + '" aria-label="' + name + '"></button>'), '    </div>', '    <div id="gb-note"></div>',
   '    <p id="gb-stats" class="fine"></p>',
   '    <details class="index"><summary>Where can I go?</summary><ul id="gb-go" class="gb-go"></ul></details>',
-  '    <details class="index"><summary>The sagas</summary><ul id="gb-sagas"></ul></details>',
-  '    <details class="index"><summary>What I remember</summary><p id="gb-none">Nothing yet.</p><ul id="gb-memories"></ul></details>',
   '    <details class="index" id="gb-board"><summary>The scoreboard</summary>', '      <p id="gb-empty">Nobody is up here yet. Go first.</p>', '      <ol id="gb-top" class="gb-top-runs"></ol>', '      <p id="gb-rank" role="status"></p>',
   '      <p class="start-row"><button type="button" class="btn" id="gb-sign-go">Put my name up</button></p>',
   '      <form id="gb-sign" class="gb-sign" hidden>', '        <p>This run is worth <b id="gb-worth">0</b>.</p>',
@@ -689,7 +690,7 @@ export function buildAll(read, exists) {
   albums.forEach((w) => { files['album/' + w.id + '.html'] = albumPage(w, list.filter((s) => s.on.some((o) => o.world.id === w.id)).sort((a, b) => a.on[0].n - b.on[0].n), merch); });
   files['achievements.html'] = achievementsPage();
   files['page-17.html'] = tornPage(torn.length);
-  files['game.html'] = gamePage(JSON.parse(read('data/game.json')));
+  files['game.html'] = gamePage(JSON.parse(read('data/game.json')), JSON.parse(read('data/game-items.json')));
   files['stats.html'] = statsPage();
   files['timeline.html'] = timelinePage(JSON.parse(read('data/timeline.json')), albums);
   files['mirrors.html'] = mirrorsPage(JSON.parse(read('data/themes.json')), c, list, Object.keys(videos.songs).length + videos.more.length);

@@ -1191,8 +1191,31 @@ html:has(.way[open]){overflow:hidden}
 .gb-card{display:block;width:min(100%,22rem);height:auto;margin:1rem auto;border-radius:.6rem}
 .gb-acts:empty{display:none}
 /* A long list, like the mirror's, sits in two columns so it fits a phone. */
+/* Start waits while somebody is talking or swinging. */
+.gb:not(.menu):has(#gb-acts:not(:empty)) #gb-start{visibility:hidden}
+/* The Start menu takes the place of everything under the screen while it is open. */
+.gb.menu>:is(.gb-box,.gb-pad,details,#gb-card-go,.gb-cardbox,#gb-stats){display:none}
+.gb-menu{margin-top:.6rem;padding:.8rem;border:3px solid #0b0715;border-radius:.7rem;background:linear-gradient(#201845,#110b26);box-shadow:inset 0 0 0 2px #8f7bd6,inset 0 0 0 4px #0b0715,inset 0 0 0 5px rgba(246,214,138,.45)}
+.gb-menu[hidden]{display:none}
+.gb-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.6rem,1fr));gap:.4rem}
+.gb-tabs .gb-chip{min-height:3rem;padding:.3rem;border-radius:.5rem;font:400 1.1rem/1 var(--pixel)}
+.gb-tabs [aria-selected="true"]{background:var(--gold-hi);color:#0b0715}
+.gb-pane{max-height:min(26rem,60vh);margin-top:.7rem;padding:.2rem .4rem;overflow-y:auto}
+.gb-pane h3{margin:1rem 0 .3rem;font:400 1.25rem/1.1 var(--pixel);color:var(--gold-hi)}
+.gb-pane h3:first-child{margin-top:.2rem}
+.gb-pane textarea{width:100%;min-height:5rem;padding:.6rem;border:2px solid var(--gold-lo);background:var(--void);color:var(--ink);font:400 1rem/1.3 monospace;word-break:break-all}
+.gb-list{margin:0;padding:0;list-style:none}
+.gb-list li{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;border-bottom:1px solid rgba(143,123,214,.35)}
+.gb-list div{flex:1;min-width:0}
+.gb-list b{display:block;font:400 1.2rem/1.15 var(--pixel);color:var(--gold-hi)}
+.gb-list .gb-chip{flex:none;min-height:3rem}
+.gb-item{flex:none;display:inline-block;width:32px;height:32px;margin-right:.45rem;background:url("../img/game/items.webp") calc(var(--i)*-32px) 0/auto 32px;image-rendering:pixelated}
 .gb:not(.fighting) .gb-acts:has(:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gb:not(.fighting) .gb-acts:has(:nth-child(6)) .btn{padding:.4rem .3rem;font-size:.76rem;letter-spacing:.02em;text-align:center}
+/* Something to buy or use: its picture, its name, then the number under it. */
+.gb.gb .gb-acts.gb-acts .btn:has(.gb-item){display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:.1rem .5rem;padding:.5rem .6rem;text-align:left}
+.gb .gb-acts .gb-item{grid-row:1/3;margin:0}
+.gb .gb-acts .gb-item~small{grid-column:2;margin:0;font-size:.95rem;color:var(--gold-hi)}
 /* The scoreboard: a face, a name and a number. */
 .gb-top-runs{margin:.6rem 0;padding:0;list-style:none;counter-reset:run}
 .gb-top-runs li{counter-increment:run;display:grid;grid-template-columns:1.6rem 48px minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.35rem 0;border-bottom:1px solid rgba(143,123,214,.35)}

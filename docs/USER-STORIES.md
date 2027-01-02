@@ -379,3 +379,9 @@ As somebody who just got flattened by my own reflection, I want a number, a name
 - Served by: the scoreboard under the controls at `/game`. Losing a fight or reaching an ending offers it when the run beats what is already up, and Put my name up is always there. A name is up to 24 characters. A face is one of twelve from the game, or any picture turned into 24 by 24 dots on the visitor's own device.
 - Done when: a score goes up for memories, selves, bosses, sagas and endings, down for a loss, and never for stray fights; an older save is paid for what it holds; a name can never be a link; the picture itself never leaves the device; the board is there tomorrow.
 - Status: Built Friday, January 1st, 2027, at Kairo's ask. It keeps this browser's own best runs. One board for everybody needs a table on Maki's database.
+
+### 56. Spend it somewhere
+As somebody who keeps winning fights, I want tickets, things to buy with them, clothes that do something and a menu to keep it all in, so this feels like a life and not a hallway.
+- Served by: Stub's booth and the Coat Check in The Loop, and Start at the top of the game. Fights pay tickets. Stub sells six things to use and four to wear, more of them as selves come home. The Coat Check holds what does not fit in ten pockets and hands over what other selves left. Start opens Selves, Pockets, Wearing, Echoes, Map and Save.
+- Done when: a thing that is bought is there after a reload; what is worn changes a fight; using something in a fight spends it; a game from before the booth is owed its tickets; a game can be carried to another phone as one line of letters, and a broken line breaks nothing.
+- Status: Built Friday, January 1st, 2027, the first part of the bigger game Kairo asked for. Songs unlocked by a game that was carried over stay with the browser that unlocked them.

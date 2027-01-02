@@ -349,7 +349,9 @@ story([51], 'the game: start, pick up a memory, fight, come back to the save, an
     for (let j = 0; j < 30 && await acts.count() > 1; j += 1) { await press('Signal'); await p.waitForTimeout(20); await acts.first().waitFor(); }
     await readOn();
   }
+  await p.locator('#gb-start').click(); await p.locator('#gb-tab-echoes').click();
   assert.equal(await p.locator('#gb-memories li').count(), 1, 'the memory was not kept');
+  await p.locator('#gb-shut').click();
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('rb-game')); s.cores = ['luminous-paradox', 'unknown', 'resonance', 'fractured-destinies', 'parallax', 'parallax-fractured', 'fractured-carnival', 'first-reality', 'blood-in-the-mirror']; localStorage.setItem('rb-game', JSON.stringify(s)); });
   await p.reload();
   await press('Keep going, quiet');
@@ -392,6 +394,54 @@ story([51], 'the arrows of the game: a quick tap is one step, a second thumb tak
   });
   assert.deepEqual(moved.seen, ['left', 'up,left', 'up', 'right', '']);
   assert.equal(moved.slid, 0);
+});
+story([56], 'the Start menu, Stub and the Coat Check: buy, wear, use it in a fight, hang it up, and carry the game to another phone', async (p) => {
+  const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
+  const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(20); } };
+  const go = async (name) => { await p.locator('#gb-go button', { hasText: name }).first().click(); await acts.first().waitFor(); await readOn(); };
+  const tab = async (name) => { await p.locator('#gb-tab-' + name).click(); return p.locator('#gb-pane').textContent(); }, kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('rb-game')));
+  await p.addInitScript(() => { Math.random = () => 0.5; });
+  await p.goto('/game'); await acts.first().waitFor();
+  // A game from before there was a booth: one boss home, so Stub owes it forty tickets.
+  await p.evaluate(() => localStorage.setItem('rb-game', JSON.stringify({ xp: 200, hp: 20, run: 0, cores: ['unknown'], clues: ['unknown:1'], beaten: [], score: 1 })));
+  await p.reload(); await press('Keep going, quiet'); await readOn();
+  await p.locator('.gb summary').first().click();
+  await go('The Coat Check');
+  assert.deepEqual((await kept()).bag, {}, 'nothing is saved in the middle of a talk');
+  await press('Good night'); await p.waitForTimeout(50);
+  assert.deepEqual((await kept()).bag, { soda: 1, axe: 1 });
+  await go('Stub');
+  assert.match(await p.locator('#gb-text').textContent(), /40 tickets/);
+  await press('Buy'); await press('Blown Fuse'); await press('Buy it for 25'); await press('Next'); await press('Back'); await press('Leave'); await p.waitForTimeout(50);
+  assert.equal((await kept()).tickets, 15);
+  await p.locator('#gb-start').click();
+  assert(await seen(p, '#gb-menu') && !await seen(p, '#gb-pad'));
+  assert.match(await tab('pockets'), /Blown Fuse/);
+  await p.locator('#gb-pane button', { hasText: 'Wear' }).click();
+  assert.match(await tab('wearing'), /In your handThe Axe/);
+  await tab('pockets'); await p.locator('#gb-pane button', { hasText: 'Use' }).click();
+  assert.match(await p.locator('#gb-told').textContent(), /Flat Soda\. \d+ of \d+ life/);
+  await p.locator('#gb-tab-pockets').focus(); await p.keyboard.press('ArrowRight');
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'gb-tab-wearing');
+  await p.keyboard.press('Escape');
+  assert(!await seen(p, '#gb-menu'));
+  await go('Resonance Saga');
+  await go(/^(?!.*(memory|sign|way back|heart|False Reality))/);
+  await press('Pockets'); await press('Blown Fuse'); await acts.first().waitFor();
+  assert.match(await p.locator('#gb-text').textContent(), /Blown Fuse\. That one is worth \d+/);
+  for (let i = 0; i < 60 && await p.locator('.fighting').count(); i += 1) { await acts.first().waitFor(); await acts.first().click(); await p.waitForTimeout(20); }
+  for (let i = 0; i < 12 && !await p.evaluate(() => document.activeElement.id === 'gb-screen'); i += 1) { if (await acts.count()) await press(/Next|Not now/); await p.waitForTimeout(60); }
+  await p.locator('#gb-start').click(); await tab('save');
+  const line = await p.locator('#gb-code').inputValue(), before = await kept();
+  assert.match(line, /^RB1-/);
+  await p.evaluate(() => localStorage.removeItem('rb-game'));
+  await p.reload(); await press('Start quiet'); await readOn();
+  await p.locator('#gb-start').click(); await tab('save');
+  await p.locator('#gb-typed').fill('nonsense'); await p.locator('#gb-pane button', { hasText: 'Load it' }).click();
+  assert.match(await p.locator('#gb-told').textContent(), /broken/);
+  await p.locator('#gb-typed').fill(line); await p.locator('#gb-pane button', { hasText: 'Load it' }).click(); await p.waitForTimeout(50);
+  const after = await kept();
+  assert.equal(after.on.hand, 'axe'); assert.equal(after.xp, before.xp); assert.equal(after.tickets, before.tickets);
 });
 story([55], 'the scoreboard: losing offers it, a name and a face go up, a picture becomes pixels, and it is there tomorrow', async (p) => {
   const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
@@ -468,7 +518,8 @@ story([51], 'the sagas in the game: a way down opens under a beaten boss, the on
   const go = async (name) => { await p.locator('#gb-go button', { hasText: name }).first().click(); await acts.first().waitFor(); };
   // No stray fights in the static, so every walk ends where it was headed.
   await p.addInitScript(() => { Math.random = () => 0.5; });
-  const saga = (name) => p.locator('#gb-sagas li', { hasText: name }).textContent();
+  // The sagas are on the map in the Start menu.
+  const saga = async (name) => { await p.locator('#gb-start').click(); await p.locator('#gb-tab-map').click(); const said = await p.locator('#gb-sagas li', { hasText: name }).textContent(); await p.locator('#gb-shut').click(); return said; };
   await p.goto('/game');
   await acts.first().waitFor();
   for (const [world, hatch, below, boss, name] of [['First Reality', 'A crack in the floor', 'The First Fracture', 'The Second World', 'Four Realities'], ['Blood In The Mirror', 'A hole behind the mirror', 'The Original Sin(g)nal', 'The First Lie', 'Counterfeit']]) {
