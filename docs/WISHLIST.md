@@ -39,3 +39,12 @@ Nothing on this list gets built until the site itself is finished (see "What com
 | Supabase for Kairo, limited (issue #243) | Maki's pick of three ways | Yes |
 
 Add a row whenever an idea comes up. Move it to an issue when its turn comes.
+
+## The bigger game
+
+Kairo asked for this on Friday, January 1st, 2027: something like RuneScape, but in its own way. Part one (story 56) is built. What is next, in order:
+
+1. **Skills that grow as they are used**: the three frequencies, Heartbeat, Fishing, Tuning and Memory. Catch fish to heal, collect shards to make gear, rare drops.
+2. **The Midway**, a town between worlds, where Stub and the Coat Check move in. Quests from Lag, who is always three seconds behind, Patch Notes, who preaches changes to reality before they happen, and the Save Point, who is tired of being touched. Kairo okayed all three.
+3. **Harder ways to play** after the first ending, and the Ultimate Showdown as the last fight of the whole game and its hardest achievement. The game as it is now is the tutorial.
+

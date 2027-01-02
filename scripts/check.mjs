@@ -11,6 +11,7 @@ import { join, extname } from 'node:path';
 import { verdict } from './gate.mjs';
 import { lineAt } from '../js/sing.js';
 import { aim, steering } from '../js/game-pad.js';
+import { ROOM, buy, carried, gearOf, give, hang, nextGift, packed, payFor, sell, stock, takeOff, ticketsOwed, unhang, unpacked, wear } from '../js/game-bag.js';
 import { nameOf, isFace, ranked, toFace, LONGEST, SIDE } from '../js/game-board.js';
 import { FREQS, START, SOLID, at, find, levelOf, loopOn, makeFoe, match, maxHp, route, startFight, turn, scoreAfter, owed } from '../js/game-rules.js';
 
@@ -665,7 +666,7 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
   check('the game has a door, a map, three memories, two selves and a boss for every album', game.worlds.map((w) => w.id).sort().join() === ids.join() && game.worlds.every((w, i) => w.clues.length === 3 && w.foes.length === 2 && w.boss.gift && game.hub.map.join('').includes(String(i + 1))));
   check('everything in every reality of the game can be walked to', [game.hub.map, ...levels.map((w) => w.map)].every(reach) && levels.every((w) => ['P', 'a', 'b', 'B', 's', 'h', ...w.clues.map((l, i) => String(i + 1))].every((ch) => find(w.map, ch)) && w.map.every((r) => r.length === w.map[0].length)));
   check('every memory in the game is a real line from that song', levels.every((w) => w.clues.every((l) => read('data/songs/' + l.song + '.md').split('\n').includes(l.line))));
-  const art = [...levels.flatMap((w) => ['tiles-' + w.id, w.boss.art, ...w.foes.map((f) => f.art)]), game.last.art, game.coder.art, 'people', 'wear', 'tiles-hub'];
+  const art = [...levels.flatMap((w) => ['tiles-' + w.id, w.boss.art, ...w.foes.map((f) => f.art)]), game.last.art, game.coder.art, 'people', 'wear', 'tiles-hub', 'folk', 'items', 'stub', 'coat-check'];
   check('every picture in the game is there, and every song it plays', art.every((f) => existsSync('img/game/' + f + '.webp')) && [game.hub, game.last, game.coder, ...levels].every((w) => existsSync('audio/' + w.song + '.mp3')) && levels.every((w) => existsSync('audio/' + w.bossSong + '.mp3')));
   check('each frequency beats one, loses to one and ties itself, and a fractured boss turns that around', FREQS.every((a) => [false, true].every((flip) => FREQS.map((b) => match(a, b, flip)).sort().join() === '0.5,1,2')) && match('signal', 'static', false) === 2 && match('signal', 'static', true) === 0.5);
   // skill is how often the right answer is picked. 1 reads every clue, 0 picks at random.
@@ -712,6 +713,29 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
   check('every pet says what it does, does it, and it helps', game.pets.every((p) => p.does && p.power) && new Set(game.pets.map((p) => p.power)).size === 5 && helped.every((n) => n < alone), alone + ' losses alone, ' + helped.join(', ') + ' with a pet');
   check('every shirt in the mirror is real merch with somebody to earn it from', game.closet.wear.length === 7 && game.closet.wear.every((w) => merch.some((m) => m.handle === w.handle) && ['two', ...levels.map((l) => l.id)].includes(w.need)) && Boolean(find(game.hub.map, 'W')));
   check('the site counts the same nine realities the game has', REALMS.slice().sort().join() === ids.join() && levels.every((w) => slugs.includes(w.bossSong)) && slugs.includes(game.coder.song));
+  const things = json('data/game-items.json'), item = (id) => things.items.find((i) => i.id === id), fresh = (more) => ({ ...structuredClone(START), ...more });
+  check('everything Stub and the Coat Check have does something the game knows', things.items.length === new Set(things.items.map((i) => i.id)).size && things.items.every((i) => i.text && i.n > 0 && (i.kind === 'use' ? ['heal', 'hit', 'shield', 'flip', 'home'] : ['hit', 'strong', 'guard', 'hearts', 'luck']).includes(i.does)) && things.coat.gifts.every((g, n, all) => item(g.id) && (!n || g.need >= all[n - 1].need)) && ['S', 'C'].every((ch) => find(game.hub.map, ch)));
+  {
+    const s = fresh({ tickets: 300, worn: ['a', 'b', 'c', 'd', 'e'] });
+    const isSold = buy(s, item('mask')) && s.tickets === 190 && !stock(things.items, s).some((i) => i.id === 'mask') && !buy(s, { ...item('fuse'), price: 999 });
+    while (give(s, 'soda')) { /* until the pockets are full */ }
+    const isFull = carried(s) === ROOM && !buy(s, item('soda')) && s.tickets === 190;
+    wear(s, item('mask')); hang(s, 'soda');
+    const isWorn = s.on.face === 'mask' && !s.bag.mask && gearOf(s, things.items).guard === 0.15 && s.coats.soda === 1 && unhang(s, 'soda') && !s.coats.soda;
+    give(s, 'paint'); const isOff = takeOff(s, 'face'); sell(s, item('soda'));
+    check('a shop takes tickets and never more than there are, pockets hold ten, and one of each thing to wear is sold', isSold && isFull && isWorn && !isOff && s.tickets === 196);
+    check('the Coat Check gives back what other selves left, once each, as more of them come home', nextGift(things.coat.gifts, START) === 'soda' && nextGift(things.coat.gifts, { ...START, gifts: 1 }) === '' && nextGift(things.coat.gifts, { ...START, gifts: 1, worn: ['a'] }) === 'axe' && nextGift(things.coat.gifts, { ...START, gifts: 5, worn: Array(12) }) === '');
+    check('fights pay tickets, more on a later loop, and an older game is paid for what it did', payFor(START, 'boss') === 40 && payFor({ ...START, run: 2 }, 'boss') === 80 && payFor(START, 'echo', 0.5) === 15 && payFor(START, 'last') === 0 && ticketsOwed({ ...START, worn: ['a'], beaten: ['a:a'] }) === 50);
+    const gear = { hit: 0.5, strong: 0.5, guard: 0.5, hearts: 1 }, foe = { kind: 'echo', hp: 500, max: 500, atk: 20, xp: 1 }, even = () => 0.5;
+    const plain = startFight(START, foe, even), worn = startFight(START, foe, even, '', gear), down = (f, m) => f.foe.hp - turn(f, m, even).fight.foe.hp, hurt = (f) => f.hp - turn(f, 'signal', even).fight.hp;
+    check('what is worn hits harder, takes less and holds one more heartbeat', down(worn, 'echo') > down(plain, 'echo') && hurt(worn) < hurt(plain) && worn.hearts === plain.hearts + 1);
+    const used = (does, n, f = plain) => turn(f, { use: 'It', does, n }, even), last = startFight(START, makeFoe('last', START), even);
+    check('things out of a pocket do what they say, and only a heal works on the last one', used('hit', 3).fight.foe.hp < 500 && used('shield', 1).fight.hp === plain.hp && used('flip', 1).fight.flipped && used('heal', 1, { ...plain, hp: 5 }).said[0].n > 5 && used('hit', 3, last).fight === last && used('heal', 1, { ...last, hp: 5 }).fight !== last);
+    const know = { levels, pets: game.pets.map((p) => p.ch), shirts: game.closet.wear.map((w) => w.id), items: things.items }, nine = game.worlds[0].id;
+    const kept = fresh({ xp: 400, cores: [nine], worn: [nine], clues: [nine + ':1'], beaten: [nine + ':a'], tickets: 77, bag: { soda: 2 }, on: { hand: 'axe', face: '', charm: '' }, pet: 'M', two: true });
+    const back = unpacked(packed(kept), START, know), bad = unpacked('RB1-' + btoa(JSON.stringify({ cores: ['nowhere', 7], xp: 1e99, bag: { soda: 900, gold: 5 }, on: { hand: 'mask' }, clues: ['x:1', nine + ':9'], pet: '<b>' })), START, know);
+    check('a game carried to another phone arrives whole, and a broken or made-up one cannot break anything', JSON.stringify({ ...back, moved: [] }) === JSON.stringify(kept) && back.moved.join() === nine && unpacked('hello', START, know) === null && unpacked('', START, know) === null && bad.cores.length === 0 && bad.clues.length === 0 && bad.bag.soda === ROOM && !bad.bag.gold && bad.on.hand === '' && bad.pet === '');
+  }
   const save = { ...START, score: 1000 };
   check('a score goes up for what is finished, more on a later loop, and down for a loss, but never under zero', scoreAfter(save, 'clue') === 1100 && scoreAfter(save, 'boss', 1) === 3000 && scoreAfter(save, 'boss', 0.5) === 2500 && scoreAfter({ ...save, run: 2 }, 'clue') === 1200 && scoreAfter(save, 'lost') === 500 && scoreAfter(START, 'lost') === 0 && owed({ ...START, clues: ['a'], cores: ['b'] }) === 1100);
   const board = json('data/board.json'), pic = board.faces[0].pic, blue = new Uint8ClampedArray(SIDE * SIDE * 4).map((v, n) => [74, 144, 255, 255][n % 4]);

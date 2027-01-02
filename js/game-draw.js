@@ -10,7 +10,7 @@ const noise = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 3;
 const isOn = (img) => img.complete && img.naturalWidth > 0;
 
 export function painter(canvas, still) {
-  const g = canvas.getContext('2d'), people = load('people'), closet = load('wear'), sheets = {}, scenes = {};
+  const g = canvas.getContext('2d'), people = load('people'), closet = load('wear'), folk = load('folk'), sheets = {}, scenes = {};
   const sheet = (id) => sheets[id] || (sheets[id] = load('tiles-' + id));
   const scene = (art) => scenes[art] || (scenes[art] = load(art));
   const dark = document.createElement('canvas'); dark.width = WIDE; dark.height = TALL;
@@ -79,6 +79,7 @@ export function painter(canvas, still) {
     const cell = (n) => put(img, n * T, 64, T, 24, x, y - 8);
     if (th.what === 'pet') return put(people, (PETS.indexOf(ch) * 2 + bob) * T, 48, T, 24, x, y - 9);
     if (th.what === 'maki') return put(people, 0, 24, T, 24, x, y - 9);
+    if (th.what === 'stub' || th.what === 'coat') return put(folk, ((th.what === 'coat' ? 2 : 0) + bob) * T, 0, T, 24, x, y - 9);
     if (th.what === 'last') return put(people, 224, 48, 32, 32, x - 8, y - 16);
     if (th.what === 'echo') return put(img, bob * 32, 88, 32, 32, x - 8, y - 18);
     if (th.what === 'boss') return put(img, 64 + bob * 32, 88, 32, 32, x - 8, y - 18);

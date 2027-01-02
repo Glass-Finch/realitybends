@@ -1,0 +1,217 @@
+{
+ "items": [
+  {
+   "id": "soda",
+   "name": "Flat Soda",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.4,
+   "price": 12,
+   "need": 0,
+   "text": "Warm, flat, and older than this timeline. Some of your life comes back."
+  },
+  {
+   "id": "corn-dog",
+   "name": "Corn Dog From Another Life",
+   "kind": "use",
+   "does": "heal",
+   "n": 1,
+   "price": 30,
+   "need": 1,
+   "text": "Nobody knows which carnival it came from. All your life comes back."
+  },
+  {
+   "id": "fuse",
+   "name": "Blown Fuse",
+   "kind": "use",
+   "does": "hit",
+   "n": 3,
+   "price": 25,
+   "need": 1,
+   "text": "It still has one good shock in it. Throw it in a fight."
+  },
+  {
+   "id": "excuse",
+   "name": "Somebody Else's Excuse",
+   "kind": "use",
+   "does": "shield",
+   "n": 1,
+   "price": 15,
+   "need": 0,
+   "text": "Hold it up in a fight and nothing touches you for a turn. It worked for him too."
+  },
+  {
+   "id": "coin",
+   "name": "Bent Coin",
+   "kind": "use",
+   "does": "flip",
+   "n": 1,
+   "price": 30,
+   "need": 2,
+   "text": "Flip it in a fight and the circle turns around."
+  },
+  {
+   "id": "return",
+   "name": "Return Stub",
+   "kind": "use",
+   "does": "home",
+   "n": 1,
+   "price": 10,
+   "need": 0,
+   "text": "Good for one trip back to The Loop, from anywhere."
+  },
+  {
+   "id": "axe",
+   "name": "The Axe",
+   "kind": "hand",
+   "does": "hit",
+   "n": 0.15,
+   "price": 0,
+   "need": 0,
+   "text": "The handle is worn down in the shape of your hand. Everything you swing hits harder."
+  },
+  {
+   "id": "controller",
+   "name": "Cracked Controller",
+   "kind": "hand",
+   "does": "strong",
+   "n": 0.3,
+   "price": 140,
+   "need": 3,
+   "text": "Player Two threw it. Your strong hits get stronger."
+  },
+  {
+   "id": "mask",
+   "name": "Static Mask",
+   "kind": "face",
+   "does": "guard",
+   "n": 0.15,
+   "price": 110,
+   "need": 1,
+   "text": "They cannot tell which one of you they are hitting, so they hit softer."
+  },
+  {
+   "id": "paint",
+   "name": "Carnival Paint",
+   "kind": "face",
+   "does": "hit",
+   "n": 0.1,
+   "price": 90,
+   "need": 4,
+   "text": "It does not wash off. Everything you swing hits a little harder."
+  },
+  {
+   "id": "infinity",
+   "name": "Infinity Heart",
+   "kind": "charm",
+   "does": "hearts",
+   "n": 1,
+   "price": 160,
+   "need": 5,
+   "text": "One more heartbeat in every fight."
+  },
+  {
+   "id": "ticket-17",
+   "name": "Ticket Seventeen",
+   "kind": "charm",
+   "does": "luck",
+   "n": 0.5,
+   "price": 0,
+   "need": 0,
+   "text": "It was never torn. Tickets stick to you: half again as many from every fight."
+  }
+ ],
+ "stub": {
+  "name": "Stub",
+  "first": [
+   "Tickets, please. No? Then buy something. Name is Stub.",
+   "I remember every one of you that ever walked past this booth and did not come back. I kept their tickets. I am their tickets.",
+   "No discount for being sad about it. Full price."
+  ],
+  "hello": [
+   "You again. Or the other one. What do you want?",
+   "Still breathing. Good for business.",
+   "I had you down as a no-show. What are you buying?"
+  ],
+  "chat": [
+   "The first you to come through here bought a soda and cried on my counter. Good tipper.",
+   "That one you just brought home owed me eleven tickets. I am putting it on your tab.",
+   "You know what they all say? \"I will be right back.\" I have a whole arm made of that.",
+   "Seventeen? Do not say that number near the booth.",
+   "There is a you out there who never left the first room. Happy guy. Terrible customer.",
+   "I do not fight. I am paper. But I have outlived every single one of you.",
+   "Nine hooks on that door. I sold tickets to all nine. Nobody asked for a refund."
+  ],
+  "poor": "Count them again. Slowly. Out loud, so I can enjoy it.",
+  "full": "Your pockets are full. Go see the coat with nobody in it.",
+  "sold": "No refunds. Half price if you bring it back.",
+  "bought": "I will give you half. I am being generous. Ask around.",
+  "empty": "You have nothing I want. That is the saddest thing anybody has said to me today.",
+  "owed": "You dropped some tickets on your way through the doors. I counted them twice.",
+  "ask": [
+   "Buy",
+   "Sell",
+   "Talk",
+   "Leave"
+  ]
+ },
+ "coat": {
+  "name": "The Coat Check",
+  "first": [
+   "Good evening. You left something with me. You will leave it again.",
+   "I hold what you cannot carry. Please do not ask me how. I have no hands."
+  ],
+  "hello": [
+   "Good evening. Are you dropping off or picking up?",
+   "Welcome back. You were taller last time."
+  ],
+  "gift": "One of you checked this in and never came back for it. I believe that makes it yours.",
+  "full": "Your pockets are full, dear. I will keep it on the hook until you have room.",
+  "none": "There is nothing of yours on the hooks.",
+  "bare": "Your pockets are empty. It happens to all of you.",
+  "took": "Of course. It will still be here when you forget about it.",
+  "gave": "Here you are. Mind the blood.",
+  "ask": [
+   "Leave something",
+   "Pick something up",
+   "Good night"
+  ],
+  "gifts": [
+   {
+    "id": "soda",
+    "need": 0
+   },
+   {
+    "id": "axe",
+    "need": 1
+   },
+   {
+    "id": "coin",
+    "need": 3
+   },
+   {
+    "id": "corn-dog",
+    "need": 5
+   },
+   {
+    "id": "ticket-17",
+    "need": 7
+   }
+  ]
+ },
+ "menu": {
+  "tabs": [
+   "Selves",
+   "Pockets",
+   "Wearing",
+   "Echoes",
+   "Map",
+   "Save"
+  ],
+  "slots": {
+   "hand": "In your hand",
+   "face": "On your face",
+   "charm": "On your chain"
+  }
+ }
+}
