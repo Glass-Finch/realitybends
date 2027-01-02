@@ -90,6 +90,7 @@ All fifty-seven stories, with where the page serves each and how we know it work
 | `js/game-skill.js`, `js/game-work.js` | The seven skills, fishing, what fights leave behind, and the bench. |
 | `js/game-shop.js`, `js/game-menu.js` | Stub's booth and the Coat Check, and the Start menu. |
 | `js/game-board.js`, `data/board.json` | The scoreboard of the game: names, scores, and faces of 24 by 24 dots in sixteen colors. |
+| `js/game-count.js` | Counts how much the game gets played, as numbers and nothing about who. |
 | `js/game-pad.js` | The arrows of the game: which way a tap, a held thumb or a key is asking to go. |
 | `js/sing.js`, `data/times.json`, `scripts/sing.py` | Sing along: the script that lights the line being sung, the second each line starts, and the tool that measures it. The top of the tool says how to run it after a song with words is added or its lines change. |
 | `data/find.json`, `data/lines.json` | What the search can find, and the words to every song. `npm run pages` writes both. |

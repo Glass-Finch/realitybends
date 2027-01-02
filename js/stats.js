@@ -1,5 +1,6 @@
 /* The signal log at /stats. Every number on that page comes from data/stats.json; none is typed here or in the page. */
 import { $, count, day, el, part } from './shared.js';
+import { gameTotals } from './game-count.js';
 import { counts, here, played, reach, visits } from './plays.js';
 
 const place = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -25,9 +26,10 @@ function bars(id, rows, name) {
   }));
 }
 
+const pair = (label, n) => { const d = el('div'); d.append(el('dt', '', label), el('dd', '', count.format(n))); return d; };
+
 // live: the counts the database answered with just now. Without them, the file's last reading stands.
 function tiles(s, live) {
-  const pair = (label, n) => { const d = el('div'); d.append(el('dt', '', label), el('dd', '', count.format(n))); return d; };
   // The fold: every counter added into one number, and the small type says what each one gave.
   const counted = live ? live.visits : (s.signal && s.signal.visits) || 0;
   const joined = live ? live.signups : (s.signups && s.signups.total) || 0;
@@ -46,6 +48,12 @@ async function draw() {
     // The live counts and the song names are extra. The page still draws the last reading without them.
     const [live, titles] = await Promise.all([counts(), fetch('/data/links.json').then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
     tiles(s, live);
+    const gameDays = (live && live.game) || [];
+    if (gameDays.length) {
+      const g = gameTotals(gameDays);
+      $('st-game').hidden = false;
+      $('st-game-totals').replaceChildren(pair('People who played', g.players), pair('Times played', g.plays), pair('Minutes played', g.minutes), pair('Minutes each time, about', g.each), pair('Fights lost', g.losses), pair('Endings reached', g.endings));
+    }
     bars('st-everywhere', [...(s.plays_elsewhere || []), { service: '', plays: here(live) }].sort((a, b) => b.plays - a.plays).map((r) => ({ ...r, requests: r.plays })), (r) => (r.service ? r.service + ', read ' + day(new Date(r.read)) : 'This site, counted live'));
     bars('st-plays', live ? live.plays.map((p) => ({ requests: p.plays, slug: p.slug })) : [], (r) => titles[r.slug] || r.slug);
     // One time section: the day's requests are the bar, and anyone who joined the party that day is named on the same row.

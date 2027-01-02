@@ -27,10 +27,12 @@ const count = (n) => n.toLocaleString('en-US');
 export const visits = (log, live) => ((log && log.pages) || 0) + Math.max(0, (live ? live.visits || 0 : 0) - ((log && log.signal && log.signal.visits) || 0));
 const reading = () => fetch('/data/stats.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
+// Only the real address counts anything. A preview copy of the site adds nothing.
+export const isReal = () => { const home = document.querySelector('link[rel="canonical"]'); return Boolean(home) && home.href.startsWith(location.origin + '/'); };
+
 // One visit is one sitting: moving between pages does not count again, and neither does a preview copy of the site.
 function isNew() {
-  const home = document.querySelector('link[rel="canonical"]');
-  if (!home || !home.href.startsWith(location.origin + '/')) return false;
+  if (!isReal()) return false;
   try {
     if (sessionStorage.getItem('rb-visit')) return false;
     sessionStorage.setItem('rb-visit', '1');

@@ -1,10 +1,10 @@
 /* Play counts. A song counts as played here once somebody has listened to thirty seconds of the full file.
    The database keeps one number per song and nothing about who pressed play. If it does not answer, the page says nothing. */
-import { HOST, HEADERS, visits } from './signal.js';
+import { HOST, HEADERS, isReal, visits } from './signal.js';
 export { visits };
 
 const LISTENED = 30;
-const post = (name, body) => fetch(HOST + name, { method: 'POST', headers: HEADERS, body: JSON.stringify(body) }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+export const post = (name, body) => fetch(HOST + name, { method: 'POST', headers: HEADERS, body: JSON.stringify(body) }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))).then((t) => (t ? JSON.parse(t) : null));
 
 // Every count the site keeps, asked for once per page. A failed read is forgotten so the next ask can try again.
 // Only songs with a short link of their own are counted or shown, so nobody can write a name onto the page through the counter.
@@ -14,6 +14,8 @@ export const counts = () => asked || (asked = Promise.all([post('rpc/realitybend
   // The database says { day, n }; the daily file says { day, joined }. One shape from here on.
   .then(([c, links]) => ({ ...c, signup_days: (c.signup_days || []).map((d) => ({ day: d.day, joined: d.joined ?? d.n })), plays: c.plays.filter((p) => p.plays > 0 && Object.hasOwn(links, p.slug)) }))
   .catch(() => { asked = null; return null; }));
+// True once the database knows about the game. Until then the game asks it for nothing.
+export const knowsGame = () => counts().then((c) => Boolean(c && Array.isArray(c.game)));
 // One sum, used by the home page and the stats page, so the two can never disagree.
 // here is plays on this site, counted live. elsewhere is what every other service said the last time it was read.
 export const here = (live) => (live ? live.plays.reduce((n, p) => n + p.plays, 0) : 0);
@@ -25,8 +27,7 @@ const said = (n) => (n === 1 ? 'Played once on this site.' : 'Played ' + n.toLoc
 
 // A preview copy of the site adds nothing, and one sitting counts a song once.
 function fresh(slug) {
-  const home = document.querySelector('link[rel="canonical"]');
-  if (!home || !home.href.startsWith(location.origin + '/')) return false;
+  if (!isReal()) return false;
   try {
     const done = (sessionStorage.getItem('rb-played') || '').split(',');
     if (done.includes(slug)) return false;

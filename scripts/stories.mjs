@@ -511,6 +511,39 @@ story([55], 'the scoreboard: losing offers it, a name and a face go up, a pictur
   await p.locator('#gb-board summary').click();
   assert.equal(await p.locator('#gb-top li b').textContent(), 'Ringmaster of Nothing At');
 });
+story([55], 'the board for everybody: other names are on it, a run goes up once, and the stats page counts the game', async (p, v) => {
+  const faces = JSON.parse(readFileSync('data/board.json', 'utf8')).faces, sent = [];
+  let board = [{ id: 1, name: 'Somebody Else', pic: faces[2].pic, score: 900 }, { id: 2, name: 'https://a.example', pic: faces[3].pic, score: 20 }];
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+  await p.route('**/rest/v1/rpc/**', (route) => {
+    const r = route.request(), name = r.url().split('realitybends_')[1];
+    if (r.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    const body = JSON.parse(r.postData() || '{}');
+    if (name === 'game_tick') { sent.push(body.what); return route.fulfill({ status: 204, headers: cors }); }
+    if (name === 'score') { sent.push(body); board = [{ id: 3, name: body.who, pic: body.face, score: body.points }, ...board]; }
+    const answer = { counts: { visits: 41, signups: 3, signup_days: [], plays: [], game: [{ day: '2027-01-01', players: 3, plays: 6, minutes: 48, losses: 9, endings: 1 }] }, board, score: 1 }[name] ?? 41;
+    return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify(answer) });
+  });
+  // The page only counts at its real address, so this copy says it is the real one.
+  await p.route('**/game', async (route) => { const r = await route.fetch(); return route.fulfill({ response: r, body: (await r.text()).replace(/(<link rel="canonical" href=")https:\/\/[^/]+/, '$1' + new URL(route.request().url()).origin) }); });
+  await p.addInitScript(() => localStorage.setItem('rb-game', JSON.stringify({ xp: 10, hp: 30, run: 0, cores: ['unknown'], clues: [], beaten: [], score: 1000 })));
+  await p.goto('/game');
+  await p.locator('#gb-acts button', { hasText: 'Keep going, quiet' }).click();
+  await p.locator('#gb-board summary').click();
+  await until(p, () => /everybody/.test(document.getElementById('gb-whose').textContent));
+  assert.deepEqual(await p.locator('#gb-top li b').allTextContents(), ['Somebody Else', 'httpsaexample']);
+  await p.locator('#gb-sign-go').click();
+  assert(await seen(p, '#gb-public'), 'nobody said the name would be public');
+  await p.locator('#gb-name').fill('Player One');
+  await p.locator('#gb-sign button[type=submit]').click();
+  await until(p, () => /number 1 in the world/.test(document.getElementById('gb-rank').textContent));
+  assert.equal(await p.locator('#gb-top li b').first().textContent(), 'Player One');
+  assert.deepEqual(sent.filter((x) => typeof x === 'string').sort(), ['play', 'player']);
+  assert.deepEqual(Object.keys(sent.find((x) => x.who)).sort(), ['face', 'points', 'who'], 'more than a name, a face and a score was sent');
+  await p.goto('/stats');
+  await until(p, () => !document.getElementById('st-game').hidden);
+  assert.deepEqual(await p.locator('#st-game-totals dd').allTextContents(), ['3', '6', '48', '8', '9', '1']);
+});
 story([52], 'the game with two: Queen Maki walks along, the trapdoor opens, and the second loop has another ending', async (p) => {
   const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
   const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(30); } };

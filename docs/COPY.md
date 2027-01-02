@@ -598,6 +598,15 @@ Maki, Thursday, December 31st, 2026, 6:07 AM Pacific: "This copy should change o
 ### Labels added Thursday, December 31st, 2026 †
 - Find me / Follow the tracks (the label over Kairo's seven links)
 
+### The scoreboard of the game, added Friday, January 1st, 2027 †
+- Offered after a loss or an ending: This run is worth (score). Nobody beats a number they have to look at. / Put my name up / Not now
+- Before anybody is on it: Nobody is up here yet. Go first.
+- The form: This run is worth (score). / Your name, up to 24 characters. Make one up. / Pick a face / Or turn your own picture into pixels / Put it up / Not now
+- Before it goes out to everybody: The name, the face and the score go on the board for everybody to see, so make the name up.
+- After a picture: That is you in sixteen colors. The picture stayed on your device.
+- After it is up: (name) is number (place) in the world with (score). / Saved. It did not make your top ten this time.
+- On the stats page: The game / People who played / Times played / Minutes played / Minutes each time, about / Fights lost / Endings reached
+
 ### Stub, the Coat Check and the Start menu, added Friday, January 1st, 2027 †
 Every line is in `data/game-items.json`. Kairo named Stub the shopkeeper and kept the Coat Check; the words were written for him.
 - **Stub**: Tickets, please. No? Then buy something. Name is Stub. / I remember every one of you that ever walked past this booth and did not come back. I kept their tickets. I am their tickets. / No discount for being sad about it. Full price. / You again. Or the other one. What do you want? / Still breathing. Good for business. / I had you down as a no-show. What are you buying? / The first you to come through here bought a soda and cried on my counter. Good tipper. / That one you just brought home owed me eleven tickets. I am putting it on your tab. / You know what they all say? "I will be right back." I have a whole arm made of that. / Seventeen? Do not say that number near the booth. / There is a you out there who never left the first room. Happy guy. Terrible customer. / I do not fight. I am paper. But I have outlived every single one of you. / Nine hooks on that door. I sold tickets to all nine. Nobody asked for a refund. / Count them again. Slowly. Out loud, so I can enjoy it. / Your pockets are full. Go see the coat with nobody in it. / No refunds. Half price if you bring it back. / I will give you half. I am being generous. Ask around. / You have nothing I want. That is the saddest thing anybody has said to me today. / You dropped some tickets on your way through the doors. I counted them twice. / Buy / Sell / Talk / Leave

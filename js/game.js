@@ -8,6 +8,7 @@ import { fishing, bench, NAMES } from './game-work.js';
 import { addShards, lesson, practiced, rareDrop, shardsFor, skillAt, train, wiser } from './game-skill.js';
 import { menu, icon } from './game-menu.js';
 import { painter } from './game-draw.js';
+import { count, tick as counted } from './game-count.js';
 import { board as scoreboard } from './game-board.js';
 import { steering, thumbs } from './game-pad.js';
 
@@ -271,7 +272,7 @@ async function battle(foe, kind, song) {
     }
     if (ups.size) await talk('Practice', [...ups].map((id) => goods.skills.find((k) => k.id === id).name + ' is level ' + skillAt(save, id) + ' now.').join(' '));
   } else {
-    save.hp = maxHp(save); earn('lost');
+    save.hp = maxHp(save); earn('lost'); counted('loss');
     await talk('THUMP', 'Everything goes quiet. Then one beat. You wake up back in The Loop, and you still have everything you remembered.');
     enter(game.hub); await offer();
   }
@@ -353,7 +354,7 @@ const meet = {
     if (said === last.answers.length) return secret(coder);
     if (said !== last.right) return talk('The last door', last.wrong);
     if (!await battle(last, 'last', last.song)) return;
-    brag(['end']); earn('end');
+    brag(['end']); earn('end'); counted('ending');
     await talk('Player One', ...last.end);
     await around(last.again);
   }
@@ -368,7 +369,7 @@ async function showCard() {
 }
 async function secret(coder) {
   if (!await battle(coder, 'coder', coder.song)) return;
-  brag(['coder'], [coder.song]); earn('coder');
+  brag(['coder'], [coder.song]); earn('coder'); counted('ending');
   // He is right there while he talks, and then the mask comes off.
   backdrop = coder.art; await talk(coder.name, coder.after);
   backdrop = game.last.art; await talk(coder.name, ...coder.end);
@@ -501,7 +502,7 @@ Promise.all([read('game'), read('catalog'), read('links'), read('site'), read('g
   const won = levels().filter((w) => save.worn.includes(w.id) && !save.moved.includes(w.id)), isMine = !save.moved.length;
   if (won.length || (save.two && isMine)) brag([...won.map((w) => 'boss:' + w.id), ...(isMine ? [...(save.two ? ['two'] : []), ...(save.run ? ['end'] : []), ...(save.saw ? ['coder'] : []), ...(save.pet ? ['pet:' + save.pet] : [])] : [])], [...won.map((w) => w.bossSong), ...(save.saw && isMine ? [game.coder.song] : [])]);
   if (how[0] && !('tickets' in old)) save.tickets = ticketsOwed(save);
-  setSound(how[1]);
+  setSound(how[1]); count(box);
   box.classList.add('on'); $('gb-title').hidden = true; $('gb-start').hidden = false;
   enter(game.hub);
   box.scrollIntoView({ block: 'start' });
