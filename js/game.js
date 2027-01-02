@@ -1,8 +1,9 @@
 /* Every Version of Me, at /game. The rules and the maps' logic are in js/game-rules.js, the realities and every word in data/game.json.
    js/game-draw.js draws it. This file runs it, plays his songs and listens for taps and keys. Nothing makes a sound before a tap. */
 import { $, el } from './shared.js';
-import { FREQS, START, levelOf, loopOn, maxHp, makeFoe, startFight, turn, SOLID, find, at, route } from './game-rules.js';
+import { FREQS, START, levelOf, loopOn, maxHp, makeFoe, startFight, turn, SOLID, find, at, route, scoreAfter, owed } from './game-rules.js';
 import { painter } from './game-draw.js';
+import { board as scoreboard } from './game-board.js';
 import { steering, thumbs } from './game-pad.js';
 
 const SAVE = 'rb-game', PACE = 150;
@@ -14,11 +15,12 @@ const box = $('gb'), canvas = $('gb-screen'), sound = $('gb-sound'), audio = $('
 const wait = (ms) => new Promise((done) => { setTimeout(done, still.matches ? 0 : ms); });
 const picture = painter(canvas, still);
 
-let game, titles, songs, save, place, map, me, line = [], busy = true, fight = null, wipeAt = 0, backdrop = '', store = '', cameIn = 0, flagAt = 0, hearts = new Set();
+let game, titles, songs, save, place, map, me, line = [], busy = true, fight = null, wipeAt = 0, backdrop = '', store = '', cameIn = 0, flagAt = 0, isSigning = false, hearts = new Set();
 // What is done in here counts on the rest of the site too. If that part does not load, the game does not care.
 const hunt = import('./hunt.js');
 const brag = (marks, songList) => hunt.then((m) => m.mark(marks, songList)).catch(() => {});
 const keep = () => { try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch { /* a private window keeps it until the page closes */ } };
+const earn = (what, health) => { save.score = scoreAfter(save, what, health); };
 const isHub = () => place === game.hub;
 const spot = (ch) => place.id + ':' + ch;
 const nameOf = (where) => where.name || titles[where.id];
@@ -101,7 +103,7 @@ function board() {
   $('gb-place').textContent = nameOf(place);
   $('gb-switch').hidden = !save.two;
   $('gb-card-go').hidden = !save.run;
-  $('gb-stats').textContent = 'Level ' + levelOf(save.xp) + ' / Life ' + save.hp + ' of ' + maxHp(save) + ' / Selves ' + save.cores.length + ' of 9' + (save.run ? ' / Loop ' + (save.run + 1) : '') + (save.saw ? ' / Both endings' : '');
+  $('gb-stats').textContent = 'Score ' + save.score.toLocaleString('en-US') + ' / Level ' + levelOf(save.xp) + ' / Life ' + save.hp + ' of ' + maxHp(save) + ' / Selves ' + save.cores.length + ' of 9' + (save.run ? ' / Loop ' + (save.run + 1) : '') + (save.saw ? ' / Both endings' : '');
   const go = [];
   map.forEach((row, y) => [...row].forEach((ch, x) => {
     const t = thing(ch); if (!t) return;
@@ -207,11 +209,19 @@ async function battle(foe, kind, song) {
     if (kind !== 'last' && kind !== 'coder') await talk(foe.name, ...(foe.after ? [foe.after] : []), 'Plus ' + spoils + ' XP.' + (levelOf(save.xp) > was ? ' Level ' + levelOf(save.xp) + '. Your heart gets louder.' : ''));
     if (levelOf(save.xp) > was) save.hp = maxHp(save);
   } else {
-    save.hp = maxHp(save);
+    save.hp = maxHp(save); earn('lost');
     await talk('THUMP', 'Everything goes quiet. Then one beat. You wake up back in The Loop, and you still have everything you remembered.');
-    enter(game.hub);
+    enter(game.hub); await offer();
   }
   return won;
+}
+
+// Asked after a loss and at an ending, and only when the run beats what this visitor already put up.
+let scores = null;
+async function offer() {
+  if (!scores || save.score <= scores.best()) return;
+  say('The scoreboard', 'This run is worth ' + save.score.toLocaleString('en-US') + '. Nobody beats a number they have to look at.');
+  if (await buttons([{ text: 'Put my name up', value: true }, { text: 'Not now', value: false }])) { keep(); isSigning = true; scores.open(); }
 }
 
 /* ---------- Touching something ---------- */
@@ -246,21 +256,22 @@ const meet = {
   sign: () => talk('A sign', place.sign),
   heart: async () => { hearts.add(place.id); save.hp = maxHp(save); beep(330, 660); await talk('A heart', 'Somebody left this for you. All your life comes back.'); },
   clue: async (ch) => {
-    const c = place.clues[ch - 1]; save.clues.push(spot(ch)); beep(440, 880, 200);
+    const c = place.clues[ch - 1]; save.clues.push(spot(ch)); earn('clue'); beep(440, 880, 200);
     await talk('A memory', '"' + c.line + '" It is in your handwriting. The page says ' + songs[c.song] + '.', unread() ? unread() + ' more down here.' : place.boss.name + ' heard that. He is waiting for you.');
   },
-  echo: async (ch) => { const foe = place.foes['ab'.indexOf(ch)], id = spot(ch); if (await battle(foe, 'echo')) save.beaten.push(id); },
+  echo: async (ch) => { const foe = place.foes['ab'.indexOf(ch)], id = spot(ch); if (await battle(foe, 'echo')) { save.beaten.push(id); earn('echo'); } },
   boss: async () => {
     const { boss, song, bossSong, id } = place;
     if (unread()) return talk(boss.name, 'Not yet. You do not even know whose memories you are stepping on. Go read every one of them.');
     if (!await battle(boss, 'boss', bossSong)) return;
     (place.of ? save.extra : save.cores).push(id);
     const saga = sagaOf(place), isNew = !save.worn.includes(id);
+    earn('boss', save.hp / maxHp(save));
     // Once a shirt fits, it still fits after the loop starts over.
     if (isNew) save.worn.push(id);
     brag(['boss:' + id], [bossSong]); save.hp = maxHp(save); play(song);
     await talk('He is walking with you now', boss.name + ' was you. He gives you ' + boss.gift + ', once in every fight. His song, ' + songs[bossSong] + ', is yours to download.', place.done || (save.cores.length === 9 ? 'That is all nine. Back in The Loop, the last door is humming.' : 9 - save.cores.length + ' more of you are still out there.'));
-    if (isNew && saga && closed(saga) === saga.need.length) { beep(330, 990, 500); await talk(saga.name, saga.end); }
+    if (isNew && saga && closed(saga) === saga.need.length) { earn('saga'); beep(330, 990, 500); await talk(saga.name, saga.end); }
     if (under(place) && !isHome(under(place))) await talk(nameOf(place), 'Something just opened in the floor, back by the way you came in.');
   },
   last: async () => {
@@ -273,12 +284,12 @@ const meet = {
     if (said === last.answers.length) return secret(coder);
     if (said !== last.right) return talk('The last door', last.wrong);
     if (!await battle(last, 'last', last.song)) return;
-    brag(['end']);
+    brag(['end']); earn('end');
     await talk('Player One', ...last.end);
     await around(last.again);
   }
 };
-async function around(words) { save = loopOn(save); await talk('The Loop', words); enter(game.hub); showCard(); }
+async function around(words) { save = loopOn(save); await talk('The Loop', words); enter(game.hub); showCard(); await offer(); }
 async function showCard() {
   const out = $('gb-card');
   try {
@@ -288,7 +299,7 @@ async function showCard() {
 }
 async function secret(coder) {
   if (!await battle(coder, 'coder', coder.song)) return;
-  brag(['coder'], [coder.song]);
+  brag(['coder'], [coder.song]); earn('coder');
   // He is right there while he talks, and then the mask comes off.
   backdrop = coder.art; await talk(coder.name, coder.after);
   backdrop = game.last.art; await talk(coder.name, ...coder.end);
@@ -307,7 +318,9 @@ async function touch(x, y) {
 }
 function settle() {
   busy = false; steer.clear(); say(nameOf(place), 'Walk into something to meet it.'); board(); keep();
-  canvas.focus({ preventScroll: true });
+  // Somebody typing their name keeps the keyboard.
+  if (!isSigning) canvas.focus({ preventScroll: true });
+  isSigning = false;
 }
 
 /* ---------- Walking ---------- */
@@ -377,6 +390,8 @@ Promise.all([read('game'), read('catalog'), read('links'), read('site')]).then(a
   const how = await buttons([...(has ? [{ text: 'Keep going', value: [true, true] }, { text: 'Keep going, quiet', value: [true, false] }] : [{ text: 'Start with sound', value: [false, true] }, { text: 'Start quiet', value: [false, false] }]),
     ...(has ? [{ text: 'Start over', value: [false, true] }] : [])]);
   save = { ...structuredClone(START), ...(how[0] ? old : {}) };
+  if (how[0] && !('score' in old)) save.score = owed(save);
+  scoreboard(() => save.score).then((s) => { scores = s; }).catch(() => { /* the game plays without it */ });
   // A game played before the rest of the site was counting gets its credit now.
   save.worn = [...new Set([...save.worn, ...save.cores, ...save.extra, ...(save.run ? game.worlds.map((w) => w.id) : [])])];
   const won = levels().filter((w) => save.worn.includes(w.id));

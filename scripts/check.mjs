@@ -11,7 +11,8 @@ import { join, extname } from 'node:path';
 import { verdict } from './gate.mjs';
 import { lineAt } from '../js/sing.js';
 import { aim, steering } from '../js/game-pad.js';
-import { FREQS, START, SOLID, at, find, levelOf, loopOn, makeFoe, match, maxHp, route, startFight, turn } from '../js/game-rules.js';
+import { nameOf, isFace, ranked, toFace, LONGEST, SIDE } from '../js/game-board.js';
+import { FREQS, START, SOLID, at, find, levelOf, loopOn, makeFoe, match, maxHp, route, startFight, turn, scoreAfter, owed } from '../js/game-rules.js';
 
 const fails = [];
 const ok = [];
@@ -711,6 +712,12 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
   check('every pet says what it does, does it, and it helps', game.pets.every((p) => p.does && p.power) && new Set(game.pets.map((p) => p.power)).size === 5 && helped.every((n) => n < alone), alone + ' losses alone, ' + helped.join(', ') + ' with a pet');
   check('every shirt in the mirror is real merch with somebody to earn it from', game.closet.wear.length === 7 && game.closet.wear.every((w) => merch.some((m) => m.handle === w.handle) && ['two', ...levels.map((l) => l.id)].includes(w.need)) && Boolean(find(game.hub.map, 'W')));
   check('the site counts the same nine realities the game has', REALMS.slice().sort().join() === ids.join() && levels.every((w) => slugs.includes(w.bossSong)) && slugs.includes(game.coder.song));
+  const save = { ...START, score: 1000 };
+  check('a score goes up for what is finished, more on a later loop, and down for a loss, but never under zero', scoreAfter(save, 'clue') === 1100 && scoreAfter(save, 'boss', 1) === 3000 && scoreAfter(save, 'boss', 0.5) === 2500 && scoreAfter({ ...save, run: 2 }, 'clue') === 1200 && scoreAfter(save, 'lost') === 500 && scoreAfter(START, 'lost') === 0 && owed({ ...START, clues: ['a'], cores: ['b'] }) === 1100);
+  const board = json('data/board.json'), pic = board.faces[0].pic, blue = new Uint8ClampedArray(SIDE * SIDE * 4).map((v, n) => [74, 144, 255, 255][n % 4]);
+  check('the scoreboard has sixteen colors and faces drawn in them, and any picture becomes one', board.colors.length === 16 && board.faces.length === 12 && board.faces.every((f) => f.name && isFace(f.pic)) && toFace(blue, board.colors) === '4'.repeat(SIDE * SIDE) && !isFace('<b>'));
+  check('a name on the scoreboard is at most 24 characters and can never be a link or a tag', nameOf('  Player   One ') === 'Player One' && [...nameOf('x'.repeat(90))].length === LONGEST && !/[:/.<>"]/.test(nameOf('https://a.com <b>"hi"</b>')) && nameOf('😀') === '');
+  check('the scoreboard keeps the best run of each person, best first', ranked([{ name: 'A', pic, score: 5 }, { name: 'B', pic, score: 9 }, { name: 'a', pic, score: 7 }]).map((r) => r.score).join() === '9,7');
   const last = (move) => turn(startFight(START, makeFoe('last', START), dice(5)), move, dice(5));
   check('in the last fight a hit lands on you and listening does not', last('signal').fight.hp < START.hp && last('signal').fight.foe.hp === 3 && last('listen').fight.hp === START.hp && last('listen').fight.foe.hp === 2 && at(['#'], 9, 9) === '#');
 }

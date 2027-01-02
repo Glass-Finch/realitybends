@@ -5,7 +5,8 @@ export const FREQS = ['signal', 'static', 'echo'];
 export const BEATS = { signal: 'static', static: 'echo', echo: 'signal' };
 // `extra` is every level under the nine that is finished, `two` is Queen Maki walking with you, `lead` is who is in front, `saw` is the other ending,
 // `pet` is the one that came along, `wear` is what Player One has on, and `worn` is every level ever beaten, which is what opens the mirror.
-export const START = { xp: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0, extra: [], two: false, lead: 0, saw: false, pet: '', wear: '', worn: [] };
+// `score` is what goes on the scoreboard.
+export const START = { xp: 0, score: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0, extra: [], two: false, lead: 0, saw: false, pet: '', wear: '', worn: [] };
 // Around again: what you learned stays, and so does anything under the nine.
 export const loopOn = (save) => {
   const isExtra = (id) => save.extra.includes(id.split(':')[0]);
@@ -16,6 +17,12 @@ export const LISTENS = 3, HEARTS = 3;
 
 export const levelOf = (xp) => 1 + Math.floor(Math.sqrt(xp / 12));
 export const maxHp = (save) => 30 + 6 * levelOf(save.xp);
+// What a run is worth. Stray fights in the static pay nothing, so nobody can stand in one spot and farm a score.
+// A boss pays more the healthier you walk away. Every loop is worth half again as much, and going down costs something.
+const WORTH = { clue: 100, echo: 250, boss: 1000, saga: 2000, end: 10000, coder: 20000, lost: -500 };
+export const scoreAfter = (save, what, health = 0) => Math.max(0, save.score + (what === 'lost' ? WORTH.lost : Math.round((WORTH[what] + (what === 'boss' ? 1000 * health : 0)) * (1 + save.run / 2))));
+// A game played before there was a score is paid for everything still in its save.
+export const owed = (s) => s.clues.length * WORTH.clue + s.beaten.length * WORTH.echo + (s.cores.length + s.extra.length) * WORTH.boss + s.run * WORTH.end + (s.saw ? WORTH.coder : 0);
 const strength = (save) => 6 + 2 * levelOf(save.xp);
 
 // How strong the other one is depends on how many selves came back already, so the doors can be opened in any order.
