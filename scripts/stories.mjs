@@ -472,7 +472,9 @@ story([57], 'fishing, the bench and the skills: catch one, eat it, lose one, and
   await p.locator('#gb-tab-echoes').click();
   assert.match(await p.locator('#gb-pane').textContent(), /out of the water, 1 of 17/);
   await p.locator('#gb-shut').click();
-  await go('The bench'); await press('Heart Patch'); await press('Make it'); await press('Next'); await press('Back'); await p.waitForTimeout(50);
+  // A tap on the bench itself walks there and opens it.
+  await p.locator('#gb-screen').scrollIntoViewIfNeeded(); const room = await p.locator('#gb-screen').boundingBox();
+  await p.mouse.click(room.x + room.width * 0.867, room.y + room.height * 0.19); await p.locator('#gb-acts button', { hasText: 'Heart Patch' }).waitFor(); await press('Heart Patch'); await press('Make it'); await press('Next'); await press('Back'); await p.waitForTimeout(50);
   const done = await kept();
   assert.equal(done.bag.patch, 1); assert.equal(done.shards.echo, 0); assert(done.skill.tuning > 0);
 });

@@ -160,6 +160,7 @@ check('no alert, confirm or console.log', !/\b(alert|confirm|console\.log)\(/.te
 // 6. Headers and crawlers
 const v = json('vercel.json');
 const csp = v.headers[0].headers.find((h) => h.key === 'Content-Security-Policy').value;
+check('the pictures of the game are never a day old, and the page and the stylesheet ask for the same ones', /max-age=0/.test(JSON.stringify(v.headers.filter((h) => h.source === '/img/game/(.*)'))) && v.headers.findIndex((h) => h.source === '/img/game/(.*)') > v.headers.findIndex((h) => h.source === '/img/(.*)') && read('js/game-draw.js').match(/const ART = (\d+)/)[1] === read('css/site.css').match(/game\/items\.webp\?(\d+)/)[1]);
 check('browsers keep pictures and songs for a day', ['/img/(.*)', '/audio/(.*)'].every((src) => v.headers.some((h) => h.source === src && h.headers.some((x) => x.key === 'Cache-Control' && x.value === 'public, max-age=86400'))));
 check('CSP keeps scripts and styles to this site', /script-src 'self';/.test(csp) && /style-src 'self';/.test(csp) && !/unsafe-inline|unsafe-eval/.test(csp));
 check('CSP allows Spotify covers and previews', csp.includes('img-src') && csp.includes('https://i.scdn.co') && csp.includes('https://p.scdn.co'));
@@ -737,7 +738,7 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
     const angler = (n) => fresh({ skill: { fishing: 12 * (n - 1) ** 2 } });
     check('better fish take practice, and bait brings them one level sooner', biting(wet, angler(1), 'hub').length === 4 && biting(wet, angler(10), 'hub').some((i) => i.id === 'legend') && !biting(wet, angler(9), 'hub').some((i) => i.id === 'legend') && biting(wet, angler(9), 'hub', 1).some((i) => i.id === 'legend'));
     const right = { runs: 'let', rests: 'reel', shakes: 'hold' }, land = (good, n) => { let on = cast(wet, angler(n), 'hub', 0, even), over = '', k = 0; while (!over) { const r = pull(on, good ? right[on.does] : right[on.does] === 'let' ? 'reel' : 'let', even); on = r.line; over = r.over; k += 1; } return [over, k]; };
-    check('the right hands land a fish, the wrong ones lose it, and practice lets you be wrong more often', land(true, 1)[0] === 'caught' && land(false, 1).join() === 'snapped,2' && land(false, 10).join() === 'snapped,4');
+    check('the right hands land a fish, the wrong ones lose it, and practice lets you be wrong more often', land(true, 1)[0] === 'caught' && land(false, 1).join() === 'snapped,3' && land(false, 10).join() === 'snapped,5');
     const s2 = fresh({ bag: { axe: 1, soda: ROOM - 1 }, skill: { tuning: 12 * 25 } }), tuned = item('tuned-axe');
     const isShort = !make(s2, tuned); ['signal', 'static', 'echo'].forEach((f) => addShards(s2, f, 9));
     check('the bench takes its parts and only when it has all of them', isShort && canMake(s2, tuned) && make(s2, tuned) && !s2.bag.axe && s2.bag['tuned-axe'] === 1 && carried(s2) === ROOM && s2.shards.echo === 1 && !make(s2, item('patch')) === (carried(s2) >= ROOM) && s2.shards.echo === 1 && made.every((i) => i.need <= TOP && (!i.takes || item(i.takes))));

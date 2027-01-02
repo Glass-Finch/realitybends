@@ -1165,10 +1165,15 @@ html:has(.way[open]){overflow:hidden}
 .gb-who{font:400 1.1rem/1 var(--pixel);color:var(--gold-hi)}
 .gb-top [aria-pressed="true"]{background:var(--gold-hi);color:#0b0715}
 .gb-glass{position:relative}
-#gb-screen{display:block;width:100%;height:auto;aspect-ratio:3/2;border:4px solid #000;border-radius:.4rem;background:#05030c;image-rendering:pixelated;touch-action:manipulation}
+#gb-screen{display:block;width:100%;height:auto;aspect-ratio:15/13;border:4px solid #000;border-radius:.4rem;background:#05030c;image-rendering:pixelated;touch-action:manipulation}
 .gb-title{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;max-width:none;padding:1rem;font:400 clamp(2rem,10vw,3.6rem)/1 var(--pixel);color:var(--gold-hi);pointer-events:none;text-shadow:0 3px 0 #000,0 0 18px #000,0 0 30px #000;align-items:end}
 .gb-saga{position:absolute;left:0;top:6%;margin:0;padding:.35rem 1.1rem .45rem .8rem;max-width:90%;background:linear-gradient(90deg,#171030 80%,rgba(23,16,48,0));border-left:4px solid var(--gold-hi);font:400 clamp(.9rem,3.6vw,1.3rem)/1.1 var(--pixel);color:var(--gold-hi);pointer-events:none}
-.gb-title[hidden],.gb-bars[hidden],.gb-saga[hidden]{display:none}
+.gb-title[hidden],.gb-bars[hidden],.gb-saga[hidden],.gb-near[hidden]{display:none}
+/* A painting is shorter than a room, so the screen closes in on it and the buttons come up. */
+.gb:not(.room) #gb-screen{aspect-ratio:3/2;object-fit:cover}
+/* The name of what you are standing next to. */
+.gb-near{position:absolute;left:var(--x);top:var(--y);translate:-50% -100%;margin:0;max-width:60%;padding:.15rem .5rem .25rem;border:2px solid #0b0715;border-radius:.4rem;background:#171030;box-shadow:inset 0 0 0 1px #8f7bd6;font:400 1rem/1.1 var(--pixel);color:var(--gold-hi);text-align:center;pointer-events:none}
+.gb-near.under{translate:-50% 0}
 .gb-bars{position:absolute;inset:0;pointer-events:none;font:400 clamp(.8rem,2.7vw,1.1rem)/1.1 var(--pixel);color:#fff}
 .gb-bars p{position:absolute;left:3%;top:4%;width:42%;margin:0;padding:.35rem .6rem .45rem;border:2px solid #0b0715;border-radius:.3rem .9rem;background:linear-gradient(#2c2352,#171030);box-shadow:inset 0 0 0 2px #8f7bd6,0 3px 0 rgba(0,0,0,.5)}
 .gb-bars p+p{left:auto;right:3%;top:auto;bottom:4%;border-radius:.9rem .3rem}
@@ -1177,7 +1182,7 @@ html:has(.way[open]){overflow:hidden}
 .gb-bars progress::-webkit-progress-bar{background:#3a2b52;border-radius:.3rem}
 .gb-bars progress::-webkit-progress-value{background:#FF465F;border-radius:.3rem}
 .gb-bars progress::-moz-progress-bar{background:#FF465F;border-radius:.3rem}
-.gb-box{min-height:9.5rem;margin-top:.6rem;padding:.8rem 1rem;border:3px solid #0b0715;border-radius:.7rem;background:linear-gradient(#201845,#110b26);box-shadow:inset 0 0 0 2px #8f7bd6,inset 0 0 0 4px #0b0715,inset 0 0 0 5px rgba(246,214,138,.45)}
+.gb-box{min-height:5.2rem;margin-top:.6rem;padding:.8rem 1rem;border:3px solid #0b0715;border-radius:.7rem;background:linear-gradient(#201845,#110b26);box-shadow:inset 0 0 0 2px #8f7bd6,inset 0 0 0 4px #0b0715,inset 0 0 0 5px rgba(246,214,138,.45)}
 .gb-box p{margin:0 0 .35rem;max-width:none}
 #gb-text{font:400 1.3rem/1.25 var(--pixel)}
 .gb-acts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
@@ -1210,7 +1215,7 @@ html:has(.way[open]){overflow:hidden}
 .gb-list b{display:block;font:400 1.2rem/1.15 var(--pixel);color:var(--gold-hi)}
 .gb-list progress{display:block;width:100%;height:.5rem;margin-top:.35rem;accent-color:var(--gold-hi)}
 .gb-list .gb-chip{flex:none;min-height:3rem}
-.gb-item{flex:none;display:inline-block;width:32px;height:32px;margin-right:.45rem;background:url("../img/game/items.webp") calc(var(--i)*-32px) 0/auto 32px;image-rendering:pixelated}
+.gb-item{flex:none;display:inline-block;width:32px;height:32px;margin-right:.45rem;background:url("../img/game/items.webp?2") calc(var(--i)*-32px) 0/auto 32px;image-rendering:pixelated}
 .gb:not(.fighting) .gb-acts:has(:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gb:not(.fighting) .gb-acts:has(:nth-child(6)) .btn{padding:.4rem .3rem;font-size:.76rem;letter-spacing:.02em;text-align:center}
 /* Something to buy or use: its picture, its name, then the number under it. */
@@ -1238,6 +1243,9 @@ html:has(.way[open]){overflow:hidden}
 .gb.on:not(.fighting) .gb-pad{display:grid}
 .gb-pad button{display:grid;place-items:center;border:1px solid #000;border-radius:.6rem;background:#2b1d45;color:var(--gold-hi);cursor:pointer;touch-action:none}
 .gb-pad button::after{content:"";border:.55rem solid transparent;border-bottom-color:currentColor;border-top:0}
+.gb-pad:has(+#gb-note:empty){margin-bottom:.4rem}
+/* On a phone the room and all four arrows fit on one screen, and three buttons fit beside the longest name. */
+@media (max-width:30rem){.gb{scroll-margin-top:.3rem;padding-top:.4rem}.gb-box{min-height:4.6rem;padding-block:.6rem .4rem}.gb-pad{margin-top:.5rem}.gb-top #gb-place{min-width:0;font-size:.8rem;letter-spacing:0}.gb-top{gap:.4rem}.gb-keys{flex:none}.gb-keys .gb-chip{padding-inline:.75rem}}
 .gb-pad .down{background:#4a3175}
 .gb-up{grid-area:1/2}.gb-left{grid-area:2/1}.gb-right{grid-area:2/3}.gb-down{grid-area:3/2}
 .gb-left::after{transform:rotate(-90deg)}.gb-right::after{transform:rotate(90deg)}.gb-down::after{transform:rotate(180deg)}

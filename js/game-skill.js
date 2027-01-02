@@ -32,7 +32,7 @@ export function cast(items, s, place, bait = 0, roll = Math.random) {
   const list = biting(items, s, place, bait), lean = (skillAt(s, 'fishing') - 1) * 0.15 + bait, odds = list.map((i) => i.odds + lean * (i.need - 1) * 0.5);
   let at = roll() * odds.reduce((a, b) => a + b, 0);
   const fish = list.find((i, n) => { at -= odds[n]; return at < 0; }) || list[list.length - 1];
-  return { fish, got: 0, strain: 0, holds: 2 + Math.floor(skillAt(s, 'fishing') / 5) + bait, does: any(Object.keys(ANSWER), roll) };
+  return { fish, got: 0, strain: 0, holds: 3 + Math.floor(skillAt(s, 'fishing') / 5) + bait, does: any(Object.keys(ANSWER), roll) };
 }
 export function pull(line, move, roll = Math.random) {
   const isRight = ANSWER[line.does] === move, next = { ...line, got: line.got + Number(isRight), strain: line.strain + Number(!isRight), does: any(Object.keys(ANSWER), roll) };
