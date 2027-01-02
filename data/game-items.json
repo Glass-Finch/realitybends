@@ -119,6 +119,451 @@
    "price": 0,
    "need": 0,
    "text": "It was never torn. Tickets stick to you: half again as many from every fight."
+  },
+  {
+   "id": "boot",
+   "name": "A Boot From Another You",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.05,
+   "price": 2,
+   "need": 1,
+   "text": "It fits. You are not going to think about that. You can eat it, technically.",
+   "from": "water",
+   "where": "any",
+   "pull": 1,
+   "odds": 3
+  },
+  {
+   "id": "minnow",
+   "name": "Static Minnow",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.12,
+   "price": 4,
+   "need": 1,
+   "text": "Most of it is noise. It tastes like a channel that went off the air.",
+   "from": "water",
+   "where": "any",
+   "pull": 2,
+   "odds": 8
+  },
+  {
+   "id": "bluegill",
+   "name": "Bluegill",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.2,
+   "price": 8,
+   "need": 1,
+   "text": "Small, loud and not scared of you. Everybody starts here.",
+   "from": "water",
+   "where": "any",
+   "pull": 2,
+   "odds": 8
+  },
+  {
+   "id": "bass",
+   "name": "Largemouth Bass",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.35,
+   "price": 14,
+   "need": 1,
+   "text": "It hit like it had something to prove. Same.",
+   "from": "water",
+   "where": "hub",
+   "pull": 3,
+   "odds": 6
+  },
+  {
+   "id": "catfish",
+   "name": "Channel Catfish",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.5,
+   "price": 22,
+   "need": 3,
+   "text": "You sit still for three hours for this. Worth it. It is always worth it.",
+   "from": "water",
+   "where": "hub",
+   "pull": 4,
+   "odds": 4
+  },
+  {
+   "id": "ghost-koi",
+   "name": "Ghost Koi",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.4,
+   "price": 20,
+   "need": 2,
+   "text": "You can see right through it. It can see right through you. Fair trade.",
+   "from": "water",
+   "where": "unknown",
+   "pull": 3,
+   "odds": 5
+  },
+  {
+   "id": "drum",
+   "name": "Freshwater Drum",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.4,
+   "price": 20,
+   "need": 2,
+   "text": "That is its real name, and it really does hum. It knows the song.",
+   "from": "water",
+   "where": "resonance",
+   "pull": 3,
+   "odds": 5
+  },
+  {
+   "id": "pike",
+   "name": "Northern Pike",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.45,
+   "price": 24,
+   "need": 3,
+   "text": "All teeth and bad decisions. It picked you.",
+   "from": "water",
+   "where": "fractured-destinies",
+   "pull": 4,
+   "odds": 5
+  },
+  {
+   "id": "mirror-carp",
+   "name": "Mirror Carp",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.45,
+   "price": 24,
+   "need": 3,
+   "text": "A real fish with real mirrors for scales. Every one of them has a different you in it.",
+   "from": "water",
+   "where": "parallax",
+   "pull": 4,
+   "odds": 5
+  },
+  {
+   "id": "prac",
+   "name": "praC rorriM",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.5,
+   "price": 28,
+   "need": 4,
+   "text": "You did not catch it. It caught the other end.",
+   "from": "water",
+   "where": "parallax-fractured",
+   "pull": 4,
+   "odds": 5
+  },
+  {
+   "id": "clown",
+   "name": "Clown Fish",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.5,
+   "price": 28,
+   "need": 4,
+   "text": "No, an actual clown. He honked when you landed him. He will not say who sent him.",
+   "from": "water",
+   "where": "fractured-carnival",
+   "pull": 4,
+   "odds": 5
+  },
+  {
+   "id": "steelhead",
+   "name": "Cosmic Steelhead",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.6,
+   "price": 36,
+   "need": 5,
+   "text": "It swam up from before the water. It is still going somewhere.",
+   "from": "water",
+   "where": "first-reality",
+   "pull": 5,
+   "odds": 4
+  },
+  {
+   "id": "salmon",
+   "name": "Somebody Else's Salmon",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.6,
+   "price": 36,
+   "need": 5,
+   "text": "It has your name on it. In handwriting that is almost yours.",
+   "from": "water",
+   "where": "blood-in-the-mirror",
+   "pull": 5,
+   "odds": 4
+  },
+  {
+   "id": "eel",
+   "name": "Seventeen-Eyed Eel",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.7,
+   "price": 45,
+   "need": 6,
+   "text": "You counted twice. Sixteen of them blink.",
+   "from": "water",
+   "where": "page-17",
+   "pull": 5,
+   "odds": 4
+  },
+  {
+   "id": "half",
+   "name": "Half a Fish",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.7,
+   "price": 45,
+   "need": 6,
+   "text": "The other half is in a world where you turned left. It still swims straight.",
+   "from": "water",
+   "where": "first-fracture",
+   "pull": 5,
+   "odds": 4
+  },
+  {
+   "id": "liar",
+   "name": "The First Fish That Lied",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.8,
+   "price": 55,
+   "need": 7,
+   "text": "It told you it was THIS big. It was.",
+   "from": "water",
+   "where": "original-sin",
+   "pull": 6,
+   "odds": 4
+  },
+  {
+   "id": "legend",
+   "name": "The One That Got Away",
+   "kind": "use",
+   "does": "heal",
+   "n": 1,
+   "price": 300,
+   "need": 10,
+   "text": "You told everybody about this one and nobody believed you. Go wake somebody up.",
+   "from": "water",
+   "where": "hub",
+   "pull": 7,
+   "odds": 1
+  },
+  {
+   "id": "patch",
+   "name": "Heart Patch",
+   "kind": "use",
+   "does": "heal",
+   "n": 0.6,
+   "price": 16,
+   "need": 1,
+   "text": "Somebody broke it and somebody sewed it back. More than half your life comes back.",
+   "from": "bench",
+   "shards": {
+    "signal": 1,
+    "static": 1,
+    "echo": 1
+   },
+   "takes": ""
+  },
+  {
+   "id": "hook",
+   "name": "Seventeen Hook",
+   "kind": "charm",
+   "does": "bait",
+   "n": 1,
+   "price": 60,
+   "need": 2,
+   "text": "The good ones bite it more, and the line forgives you one more time.",
+   "from": "bench",
+   "shards": {
+    "signal": 4,
+    "static": 1,
+    "echo": 1
+   },
+   "takes": ""
+  },
+  {
+   "id": "feedback",
+   "name": "Feedback",
+   "kind": "use",
+   "does": "hit",
+   "n": 5,
+   "price": 40,
+   "need": 3,
+   "text": "A scream with a pin in it. Throw it in a fight and cover your ears.",
+   "from": "bench",
+   "shards": {
+    "signal": 2,
+    "static": 4,
+    "echo": 0
+   },
+   "takes": ""
+  },
+  {
+   "id": "fork",
+   "name": "Tuning Fork",
+   "kind": "hand",
+   "does": "strong",
+   "n": 0.5,
+   "price": 180,
+   "need": 4,
+   "text": "Hit anything with it and it tells you the truth about what it is. Your strong hits get a lot stronger.",
+   "from": "bench",
+   "shards": {
+    "signal": 8,
+    "static": 2,
+    "echo": 4
+   },
+   "takes": ""
+  },
+  {
+   "id": "hood",
+   "name": "Echo Hood",
+   "kind": "face",
+   "does": "guard",
+   "n": 0.25,
+   "price": 200,
+   "need": 5,
+   "text": "They swing at where you were. You are not there anymore.",
+   "from": "bench",
+   "shards": {
+    "signal": 2,
+    "static": 4,
+    "echo": 10
+   },
+   "takes": ""
+  },
+  {
+   "id": "tuned-axe",
+   "name": "The Axe, Tuned",
+   "kind": "hand",
+   "does": "hit",
+   "n": 0.3,
+   "price": 260,
+   "need": 6,
+   "text": "Same axe. It hums now, and it stopped asking whose hands those are.",
+   "from": "bench",
+   "shards": {
+    "signal": 8,
+    "static": 8,
+    "echo": 8
+   },
+   "takes": "axe"
+  },
+  {
+   "id": "third-eye",
+   "name": "Third Eye",
+   "kind": "face",
+   "does": "hit",
+   "n": 0.2,
+   "price": 280,
+   "need": 7,
+   "text": "It was always there. You just never had the parts.",
+   "from": "bench",
+   "shards": {
+    "signal": 10,
+    "static": 10,
+    "echo": 6
+   },
+   "takes": ""
+  },
+  {
+   "id": "second-heart",
+   "name": "Second Heartbeat",
+   "kind": "charm",
+   "does": "hearts",
+   "n": 2,
+   "price": 340,
+   "need": 8,
+   "text": "Two more heartbeats in every fight. One of them is not yours. It does not mind.",
+   "from": "bench",
+   "shards": {
+    "signal": 10,
+    "static": 10,
+    "echo": 14
+   },
+   "takes": "infinity"
+  },
+  {
+   "id": "die",
+   "name": "Loaded Die",
+   "kind": "charm",
+   "does": "luck",
+   "n": 1,
+   "price": 240,
+   "need": 0,
+   "text": "It lands on whatever you need and never on what you want. Twice the tickets from every fight.",
+   "from": "rare",
+   "drops": [
+    "wild"
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "Frozen Clock",
+   "kind": "use",
+   "does": "shield",
+   "n": 1,
+   "price": 80,
+   "need": 0,
+   "text": "It stopped the second you were supposed to get hit. Nothing touches you for a turn.",
+   "from": "rare",
+   "drops": [
+    "wild",
+    "echo"
+   ]
+  },
+  {
+   "id": "glove",
+   "name": "The Other Glove",
+   "kind": "hand",
+   "does": "strong",
+   "n": 0.6,
+   "price": 300,
+   "need": 0,
+   "text": "The left one. Nobody has ever found the right one. Your strong hits land like a door.",
+   "from": "rare",
+   "drops": [
+    "echo"
+   ]
+  },
+  {
+   "id": "crown",
+   "name": "Cracked Crown",
+   "kind": "face",
+   "does": "hit",
+   "n": 0.25,
+   "price": 320,
+   "need": 0,
+   "text": "It was made for somebody who only wanted to look like you. It fits you better.",
+   "from": "rare",
+   "drops": [
+    "boss"
+   ]
+  },
+  {
+   "id": "gold",
+   "name": "Golden Ticket",
+   "kind": "use",
+   "does": "home",
+   "n": 1,
+   "price": 500,
+   "need": 0,
+   "text": "Good for one trip back to The Loop. Stub would give you an arm for it. He has plenty.",
+   "from": "rare",
+   "drops": [
+    "boss"
+   ]
   }
  ],
  "stub": {
@@ -204,6 +649,7 @@
    "Selves",
    "Pockets",
    "Wearing",
+   "Skills",
    "Echoes",
    "Map",
    "Save"
@@ -213,5 +659,93 @@
    "face": "On your face",
    "charm": "On your chain"
   }
+ },
+ "skills": [
+  {
+   "id": "signal",
+   "name": "Signal",
+   "text": "Signal hits harder."
+  },
+  {
+   "id": "static",
+   "name": "Static",
+   "text": "Static hits harder."
+  },
+  {
+   "id": "echo",
+   "name": "Echo",
+   "text": "Echo hits harder."
+  },
+  {
+   "id": "heart",
+   "name": "Heartbeat",
+   "text": "A heartbeat gives back more life."
+  },
+  {
+   "id": "fishing",
+   "name": "Fishing",
+   "text": "Better fish show up, and the line holds longer."
+  },
+  {
+   "id": "tuning",
+   "name": "Tuning",
+   "text": "You can make better things at the bench."
+  },
+  {
+   "id": "memory",
+   "name": "Memory",
+   "text": "Every fight teaches you more."
+  }
+ ],
+ "fishing": {
+  "name": "The water",
+  "hello": "The water is black and very calm. Something in it knows your name.",
+  "ask": [
+   "Cast",
+   "Leave"
+  ],
+  "wait": [
+   "You wait. That is most of it. Then the line goes tight.",
+   "Nothing. Nothing. Nothing. Then something.",
+   "You were thinking about somebody. The rod bends."
+  ],
+  "tells": {
+   "runs": [
+    "It runs. The reel screams.",
+    "It takes off for the bottom like it owes somebody money."
+   ],
+   "rests": [
+    "It stops. You can feel it breathing through the line.",
+    "It goes heavy and quiet. It is tired."
+   ],
+   "shakes": [
+    "It comes up shaking its head, trying to spit the hook.",
+    "It thrashes right at the top. White water everywhere."
+   ]
+  },
+  "moves": {
+   "let": "Let it run",
+   "reel": "Reel",
+   "hold": "Hold tight"
+  },
+  "right": [
+   "That was right. It is closer.",
+   "Good hands. It gave you some line back."
+  ],
+  "wrong": [
+   "Wrong. The line sings. It does not like that note.",
+   "You pulled when you should not have. Everybody does."
+  ],
+  "snapped": "The line goes slack. It was THIS big. Nobody is going to believe you.",
+  "full": "Your pockets are full, so you look it in the eye and let it go. It still counts.",
+  "learn": "When it runs, let it. When it rests, reel. When it shakes, hold on."
+ },
+ "bench": {
+  "name": "The bench",
+  "hello": "Everything that ever broke in here ends up on this bench. Some of it was you.",
+  "none": "Nothing yet. Shards come off whatever you beat. Come back with some.",
+  "short": "You do not have the parts.",
+  "made": "It takes a while. You do not check the time. When you look up, it is done.",
+  "full": "Your pockets are full. The coat with nobody in it can hold something."
  }
 }

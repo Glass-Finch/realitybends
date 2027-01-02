@@ -2,8 +2,10 @@
    js/game-draw.js draws it. This file runs it, plays his songs and listens for taps and keys. Nothing makes a sound before a tap. */
 import { $, el } from './shared.js';
 import { FREQS, START, levelOf, loopOn, maxHp, makeFoe, startFight, turn, SOLID, find, at, route, scoreAfter, owed } from './game-rules.js';
-import { unpacked, drop, gearOf, payFor, ticketsOwed } from './game-bag.js';
+import { unpacked, drop, give, keepFor, gearOf, payFor, ticketsOwed } from './game-bag.js';
 import { stub, coat } from './game-shop.js';
+import { fishing, bench, NAMES } from './game-work.js';
+import { addShards, lesson, practiced, rareDrop, shardsFor, skillAt, train, wiser } from './game-skill.js';
 import { menu, icon } from './game-menu.js';
 import { painter } from './game-draw.js';
 import { board as scoreboard } from './game-board.js';
@@ -83,7 +85,9 @@ const petAt = (ch) => isHub() && game.pets.find((p) => p.ch === ch);
 // What is standing on a tile right now. A memory that was picked up, or a self that came back, is gone.
 const thing = (ch) => {
   if (ch === '.' || ch === '*' || SOLID.has(ch)) return null;
+  if (ch === 'f') return { what: 'fish', name: 'The water' };
   if (isHub()) {
+    if (ch === 'K') return { what: 'bench', name: 'The bench' };
     if (ch === 'F') return { what: 'last', name: 'The last door' };
     if (ch === 'Q') return save.two ? null : { what: 'maki', name: game.maki.name };
     if (ch === 'S') return { what: 'stub', name: goods.stub.name };
@@ -136,7 +140,6 @@ function enter(where, from) {
 }
 
 /* ---------- Fights ---------- */
-const NAMES = { signal: 'Signal', static: 'Static', echo: 'Echo' };
 const bars = () => {
   $('gb-foe-hp').max = fight.foe.max; $('gb-foe-hp').value = fight.foe.hp;
   $('gb-my-hp').max = fight.max; $('gb-my-hp').value = fight.hp;
@@ -176,8 +179,9 @@ const petOf = (ch) => game.pets.find((p) => p.ch === ch);
 async function battle(foe, kind, song) {
   picture.scene(foe.art); beep(700, 90, 420, 'sawtooth');
   wipeAt = performance.now(); await wait(460); wipeAt = 0; cameIn = performance.now();
-  fight = { ...startFight(save, makeFoe(kind, save), Math.random, save.pet ? petOf(save.pet).power : '', gearOf(save, goods.items)), pet: kind === 'last' ? '' : save.pet, wear: shirt(), art: foe.art, isWild: kind === 'wild', lead: save.lead, hitAt: -1e6 };
+  fight = { ...startFight(save, makeFoe(kind, save), Math.random, save.pet ? petOf(save.pet).power : '', practiced(save, gearOf(save, goods.items))), pet: kind === 'last' ? '' : save.pet, wear: shirt(), art: foe.art, isWild: kind === 'wild', lead: save.lead, hitAt: -1e6 };
   let tries = 0, over;
+  const ups = new Set(), practice = (id, n) => { if (train(save, id, n)) ups.add(id); };
   box.classList.add('fighting'); $('gb-foe').textContent = foe.name; $('gb-bars').hidden = false; bars();
   if (song) play(song);
   if (foe.say) await talk(foe.name, foe.say);
@@ -203,6 +207,7 @@ async function battle(foe, kind, song) {
     fight = { ...was, ...r.fight }; over = r.over;
     if (move.id && r.fight !== was) drop(save, move.id);
     line = r.said.map((e) => told(e, foe, tries)).filter(Boolean).join(' ');
+    r.said.map(lesson).filter(Boolean).forEach(([id, n]) => practice(id, n));
     isNamed = r.said.some((e) => e.what === 'listen' || e.what === 'pet-tell');
     if (r.said.some((e) => e.what === 'mirror')) tries += 1;
     r.said.forEach((e) => { if (SOUNDS[e.what]) beep(...SOUNDS[e.what]); });
@@ -212,14 +217,23 @@ async function battle(foe, kind, song) {
     if (save.two && !over) fight.lead = 1 - fight.lead;
   }
   say(foe.name, line); await buttons([{ text: 'Next' }]);
-  const won = over === 'won', spoils = fight.foe.xp, was = levelOf(save.xp);
+  const won = over === 'won', spoils = wiser(save, fight.foe.xp), shard = fight.next, was = levelOf(save.xp);
   save.hp = Math.max(1, fight.hp);
   fight = null; box.classList.remove('fighting'); $('gb-bars').hidden = true; $('gb-wheel').textContent = ''; cameIn = performance.now();
   if (won) {
     save.xp += spoils;
+    addShards(save, shard, shardsFor(kind));
     const pay = payFor(save, kind, gearOf(save, goods.items).luck); save.tickets += pay;
-    if (kind !== 'last' && kind !== 'coder') await talk(foe.name, ...(foe.after ? [foe.after] : []), 'Plus ' + spoils + ' XP and ' + pay + ' tickets.' + (levelOf(save.xp) > was ? ' Level ' + levelOf(save.xp) + '. Your heart gets louder.' : ''));
+    if (kind !== 'last' && kind !== 'coder') await talk(foe.name, ...(foe.after ? [foe.after] : []), 'Plus ' + spoils + ' XP, ' + pay + ' tickets and ' + shardsFor(kind) + ' ' + NAMES[shard] + (shardsFor(kind) === 1 ? ' shard.' : ' shards.') + (levelOf(save.xp) > was ? ' Level ' + levelOf(save.xp) + '. Your heart gets louder.' : ''));
     if (levelOf(save.xp) > was) save.hp = maxHp(save);
+    const rare = rareDrop(goods.items, kind);
+    if (rare) {
+      // Nobody loses a rare one to full pockets. It goes on a hook instead.
+      const isKept = give(save, rare.id);
+      if (!isKept) keepFor(save, rare.id);
+      beep(330, 1320, 500); await talk('Something rare fell out of it', rare.name + '. ' + rare.text + (isKept ? '' : ' Your pockets are full, so the Coat Check has it.'));
+    }
+    if (ups.size) await talk('Practice', [...ups].map((id) => goods.skills.find((k) => k.id === id).name + ' is level ' + skillAt(save, id) + ' now.').join(' '));
   } else {
     save.hp = maxHp(save); earn('lost');
     await talk('THUMP', 'Everything goes quiet. Then one beat. You wake up back in The Loop, and you still have everything you remembered.');
@@ -238,9 +252,11 @@ async function offer() {
 
 /* ---------- Touching something ---------- */
 // A counter with somebody behind it. Their picture fills the screen while you talk.
-const counter = async (who, words, art) => { backdrop = art; await who({ save, items: goods.items, words, say, talk, ask: buttons, beep }); backdrop = ''; };
+const counter = async (who, words, art) => { backdrop = art; await who({ save, items: goods.items, words, say, talk, ask: buttons, beep, place: place.id || 'hub' }); backdrop = ''; };
 const meet = {
   stub: () => counter(stub, goods.stub, 'stub'),
+  fish: () => counter(fishing, goods.fishing, 'fishing'),
+  bench: () => counter(bench, goods.bench, 'bench'),
   coat: () => counter(coat, goods.coat, 'coat-check'),
   pet: async (ch) => { const p = petAt(ch); if (p.heal) save.hp = maxHp(save); await talk(p.name, save.run && p.later ? p.later : p.say);
     say(p.name, p.does);
@@ -272,7 +288,7 @@ const meet = {
   sign: () => talk('A sign', place.sign),
   heart: async () => { hearts.add(place.id); save.hp = maxHp(save); beep(330, 660); await talk('A heart', 'Somebody left this for you. All your life comes back.'); },
   clue: async (ch) => {
-    const c = place.clues[ch - 1]; save.clues.push(spot(ch)); earn('clue'); beep(440, 880, 200);
+    const c = place.clues[ch - 1]; save.clues.push(spot(ch)); earn('clue'); train(save, 'memory', 8); beep(440, 880, 200);
     await talk('A memory', '"' + c.line + '" It is in your handwriting. The page says ' + songs[c.song] + '.', unread() ? unread() + ' more down here.' : place.boss.name + ' heard that. He is waiting for you.');
   },
   echo: async (ch) => { const foe = place.foes['ab'.indexOf(ch)], id = spot(ch); if (await battle(foe, 'echo')) { save.beaten.push(id); earn('echo'); } },
@@ -398,7 +414,7 @@ function shutMenu() { box.classList.remove('menu'); $('gb-menu').hidden = true; 
 function openMenu() {
   if (busy) return;
   busy = true; steer.clear();
-  start = start || menu({ save: () => save, items: goods.items, words: goods.menu, levels: levels(), sagas: game.sagas, titles, songs, stats: standing,
+  start = start || menu({ save: () => save, items: goods.items, words: goods.menu, skills: goods.skills, levels: levels(), sagas: game.sagas, titles, songs, stats: standing,
     beside: () => [...(save.two ? [[game.maki.name, 'Walking with you. She takes every other turn in a fight.']] : []), ...(save.pet ? [[petOf(save.pet).name, petOf(save.pet).does]] : [])].map(([name, text]) => { const li = el('li'), d = el('div'); d.append(el('b', '', name), el('span', '', text)); li.append(d); return li; }),
     use: (i) => {
       if (i.does === 'home') { if (isHub()) return 'You are already in The Loop. Save it.'; drop(save, i.id); enter(game.hub); return ''; }
@@ -406,7 +422,7 @@ function openMenu() {
       drop(save, i.id); save.hp = Math.min(maxHp(save), save.hp + Math.round(maxHp(save) * i.n)); board(); keep(); return i.name + '. ' + save.hp + ' of ' + maxHp(save) + ' life.';
     },
     load: (line) => {
-      const next = unpacked(line, START, { levels: levels(), pets: game.pets.map((p) => p.ch), shirts: game.closet.wear.map((w) => w.id), items: goods.items });
+      const next = unpacked(line, START, { levels: levels(), pets: game.pets.map((p) => p.ch), shirts: game.closet.wear.map((w) => w.id), items: goods.items, skills: goods.skills.map((k) => k.id) });
       if (!next) return false;
       save = next; enter(game.hub); shutMenu(); return true;
     } }, shutMenu);

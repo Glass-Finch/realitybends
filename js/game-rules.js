@@ -5,9 +5,10 @@ export const FREQS = ['signal', 'static', 'echo'];
 export const BEATS = { signal: 'static', static: 'echo', echo: 'signal' };
 // `extra` is every level under the nine that is finished, `two` is Queen Maki walking with you, `lead` is who is in front, `saw` is the other ending,
 // `pet` is the one that came along, `wear` is what Player One has on, and `worn` is every level ever beaten, which is what opens the mirror.
-// `score` is what goes on the scoreboard. The second row is what a player carries, and js/game-bag.js is the only file that moves it around.
+// `score` is what goes on the scoreboard. The second row is what a player carries, and js/game-bag.js moves it around.
+// `skill` is practice in each of the seven skills and `shards` is what the bench uses; js/game-skill.js looks after both.
 export const START = { xp: 0, score: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0, extra: [], two: false, lead: 0, saw: false, pet: '', wear: '', worn: [],
-  tickets: 0, bag: {}, coats: {}, on: { hand: '', face: '', charm: '' }, held: [], gifts: 0, met: [], moved: [] };
+  tickets: 0, bag: {}, coats: {}, on: { hand: '', face: '', charm: '' }, held: [], gifts: 0, met: [], moved: [], skill: {}, shards: {} };
 // Around again: what you learned stays, and so does anything under the nine.
 export const loopOn = (save) => {
   const isExtra = (id) => save.extra.includes(id.split(':')[0]);
@@ -37,8 +38,8 @@ export const makeFoe = (kind, { cores, run }) => {
   return kind === 'wild' ? made(2, 0.12, 2 + 2 * tier) : made(4, 0.22, 3 + 6 * tier);
 };
 const pick = (list, roll) => list[Math.min(list.length - 1, Math.floor(roll() * list.length))];
-const BARE = { hit: 0, strong: 0, guard: 0, hearts: 0 };
-export const startFight = (save, foe, roll = Math.random, power = '', gear = BARE) => ({ power, gear, woke: false, hasTurned: false, hp: save.hp, max: maxHp(save), atk: strength(save), foe, next: pick(FREQS, roll), hearts: HEARTS + gear.hearts, called: [], flipped: false, turn: 0 });
+const BARE = { hit: 0, strong: 0, guard: 0, hearts: 0, heal: 0, signal: 0, static: 0, echo: 0 };
+export const startFight = (save, foe, roll = Math.random, power = '', gear = {}) => ({ power, gear: { ...BARE, ...gear }, woke: false, hasTurned: false, hp: save.hp, max: maxHp(save), atk: strength(save), foe, next: pick(FREQS, roll), hearts: HEARTS + (gear.hearts || 0), called: [], flipped: false, turn: 0 });
 
 // 2 is a strong hit, 0.5 a weak one, 1 is even. Flipped turns the circle around.
 export const match = (mine, theirs, flipped) => (mine === theirs ? 1 : (BEATS[mine] === theirs) !== flipped ? 2 : 0.5);
@@ -52,7 +53,7 @@ export function turn(fight, move, roll = Math.random) {
   if (move === 'heart') {
     if (!f.hearts) return { fight, said: [{ what: 'no-heart' }] };
     f.hearts -= 1;
-    const healed = Math.min(f.max - f.hp, Math.round(f.max * 0.5));
+    const healed = Math.min(f.max - f.hp, Math.round(f.max * (0.5 + f.gear.heal)));
     f.hp += healed; guard = 0.5; said.push({ what: 'heart', n: healed });
   } else if (move === 'listen') {
     if (last) { f.foe.hp -= 1; guard = 0; said.push({ what: 'heard', n: LISTENS - f.foe.hp }); }
@@ -77,7 +78,7 @@ export function turn(fight, move, roll = Math.random) {
   } else {
     const m = match(move, f.next, f.flipped);
     guard = m === 2 ? 0.4 : m === 1 ? 1 : 1.4;
-    said.push({ what: m === 2 ? 'strong' : m === 1 ? 'even' : 'weak', n: hit(f.atk * m * (m === 2 ? 1 + f.gear.strong : 1)), mine: move, theirs: f.next });
+    said.push({ what: m === 2 ? 'strong' : m === 1 ? 'even' : 'weak', n: hit(f.atk * m * (1 + f.gear[move]) * (m === 2 ? 1 + f.gear.strong : 1)), mine: move, theirs: f.next });
   }
   // What the pet does. In the last fight they all sit down, because they know who that is.
   const pet = last ? '' : f.power;
@@ -97,6 +98,8 @@ export function turn(fight, move, roll = Math.random) {
 
 /* ---------- Maps ---------- */
 export const SOLID = new Set(['#', '~']);
+// Water, with or without something swimming in it.
+export const isWater = (ch) => ch === '~' || ch === 'f';
 export const find = (map, ch) => { for (let y = 0; y < map.length; y += 1) { const x = map[y].indexOf(ch); if (x >= 0) return { x, y }; } return null; };
 export const at = (map, x, y) => (map[y] || '')[x] || '#';
 const SIDES = [[0, -1, 'up'], [1, 0, 'right'], [0, 1, 'down'], [-1, 0, 'left']];

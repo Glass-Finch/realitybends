@@ -385,3 +385,9 @@ As somebody who keeps winning fights, I want tickets, things to buy with them, c
 - Served by: Stub's booth and the Coat Check in The Loop, and Start at the top of the game. Fights pay tickets. Stub sells six things to use and four to wear, more of them as selves come home. The Coat Check holds what does not fit in ten pockets and hands over what other selves left. Start opens Selves, Pockets, Wearing, Echoes, Map and Save.
 - Done when: a thing that is bought is there after a reload; what is worn changes a fight; using something in a fight spends it; a game from before the booth is owed its tickets; a game can be carried to another phone as one line of letters, and a broken line breaks nothing.
 - Status: Built Friday, January 1st, 2027, the first part of the bigger game Kairo asked for. Songs unlocked by a game that was carried over stay with the browser that unlocked them.
+
+### 57. Go fishing instead
+As somebody who came here to fight and stayed for the water, I want to fish, get better at things by doing them, and build something out of what I beat, so I can lose an hour in here on purpose.
+- Served by: a place to fish in The Loop and in every reality that has water, the bench in the corner of The Loop, and Skills in the Start menu.
+- Done when: every place has a fish of its own; the fight with a fish has a right answer and no clock; a skill goes up by being used and makes that thing stronger, up to seventeen; shards come off every fight and the bench turns them into things; once in a while something rare falls out, and full pockets never lose it.
+- Status: Built Friday, January 1st, 2027, part two of the bigger game. Kairo told Claude to pick the fish.
