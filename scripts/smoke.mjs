@@ -13,7 +13,7 @@ const get = async (path) => {
 };
 
 const paths = ['/', '/css/site.css', '/js/site.js', '/data/catalog.json', '/robots.txt', '/sitemap.xml', '/img/og.jpg',
-  '/fonts/poiret-one-latin-400-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp', '/data/links.json', '/js/song.js', '/js/signal.js', '/js/stats.js', '/data/stats.json'];
+  '/fonts/poiret-one-small-400-normal.woff2', '/fonts/figtree-latin-wght-normal.woff2', '/img/kairo/paint-selfie.webp', '/data/links.json', '/js/song.js', '/js/signal.js', '/js/stats.js', '/data/stats.json'];
 for (const p of paths) {
   const r = await fetch(SITE + p);
   check('200 ' + p, r.status === 200, String(r.status));

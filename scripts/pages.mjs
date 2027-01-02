@@ -227,7 +227,7 @@ export const MAKI_LINKS = '<ul class="maki-links">' + SITE_FILE.makiLinks.map((l
 // Everything here is escaped on the way in. What goes in head and main has to be escaped already.
 function frame({ url, title, description, type = 'website', image, imageAlt, skip, isFractured, era, mainClass = '', head = [], main }) {
   const here = (path) => (url === absolute(path) ? ' aria-current="page"' : '');
-  const font = isFractured ? 'jersey-25-latin-400-normal.woff2' : 'poiret-one-latin-400-normal.woff2';
+  const font = isFractured ? 'jersey-25-small-400-normal.woff2' : 'poiret-one-small-400-normal.woff2';
   return ['<!doctype html>', '<html lang="en"' + (isFractured ? ' class="fractured"' : '') + '>', '<head>', '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     '<title>' + esc(title) + '</title>',

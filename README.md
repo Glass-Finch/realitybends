@@ -80,6 +80,7 @@ All fifty-seven stories, with where the page serves each and how we know it work
 | `vercel.json` | The security headers. Scripts and styles from this site only. |
 | `scripts/lengths.mjs`, `data/lengths.json` | How long every song is. Run `npm run lengths`, then `npm run pages`, after adding or swapping a song file. It needs `ffprobe`. |
 | `img/covers/` | Covers for the singles that are not on Spotify |
+| `scripts/thumbs.py`, `img/thumb/` | Small copies of every cover and album photograph, which is what the home page shows. Run `python3 scripts/thumbs.py` after a new cover goes in the catalog. |
 | `audio/` | The full songs, one MP3 each, named after each song's short link. They play on the site and are not offered as downloads. |
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `album/`, `js/album.js` | A page per album, like `/album/fractured-carnival` and `/album/parallax`: its bio, the whole album in one player from first song to last, every song's page, its merch. An album gets one when it has a `bio` in the catalog. Written by a script; do not edit by hand. |

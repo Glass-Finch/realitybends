@@ -309,6 +309,7 @@ Only I Found You in the Static is on Kairo's Spotify. The others are public on h
 ```
 
 - **To add a single:** copy a block in `singles`, change the five values. `cover` is the Spotify image address, `preview` the Spotify preview address.
+- **After any new cover:** run `python3 scripts/thumbs.py`. The home page shows the small copies it makes, and `npm test` fails if one is missing.
 - **To add a single that is not on Spotify:** leave out `spotify` and `preview`, give it `apple`, put its cover in `img/covers/` as a WebP under 220 KB, and add the full song. The Fractured side of a pair can use the same `/audio/` and `/img/covers/` addresses.
 - **To add a world:** copy a block in `worlds`, give it a new `id` (lower case, hyphens) and an `era` color, and list the tracks.
 - **To give a song a Fractured twin:** add one entry to `pairs` with the A-side as `a` and the Fractured side as `b`. Both titles must match a release exactly. The B-side of one pair can never be the A-side of another.

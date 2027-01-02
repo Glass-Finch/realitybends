@@ -1,6 +1,6 @@
 /* Reality Bends: the carnival at the edge of the multiverse. No libraries. */
 import { setEraColor } from './styles.js';
-import { $, el, key } from './shared.js';
+import { $, el, key, small } from './shared.js';
 import { typeLines, say as sayLine } from './dialogue.js';
 import { atHome } from './way.js';
 import { HOST, HEADERS, arrive, shade } from './signal.js';
@@ -13,7 +13,7 @@ const setEra = (color) => setEraColor(color);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const cover = (src, title, size) => {
   const i = el('img');
-  i.src = src; i.alt = 'Cover art for ' + title; i.width = size; i.height = size; i.loading = 'lazy'; i.decoding = 'async';
+  i.src = small(src); i.alt = 'Cover art for ' + title; i.width = size; i.height = size; i.loading = 'lazy'; i.decoding = 'async';
   return i;
 };
 
@@ -177,7 +177,7 @@ const load = (track, opts = {}) => {
     const art = track.cover;
     navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: $('hud-by').textContent || 'Reality Bends', artwork: art ? [{ src: new URL(art, location.href).href }] : [] });
   }
-  const c = $('hud-cover'); c.onerror = () => { c.hidden = true; }; c.src = track.cover; c.hidden = false;
+  const c = $('hud-cover'); c.onerror = () => { c.hidden = true; }; c.src = track.cover ? small(track.cover) : ''; c.hidden = false;
   // Some singles are on Apple Music and not on Spotify, and some songs are in neither.
   $('full').hidden = !(track.spotify || track.apple);
   $('full').href = track.spotify || track.apple || '/'; $('full').setAttribute('aria-label', track.spotify ? 'Hear it on Spotify' : 'Hear it on Apple Music');
@@ -391,7 +391,7 @@ const drawWorlds = (c) => {
     const cap = el('span', 'cap');
     cap.append(el('b', '', w.title), el('i', '', w.type + (w.tracks.length ? ' / ' + w.tracks.length + ' tracks' : '')));
     // One of his photographs behind the card, in the color of the world. It waits until the card is near.
-    const sky = el('img', 'sky'); sky.loading = 'lazy'; sky.alt = ''; sky.src = w.photo;
+    const sky = el('img', 'sky'); sky.loading = 'lazy'; sky.alt = ''; sky.src = small(w.photo);
     b.append(sky, cover(w.cover, w.title, 300), cap);
     b.addEventListener('pointerenter', () => setEra(w.era));
     b.addEventListener('focus', () => setEra(w.era));
