@@ -393,6 +393,39 @@ story([51], 'the arrows of the game: a quick tap is one step, a second thumb tak
   assert.deepEqual(moved.seen, ['left', 'up,left', 'up', 'right', '']);
   assert.equal(moved.slid, 0);
 });
+story([55], 'the scoreboard: losing offers it, a name and a face go up, a picture becomes pixels, and it is there tomorrow', async (p) => {
+  const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
+  const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(20); } };
+  await p.addInitScript(() => { Math.random = () => 0.5; });
+  await p.goto('/game');
+  await acts.first().waitFor();
+  // Two memories and a boss at home, from before there was a score, with one life left.
+  await p.evaluate(() => localStorage.setItem('rb-game', JSON.stringify({ xp: 10, hp: 1, run: 0, cores: ['unknown'], clues: ['unknown:1', 'unknown:2'], beaten: [] })));
+  await p.reload(); await press('Keep going, quiet'); await readOn();
+  assert.match(await p.locator('#gb-stats').textContent(), /Score 1,200 /);
+  await p.locator('.gb summary').first().click();
+  await p.locator('#gb-go button', { hasText: 'Resonance Saga' }).click(); await acts.first().waitFor(); await readOn();
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('rb-game')); s.hp = 1; localStorage.setItem('rb-game', JSON.stringify(s)); });
+  await p.reload(); await press('Keep going, quiet'); await readOn();
+  await p.locator('.gb summary').first().click();
+  await p.locator('#gb-go button', { hasText: 'Resonance Saga' }).click(); await acts.first().waitFor(); await readOn();
+  await p.locator('#gb-go button', { hasNotText: /memory|sign|way back|heart|False Reality/ }).first().click(); await acts.first().waitFor(); await readOn();
+  for (let i = 0; i < 60 && await p.locator('.fighting').count(); i += 1) { await acts.first().waitFor(); await acts.first().click(); await p.waitForTimeout(20); }
+  for (let i = 0; i < 12 && !await p.locator('#gb-acts button', { hasText: 'Put my name up' }).count(); i += 1) { if (await acts.count() === 1) await press('Next'); await p.waitForTimeout(60); }
+  await press('Put my name up');
+  assert(await seen(p, '#gb-sign'));
+  const worth = await p.locator('#gb-worth').textContent();
+  await p.locator('#gb-name').fill('Ringmaster of Nothing At All');
+  assert.equal(await p.locator('#gb-name').inputValue(), 'Ringmaster of Nothing At', 'more than 24 characters went in');
+  await p.locator('#gb-file').setInputFiles('img/covers/first-reality.webp');
+  await p.waitForFunction(() => /sixteen colors/.test(document.getElementById('gb-said').textContent));
+  await p.locator('#gb-sign button[type=submit]').click();
+  assert.match(await p.locator('#gb-rank').textContent(), /number 1/);
+  assert.equal(await p.locator('#gb-top li span').textContent(), worth);
+  await p.reload(); await press('Keep going, quiet'); await readOn();
+  await p.locator('#gb-board summary').click();
+  assert.equal(await p.locator('#gb-top li b').textContent(), 'Ringmaster of Nothing At');
+});
 story([52], 'the game with two: Queen Maki walks along, the trapdoor opens, and the second loop has another ending', async (p) => {
   const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
   const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(30); } };

@@ -40,7 +40,7 @@ It is live at **[realitybends.vercel.app](https://realitybends.vercel.app)**. Th
 - **A booker or a playlist editor** who needs the name, the links and the catalog without a PDF.
 - **Kairo**, on his own phone, with a new song and no patience for code. A release is one block of JSON.
 
-All fifty-four stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
+All fifty-five stories, with where the page serves each and how we know it worked, are in **[docs/USER-STORIES.md](docs/USER-STORIES.md)**.
 
 **How the work gets done here.** The open issues are the to-do list. Kairo's Claude reads them at the start of every session and works them right away, oldest first, before anything new. When an issue needs something only Kairo has (a file, a screenshot, a ruling, a look on his phone) it asks him, in plain words, and writes down what he said. Nothing is left half done and nothing is pushed down the road. Every change is a pull request that closes an issue, with a title that swears. The rules are in [CLAUDE.md](CLAUDE.md).
 
@@ -84,6 +84,7 @@ All fifty-four stories, with where the page serves each and how we know it worke
 | `s/` | One page per song: art, the full song, lyrics, the story, the video, where to hear it, share links and its Fractured twin. Written by a script; do not edit by hand. |
 | `album/`, `js/album.js` | A page per album, like `/album/fractured-carnival` and `/album/parallax`: its bio, the whole album in one player from first song to last, every song's page, its merch. An album gets one when it has a `bio` in the catalog. Written by a script; do not edit by hand. |
 | `data/links.json` | Each song's short link, like `/false-reality`. Given once and never changed. The full list is in `docs/LINKS.md`. |
+| `js/game-board.js`, `data/board.json` | The scoreboard of the game: names, scores, and faces of 24 by 24 dots in sixteen colors. |
 | `js/game-pad.js` | The arrows of the game: which way a tap, a held thumb or a key is asking to go. |
 | `js/sing.js`, `data/times.json`, `scripts/sing.py` | Sing along: the script that lights the line being sung, the second each line starts, and the tool that measures it. The top of the tool says how to run it after a song with words is added or its lines change. |
 | `data/find.json`, `data/lines.json` | What the search can find, and the words to every song. `npm run pages` writes both. |

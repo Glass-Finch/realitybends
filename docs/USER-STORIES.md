@@ -373,3 +373,9 @@ As somebody who wants to sing along, I want the words in front of me and the lin
 - Served by: every player. On the home page the line being sung sits just above the bar, and a tap on it or on the lyrics icon opens the whole sheet while the song plays on. An album shows the words under its player. A song page lights them in the sheet it already had.
 - Done when: every song with words lights its lines in time; the sheet follows the song and never moves the page; a visitor who scrolls the words is left alone for a few seconds; it works by keyboard and closes with Escape; the light does not depend on color alone.
 - Status: Built Friday, January 1st, 2027, on Kairo's order. The times come from listening software. Nobody has sung along on a real phone yet.
+
+### 55. Put my name up
+As somebody who just got flattened by my own reflection, I want a number, a name and a face on a board, so there is something to beat next time.
+- Served by: the scoreboard under the controls at `/game`. Losing a fight or reaching an ending offers it when the run beats what is already up, and Put my name up is always there. A name is up to 24 characters. A face is one of twelve from the game, or any picture turned into 24 by 24 dots on the visitor's own device.
+- Done when: a score goes up for memories, selves, bosses, sagas and endings, down for a loss, and never for stray fights; an older save is paid for what it holds; a name can never be a link; the picture itself never leaves the device; the board is there tomorrow.
+- Status: Built Friday, January 1st, 2027, at Kairo's ask. It keeps this browser's own best runs. One board for everybody needs a table on Maki's database.
