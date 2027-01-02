@@ -3,7 +3,7 @@
    The Programmer turns it around every other move. */
 export const FREQS = ['signal', 'static', 'echo'];
 export const BEATS = { signal: 'static', static: 'echo', echo: 'signal' };
-// `extra` is a level under the nine that is finished, `two` is Queen Maki walking with you, `lead` is who is in front, `saw` is the other ending,
+// `extra` is every level under the nine that is finished, `two` is Queen Maki walking with you, `lead` is who is in front, `saw` is the other ending,
 // `pet` is the one that came along, `wear` is what Player One has on, and `worn` is every level ever beaten, which is what opens the mirror.
 export const START = { xp: 0, hp: 36, cores: [], clues: [], beaten: [], run: 0, extra: [], two: false, lead: 0, saw: false, pet: '', wear: '', worn: [] };
 // Around again: what you learned stays, and so does anything under the nine.

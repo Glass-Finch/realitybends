@@ -429,6 +429,36 @@ story([52], 'the game with two: Queen Maki walks along, the trapdoor opens, and 
   assert.equal(end.saw, true, 'the other ending was not kept');
   assert.equal(end.run, 2); assert.deepEqual(end.extra, ['page-17']);
 });
+story([51], 'the sagas in the game: a way down opens under a beaten boss, the one below closes the saga, and it stays closed', async (p) => {
+  const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
+  const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(20); } };
+  const go = async (name) => { await p.locator('#gb-go button', { hasText: name }).first().click(); await acts.first().waitFor(); };
+  // No stray fights in the static, so every walk ends where it was headed.
+  await p.addInitScript(() => { Math.random = () => 0.5; });
+  const saga = (name) => p.locator('#gb-sagas li', { hasText: name }).textContent();
+  await p.goto('/game');
+  await acts.first().waitFor();
+  for (const [world, hatch, below, boss, name] of [['First Reality', 'A crack in the floor', 'The First Fracture', 'The Second World', 'Four Realities'], ['Blood In The Mirror', 'A hole behind the mirror', 'The Original Sin(g)nal', 'The First Lie', 'Counterfeit']]) {
+    await p.evaluate(() => localStorage.setItem('rb-game', JSON.stringify({ xp: 2000000, hp: 2000, run: 0, cores: ['first-reality', 'blood-in-the-mirror'], clues: [], beaten: [] })));
+    await p.reload(); await press('Keep going, quiet'); await readOn();
+    await p.locator('.gb summary').first().click();
+    assert.match(await saga(name), /1 of 2/);
+    await go(world);
+    assert.match(await p.locator('#gb-saga').textContent(), new RegExp(name));
+    await readOn(); await go(hatch); await readOn();
+    assert.equal(await p.locator('#gb-place').textContent(), below);
+    for (let n = 0; n < 5; n += 1) { await go('A memory'); await readOn(); }
+    await go(boss); await press('Next');
+    for (let i = 0; i < 40 && await p.locator('.fighting').count(); i += 1) { await acts.first().waitFor(); await acts.first().click(); await p.waitForTimeout(20); }
+    await readOn();
+    assert.match(await saga(name), /closed/);
+    // A door back says nothing, so there is no button to wait for.
+    await p.locator('#gb-go button', { hasText: 'The way back' }).click();
+    await p.waitForFunction((w) => document.getElementById('gb-place').textContent === w, world);
+    await p.reload(); await press('Keep going, quiet'); await readOn();
+    assert.match(await saga(name), /closed/, 'the saga opened again after a reload');
+  }
+});
 story([53], 'what the game gives back: a boss opens his song, a pet and a shirt come along, and the end hands over a card', async (p) => {
   const acts = p.locator('#gb-acts button'), press = (text) => p.locator('#gb-acts button', { hasText: text }).first().click();
   const readOn = async () => { for (let i = 0; i < 20; i += 1) { await p.waitForFunction(() => document.querySelector('#gb-acts button') || document.activeElement.id === 'gb-screen'); if (await acts.count() !== 1) return; await press('Next'); await p.waitForTimeout(20); } };

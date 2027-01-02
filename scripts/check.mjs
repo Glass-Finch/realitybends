@@ -658,7 +658,7 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
 {
   const game = json('data/game.json'), ids = c.worlds.map((w) => w.id).sort();
   const dice = (seed) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-  const levels = [...game.worlds, game.under];
+  const levels = [...game.worlds, ...game.unders];
   const isThing = (ch) => ch !== '.' && ch !== '*' && !SOLID.has(ch);
   const reach = (map) => [...new Set(map.join('').replace(/[.*#~]/g, ''))].every((ch) => route(map, find(map, 'P'), find(map, ch), isThing));
   check('the game has a door, a map, three memories, two selves and a boss for every album', game.worlds.map((w) => w.id).sort().join() === ids.join() && game.worlds.every((w, i) => w.clues.length === 3 && w.foes.length === 2 && w.boss.gift && game.hub.map.join('').includes(String(i + 1))));
@@ -701,7 +701,10 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
   check('the Programmer can be beaten by somebody who keeps up with him, and not by mashing', asked(sharp) <= 20 && asked(blind) > asked(sharp) * 3 + 20, asked(sharp) + ' and ' + asked(blind) + ' losses in 20 games');
   const done = { ...START, xp: 500, cores: ids, extra: ['page-17'], clues: ['page-17:1', 'unknown:1'], beaten: ['unknown:a', 'page-17:b'] };
   check('a new loop keeps Page 17 and clears the nine', loopOn(done).run === 1 && !loopOn(done).cores.length && loopOn(done).clues.join() === 'page-17:1' && loopOn(done).beaten.join() === 'page-17:b' && loopOn(done).extra.length === 1);
-  check('Page 17 is under the Carnival and nowhere else, with seven scraps of it', game.worlds.filter((w) => find(w.map, 'T')).map((w) => w.id).join() === 'fractured-carnival' && game.under.clues.length === 7);
+  check('every way down leads to one level under its own album, and back out', game.worlds.filter((w) => find(w.map, 'T')).map((w) => w.id).sort().join() === game.unders.map((u) => u.of).sort().join() && game.unders.every((u) => u.hatch && u.enter && u.quiet && !find(u.map, 'T')) && game.unders[0].id === 'page-17' && game.unders[0].clues.length === 7);
+  // Only sagas that are already on the site. A saga's name is the one in the catalog, or the album's own, and every level under an album is part of that album's saga.
+  check('the sagas in the game are the ones on the site, by name, and each one can be closed', game.sagas.every((s) => s.end && s.need.every((id) => levels.some((l) => l.id === id) && (() => { const w = c.worlds.find((a) => a.id === ((game.unders.find((u) => u.id === id) || {}).of || id)); return [w.saga, w.title].includes(s.name); })())) && c.worlds.filter((w) => w.saga).every((w) => game.sagas.some((s) => s.name === w.saga && s.need.includes(w.id))) && game.unders.every((u) => game.sagas.some((s) => s.need.includes(u.id) && s.need.includes(u.of))));
+  check('every song a level under an album uses is on that album, so nothing unreleased gets in', game.unders.filter((u) => u.id !== 'page-17').every((u) => { const on = c.worlds.find((w) => w.id === u.of).tracks.map((t) => t.title), links = json('data/links.json'); return [u.song, u.bossSong, ...u.clues.map((l) => l.song)].every((s) => on.includes(links[s])); }));
   // The same fights with each pet along. Played by somebody who guesses, so there is room for help to show.
   const lost = (power) => { const roll = dice(99), save = { ...START, xp: 300 }; let n = 0; for (let i = 0; i < 400; i += 1) { let f = startFight({ ...save, hp: maxHp(save) }, makeFoe('boss', save), roll, power), over; while (!over) { const r = turn(f, power === 'tell' && f.isTold ? FREQS.find((q) => match(q, f.next, f.flipped) === 2) : FREQS[Math.floor(roll() * 3)], roll); f = { ...r.fight, isTold: r.said.some((e) => e.what === 'pet-tell') }; over = r.over; } n += over === 'lost' ? 1 : 0; } return n; };
   const alone = lost(''), helped = game.pets.map((p) => lost(p.power));
