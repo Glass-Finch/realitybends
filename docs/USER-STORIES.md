@@ -378,7 +378,7 @@ As somebody who wants to sing along, I want the words in front of me and the lin
 As somebody who just got flattened by my own reflection, I want a number, a name and a face on a board, so there is something to beat next time.
 - Served by: the scoreboard under the controls at `/game`. Losing a fight or reaching an ending offers it when the run beats what is already up, and Put my name up is always there. A name is up to 24 characters. A face is one of twelve from the game, or any picture turned into 24 by 24 dots on the visitor's own device.
 - Done when: a score goes up for memories, selves, bosses, sagas and endings, down for a loss, and never for stray fights; an older save is paid for what it holds; a name can never be a link; the picture itself never leaves the device; the board is there tomorrow.
-- Status: Built Friday, January 1st, 2027, at Kairo's ask. It keeps this browser's own best runs. One board for everybody needs a table on Maki's database.
+- Status: Built Friday, January 1st, 2027, at Kairo's ask. It keeps this browser's own best runs. One board for everybody, and the counts of the game on the stats page, turn on once Maki allows the two tables and runs the file.
 
 ### 56. Spend it somewhere
 As somebody who keeps winning fights, I want tickets, things to buy with them, clothes that do something and a menu to keep it all in, so this feels like a life and not a hallway.

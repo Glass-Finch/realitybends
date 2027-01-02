@@ -11,9 +11,10 @@ import { join, extname } from 'node:path';
 import { verdict } from './gate.mjs';
 import { lineAt } from '../js/sing.js';
 import { aim, steering } from '../js/game-pad.js';
+import { nameOf, isFace, ranked, toFace, fit, prints, LONGEST, SIDE } from '../js/game-board.js';
+import { gameTotals } from '../js/game-count.js';
 import { ROOM, buy, carried, gearOf, give, hang, nextGift, packed, payFor, sell, stock, takeOff, ticketsOwed, unhang, unpacked, wear } from '../js/game-bag.js';
 import { TOP, addShards, biting, canMake, cast, lesson, make, practiced, pull, rareDrop, skillAt, toNext, train, wiser } from '../js/game-skill.js';
-import { nameOf, isFace, ranked, toFace, LONGEST, SIDE } from '../js/game-board.js';
 import { FREQS, START, SOLID, at, find, levelOf, loopOn, makeFoe, match, maxHp, route, startFight, turn, scoreAfter, owed } from '../js/game-rules.js';
 
 const fails = [];
@@ -252,6 +253,8 @@ check('no sign-in: the site script never calls the login service', !/auth\/v1|si
 // The only things a script may ask the database for: add a sign-up, add a visit, add a play, read the counts.
 check('the scripts use the database for the sign-up list and three counters and nothing else', allJs.split('/rest/v1/').length === 2 && [...allJs.matchAll(/HOST \+ '([^']*)'/g)].map((m) => m[1]).sort().join() === 'realitybends_email_list,rpc/realitybends_visit' && allJs.split('HOST +').length === 4
   && [...read('js/plays.js').matchAll(/post\('([^']*)'/g)].map((m) => m[1]).sort().join() === 'rpc/realitybends_counts,rpc/realitybends_play' && read('js/plays.js').split('HOST +').length === 2);
+check('the game asks the database for three things, and only once it has the tables for them', [...read('js/game-count.js').matchAll(/post\('([^']*)'/g), ...read('js/game-board.js').matchAll(/post\('([^']*)'/g)].map((m) => m[1]).sort().join() === 'rpc/realitybends_board,rpc/realitybends_game_tick,rpc/realitybends_score'
+  && read('js/game-count.js').includes('isReal() && await knowsGame()') && read('js/game-board.js').includes('isReal() && await knowsGame()') && read('js/game-board.js').includes('if (!await knowsGame()) return;') && allJs.split("post('").length === 6);
 check('the schema file holds every table and function the scripts call', ['realitybends_email_list', 'realitybends_signal', 'realitybends_plays', 'function public.realitybends_visit', 'function public.realitybends_play(', 'function public.realitybends_counts'].every((x) => read('supabase/schema.sql').includes(x)));
 check('a play is thirty seconds heard, counted once a sitting, with nothing sent but the song', /LISTENED = 30/.test(read('js/plays.js')) && /JSON\.stringify\(body\)/.test(read('js/plays.js')) && /\{ song: slug \}/.test(read('js/plays.js')) && read('js/plays.js').includes("'rb-played'"));
 check('every song page and every row has a place for its play count', pagesHtml.every(([f, t]) => t.includes('data-plays="' + f.slice(2, -5) + '"')) && js.includes("plays.dataset.plays = slug"));
@@ -319,7 +322,7 @@ check('the stats lists run biggest first, days oldest first, with no day or name
   && stats.days.every((d, i) => i === 0 || stats.days[i - 1].day < d.day)
   && [stats.top_pages.map((r) => r.path), stats.countries.map((r) => r.code), stats.sites.map((r) => r.host), stats.robots.map((r) => r.name)].every((names) => new Set(names).size === names.length));
 check('the stats file holds counts only, nothing about a visitor', stats.countries.every((r) => /^[A-Z]{2}$/.test(r.code)) && !/\b\d{1,3}(\.\d{1,3}){3}\b|"(ip|agent|visitor|user|email)[^"]*"\s*:/i.test(read('data/stats.json')) && stats.sites.every((r) => /^[a-z0-9.-]+$/.test(r.host)) && stats.top_pages.every((r) => /^\/[a-z0-9-]*$/.test(r.path)));
-check('every counter is folded into one number at the top of the stats page', /reach\(s, live\)/.test(read('js/stats.js')) && statsPageText.includes('id="st-fold"') && (!stats.signal || (Number.isInteger(stats.signal.visits) && stats.signal.visits >= 0)) && (statsPageText.match(/<dl /g) || []).length === 1);
+check('every counter is folded into one number at the top of the stats page', /reach\(s, live\)/.test(read('js/stats.js')) && statsPageText.includes('id="st-fold"') && (!stats.signal || (Number.isInteger(stats.signal.visits) && stats.signal.visits >= 0)) && (statsPageText.match(/<dl /g) || []).length === 2 && /id="st-game"[^>]*hidden/.test(statsPageText));
 check('sign-ups are counted by day as numbers only', !stats.signups || (Number.isInteger(stats.signups.total) && stats.signups.days.reduce((n, d) => n + d.joined, 0) === stats.signups.total && stats.signups.days.every((d) => /^\d{4}-\d\d-\d\d$/.test(d.day) && Object.keys(d).sort().join() === 'day,joined')));
 check('every page has the total at its foot, drawn by one script from the stats file and never typed', ['index.html', 'stats.html', 'pets.html', 'album/parallax.html', 's/parallax.html'].every((f) => /<p class="fine tally" id="tally" hidden><b id="tally-n"><\/b>/.test(read(f)) && read(f).includes('js/tally.js"></script>')) && read('js/tally.js').includes('reach(s, live)') && !/\d{4,}/.test(read('js/tally.js')));
 check('no list of videos or joint songs shows more than five rows before a drawer', (() => { const open = html.split('<section id="videos"')[1].split('<details')[0]; const joint = html.split('<ul class="joint">')[1].split('</ul>')[0]; return (open.match(/<li>/g) || []).length === 5 && (joint.match(/<li>/g) || []).length <= 5; })());
@@ -758,6 +761,11 @@ check('an album with no preview of its own plays its first track, and Destiny Pl
   const board = json('data/board.json'), pic = board.faces[0].pic, blue = new Uint8ClampedArray(SIDE * SIDE * 4).map((v, n) => [74, 144, 255, 255][n % 4]);
   check('the scoreboard has sixteen colors and faces drawn in them, and any picture becomes one', board.colors.length === 16 && board.faces.length === 12 && board.faces.every((f) => f.name && isFace(f.pic)) && toFace(blue, board.colors) === '4'.repeat(SIDE * SIDE) && !isFace('<b>'));
   check('a name on the scoreboard is at most 24 characters and can never be a link or a tag', nameOf('  Player   One ') === 'Player One' && [...nameOf('x'.repeat(90))].length === LONGEST && !/[:/.<>"]/.test(nameOf('https://a.com <b>"hi"</b>')) && nameOf('😀') === '');
+  const up = (id, name, face = pic) => ({ id, name, pic: face, score: 10 });
+  const shown = await fit([up(1, 'Nice Name'), up(2, 'Gone'), up(3, 'so Mean'), up(4, 'me-an'), up(5, 'Bent', 'zz')], { hidden: [2], words: await prints('mean') });
+  check('the board for everybody leaves out a hidden run, an ugly name and a broken face', shown.map((r) => r.id).join() === '1' && board.words.length > 15 && board.words.every((w) => /^[0-9a-f]{16}$/.test(w)) && Array.isArray(board.hidden));
+  const day = { players: 2, plays: 4, minutes: 30, losses: 1, endings: 1 }, both = gameTotals([day, day]);
+  check('the days of the game add up, and the time each play takes is minutes over plays', both.players === 4 && both.plays === 8 && both.minutes === 60 && both.each === 8 && gameTotals([]).each === 0);
   check('the scoreboard keeps the best run of each person, best first', ranked([{ name: 'A', pic, score: 5 }, { name: 'B', pic, score: 9 }, { name: 'a', pic, score: 7 }]).map((r) => r.score).join() === '9,7');
   const last = (move) => turn(startFight(START, makeFoe('last', START), dice(5)), move, dice(5));
   check('in the last fight a hit lands on you and listening does not', last('signal').fight.hp < START.hp && last('signal').fight.foe.hp === 3 && last('listen').fight.hp === START.hp && last('listen').fight.foe.hp === 2 && at(['#'], 9, 9) === '#');
