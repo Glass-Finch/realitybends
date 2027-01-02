@@ -142,10 +142,10 @@ story([14], 'the first Tab skips to the music, the dialog gives the keyboard bac
   const unnamed = await p.evaluate(() => [...document.querySelectorAll('button, a[href], input, select')].filter((e) => !(e.getAttribute('aria-label') || e.textContent.trim() || (e.labels && e.labels.length) || e.querySelector('img[alt]:not([alt=""])'))).map((e) => e.outerHTML.slice(0, 90)));
   assert.deepEqual(unnamed, []);
 });
-story([16, 21], 'before a tap the page talks to Spotify\'s pictures and its own counter, and asks nobody to sign in', async (p, { asked }) => {
+story([16, 21], 'before a tap the page talks to nobody but its own counter, and asks nobody to sign in', async (p, { asked }) => {
   await home(p);
   await p.waitForTimeout(500);
-  assert.deepEqual([...asked].filter((h) => h !== 'i.scdn.co'), []);
+  assert.deepEqual([...asked], []);
   assert.equal(await p.locator('input[type="password"]').count(), 0);
 });
 story([17], 'the first box speaks and every choice lands somewhere real', async (p) => {
@@ -268,7 +268,7 @@ story([39], 'his photographs sit behind the worlds, and the far ones wait to be 
   await home(p);
   const early = await p.evaluate(() => performance.getEntriesByType('resource').filter((r) => r.initiatorType === 'css' && r.name.includes('/img/photos/')).length);
   assert(early < 6, early + ' section photographs loaded before anyone scrolled');
-  assert.equal(await p.locator('.world .sky[src^="/img/photos/"]').count(), catalog.worlds.length);
+  assert.deepEqual(await p.locator('.world .sky').evaluateAll((all) => all.map((i) => i.getAttribute('src'))), catalog.worlds.map((w) => w.photo.replace('/photos/', '/thumb/')));
 });
 story([40], 'a song that has been played says so', async (p) => {
   await p.goto('/parallax');

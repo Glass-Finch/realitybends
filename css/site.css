@@ -1,13 +1,13 @@
 /* Reality Bends: the carnival at the edge of the multiverse.
    Violet cosmos, engraved gold and velvet on the A-side. Neon breaks through when the timeline fractures.
    Tokens first; components use tokens only. */
-@font-face{font-family:"Poiret One";src:url("../fonts/poiret-one-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Caveat";src:url("../fonts/caveat-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poiret One";src:url("../fonts/poiret-one-small-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Caveat";src:url("../fonts/caveat-small-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Cinzel";src:url("../fonts/cinzel-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"IM Fell English";src:url("../fonts/im-fell-english-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"IM Fell English";src:url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Figtree";src:url("../fonts/figtree-latin-wght-normal.woff2") format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:"Jersey 25";src:url("../fonts/jersey-25-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jersey 25";src:url("../fonts/jersey-25-small-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 
 :root{
   color-scheme:dark;

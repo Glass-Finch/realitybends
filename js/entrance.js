@@ -1,6 +1,6 @@
 /* The story entrance behind Press start: a boot, a transmission, a few questions, a door.
    The words and the doors live in data/entrance.json. Loaded by site.js, which plays music instead if this is missing. */
-import { $, el } from './shared.js';
+import { $, el, small } from './shared.js';
 import { setEraColor, eraColor } from './styles.js';
 
 const BOOT = 2600, BEAT = 1300;
@@ -77,7 +77,7 @@ export function setup({ data, still, music, isPlaying, world, focusPlayer }) {
     if (!w) { show('The door is stuck', el('p', 'vn-text', 'That world did not load. The music and the other doors still work.'), choices([['Try the door again', () => door(id)], all])); return; }
     if (eraBefore == null) eraBefore = eraColor();
     setEraColor(w.era);
-    const pic = el('img', 'gate-cover'); pic.src = w.cover; pic.alt = 'Cover art for ' + w.title; pic.width = 300; pic.height = 300;
+    const pic = el('img', 'gate-cover'); pic.src = small(w.cover); pic.alt = 'Cover art for ' + w.title; pic.width = 300; pic.height = 300;
     show(w.title, el('p', 'hud-label', 'Your door'), pic, ...(w.tagline ? [el('p', 'vn-text', w.tagline)] : []),
       choices([['Open the door', () => { leave(); location.href = '/album/' + w.id; }], all]));
   };

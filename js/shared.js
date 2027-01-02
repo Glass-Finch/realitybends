@@ -5,6 +5,9 @@ export const key = (s) => String(s || '').toLowerCase().replace(/[\u2018\u2019]/
 
 export const $ = (id) => document.getElementById(id);
 
+// The small copy of a cover or a photograph, made by scripts/thumbs.py. It is about a third of the weight, and nothing has to come from Spotify.
+export const small = (src) => '/img/thumb/' + src.split('/').pop().replace('.webp', '') + '.webp';
+
 export const el = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;

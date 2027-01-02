@@ -3,7 +3,7 @@ import { execSync } from 'node:child_process';
 // Every check here can fail, and each one guards a rule written down in docs/QA.md.
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { build } from './seo.mjs';
-import { key as pageKey } from '../js/shared.js';
+import { key as pageKey, small } from '../js/shared.js';
 import { buildAll, playlist, RESERVED, STAT_NOTES, videoId } from './pages.mjs';
 import { answers, print } from './hunt.mjs';
 import { BADGES, REALMS, level, points } from '../js/hunt.js';
@@ -135,6 +135,8 @@ if (c) {
   check('every release is on Spotify, or on Apple Music, or plays here in full', rel.every((r) => (r.spotify ? /^https:\/\/open\.spotify\.com\/album\/\w+$/.test(r.spotify) : !!r.apple || playsHere(r))));
   check('a track that came after its album has its own cover and its full song', c.worlds.every((w) => w.tracks.every((t) => (t.part || !w.spotify ? !!t.cover && hasFile(t.title) : !t.cover))));
   check('every cover comes from Spotify, or from img/covers for a release that is not there', rel.every((r) => (r.spotify ? /^https:\/\/i\.scdn\.co\/image\/\w+$/.test(r.cover) : /^\/img\/covers\/[\w-]+\.webp$/.test(r.cover) && existsSync(r.cover.slice(1)))));
+  const pictures = new Set(['img/thumb/player-one-signal.webp', ...[...rel, ...c.worlds.flatMap((w) => w.tracks)].flatMap((r) => [r.cover, r.photo]).filter(Boolean).map((src) => small(src).slice(1))]);
+  check('every cover and album photograph has its small copy, and no small copy is left over (python3 scripts/thumbs.py)', [...pictures].every((f) => existsSync(f)) && readdirSync('img/thumb').length === pictures.size);
   check('every file in img/covers is a cover in use', readdirSync('img/covers').every((f) => [...rel, ...c.worlds.flatMap((w) => w.tracks)].some((r) => r.cover === '/img/covers/' + f)));
   check('every preview comes from Spotify, and a release without one has its full song', rel.every((r) => (r.spotify ? /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(r.preview) : !r.preview && playsHere(r))));
   check('every track preview comes from Spotify', c.worlds.every((w) => w.tracks.every((t, i) => t.n === i + 1 && (!t.preview || /^https:\/\/p\.scdn\.co\/mp3-preview\/\w+$/.test(t.preview)))));
@@ -504,7 +506,7 @@ check('sign-ups by day have one shape and are drawn in the one time section', re
   check('the curtains are purple, and the kit says the same colors', ['velvet', 'blood', 'wine'].every((n) => purple(hex(n)) && read('BRAND-KIT.md').toLowerCase().includes(hex(n).toLowerCase())) && !/red velvet|velvet red/i.test(read('BRAND-KIT.md') + read('docs/SPEC.md') + read('docs/HANDOFF.md')));
   check('the curtains are drawn drapes under a swagged valance, and the files are here', ['drape', 'valance', 'star'].every((n) => existsSync('img/ui/' + n + '.svg') && css.includes('img/ui/' + n + '.svg')) && /5A1FA8/.test(read('img/ui/drape.svg')));
   check('frames are rounded, not cut', /--notch:inset\(0 round/.test(css) && /--ticket:inset\(0 round/.test(css) && !/--(notch|ticket):polygon/.test(css));
-  check('the pages in his own voice are in a hand, and the file is here', /--hand:"Caveat"/.test(css) && existsSync('fonts/caveat-latin-500-normal.woff2') && /:is\(#manifesto,#journal\)[^{]*\{font-family:var\(--hand\)/.test(css) && read('BRAND-KIT.md').includes('**Caveat**') && read('docs/CREDITS.md').includes('**Caveat**'));
+  check('the pages in his own voice are in a hand, and the file is here', /--hand:"Caveat"/.test(css) && existsSync('fonts/caveat-small-500-normal.woff2') && /:is\(#manifesto,#journal\)[^{]*\{font-family:var\(--hand\)/.test(css) && read('BRAND-KIT.md').includes('**Caveat**') && read('docs/CREDITS.md').includes('**Caveat**'));
   // Kairo's call on December 28th and again on December 31st, 2026: bottom left, on every page, while you scroll.
   check('the level meter is fixed in the bottom left corner, above the player bar', /\.xp\{position:fixed;[^}]*left:max\(4px[^}]*bottom:calc\(var\(--hud-h\)/.test(css) && !/\.xp\{position:absolute/.test(css));
   check('the logo glitches by itself only when motion is allowed', /prefers-reduced-motion:no-preference\)\{\.logo::before\{animation:blip-a/.test(css));
@@ -589,7 +591,7 @@ check('the fractured side has its own words: every straight line in data/carniva
 check('the Glitch switch is never locked, in the page or in the script', !/id="flip"[^>]*disabled/.test(html) && !/flip\.disabled = !/.test(read('js/site.js')) && /if \(!alt\.length\) \{ const on = !root\.classList\.contains\('fractured'\); setSide\(on\)/.test(read('js/site.js')));
 
 // One picture, one frame: the portrait in the dialogue box is not the painting hanging right above it.
-check('one painting, one frame: the hero painting hangs once above the plaque and no second face sits under it', html.split('player-one-signal.webp').length === 2 && !/vn-face/.test(html + read('css/site.css').split('Gemini pass three')[1]) && !existsSync('img/art/speaker.webp') && html.indexOf('class="hero-art"') > html.indexOf('class="wrap talk"') && html.indexOf('class="hero-art"') < html.indexOf('class="vn-box"'));
+check('one painting, one frame: the hero painting hangs once above the plaque and no second face sits under it', html.split('class="hero-art"').length === 2 && !/vn-face/.test(html + read('css/site.css').split('Gemini pass three')[1]) && !existsSync('img/art/speaker.webp') && html.indexOf('class="hero-art"') > html.indexOf('class="wrap talk"') && html.indexOf('class="hero-art"') < html.indexOf('class="vn-box"'));
 check('the plaque names him, and the dock waits quietly', /class="vn-name"><span class="vn-who">Player One<\/span> <span aria-hidden="true">&middot;<\/span> Kairo Sol</.test(html) && /n\.querySelector\('\.vn-who'\) \|\| n/.test(read('js/site.js')) && /id="hud-title">The Parallax</.test(html) && existsSync('img/ui/wave.svg'));
 // The documents count nothing by hand (issue #282).
 {
