@@ -205,86 +205,6 @@
   "sure": "Are you sure?",
   "again": "The Loop starts over, one layer further in. There is still no last one."
  },
- "under": {
-  "id": "page-17",
-  "name": "Page 17",
-  "song": "first-prisoner",
-  "bossSong": "unwritten-contract",
-  "sign": "PROPERTY OF THE CARNIVAL. If you can read this, you were never supposed to.",
-  "clues": [
-   {
-    "song": "first-prisoner",
-    "line": "One name missing from the Carnival roll"
-   },
-   {
-    "song": "forgotten-creator",
-    "line": "Someone ripped the creator right out of the page!"
-   },
-   {
-    "song": "never-left",
-    "line": "Every mirror showed a world before pain!"
-   },
-   {
-    "song": "gates-beyond",
-    "line": "There is nothing beyond my gates!"
-   },
-   {
-    "song": "final-ticket",
-    "line": "The gates were never locked from the outside"
-   },
-   {
-    "song": "seventeenth-heartbeat",
-    "line": "Something kept a rhythm that the Ringmaster feared"
-   },
-   {
-    "song": "unwritten-contract",
-    "line": "I saw my signature before I was born"
-   }
-  ],
-  "foes": [
-   {
-    "name": "The First Prisoner",
-    "art": "prisoner",
-    "say": "Do you know how long it has been since somebody opened that door from your side? I stopped counting when I ran out of wall.",
-    "after": "Triple zero. That's not a name. But you looked at me, so I might go find one."
-   },
-   {
-    "name": "The Forgotten Creator",
-    "art": "creator",
-    "say": "I built this place to keep something in. Then somebody scratched me off the blueprint, and I forgot which side of the door I was on.",
-    "after": "There. My hands remember now. Tell the Ringmaster his hat is mine."
-   }
-  ],
-  "boss": {
-   "name": "The Signature",
-   "art": "signer",
-   "kind": "hit",
-   "gift": "Page 17",
-   "say": "Everybody signs. Sixteen of you already did. That's my hand around your pen, motherfucker, and you still think you're the one writing.",
-   "flip": "The ink runs back up into the pen. Every line on the floor reads backward.",
-   "after": "You left it blank. Nobody ever leaves it blank. Look at it. It is writing itself."
-  },
-  "done": "At the bottom of the page, in handwriting that is not yours: when he asks who you were fighting, ask who is asking.",
-  "map": [
-   "####################",
-   "#............2....B#",
-   "#.#.##.######.####.#",
-   "#.a.....4.....~....#",
-   "#..................#",
-   "#..#.#.######..##..#",
-   "#..5.~......~..~1..#",
-   "#.........***......#",
-   "#.#.***#*#*##*#*#..#",
-   "#6..***.***..*h*...#",
-   "#..................#",
-   "#.####..##.#.###.#.#",
-   "#..............3...#",
-   "#.....7s...........#",
-   "#........P.......b.#",
-   "####################"
-  ],
-  "air": "ink"
- },
  "worlds": [
   {
    "id": "luminous-paradox",
@@ -777,7 +697,7 @@
     "#***#........**#...#",
     "#***.#.s.....*#*...#",
     "#......##..##......#",
-    "#........P....a....#",
+    "#..T.....P....a....#",
     "####################"
    ],
    "air": "embers"
@@ -839,10 +759,287 @@
     "#....h.............#",
     "###.############.###",
     "#..................#",
-    "#....s...P....a....#",
+    "#..T.s...P....a....#",
     "####################"
    ],
    "air": "ink"
+  }
+ ],
+ "unders": [
+  {
+   "id": "page-17",
+   "name": "Page 17",
+   "of": "fractured-carnival",
+   "hatch": "A trapdoor",
+   "enter": "Somebody tore this floor out of the book. Seven scraps of it are still lying around.",
+   "quiet": "The page is finished down here. It is still warm.",
+   "song": "first-prisoner",
+   "bossSong": "unwritten-contract",
+   "sign": "PROPERTY OF THE CARNIVAL. If you can read this, you were never supposed to.",
+   "clues": [
+    {
+     "song": "first-prisoner",
+     "line": "One name missing from the Carnival roll"
+    },
+    {
+     "song": "forgotten-creator",
+     "line": "Someone ripped the creator right out of the page!"
+    },
+    {
+     "song": "never-left",
+     "line": "Every mirror showed a world before pain!"
+    },
+    {
+     "song": "gates-beyond",
+     "line": "There is nothing beyond my gates!"
+    },
+    {
+     "song": "final-ticket",
+     "line": "The gates were never locked from the outside"
+    },
+    {
+     "song": "seventeenth-heartbeat",
+     "line": "Something kept a rhythm that the Ringmaster feared"
+    },
+    {
+     "song": "unwritten-contract",
+     "line": "I saw my signature before I was born"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The First Prisoner",
+     "art": "prisoner",
+     "say": "Do you know how long it has been since somebody opened that door from your side? I stopped counting when I ran out of wall.",
+     "after": "Triple zero. That's not a name. But you looked at me, so I might go find one."
+    },
+    {
+     "name": "The Forgotten Creator",
+     "art": "creator",
+     "say": "I built this place to keep something in. Then somebody scratched me off the blueprint, and I forgot which side of the door I was on.",
+     "after": "There. My hands remember now. Tell the Ringmaster his hat is mine."
+    }
+   ],
+   "boss": {
+    "name": "The Signature",
+    "art": "signer",
+    "kind": "hit",
+    "gift": "Page 17",
+    "say": "Everybody signs. Sixteen of you already did. That's my hand around your pen, motherfucker, and you still think you're the one writing.",
+    "flip": "The ink runs back up into the pen. Every line on the floor reads backward.",
+    "after": "You left it blank. Nobody ever leaves it blank. Look at it. It is writing itself."
+   },
+   "done": "At the bottom of the page, in handwriting that is not yours: when he asks who you were fighting, ask who is asking.",
+   "map": [
+    "####################",
+    "#............2....B#",
+    "#.#.##.######.####.#",
+    "#.a.....4.....~....#",
+    "#..................#",
+    "#..#.#.######..##..#",
+    "#..5.~......~..~1..#",
+    "#.........***......#",
+    "#.#.***#*#*##*#*#..#",
+    "#6..***.***..*h*...#",
+    "#..................#",
+    "#.####..##.#.###.#.#",
+    "#..............3...#",
+    "#.....7s...........#",
+    "#........P.......b.#",
+    "####################"
+   ],
+   "air": "ink"
+  },
+  {
+   "id": "first-fracture",
+   "name": "The First Fracture",
+   "of": "first-reality",
+   "hatch": "A crack in the floor",
+   "enter": "Everything was one thing, and then it looked at itself. This is the spot. Five memories are lying on both sides of it.",
+   "quiet": "Two worlds, one floor. Neither of them is asking you to pick.",
+   "song": "digital-creation",
+   "bossSong": "first-fracture",
+   "sign": "You are standing on the line. Nobody is standing on the other side. Do not wave.",
+   "clues": [
+    {
+     "song": "string-theory",
+     "line": "Who was listening all alone?"
+    },
+    {
+     "song": "digital-creation",
+     "line": "Would they call me their creator? Would they know I lived outside?"
+    },
+    {
+     "song": "computer-code",
+     "line": "There's one little question the code doesn't know"
+    },
+    {
+     "song": "original-equation",
+     "line": "What if it changes with the questions we think?"
+    },
+    {
+     "song": "first-fracture",
+     "line": "If I observe the world, who's observing me?"
+    }
+   ],
+   "foes": [
+    {
+     "name": "The Living Code",
+     "art": "living-code",
+     "say": "I have read every line of you. There is a comment in here that says do not touch this, nobody knows why it works.",
+     "after": "Fine. Touch it. That was the part that was you."
+    },
+    {
+     "name": "The Unfinished Equation",
+     "art": "equation",
+     "say": "Everything adds up. I checked it forever. Then you walked in, and now I have one left over.",
+     "after": "Oh. You are not the mistake. You are the thing I was solving for."
+    }
+   ],
+   "boss": {
+    "name": "The Second World",
+    "art": "second-world",
+    "kind": "shield",
+    "gift": "Other Half",
+    "say": "Same stars. Same hands. I am the way it went when you turned left. Did you ever once wonder if I made it?",
+    "flip": "The crack runs up the walls. Left is right now. So is everything else.",
+    "after": "I made it. So did you. That is the whole goddamn secret. We both made it."
+   },
+   "map": [
+    "####################",
+    "#...1...~~....b...B#",
+    "#..##...~~..##.....#",
+    "#..#.....**..#..#..#",
+    "#......~~.......#..#",
+    "#.a....~~....#.....#",
+    "#..#....**.....4...#",
+    "#.......~~~....#...#",
+    "#..2.#...~~........#",
+    "#........**..#.#...#",
+    "#..#...~~.......h..#",
+    "#......~~..#..5.#..#",
+    "#.#..#...**....3...#",
+    "#........~~..#.....#",
+    "#....s...P.........#",
+    "####################"
+   ],
+   "air": "embers"
+  },
+  {
+   "id": "original-sin",
+   "name": "The Original Sin(g)nal",
+   "of": "blood-in-the-mirror",
+   "hatch": "A hole behind the mirror",
+   "enter": "The glass has a back. Somebody has been living in here, practicing your voice. Five memories are still on the floor.",
+   "quiet": "No more whispering. You can hear your own heart all the way down the hall.",
+   "song": "autopsy",
+   "bossSong": "original-sin",
+   "sign": "SUBJECT 04. Cause of death: believed it.",
+   "clues": [
+    {
+     "song": "reality-bleeds",
+     "line": "There was never anything underneath"
+    },
+    {
+     "song": "autopsy",
+     "line": "And a beautiful illusion isn't making me whole"
+    },
+    {
+     "song": "original-sin",
+     "line": "Who made me trust what wasn't there?"
+    },
+    {
+     "song": "autopsy",
+     "line": "A familiar little heartbeat"
+    },
+    {
+     "song": "original-sin",
+     "line": "Maybe I left it on somebody's shelf"
+    }
+   ],
+   "foes": [
+    {
+     "name": "Subject 04",
+     "art": "subject-four",
+     "say": "They opened me up to see which one of us was fake. Guess what they found. Go on. It is funny.",
+     "after": "A heartbeat. That is what they found. They did not write it down."
+    },
+    {
+     "name": "The Peeled One",
+     "art": "peeled",
+     "say": "I took the mask off. There was a mask. I took that one off too. I have been here a while.",
+     "after": "This one has your eyes. Keep it. I am going to sit here with no face on and feel the air."
+    }
+   ],
+   "boss": {
+    "name": "The First Lie",
+    "art": "first-lie",
+    "kind": "heal",
+    "gift": "Own Voice",
+    "say": "I told you that you were chosen. I told you that you were nothing. You believed me both times, in my voice, and you thought it was yours.",
+    "flip": "The screens all change to your face. None of them are moving when you move.",
+    "after": "Say something. Anything. Hear that? That one was you. It was always that fucking simple."
+   },
+   "map": [
+    "####################",
+    "#........B.........#",
+    "#..##..........##..#",
+    "#..................#",
+    "####.####..####.####",
+    "#.....#......#.....#",
+    "#..1..#..a...#..2..#",
+    "#.....#......#.....#",
+    "##.####.~~~~.####.##",
+    "#.......~~~~.......#",
+    "#.3..**......**..4.#",
+    "#....**..b...**....#",
+    "#.##............##.#",
+    "#..h.....5.........#",
+    "#...s....P.........#",
+    "####################"
+   ],
+   "air": "ink"
+  }
+ ],
+ "sagas": [
+  {
+   "name": "Resonance Saga",
+   "need": [
+    "resonance"
+   ],
+   "end": "You followed the heartbeat under the static, and there was somebody on the other end. It was you. It still counts."
+  },
+  {
+   "name": "Parallax",
+   "need": [
+    "parallax",
+    "parallax-fractured"
+   ],
+   "end": "Both sides of the glass are empty now. The one who watched and the one who got watched are right behind you, arguing about who blinked."
+  },
+  {
+   "name": "The Nightmare Saga, Chapter I",
+   "need": [
+    "fractured-carnival",
+    "page-17"
+   ],
+   "end": "The show is over and the lights are still on. Somebody is sweeping up the confetti and humming your song."
+  },
+  {
+   "name": "The Four Realities Saga, Chapter I",
+   "need": [
+    "first-reality",
+    "first-fracture"
+   ],
+   "end": "One world cracked, and you walked out of both halves. Keep that. You are going to want it."
+  },
+  {
+   "name": "The Counterfeit Saga, Chapter I",
+   "need": [
+    "blood-in-the-mirror",
+    "original-sin"
+   ],
+   "end": "Nobody in here is wearing your name anymore. Check the mirror. Now check it again."
   }
  ]
 }

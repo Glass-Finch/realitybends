@@ -50,6 +50,7 @@
     <div class="gb-top"><p id="gb-place" class="hud-label">Player One</p><span class="gb-keys"><button type="button" id="gb-switch" class="gb-chip" hidden>Switch</button> <button type="button" id="gb-sound" class="gb-chip" aria-pressed="false">Sound</button></span></div>
     <div class="gb-glass">
       <canvas id="gb-screen" width="240" height="160" tabindex="0" role="img" aria-label="The game screen. Walk with the arrow keys, or use the list of things to go to under the controls."></canvas>
+      <p id="gb-saga" class="gb-saga" aria-hidden="true" hidden></p>
       <p id="gb-title" class="gb-title" aria-hidden="true">Every Version of Me</p>
       <div id="gb-bars" class="gb-bars" hidden>
         <p><span id="gb-foe"></span> <b id="gb-foe-n"></b><progress id="gb-foe-hp" aria-labelledby="gb-foe"></progress></p>
@@ -71,6 +72,7 @@
     <div id="gb-note"></div>
     <p id="gb-stats" class="fine"></p>
     <details class="index"><summary>Where can I go?</summary><ul id="gb-go" class="gb-go"></ul></details>
+    <details class="index"><summary>The sagas</summary><ul id="gb-sagas"></ul></details>
     <details class="index"><summary>What I remember</summary><p id="gb-none">Nothing yet.</p><ul id="gb-memories"></ul></details>
     <p id="gb-card-go" class="start-row" hidden><button type="button" class="btn">Make my card</button></p>
     <div id="gb-card" class="gb-cardbox"></div>

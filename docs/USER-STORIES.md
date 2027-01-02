@@ -354,7 +354,7 @@ As a visitor on the fractured side, I want to feel that somebody else has taken 
 As someone who likes the music, I want to walk through his realities and face the other versions of him, so the songs become a place and the story is something I find out.
 - Served by: Every Version of Me at `/game`, linked from the title screen and from the gold button that comes first in the menu on every page.
 - Done when: it plays from the first tap to the ending by thumb, by keyboard and by screen reader; nothing makes a sound before a tap, and Sound turns it off; the save survives closing the page; every memory is a real line from a song and links to it; with motion off nothing slides or flickers; the art is his own.
-- Status: Built Friday, January 1st, 2027. The story, the ending and every line are waiting for Kairo's read. Not yet played on a real phone.
+- Status: Built Friday, January 1st, 2027. Kairo has played it on his phone and his save held. The arrows were rebuilt the same day after he found them dropping taps, and two levels were added so the three saga chapters on the site each have a way down. The story, the ending and every line are waiting for his read.
 
 ### 52. Play it with somebody, and find what is under it
 As someone who already finished the game, I want a second player and something I missed, so there is a reason to go around again.

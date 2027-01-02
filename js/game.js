@@ -14,7 +14,7 @@ const box = $('gb'), canvas = $('gb-screen'), sound = $('gb-sound'), audio = $('
 const wait = (ms) => new Promise((done) => { setTimeout(done, still.matches ? 0 : ms); });
 const picture = painter(canvas, still);
 
-let game, titles, songs, save, place, map, me, line = [], busy = true, fight = null, wipeAt = 0, backdrop = '', store = '', cameIn = 0, hearts = new Set();
+let game, titles, songs, save, place, map, me, line = [], busy = true, fight = null, wipeAt = 0, backdrop = '', store = '', cameIn = 0, flagAt = 0, hearts = new Set();
 // What is done in here counts on the rest of the site too. If that part does not load, the game does not care.
 const hunt = import('./hunt.js');
 const brag = (marks, songList) => hunt.then((m) => m.mark(marks, songList)).catch(() => {});
@@ -22,7 +22,12 @@ const keep = () => { try { localStorage.setItem(SAVE, JSON.stringify(save)); } c
 const isHub = () => place === game.hub;
 const spot = (ch) => place.id + ':' + ch;
 const nameOf = (where) => where.name || titles[where.id];
-const levels = () => [...game.worlds, game.under];
+const levels = () => [...game.worlds, ...game.unders];
+// The level under this one, if there is one, and the saga a level is part of.
+const under = (w) => game.unders.find((u) => u.of === w.id);
+const sagaOf = (w) => game.sagas.find((s) => s.need.includes(w.id));
+// Counted by what was ever beaten, so a saga stays closed after the loop starts over.
+const closed = (saga) => saga.need.filter((id) => save.worn.includes(id)).length;
 const isHome = (w) => save.cores.includes(w.id) || save.extra.includes(w.id);
 const shirt = () => game.closet.wear.findIndex((w) => w.id === save.wear);
 // Who is walking behind, in order: the other player, then the pet.
@@ -82,8 +87,8 @@ const thing = (ch) => {
     return w ? { what: 'door', id: w.id, isDone: isHome(w), name: titles[w.id] + (isHome(w) ? ', done' : '') } : null;
   }
   if (ch === 'P') return { what: 'out', name: 'The way back' };
-  // The trapdoor is always there. You only see it once the Ringmaster is off it.
-  if (ch === 'T') return isHome(place) ? { what: 'trap', name: isHome(game.under) ? 'The trapdoor, done' : 'A trapdoor' } : null;
+  // The way further down is always there. You only see it once the boss is off it.
+  if (ch === 'T') return isHome(place) ? { what: 'trap', name: under(place).hatch + (isHome(under(place)) ? ', done' : '') } : null;
   if (ch === 's') return { what: 'sign', name: 'A sign' };
   if (ch === 'h') return hearts.has(place.id) ? null : { what: 'heart', name: 'A heart' };
   if (ch >= '1' && ch <= '9') return save.clues.includes(spot(ch)) ? null : { what: 'clue', name: 'A memory' };
@@ -96,7 +101,7 @@ function board() {
   $('gb-place').textContent = nameOf(place);
   $('gb-switch').hidden = !save.two;
   $('gb-card-go').hidden = !save.run;
-  $('gb-stats').textContent = 'Level ' + levelOf(save.xp) + ' / Life ' + save.hp + ' of ' + maxHp(save) + ' / Selves ' + save.cores.length + ' of 9' + (isHome(game.under) ? ' and Page 17' : '') + (save.run ? ' / Loop ' + (save.run + 1) : '') + (save.saw ? ' / Both endings' : '');
+  $('gb-stats').textContent = 'Level ' + levelOf(save.xp) + ' / Life ' + save.hp + ' of ' + maxHp(save) + ' / Selves ' + save.cores.length + ' of 9' + (save.run ? ' / Loop ' + (save.run + 1) : '') + (save.saw ? ' / Both endings' : '');
   const go = [];
   map.forEach((row, y) => [...row].forEach((ch, x) => {
     const t = thing(ch); if (!t) return;
@@ -110,6 +115,7 @@ function board() {
     a.href = '/' + c.song; li.append(a); return li;
   }));
   $('gb-none').hidden = save.clues.length > 0;
+  $('gb-sagas').replaceChildren(...game.sagas.map((s) => el('li', '', s.name + ': ' + (closed(s) === s.need.length ? 'closed' : closed(s) + ' of ' + s.need.length + ' came home'))));
 }
 function enter(where, from) {
   place = where; map = where.map;
@@ -120,6 +126,10 @@ function enter(where, from) {
   crew();
   hearts = new Set(); steer.clear();
   play(where.song); board(); keep();
+  // The name of the saga hangs over the room for a moment, the way those old games did it.
+  const saga = sagaOf(where), flag = $('gb-saga');
+  flag.hidden = !saga; flag.textContent = saga ? saga.name : '';
+  clearTimeout(flagAt); flagAt = setTimeout(() => { flag.hidden = true; }, 2600);
 }
 
 /* ---------- Fights ---------- */
@@ -226,11 +236,11 @@ const meet = {
     if (await buttons(maki.ask.map((text, i) => ({ text, value: i })))) return talk(maki.name, maki.no);
     save.two = true; crew(); brag(['two']); beep(440, 880, 250); await talk(maki.name, maki.join);
   },
-  trap: async () => { beep(300, 70, 400); enter(game.under); await talk('Page 17', isHome(place) ? 'The page is finished down here. It is still warm.' : 'Somebody tore this floor out of the book. Seven scraps of it are still lying around.'); },
+  trap: async () => { beep(300, 70, 400); enter(under(place)); await talk(place.name, isHome(place) ? place.quiet : place.enter); },
   door: async (ch) => { const w = game.worlds[Number(ch) - 1]; beep(200, 500, 250); enter(w); await talk(titles[w.id], isHome(w) ? 'It is quiet in here now. Whoever this was, he is walking with you.' : 'Three memories are lying around in here. Somebody at the far end does not want you reading them.'); },
   out: async () => {
     save.hp = maxHp(save);
-    if (place === game.under) return enter(game.worlds.find((w) => find(w.map, 'T')), 'T');
+    if (place.of) return enter(game.worlds.find((w) => w.id === place.of), 'T');
     enter(game.hub, String(game.worlds.indexOf(place) + 1));
   },
   sign: () => talk('A sign', place.sign),
@@ -244,17 +254,20 @@ const meet = {
     const { boss, song, bossSong, id } = place;
     if (unread()) return talk(boss.name, 'Not yet. You do not even know whose memories you are stepping on. Go read every one of them.');
     if (!await battle(boss, 'boss', bossSong)) return;
-    (place === game.under ? save.extra : save.cores).push(id);
+    (place.of ? save.extra : save.cores).push(id);
+    const saga = sagaOf(place), isNew = !save.worn.includes(id);
     // Once a shirt fits, it still fits after the loop starts over.
-    if (!save.worn.includes(id)) save.worn.push(id);
+    if (isNew) save.worn.push(id);
     brag(['boss:' + id], [bossSong]); save.hp = maxHp(save); play(song);
     await talk('He is walking with you now', boss.name + ' was you. He gives you ' + boss.gift + ', once in every fight. His song, ' + songs[bossSong] + ', is yours to download.', place.done || (save.cores.length === 9 ? 'That is all nine. Back in The Loop, the last door is humming.' : 9 - save.cores.length + ' more of you are still out there.'));
+    if (isNew && saga && closed(saga) === saga.need.length) { beep(330, 990, 500); await talk(saga.name, saga.end); }
+    if (under(place) && !isHome(under(place))) await talk(nameOf(place), 'Something just opened in the floor, back by the way you came in.');
   },
   last: async () => {
     const { last, coder } = game;
     if (save.cores.length < 9) return talk('The last door', 'It has your name on it and nine empty hooks. ' + (save.cores.length ? save.cores.length + ' of them have somebody\'s coat now.' : 'Nobody has come home yet.'));
     // The second time around there is a fourth answer. It can only be read by somebody who has read Page 17.
-    const isAround = save.run > 0, canAsk = isAround && isHome(game.under);
+    const isAround = save.run > 0, canAsk = isAround && save.extra.includes('page-17');
     say('The last door', last.ask + (isAround && !canAsk ? ' ' + coder.hint : ''));
     const said = await buttons([...last.answers, ...(canAsk ? [coder.ask] : [])].map((text, value) => ({ text, value })));
     if (said === last.answers.length) return secret(coder);

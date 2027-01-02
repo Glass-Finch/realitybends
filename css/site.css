@@ -1167,7 +1167,8 @@ html:has(.way[open]){overflow:hidden}
 .gb-glass{position:relative}
 #gb-screen{display:block;width:100%;height:auto;aspect-ratio:3/2;border:4px solid #000;border-radius:.4rem;background:#05030c;image-rendering:pixelated;touch-action:manipulation}
 .gb-title{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;max-width:none;padding:1rem;font:400 clamp(2rem,10vw,3.6rem)/1 var(--pixel);color:var(--gold-hi);pointer-events:none;text-shadow:0 3px 0 #000,0 0 18px #000,0 0 30px #000;align-items:end}
-.gb-title[hidden],.gb-bars[hidden]{display:none}
+.gb-saga{position:absolute;left:0;top:6%;margin:0;padding:.35rem 1.1rem .45rem .8rem;max-width:90%;background:linear-gradient(90deg,#171030 80%,rgba(23,16,48,0));border-left:4px solid var(--gold-hi);font:400 clamp(.9rem,3.6vw,1.3rem)/1.1 var(--pixel);color:var(--gold-hi);pointer-events:none}
+.gb-title[hidden],.gb-bars[hidden],.gb-saga[hidden]{display:none}
 .gb-bars{position:absolute;inset:0;pointer-events:none;font:400 clamp(.8rem,2.7vw,1.1rem)/1.1 var(--pixel);color:#fff}
 .gb-bars p{position:absolute;left:3%;top:4%;width:42%;margin:0;padding:.35rem .6rem .45rem;border:2px solid #0b0715;border-radius:.3rem .9rem;background:linear-gradient(#2c2352,#171030);box-shadow:inset 0 0 0 2px #8f7bd6,0 3px 0 rgba(0,0,0,.5)}
 .gb-bars p+p{left:auto;right:3%;top:auto;bottom:4%;border-radius:.9rem .3rem}
