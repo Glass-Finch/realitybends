@@ -1,11 +1,13 @@
-/* The picture on the screen of /game: 240 by 160, the size of a Game Boy Advance. It is told where everybody is and draws them.
+/* The picture on the screen of /game: 240 wide like a Game Boy Advance, and a little taller so a whole room fits. Paintings keep the old 160, and the page cuts the screen down to them. It is told where everybody is and draws them.
    It decides nothing. Where each drawing sits on a sheet is written next to where it is used. */
 import { at, isWater, SOLID } from './game-rules.js';
 
-const T = 16, WIDE = 240, TALL = 160;
+const T = 16, WIDE = 240, TALL = 160, VIEW = 208, BAR = (VIEW - TALL) / 2;
 const POSE = { down: 0, up: 3, right: 6, left: 9 };
+// Goes up every time a picture in img/game changes, here and in css/site.css. Without it a phone draws today's room with yesterday's pictures.
+const ART = 2;
 const PETS = 'MBENA';
-const load = (src) => { const i = new Image(); i.src = '/img/game/' + src + '.webp'; return i; };
+const load = (src) => { const i = new Image(); i.src = '/img/game/' + src + '.webp?' + ART; return i; };
 const noise = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 3;
 const isOn = (img) => img.complete && img.naturalWidth > 0;
 
@@ -13,7 +15,7 @@ export function painter(canvas, still) {
   const g = canvas.getContext('2d'), people = load('people'), closet = load('wear'), folk = load('folk'), sheets = {}, scenes = {};
   const sheet = (id) => sheets[id] || (sheets[id] = load('tiles-' + id));
   const scene = (art) => scenes[art] || (scenes[art] = load(art));
-  const dark = document.createElement('canvas'); dark.width = WIDE; dark.height = TALL;
+  const dark = document.createElement('canvas'); dark.width = WIDE; dark.height = VIEW;
   const shade = dark.getContext('2d');
   const calm = () => still.matches;
   const put = (img, sx, sy, w, h, x, y) => g.drawImage(img, sx, sy, w, h, Math.round(x), Math.round(y), w, h);
@@ -31,7 +33,7 @@ export function painter(canvas, still) {
     const a = AIR[kind], t = calm() ? 0 : now / 1000, wrap = (v, by) => ((v % by) + by) % by;
     for (let i = 0; i < a.n; i += 1) {
       const pace = 0.6 + (noise(i, 7) % 9) / 10;
-      a.draw(Math.floor(wrap(noise(i, 3) % WIDE + a.go[0] * pace * t - cx, WIDE)), Math.floor(wrap(noise(i, 5) % TALL + a.go[1] * pace * t - cy, TALL)), i, calm() ? 0 : now);
+      a.draw(Math.floor(wrap(noise(i, 3) % WIDE + a.go[0] * pace * t - cx, WIDE)), Math.floor(wrap(noise(i, 5) % VIEW + a.go[1] * pace * t - cy, VIEW)), i, calm() ? 0 : now);
     }
     g.globalAlpha = 1;
   };
@@ -88,22 +90,28 @@ export function painter(canvas, still) {
     if (th.what === 'boss') return put(img, 64 + bob * 32, 88, 32, 32, x - 8, y - 18);
     if (th.what === 'door') {
       const own = sheet(th.id);
-      if (th.isDone) g.globalAlpha = 0.45;
+      if (th.isDone) g.globalAlpha = 0.75;
       if (isOn(own)) put(own, (4 + beat % 4) * T, 64, T, 24, x, y - 8);
       g.globalAlpha = 1; return;
     }
     cell({ clue: beat % 4, out: 4 + beat % 4, sign: 8, heart: 9 + bob, trap: 13, mirror: 13 }[th.what]);
   }
 
+  // Where the corner of the screen is in the room, so a tap can be turned into a tile and a tile into a place on the screen. Both go by shares of the screen.
+  let seen = { cx: 0, cy: 0 };
+  const tileAt = (sx, sy) => ({ x: Math.floor((sx * WIDE + seen.cx) / T), y: Math.floor((sy * VIEW + seen.cy) / T) });
+  const shareOf = (x, y) => [((x + 0.5) * T - seen.cx) / WIDE, (y * T - seen.cy) / VIEW];
+
   function world(now, s) {
     const img = sheet(s.id), beat = calm() ? 0 : Math.floor(now / 180);
     g.imageSmoothingEnabled = false;
-    if (!isOn(img) || !isOn(people)) { g.fillStyle = '#05030c'; g.fillRect(0, 0, WIDE, TALL); return; }
+    if (!isOn(img) || !isOn(people)) { g.fillStyle = '#05030c'; g.fillRect(0, 0, WIDE, VIEW); return; }
     const me = where(s.me, now, s.pace), cols = s.map[0].length * T, rows = s.map.length * T;
     const see = (p, size, all) => (all <= size ? (all - size) / 2 : Math.max(0, Math.min(all - size, p - size / 2 + T / 2)));
-    const cx = Math.round(see(me.x, WIDE, cols)), cy = Math.round(see(me.y, TALL, rows));
+    const cx = Math.round(see(me.x, WIDE, cols)), cy = Math.round(see(me.y, VIEW, rows));
+    seen = { cx, cy };
     const x0 = Math.floor(cx / T), y0 = Math.floor(cy / T), standing = [], lights = [[me.x, me.y, 62]];
-    for (let y = y0; y <= y0 + TALL / T + 1; y += 1) for (let x = x0; x <= x0 + WIDE / T; x += 1) {
+    for (let y = y0; y <= y0 + VIEW / T + 1; y += 1) for (let x = x0; x <= x0 + WIDE / T; x += 1) {
       const sx = x * T - cx, sy = y * T - cy, ch = at(s.map, x, y), th = s.thing(ch);
       ground(s, img, x, y, sx, sy, beat);
       if (ch === '#' && isProp(s, x, y)) standing.push([y, () => put(img, (11 + noise(x, y) % 2) * T, 64, T, 24, sx, sy - 8)]);
@@ -121,7 +129,7 @@ export function painter(canvas, still) {
     standing.push([me.y / T + 0.2, () => walker(s.me.who, s.me, me, cx, cy, s.wear, beat)]);
     standing.sort((a, b) => a[0] - b[0]).forEach(([, draw]) => draw());
     // Night over everything, with a hole in it wherever something gives off light. Three steps, like the old screens did it.
-    shade.globalCompositeOperation = 'source-over'; shade.clearRect(0, 0, WIDE, TALL); shade.fillStyle = 'rgba(6,2,20,.5)'; shade.fillRect(0, 0, WIDE, TALL);
+    shade.globalCompositeOperation = 'source-over'; shade.clearRect(0, 0, WIDE, VIEW); shade.fillStyle = 'rgba(6,2,20,.3)'; shade.fillRect(0, 0, WIDE, VIEW);
     shade.globalCompositeOperation = 'destination-out'; shade.fillStyle = 'rgba(0,0,0,.42)';
     lights.forEach(([x, y, r]) => [1, 0.75, 0.5].forEach((k) => { shade.beginPath(); shade.arc(x - cx + 8, y - cy + 4, r * k + (calm() ? 0 : Math.sin(now / 400 + x) * 1.5), 0, 7); shade.fill(); }));
     g.drawImage(dark, 0, 0);
@@ -161,7 +169,8 @@ export function painter(canvas, still) {
   }
   const title = (now) => { g.imageSmoothingEnabled = false; painting(now, 'player-one'); g.fillStyle = 'rgba(6,2,20,.28)'; g.fillRect(0, 0, WIDE, TALL); air('embers', now); };
   // The bars that close on the room before a fight. `k` goes from 0 to 1.
-  const wipe = (k) => { g.fillStyle = '#05030c'; for (let y = 0; y < TALL; y += 16) { const w = Math.ceil(WIDE * Math.min(1, k)); g.fillRect(y / 16 % 2 ? WIDE - w : 0, y, w, 16); } };
-  const fade = (k) => { g.fillStyle = 'rgba(5,3,12,' + (Math.round(k * 5) / 5) + ')'; g.fillRect(0, 0, WIDE, TALL); };
-  return { world, fight, title, painting, people, closet, wipe, fade, ready: (place) => sheet(place), scene };
+  const wipe = (k) => { g.fillStyle = '#05030c'; for (let y = 0; y < VIEW; y += 16) { const w = Math.ceil(WIDE * Math.min(1, k)); g.fillRect(y / 16 % 2 ? WIDE - w : 0, y, w, 16); } };
+  const fade = (k) => { g.fillStyle = 'rgba(5,3,12,' + (Math.round(k * 5) / 5) + ')'; g.fillRect(0, 0, WIDE, VIEW); };
+  const framed = (draw) => (...a) => { g.fillStyle = '#05030c'; g.fillRect(0, 0, WIDE, VIEW); g.save(); g.beginPath(); g.rect(0, BAR, WIDE, TALL); g.clip(); g.translate(0, BAR); draw(...a); g.restore(); };
+  return { world, tileAt, shareOf, fight: framed(fight), title: framed(title), painting: framed(painting), people, closet, wipe, fade, ready: (place) => sheet(place), scene };
 }

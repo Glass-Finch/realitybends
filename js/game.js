@@ -38,7 +38,25 @@ const closed = (saga) => saga.need.filter((id) => save.worn.includes(id)).length
 const isHome = (w) => save.cores.includes(w.id) || save.extra.includes(w.id);
 const shirt = () => game.closet.wear.findIndex((w) => w.id === save.wear);
 // Who is walking behind, in order: the other player, then the pet.
-const crew = () => { me.who = save.two ? save.lead : 0; line = [...(save.two ? [1 - save.lead] : []), ...(save.pet ? [save.pet] : [])].map((who) => ({ ...me, from: null, who })); };
+const crew = () => { me.who = save.two ? save.lead : 0; line = [...(save.two ? [1 - save.lead] : []), ...(save.pet ? [save.pet] : [])].map((who) => ({ who })); gather(); };
+// Everybody starts on a tile of their own, as close as there is room, so nobody is hiding behind you.
+function gather() {
+  const taken = [me], list = [me];
+  line = line.map((p) => {
+    while (list.length) {
+      const from = list[0];
+      for (const [dx, dy] of [WAYS.left, WAYS.right, WAYS.down, WAYS.up]) {
+        const x = from.x + dx, y = from.y + dy, c = at(map, x, y);
+        if (SOLID.has(c) || c === '*' || blocked(c) || taken.some((q) => q.x === x && q.y === y)) continue;
+        const spotted = { x, y, way: 'down', from: null, at: 0, who: p.who };
+        taken.push(spotted); list.push(spotted);
+        return spotted;
+      }
+      list.shift();
+    }
+    return { ...me, from: null, who: p.who };
+  });
+}
 const unread = () => place.clues.filter((c, i) => !save.clues.includes(spot(i + 1))).length;
 
 /* ---------- Sound ---------- */
@@ -109,6 +127,24 @@ const thing = (ch) => {
 };
 const blocked = (ch) => Boolean(thing(ch));
 
+const walkTo = (x, y) => steer.follow(route(map, me, { x, y }, blocked));
+// The name of whatever is close, floating over it. Only what is right beside you, or the names cover the room.
+function label() {
+  const near = $('gb-near');
+  let best = null, far = 2;
+  if (!busy) for (let y = me.y - 1; y <= me.y + 1; y += 1) for (let x = me.x - 1; x <= me.x + 1; x += 1) {
+    const t = thing(at(map, x, y)), d = Math.abs(x - me.x) + Math.abs(y - me.y) - (x === me.x + WAYS[me.way][0] && y === me.y + WAYS[me.way][1] ? 0.5 : 0);
+    if (t && d < far) { far = d; best = { x, y, name: t.name }; }
+  }
+  near.hidden = !best;
+  if (!best) return;
+  const [x, y] = picture.shareOf(best.x, best.y), isBelow = y < 0.16 || best.y > me.y;
+  near.textContent = best.name;
+  near.classList.toggle('under', isBelow);
+  near.style.setProperty('--x', Math.max(0.16, Math.min(0.84, x)) * 100 + '%');
+  near.style.setProperty('--y', (isBelow ? y + 0.09 : y - 0.05) * 100 + '%');
+}
+
 const standing = () => 'Score ' + save.score.toLocaleString('en-US') + ' / Level ' + levelOf(save.xp) + ' / Life ' + save.hp + ' of ' + maxHp(save) + ' / Selves ' + save.cores.length + ' of 9 / Tickets ' + save.tickets.toLocaleString('en-US') + (save.run ? ' / Loop ' + (save.run + 1) : '') + (save.saw ? ' / Both endings' : '');
 function board() {
   $('gb-place').textContent = nameOf(place);
@@ -119,7 +155,7 @@ function board() {
   map.forEach((row, y) => [...row].forEach((ch, x) => {
     const t = thing(ch); if (!t) return;
     const li = el('li'), b = el('button', 'gb-chip', t.name);
-    b.type = 'button'; b.onclick = () => { if (!busy) { box.scrollIntoView({ block: 'start' }); canvas.focus({ preventScroll: true }); steer.follow(route(map, me, { x, y }, blocked)); } };
+    b.type = 'button'; b.onclick = () => { if (!busy) { box.scrollIntoView({ block: 'start' }); canvas.focus({ preventScroll: true }); walkTo(x, y); } };
     li.append(b); go.push(li);
   }));
   $('gb-go').replaceChildren(...go);
@@ -350,7 +386,7 @@ async function touch(x, y) {
   settle();
 }
 function settle() {
-  busy = false; steer.clear(); say(nameOf(place), 'Walk into something to meet it.'); board(); keep();
+  busy = false; steer.clear(); say(nameOf(place), 'Walk into something, or tap it.'); board(); keep();
   // Somebody typing their name keeps the keyboard.
   if (!isSigning) canvas.focus({ preventScroll: true });
   isSigning = false;
@@ -378,12 +414,14 @@ function step(way) {
 }
 function tick(now) {
   requestAnimationFrame(tick);
+  box.classList.toggle('room', Boolean(place) && !backdrop && !fight);
   if (!place) return picture.title(now);
   const isMoving = me.from && now - me.at < PACE;
   if (!busy && !isMoving) { const way = steer.next(now); if (way) step(way); }
   if (backdrop) picture.painting(now, backdrop);
   else if (fight) picture.fight(now, fight);
   else picture.world(now, { id: place.id || 'hub', map, air: place.air, me, line, wear: shirt(), thing, pace: PACE });
+  label();
   if (still.matches) return;
   if (wipeAt) picture.wipe((now - wipeAt) / 420);
   else if (now - cameIn < 260) picture.fade(1 - (now - cameIn) / 260);
@@ -401,6 +439,14 @@ box.addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => steer.release(KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key]));
 addEventListener('blur', () => steer.clear());
+// A tap on the room walks there. Things stand taller than their tile, so a tap on somebody's head still means them.
+canvas.addEventListener('click', (e) => {
+  if (busy || !place) return;
+  const r = canvas.getBoundingClientRect(), edge = canvas.clientLeft, sx = (e.clientX - r.left - edge) / canvas.clientWidth, sy = (e.clientY - r.top - edge) / canvas.clientHeight, t = picture.tileAt(sx, sy);
+  const to = thing(at(map, t.x, t.y)) ? t : thing(at(map, t.x, t.y + 1)) ? { x: t.x, y: t.y + 1 } : t;
+  if (to.x === me.x && to.y === me.y) return;
+  walkTo(to.x, to.y);
+});
 thumbs($('gb-pad'), steer, () => busy);
 document.querySelectorAll('[data-way-to]').forEach((b) => {
   // A screen reader or the Enter key sends a click with no pointer behind it: one step.
